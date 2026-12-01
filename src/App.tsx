@@ -1,41 +1,152 @@
-import { useEffect, useMemo, useState } from 'react';
+import { AlertTriangle, Loader2, RefreshCw } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CompareTray } from './components/CompareTray';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { BRANDS, INITIAL_PHONES } from './data/phones';
+import { BRANDS } from './data/phones';
+import { useFirebaseAuth } from './hooks/useFirebaseAuth';
 import { useRouter } from './hooks/useRouter';
 import { AdminPage } from './pages/AdminPage';
 import { ComparePage } from './pages/ComparePage';
 import { HomePage } from './pages/HomePage';
 import { PhoneDetailPage } from './pages/PhoneDetailPage';
-import { phoneRepository } from './services/phoneRepository';
+import {
+  getFriendlyFirebaseError,
+  isFirebaseConfigured,
+  isFirestorePermissionError,
+  testFirestoreConnection,
+} from './services/firebase';
+import {
+  MigrationResult,
+  firestorePhoneRepository,
+  localPhoneRepository,
+  phoneRepository,
+} from './services/phoneRepository';
 import { Smartphone } from './types/smartphone';
 import { PriceRangeKey } from './utils/formatters';
 import {
   applySeo,
+  buildCollectionSchema,
   buildPhoneProductSchema,
   buildPhoneSeoDescription,
   buildPhoneSeoTitle,
 } from './utils/seo';
 
+const FIRESTORE_ACTIVE_FLAG = 'specora_firestore_active_v1';
+
+function readFirestoreActiveFlag(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(FIRESTORE_ACTIVE_FLAG) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function persistFirestoreActiveFlag(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(FIRESTORE_ACTIVE_FLAG, '1');
+  } catch {
+    // Ignore storage quota issues
+  }
+}
+
 export default function App() {
   const { route, navigate } = useRouter();
-  const [phones, setPhones] = useState<Smartphone[]>(INITIAL_PHONES);
+  const firebaseAuth = useFirebaseAuth();
+
+  const [firestorePhones, setFirestorePhones] = useState<Smartphone[]>([]);
+  const [fallbackPhones, setFallbackPhones] = useState<Smartphone[]>(() =>
+    localPhoneRepository.readStore()
+  );
+  const [firestoreCatalogActive, setFirestoreCatalogActive] = useState<boolean>(
+    readFirestoreActiveFlag
+  );
+  const [catalogLoading, setCatalogLoading] = useState<boolean>(
+    Boolean(firestorePhoneRepository)
+  );
+  const [catalogError, setCatalogError] = useState<string | null>(null);
+  const [catalogErrorIsPermission, setCatalogErrorIsPermission] = useState(false);
+  const [catalogNoticeDismissed, setCatalogNoticeDismissed] = useState(false);
+  const [retryNonce, setRetryNonce] = useState(0);
+  const [isMigrating, setIsMigrating] = useState(false);
+  const [lastMigrationResult, setLastMigrationResult] = useState<MigrationResult | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
 
   useEffect(() => {
+    if (!firestorePhoneRepository) {
+      setCatalogLoading(false);
+      setFallbackPhones(localPhoneRepository.readStore());
+      return;
+    }
+
     let active = true;
-    phoneRepository.listPhones().then((loaded) => {
-      if (active) setPhones(loaded);
-    });
+    setCatalogLoading(true);
+    setCatalogError(null);
+    setCatalogErrorIsPermission(false);
+    setCatalogNoticeDismissed(false);
+
+    void testFirestoreConnection(retryNonce > 0);
+
+    const unsubscribe = firestorePhoneRepository.subscribeToPhones(
+      (loaded) => {
+        if (!active) return;
+        setFirestorePhones(loaded);
+        setCatalogError(null);
+        setCatalogErrorIsPermission(false);
+        setCatalogLoading(false);
+        if (loaded.length > 0) {
+          persistFirestoreActiveFlag();
+          setFirestoreCatalogActive(true);
+        }
+      },
+      (error) => {
+        if (!active) return;
+        setCatalogErrorIsPermission(isFirestorePermissionError(error));
+        setCatalogError(
+          getFriendlyFirebaseError(
+            error,
+            'Live cloud catalog is temporarily unavailable. Displaying backup data.'
+          )
+        );
+        setCatalogLoading(false);
+        setFallbackPhones(localPhoneRepository.readStore());
+      }
+    );
+
     return () => {
       active = false;
+      unsubscribe();
     };
-  }, []);
+  }, [retryNonce, firebaseAuth.user?.uid]);
+
+  const catalogSource: 'firestore' | 'local-fallback' | 'local-only' = useMemo(() => {
+    if (!firestorePhoneRepository) return 'local-only';
+    if (catalogError) return 'local-fallback';
+    if (firestorePhones.length > 0 || firestoreCatalogActive) return 'firestore';
+    return 'local-fallback';
+  }, [catalogError, firestorePhones.length, firestoreCatalogActive]);
+
+  const phones = useMemo(() => {
+    if (catalogLoading && firestorePhoneRepository && firestorePhones.length === 0) {
+      return [];
+    }
+    if (catalogSource === 'firestore') {
+      return firestorePhones;
+    }
+    return fallbackPhones;
+  }, [catalogLoading, catalogSource, firestorePhones, fallbackPhones]);
+
+  // Prune invalid comparison IDs once catalog has finished loading
+  useEffect(() => {
+    if (catalogLoading) return;
+    setCompareIds((prev) => prev.filter((id) => phones.some((p) => p.id === id)));
+  }, [catalogLoading, phones]);
 
   // Sync compareIds when user visits a direct SEO comparison URL (/compare/a-vs-b)
   useEffect(() => {
-    if (route.page === 'compare' && route.slugs && route.slugs.length > 0) {
+    if (route.page === 'compare' && route.slugs && route.slugs.length > 0 && phones.length > 0) {
       const matched = route.slugs
         .map((slug) => phones.find((p) => p.slug === slug)?.id)
         .filter((id): id is string => Boolean(id));
@@ -50,14 +161,49 @@ export default function App() {
     return phones.find((p) => p.slug === route.slug);
   }, [route, phones]);
 
-  // Dynamic SEO title, description, canonical URL, and JSON-LD Schema.org updates
+  // Dynamic SEO title, description, robots, canonical URL, and JSON-LD Schema.org updates
   useEffect(() => {
+    const currentUrlPath = `${window.location.pathname}${window.location.search}`;
+
     if (route.page === 'phone' && activePhone) {
       applySeo({
         title: buildPhoneSeoTitle(activePhone),
         description: buildPhoneSeoDescription(activePhone),
         path: `/phones/${activePhone.slug}`,
+        robots: 'index, follow',
         structuredData: buildPhoneProductSchema(activePhone),
+      });
+      return;
+    }
+
+    if (route.page === 'phone' && !activePhone) {
+      if (catalogLoading) {
+        applySeo({
+          title: 'Loading Smartphone Specifications – Specora',
+          description: 'Loading verified smartphone specifications and PKR pricing from Specora.',
+          path: window.location.pathname,
+          robots: 'index, follow',
+        });
+        return;
+      }
+      applySeo({
+        title: 'Smartphone Not Found (404) – Specora',
+        description: 'The requested smartphone specification page could not be found in the Specora catalog.',
+        path: window.location.pathname,
+        robots: 'noindex, nofollow',
+      });
+      return;
+    }
+
+    if (route.page === 'not-found') {
+      applySeo({
+        title:
+          route.reason === 'brand'
+            ? 'Brand Not Found (404) – Specora'
+            : 'Page Not Found (404) – Specora',
+        description: 'The requested page or smartphone brand does not exist on Specora.',
+        path: route.path,
+        robots: 'noindex, nofollow',
       });
       return;
     }
@@ -65,45 +211,68 @@ export default function App() {
     if (route.page === 'brand') {
       const brand = BRANDS.find((b) => b.slug === route.brandSlug);
       const name = brand?.name ?? 'Smartphones';
+      const title = `${name} Mobile Prices in Pakistan & Specs – Specora`;
+      const description = `Explore Technology with Specora. Browse official ${name} smartphone specifications, PTA-approved PKR prices, cameras, and processors.`;
       applySeo({
-        title: `${name} Mobile Prices in Pakistan & Specs – PakSpecs`,
-        description: `Browse official ${name} smartphone specifications, PTA-approved PKR prices, cameras, and processors in Pakistan.`,
-        path: `/brand/${route.brandSlug}`,
+        title,
+        description,
+        path: currentUrlPath,
+        robots: 'index, follow',
+        structuredData: buildCollectionSchema(title, description),
       });
       return;
     }
 
     if (route.page === 'compare') {
       applySeo({
-        title: 'Compare Smartphone Specs & PKR Prices – PakSpecs',
-        description: 'Compare up to 3 smartphones side by side on PakSpecs across display, chipset, camera, battery, and Pakistani Rupee pricing.',
-        path: window.location.pathname,
+        title: 'Compare Smartphone Specs & Prices – Specora',
+        description:
+          'Explore Technology with Specora. Compare up to 3 smartphones side by side across display, chipset, camera, battery, and PKR pricing.',
+        path: currentUrlPath,
+        robots: 'index, follow',
       });
       return;
     }
 
     if (route.page === 'admin') {
       applySeo({
-        title: 'Catalog Admin – PakSpecs',
-        description: 'Manage smartphone listings and PKR market pricing in the PakSpecs catalog.',
+        title: 'Catalog Admin – Specora',
+        description: 'Manage smartphone listings and regional market pricing in the Specora catalog.',
         path: '/admin',
+        robots: 'noindex, nofollow',
+      });
+      return;
+    }
+
+    if (route.page === 'catalog') {
+      const title = 'All Smartphone Specifications & PKR Prices – Specora';
+      const description =
+        'Specora – Explore Technology. Filter and compare smartphone specifications, verified PKR prices, cameras, and battery life across leading global mobile brands.';
+      applySeo({
+        title,
+        description,
+        path: currentUrlPath,
+        robots: 'index, follow',
+        structuredData: buildCollectionSchema(title, description),
       });
       return;
     }
 
     applySeo({
-      title: 'PakSpecs – Mobile Prices in Pakistan & Full Phone Specs',
+      title: 'Specora – Explore Technology. | Smartphone Specs & Prices',
       description:
-        'Compare smartphone specifications, PTA-approved prices in PKR, cameras, processors, and battery life across Pakistan top mobile brands.',
-      path: route.page === 'catalog' ? '/phones' : '/',
+        'Specora – Explore Technology. Compare smartphone specifications, verified PKR prices, cameras, processors, and battery life across leading global mobile brands.',
+      path: currentUrlPath,
+      robots: 'index, follow',
       structuredData: {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'PakSpecs',
-        description: 'Smartphone specifications and PTA-approved PKR pricing directory for Pakistan.',
+        name: 'Specora',
+        description:
+          'Explore Technology. Smartphone specifications and regional pricing directory built for global markets.',
       },
     });
-  }, [route, activePhone]);
+  }, [route, activePhone, catalogLoading]);
 
   const handleToggleCompare = (id: string) => {
     setCompareIds((prev) => {
@@ -128,70 +297,151 @@ export default function App() {
   const handleOpenCompare = () => {
     if (comparedPhones.length >= 2) {
       navigate(`/compare/${comparedPhones.map((p) => p.slug).join('-vs-')}`);
+    } else if (comparedPhones.length === 1) {
+      navigate(`/compare?models=${comparedPhones[0].slug}`);
     } else {
       navigate('/compare');
     }
   };
 
+  const assertAuthorizedWrite = useCallback(() => {
+    if (isFirebaseConfigured && firestorePhoneRepository && !firebaseAuth.isAuthorizedAdmin) {
+      throw new Error('permission-denied: Administrator authentication is required.');
+    }
+  }, [firebaseAuth.isAuthorizedAdmin]);
+
   const handleSavePhone = async (phone: Smartphone) => {
+    assertAuthorizedWrite();
     await phoneRepository.savePhone(phone);
-    const updated = await phoneRepository.listPhones();
-    setPhones(updated);
+    if (firestorePhoneRepository) {
+      persistFirestoreActiveFlag();
+      setFirestoreCatalogActive(true);
+    } else {
+      const updated = await phoneRepository.listPhones();
+      setFallbackPhones(updated);
+    }
   };
 
   const handleDeletePhone = async (id: string) => {
+    assertAuthorizedWrite();
+    if (firestorePhoneRepository) {
+      persistFirestoreActiveFlag();
+      setFirestoreCatalogActive(true);
+    }
     await phoneRepository.deletePhone(id);
-    const updated = await phoneRepository.listPhones();
-    setPhones(updated);
+    if (!firestorePhoneRepository) {
+      const updated = await phoneRepository.listPhones();
+      setFallbackPhones(updated);
+    }
     setCompareIds((prev) => prev.filter((c) => c !== id));
   };
 
   const handleResetCatalog = async () => {
+    assertAuthorizedWrite();
     const reset = await phoneRepository.resetCatalog();
-    setPhones(reset);
+    if (firestorePhoneRepository) {
+      persistFirestoreActiveFlag();
+      setFirestoreCatalogActive(true);
+      setFirestorePhones(reset);
+    } else {
+      setFallbackPhones(reset);
+    }
+    setCompareIds((prev) => prev.filter((id) => reset.some((p) => p.id === id)));
   };
 
+  const handleMigrateSeedPhones = async (options?: {
+    overwriteExisting?: boolean;
+  }): Promise<MigrationResult | null> => {
+    assertAuthorizedWrite();
+    if (!firestorePhoneRepository) return null;
+    setIsMigrating(true);
+    try {
+      const result = await firestorePhoneRepository.migrateSeedPhones(options);
+      setLastMigrationResult(result);
+      persistFirestoreActiveFlag();
+      setFirestoreCatalogActive(true);
+      const updated = await firestorePhoneRepository.listPhones();
+      setFirestorePhones(updated);
+      return result;
+    } finally {
+      setIsMigrating(false);
+    }
+  };
+
+  const handleRetryCatalog = useCallback(() => {
+    setRetryNonce((prev) => prev + 1);
+  }, []);
+
+  const showCompareTray = route.page !== 'compare' && comparedPhones.length > 0;
+  const isCatalogListingRoute =
+    route.page === 'home' || route.page === 'catalog' || route.page === 'brand';
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FA] text-[#0F172A]">
+    <div
+      className={`min-h-screen flex flex-col bg-[#F8F9FA] text-[#0F172A] ${
+        showCompareTray ? 'pb-20' : ''
+      }`}
+    >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-[#0F172A] focus:text-white focus:text-sm focus:font-medium focus:rounded-lg focus:ring-2 focus:ring-[#047857]"
+      >
+        Skip to main content
+      </a>
+
       <Header
         currentPage={route.page}
-        compareCount={compareIds.length}
+        compareCount={comparedPhones.length}
         onNavigate={navigate}
       />
 
-      <main className="flex-1">
-        {route.page === 'home' && (
-          <HomePage
-            phones={phones}
-            compareIds={compareIds}
-            onSelectPhone={(slug) => navigate(`/phones/${slug}`)}
-            onToggleCompare={handleToggleCompare}
-            onNavigate={navigate}
-          />
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+        {catalogError && !catalogErrorIsPermission && !catalogNoticeDismissed && route.page !== 'admin' && (
+          <div
+            role="status"
+            className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2 text-xs"
+          >
+            <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 shrink-0 text-amber-700" />
+                <span>{catalogError}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleRetryCatalog}
+                  className="inline-flex items-center gap-1 px-3 min-h-[36px] font-medium bg-white border border-amber-300 rounded-md hover:bg-amber-100/70 cursor-pointer"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  Retry
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCatalogNoticeDismissed(true)}
+                  className="px-2.5 min-h-[36px] font-medium text-amber-800 hover:text-amber-950 cursor-pointer"
+                >
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          </div>
         )}
 
-        {route.page === 'catalog' && (
+        {isCatalogListingRoute && (
           <HomePage
-            key={`catalog-${route.brand ?? 'all'}-${route.query ?? ''}`}
             phones={phones}
             compareIds={compareIds}
-            initialBrand={route.brand ?? 'all'}
+            initialBrand={
+              route.page === 'brand'
+                ? route.brandSlug
+                : route.page === 'catalog'
+                ? route.brand ?? 'all'
+                : 'all'
+            }
             initialQuery={route.query ?? ''}
             initialBudget={(route.budget as PriceRangeKey) ?? 'all'}
-            isCatalogView
-            onSelectPhone={(slug) => navigate(`/phones/${slug}`)}
-            onToggleCompare={handleToggleCompare}
-            onNavigate={navigate}
-          />
-        )}
-
-        {route.page === 'brand' && (
-          <HomePage
-            key={`brand-${route.brandSlug}`}
-            phones={phones}
-            compareIds={compareIds}
-            initialBrand={route.brandSlug}
-            isCatalogView
+            isCatalogView={route.page !== 'home'}
+            isLoadingCatalog={catalogLoading}
             onSelectPhone={(slug) => navigate(`/phones/${slug}`)}
             onToggleCompare={handleToggleCompare}
             onNavigate={navigate}
@@ -209,21 +459,79 @@ export default function App() {
           />
         )}
 
-        {route.page === 'phone' && !activePhone && (
+        {route.page === 'phone' && !activePhone && catalogLoading && (
+          <div className="max-w-3xl mx-auto px-4 py-20 text-center" role="status" aria-live="polite">
+            <Loader2 className="w-7 h-7 text-[#047857] animate-spin mx-auto mb-3" />
+            <p className="font-display text-lg font-semibold text-[#0F172A]">
+              Loading smartphone specifications...
+            </p>
+            <p className="text-sm text-[#475569] mt-1">
+              Syncing latest pricing and hardware details from Specora catalog.
+            </p>
+          </div>
+        )}
+
+        {route.page === 'phone' && !activePhone && !catalogLoading && (
           <div className="max-w-3xl mx-auto px-4 py-16 text-center">
-            <h1 className="font-display text-2xl font-bold text-[#0F172A]">
+            <p className="text-xs font-mono font-semibold text-[#047857] uppercase tracking-wider mb-2">
+              404 · Not Found
+            </p>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A]">
               Smartphone Not Found
             </h1>
             <p className="text-sm text-[#475569] mt-2">
               This device specification page could not be found in the current catalog.
             </p>
-            <button
-              type="button"
-              onClick={() => navigate('/phones')}
-              className="mt-5 px-5 py-2.5 text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg cursor-pointer"
-            >
-              Browse All Smartphones
-            </button>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => navigate('/phones')}
+                className="px-5 min-h-[44px] text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg cursor-pointer"
+              >
+                Browse All Smartphones
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/')}
+                className="px-5 min-h-[44px] text-sm font-medium text-[#0F172A] bg-white border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg cursor-pointer"
+              >
+                Back to Homepage
+              </button>
+            </div>
+          </div>
+        )}
+
+        {route.page === 'not-found' && (
+          <div className="max-w-3xl mx-auto px-4 py-16 text-center">
+            <p className="text-xs font-mono font-semibold text-[#047857] uppercase tracking-wider mb-2">
+              404 · Not Found
+            </p>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A]">
+              {route.reason === 'brand'
+                ? 'Smartphone Brand Not Found'
+                : 'Page Not Found'}
+            </h1>
+            <p className="text-sm text-[#475569] mt-2">
+              {route.reason === 'brand'
+                ? `The brand "${route.brandSlug ?? ''}" is not in Specora's supported directory yet. Browse Samsung, Apple, Xiaomi, Vivo, Oppo, Infinix, Tecno, or Realme.`
+                : `We could not find a page matching "${route.path}".`}
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => navigate('/phones')}
+                className="px-5 min-h-[44px] text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg cursor-pointer"
+              >
+                Browse All Smartphones
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/')}
+                className="px-5 min-h-[44px] text-sm font-medium text-[#0F172A] bg-white border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg cursor-pointer"
+              >
+                Back to Homepage
+              </button>
+            </div>
           </div>
         )}
 
@@ -239,9 +547,28 @@ export default function App() {
         {route.page === 'admin' && (
           <AdminPage
             phones={phones}
+            firestoreCount={firestorePhones.length}
+            catalogSource={catalogSource}
+            catalogLoading={catalogLoading}
+            catalogError={catalogError}
+            isMigrating={isMigrating}
+            lastMigrationResult={lastMigrationResult}
+            auth={{
+              user: firebaseAuth.user,
+              authLoading: firebaseAuth.authLoading,
+              isAuthorizedAdmin: firebaseAuth.isAuthorizedAdmin,
+              isFirebaseConfigured: firebaseAuth.isFirebaseConfigured,
+              isSubmittingAuth: firebaseAuth.isSubmittingAuth,
+              authError: firebaseAuth.authError,
+              onLogin: firebaseAuth.loginWithEmail,
+              onLogout: firebaseAuth.logout,
+              onClearAuthError: firebaseAuth.clearAuthError,
+            }}
             onSavePhone={handleSavePhone}
             onDeletePhone={handleDeletePhone}
             onResetCatalog={handleResetCatalog}
+            onMigrateSeedPhones={handleMigrateSeedPhones}
+            onRetryCatalog={handleRetryCatalog}
             onNavigate={navigate}
           />
         )}
@@ -249,7 +576,7 @@ export default function App() {
 
       <Footer onNavigate={navigate} />
 
-      {route.page !== 'compare' && (
+      {showCompareTray && (
         <CompareTray
           phones={comparedPhones}
           onRemove={(id) => setCompareIds((prev) => prev.filter((item) => item !== id))}

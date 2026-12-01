@@ -1,6 +1,6 @@
 import { ArrowLeftRight, Check, ChevronRight } from 'lucide-react';
 import { Smartphone } from '../types/smartphone';
-import { formatPkr } from '../utils/formatters';
+import { formatPkr, getPositivePrice, getPrimaryVariant } from '../utils/formatters';
 import { PhoneHardwareVisual } from './PhoneHardwareVisual';
 
 interface PhoneCardProps {
@@ -16,7 +16,12 @@ export function PhoneCard({
   onSelectPhone,
   onToggleCompare,
 }: PhoneCardProps) {
-  const defaultVariant = phone.variants[0];
+  const primaryVariant = getPrimaryVariant(phone);
+  const displayPrice = primaryVariant?.pricePkr ?? phone.pricePkr;
+  const displayNonPtaPrice = getPositivePrice(
+    primaryVariant?.nonPtaPricePkr ?? phone.nonPtaPricePkr
+  );
+
   const shortChipset = phone.specs.performance.chipset
     .replace('Qualcomm ', '')
     .replace('MediaTek ', '')
@@ -39,9 +44,9 @@ export function PhoneCard({
 
       {/* Card Body */}
       <div className="p-5 flex-1 flex flex-col">
-        {/* Unboxed Metadata Kicker (Zero-Pill Discipline) */}
-        <div className="flex items-center gap-2 text-xs text-[#64748B] mb-1.5 truncate">
-          <span className="font-medium text-[#475569]">{phone.brand}</span>
+        {/* Unboxed Metadata Kicker (Zero-Pill Discipline, WCAG AA #475569) */}
+        <div className="flex items-center gap-2 text-xs text-[#475569] mb-1.5 truncate">
+          <span className="font-semibold text-[#334155]">{phone.brand}</span>
           <span aria-hidden="true">·</span>
           <span>{phone.specs.connectivity.network}</span>
           <span aria-hidden="true">·</span>
@@ -56,7 +61,7 @@ export function PhoneCard({
               e.preventDefault();
               onSelectPhone(phone.slug);
             }}
-            className="hover:text-[#047857] transition-colors"
+            className="hover:text-[#047857] transition-colors rounded-sm"
           >
             {phone.model}
           </a>
@@ -65,25 +70,25 @@ export function PhoneCard({
         {/* Clean 2x2 Tabular Hardware Specs */}
         <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs border-t border-[#F1F5F9] pt-3 mb-4">
           <div>
-            <dt className="text-[#64748B]">Display</dt>
+            <dt className="text-[#475569]">Display</dt>
             <dd className="font-mono tabular-nums font-medium text-[#0F172A] truncate">
-              {phone.specs.display.sizeInches}" {phone.specs.display.refreshRateHz}Hz
+              {phone.specs.display.sizeInches}&quot; {phone.specs.display.refreshRateHz}Hz
             </dd>
           </div>
           <div>
-            <dt className="text-[#64748B]">Memory</dt>
+            <dt className="text-[#475569]">Memory</dt>
             <dd className="font-mono tabular-nums font-medium text-[#0F172A] truncate">
-              {defaultVariant?.label ?? `${phone.specs.memory.ramOptionsGb[0]}GB`}
+              {primaryVariant?.label ?? `${phone.specs.memory.ramOptionsGb[0]}GB`}
             </dd>
           </div>
           <div>
-            <dt className="text-[#64748B]">Processor</dt>
+            <dt className="text-[#475569]">Processor</dt>
             <dd className="font-medium text-[#0F172A] truncate" title={phone.specs.performance.chipset}>
               {shortChipset}
             </dd>
           </div>
           <div>
-            <dt className="text-[#64748B]">Battery</dt>
+            <dt className="text-[#475569]">Battery</dt>
             <dd className="font-mono tabular-nums font-medium text-[#0F172A] truncate">
               {phone.specs.battery.capacityMah} mAh · {phone.specs.battery.wiredChargingW}W
             </dd>
@@ -92,13 +97,13 @@ export function PhoneCard({
 
         {/* Price & Actions Footer */}
         <div className="mt-auto pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-2">
-          <div>
+          <div className="min-w-0">
             <div className="font-mono tabular-nums text-base font-semibold text-[#0F172A]">
-              {formatPkr(phone.pricePkr)}
+              {formatPkr(displayPrice)}
             </div>
-            {phone.nonPtaPricePkr && (
-              <div className="font-mono tabular-nums text-[11px] text-[#64748B]">
-                Non-PTA {formatPkr(phone.nonPtaPricePkr)}
+            {displayNonPtaPrice !== undefined && (
+              <div className="font-mono tabular-nums text-[11px] text-[#475569]">
+                Non-PTA {formatPkr(displayNonPtaPrice)}
               </div>
             )}
           </div>
@@ -108,7 +113,7 @@ export function PhoneCard({
               type="button"
               onClick={() => onToggleCompare(phone.id)}
               aria-pressed={isCompared}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                 isCompared
                   ? 'bg-[#047857] border-[#047857] text-white'
                   : 'bg-white border-[#CBD5E1] text-[#334155] hover:border-[#0F172A] hover:text-[#0F172A]'
@@ -134,7 +139,7 @@ export function PhoneCard({
                 onSelectPhone(phone.slug);
               }}
               aria-label={`View full specifications for ${phone.brand} ${phone.model}`}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0] transition-colors shrink-0"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0] transition-colors shrink-0"
             >
               <ChevronRight className="w-4 h-4" />
             </a>

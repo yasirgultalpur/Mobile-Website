@@ -1,11 +1,28 @@
-import { useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Smartphone } from '../types/smartphone';
+import { sanitizeImageUrl } from '../utils/formatters';
 
 interface PhoneHardwareVisualProps {
   phone: Smartphone;
   selectedHex?: string;
   forceVector?: boolean;
   className?: string;
+}
+
+function getShortPanelLabel(displayType: string): string {
+  const upper = displayType.toUpperCase();
+  if (upper.includes('IPS LCD') || upper.includes('LCD')) return 'IPS LCD';
+  if (upper.includes('AMOLED')) return 'AMOLED';
+  if (upper.includes('OLED')) return 'OLED';
+  return 'HD+';
+}
+
+function buildResponsiveWebpSrcSet(imageUrl: string): string | undefined {
+  if (!imageUrl.startsWith('/src/assets/images/') || !imageUrl.endsWith('.webp')) {
+    return undefined;
+  }
+  const small = imageUrl.replace(/\.webp$/, '-480w.webp');
+  return `${small} 480w, ${imageUrl} 960w`;
 }
 
 export function PhoneHardwareVisual({
@@ -15,17 +32,34 @@ export function PhoneHardwareVisual({
   className = '',
 }: PhoneHardwareVisualProps) {
   const [imgFailed, setImgFailed] = useState(false);
-  const bodyColor = selectedHex ?? phone.colors[0]?.hex ?? '#334155';
-  const showImage = Boolean(phone.imageUrl) && !imgFailed && !forceVector;
+  const uid = useId().replace(/:/g, '');
+  const screenGradId = `screen-${uid}`;
+  const shineGradId = `shine-${uid}`;
 
-  if (showImage && phone.imageUrl) {
+  const safeImageUrl = sanitizeImageUrl(phone.imageUrl);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [safeImageUrl]);
+
+  const bodyColor = selectedHex ?? phone.colors[0]?.hex ?? '#334155';
+  const showImage = Boolean(safeImageUrl) && !imgFailed && !forceVector;
+  const panelLabel = getShortPanelLabel(phone.specs.display.type);
+
+  if (showImage && safeImageUrl) {
+    const srcSet = buildResponsiveWebpSrcSet(safeImageUrl);
     return (
       <div className={`relative w-full h-full overflow-hidden bg-[#F1F5F9] ${className}`}>
         <img
-          src={phone.imageUrl}
+          src={safeImageUrl}
+          srcSet={srcSet}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+          width={960}
+          height={717}
           alt={`${phone.brand} ${phone.model} smartphone studio view`}
           referrerPolicy="no-referrer"
           loading="lazy"
+          decoding="async"
           onError={() => setImgFailed(true)}
           className="w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
         />
@@ -45,12 +79,12 @@ export function PhoneHardwareVisual({
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id={`screen-${phone.id}`} x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id={screenGradId} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#0F172A" />
             <stop offset="55%" stopColor="#1E293B" />
             <stop offset="100%" stopColor="#047857" stopOpacity="0.45" />
           </linearGradient>
-          <linearGradient id={`shine-${phone.id}`} x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id={shineGradId} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.28" />
             <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.04" />
             <stop offset="100%" stopColor="#000000" stopOpacity="0.18" />
@@ -75,9 +109,8 @@ export function PhoneHardwareVisual({
             width="79"
             height="169"
             rx={phone.brand === 'Samsung' && phone.model.includes('Ultra') ? 4 : 12}
-            fill={`url(#screen-${phone.id})`}
+            fill={`url(#${screenGradId})`}
           />
-          {/* Curved edge highlight */}
           {phone.curvedDisplay && (
             <rect
               x="3.5"
@@ -91,13 +124,11 @@ export function PhoneHardwareVisual({
               strokeWidth="1"
             />
           )}
-          {/* Dynamic Island or Punch-hole */}
           {phone.brand === 'Apple' ? (
             <rect x="31" y="9" width="24" height="6.5" rx="3.25" fill="#020617" />
           ) : (
             <circle cx="43" cy="11" r="2.4" fill="#020617" />
           )}
-          {/* Minimalist wallpaper geometric arc */}
           <path
             d="M4 128 C 28 96, 56 112, 82 74 L 82 172 L 4 172 Z"
             fill="#047857"
@@ -123,7 +154,7 @@ export function PhoneHardwareVisual({
             fontSize="7"
             fontFamily="DM Sans, sans-serif"
           >
-            {phone.specs.display.sizeInches}" AMOLED
+            {phone.specs.display.sizeInches}&quot; {panelLabel}
           </text>
         </g>
 
@@ -146,10 +177,9 @@ export function PhoneHardwareVisual({
             width="92"
             height="186"
             rx={phone.brand === 'Samsung' && phone.model.includes('Ultra') ? 6 : 16}
-            fill={`url(#shine-${phone.id})`}
+            fill={`url(#${shineGradId})`}
           />
 
-          {/* Camera Island Variants */}
           {phone.cameraStyle === 'pro-triangle' && (
             <g transform="translate(10, 10)">
               <rect x="0" y="0" width="42" height="44" rx="10" fill="#0F172A" fillOpacity="0.16" stroke="#FFFFFF" strokeOpacity="0.25" />
@@ -216,7 +246,6 @@ export function PhoneHardwareVisual({
             </g>
           )}
 
-          {/* Subtle Brand Wordmark on back */}
           <text
             x="46"
             y="162"

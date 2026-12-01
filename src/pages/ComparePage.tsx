@@ -2,13 +2,13 @@ import { Plus, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { PhoneHardwareVisual } from '../components/PhoneHardwareVisual';
 import { Smartphone } from '../types/smartphone';
-import { formatPkr } from '../utils/formatters';
+import { formatPkr, getPrimaryVariant } from '../utils/formatters';
 
 interface ComparePageProps {
   allPhones: Smartphone[];
   selectedIds: string[];
   onSetCompareIds: (ids: string[]) => void;
-  onNavigate: (path: string) => void;
+  onNavigate: (path: string, options?: { replace?: boolean; scrollTop?: boolean }) => void;
 }
 
 interface SpecRowDef {
@@ -23,8 +23,8 @@ const COMPARE_ROWS: SpecRowDef[] = [
   {
     section: 'Market & Pricing',
     label: 'Official Price (PKR)',
-    getValue: (p) => formatPkr(p.pricePkr),
-    getNumeric: (p) => p.pricePkr,
+    getValue: (p) => formatPkr(getPrimaryVariant(p)?.pricePkr ?? p.pricePkr),
+    getNumeric: (p) => getPrimaryVariant(p)?.pricePkr ?? p.pricePkr,
     higherIsBetter: false,
   },
   {
@@ -64,8 +64,8 @@ const COMPARE_ROWS: SpecRowDef[] = [
   {
     section: 'Performance & Memory',
     label: 'RAM & Storage',
-    getValue: (p) => p.variants[0]?.label ?? `${p.specs.memory.ramOptionsGb[0]}GB`,
-    getNumeric: (p) => p.specs.memory.ramOptionsGb[0],
+    getValue: (p) => getPrimaryVariant(p)?.label ?? `${p.specs.memory.ramOptionsGb[0]}GB`,
+    getNumeric: (p) => getPrimaryVariant(p)?.ramGb ?? p.specs.memory.ramOptionsGb[0],
     higherIsBetter: true,
   },
   {
@@ -144,9 +144,22 @@ export function ComparePage({
       .filter((p): p is Smartphone => Boolean(p));
 
     if (resolved.length > 0) return resolved.slice(0, 3);
-    // Default flagship pairing when user lands directly on /compare
     return allPhones.slice(0, 2);
   }, [allPhones, selectedIds]);
+
+  const syncCompareUrl = (ids: string[]) => {
+    const slugs = ids
+      .map((id) => allPhones.find((p) => p.id === id)?.slug)
+      .filter((slug): slug is string => Boolean(slug));
+
+    if (slugs.length >= 2) {
+      onNavigate(`/compare/${slugs.join('-vs-')}`, { replace: true, scrollTop: false });
+    } else if (slugs.length === 1) {
+      onNavigate(`/compare?models=${slugs[0]}`, { replace: true, scrollTop: false });
+    } else {
+      onNavigate('/compare', { replace: true, scrollTop: false });
+    }
+  };
 
   const handleReplaceSlot = (slotIndex: number, newId: string) => {
     const nextIds = comparedPhones.map((p) => p.id);
@@ -157,17 +170,13 @@ export function ComparePage({
     }
     const deduped = Array.from(new Set(nextIds)).slice(0, 3);
     onSetCompareIds(deduped);
-    const slugs = deduped
-      .map((id) => allPhones.find((p) => p.id === id)?.slug)
-      .filter(Boolean);
-    if (slugs.length >= 2) {
-      window.history.replaceState({}, '', `/compare/${slugs.join('-vs-')}`);
-    }
+    syncCompareUrl(deduped);
   };
 
   const handleRemoveSlot = (id: string) => {
     const nextIds = comparedPhones.filter((p) => p.id !== id).map((p) => p.id);
     onSetCompareIds(nextIds);
+    syncCompareUrl(nextIds);
   };
 
   const handleAddThird = () => {
@@ -175,6 +184,7 @@ export function ComparePage({
     if (nextCandidate && comparedPhones.length < 3) {
       const nextIds = [...comparedPhones.map((p) => p.id), nextCandidate.id];
       onSetCompareIds(nextIds);
+      syncCompareUrl(nextIds);
     }
   };
 
@@ -191,14 +201,14 @@ export function ComparePage({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
         <div>
-          <nav aria-label="Breadcrumb" className="text-xs text-[#64748B] mb-2 flex items-center gap-2">
+          <nav aria-label="Breadcrumb" className="text-xs text-[#475569] mb-2 flex items-center gap-2">
             <a
               href="/"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');
               }}
-              className="hover:text-[#0F172A]"
+              className="hover:text-[#0F172A] inline-flex items-center min-h-[44px] px-1"
             >
               Home
             </a>
@@ -213,8 +223,8 @@ export function ComparePage({
           </p>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <label className="inline-flex items-center gap-2 text-xs font-medium text-[#0F172A] cursor-pointer select-none">
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <label className="inline-flex items-center gap-2 min-h-[44px] px-1 text-xs font-medium text-[#0F172A] cursor-pointer select-none">
             <input
               type="checkbox"
               checked={onlyDifferences}
@@ -224,11 +234,11 @@ export function ComparePage({
             Highlight differences only
           </label>
 
-          {comparedPhones.length < 3 && (
+          {allPhones.length > comparedPhones.length && comparedPhones.length < 3 && (
             <button
               type="button"
               onClick={handleAddThird}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#0F172A] bg-white border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-[#0F172A] bg-white border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               Add 3rd Phone
@@ -237,25 +247,42 @@ export function ComparePage({
         </div>
       </div>
 
-      {/* Comparison Matrix */}
+      {comparedPhones.length === 0 ? (
+        <div className="mt-6 bg-white border border-[#E2E8F0] rounded-xl p-12 text-center">
+          <h2 className="font-display text-lg font-semibold text-[#0F172A]">
+            No smartphones available to compare
+          </h2>
+          <p className="text-sm text-[#475569] mt-1">
+            Add smartphones in the Catalog Admin or restore the default catalog to run side-by-side comparisons.
+          </p>
+          <button
+            type="button"
+            onClick={() => onNavigate('/admin')}
+            className="mt-4 px-5 min-h-[44px] text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg transition-colors cursor-pointer"
+          >
+            Open Catalog Admin
+          </button>
+        </div>
+      ) : (
+      /* Comparison Matrix with sticky specification label column on mobile */
       <div className="mt-6 bg-white border border-[#E2E8F0] rounded-xl overflow-x-auto">
         <table className="w-full min-w-[680px] border-collapse text-left">
           <thead>
             <tr className="border-b border-[#E2E8F0]">
-              <th className="w-48 p-5 align-top bg-[#F8F9FA] border-r border-[#E2E8F0]">
-                <span className="text-xs font-medium text-[#64748B]">Models Compared</span>
-                <p className="mt-1 text-xs text-[#475569]">
-                  Switch any slot below to compare another device.
+              <th className="sticky left-0 z-20 w-36 sm:w-48 p-3.5 sm:p-5 align-top bg-[#F8F9FA] border-r border-[#E2E8F0] shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)]">
+                <span className="text-xs font-semibold text-[#475569]">Models Compared</span>
+                <p className="mt-1 text-xs font-normal text-[#475569]">
+                  Switch any slot to compare another device.
                 </p>
               </th>
               {comparedPhones.map((phone, idx) => (
-                <th key={phone.id} className="p-5 align-top min-w-[220px] border-r last:border-r-0 border-[#E2E8F0]">
+                <th key={phone.id} className="p-4 sm:p-5 align-top min-w-[210px] border-r last:border-r-0 border-[#E2E8F0]">
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <select
                       aria-label={`Select phone for slot ${idx + 1}`}
                       value={phone.id}
                       onChange={(e) => handleReplaceSlot(idx, e.target.value)}
-                      className="w-full h-9 px-2.5 text-xs font-medium bg-[#F8F9FA] border border-[#CBD5E1] rounded-md text-[#0F172A] focus:outline-none focus:border-[#047857]"
+                      className="w-full h-11 px-2.5 text-xs font-medium bg-[#F8F9FA] border border-[#CBD5E1] rounded-md text-[#0F172A] focus:border-[#047857]"
                     >
                       {allPhones.map((candidate) => (
                         <option key={candidate.id} value={candidate.id}>
@@ -269,7 +296,7 @@ export function ComparePage({
                         type="button"
                         onClick={() => handleRemoveSlot(phone.id)}
                         aria-label={`Remove ${phone.model}`}
-                        className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] shrink-0 cursor-pointer"
+                        className="w-11 h-11 inline-flex items-center justify-center rounded-md text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] shrink-0 cursor-pointer"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -298,7 +325,7 @@ export function ComparePage({
                     {phone.brand} {phone.model}
                   </a>
                   <div className="font-mono tabular-nums text-sm font-semibold text-[#047857] mt-1">
-                    {formatPkr(phone.pricePkr)}
+                    {formatPkr(getPrimaryVariant(phone)?.pricePkr ?? phone.pricePkr)}
                   </div>
                 </th>
               ))}
@@ -319,8 +346,8 @@ export function ComparePage({
 
               return (
                 <tr key={row.label} className="hover:bg-[#F8F9FA]/70">
-                  <td className="p-4 bg-[#F8F9FA] border-r border-[#E2E8F0] align-top">
-                    <div className="text-[11px] text-[#64748B]">{row.section}</div>
+                  <td className="sticky left-0 z-10 p-3.5 sm:p-4 bg-[#F8F9FA] border-r border-[#E2E8F0] align-top shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)]">
+                    <div className="text-[11px] text-[#475569]">{row.section}</div>
                     <div className="text-xs sm:text-sm font-medium text-[#0F172A]">{row.label}</div>
                   </td>
                   {comparedPhones.map((phone) => {
@@ -348,6 +375,7 @@ export function ComparePage({
           </tbody>
         </table>
       </div>
+      )}
     </div>
   );
 }

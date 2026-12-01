@@ -1,0 +1,199 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAuthorizedAdmin() {
+      return isSignedIn() && request.auth.uid == 'BoU6NZM9AUWVzJPFB3YgjcG3xfz2';
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-z0-9][a-z0-9\\-]*$');
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isValidImageUrl(url) {
+      return url is string
+        && url.size() >= 1
+        && url.size() <= 500
+        && (
+          url.matches('^https://.*')
+          || url.matches('^/src/assets/images/[a-zA-Z0-9_\\-]+\\.(webp|png|jpg|jpeg)$')
+        );
+    }
+
+    function isValidDisplaySpecs(d) {
+      return d is map
+        && d.keys().hasAll(['sizeInches', 'type', 'resolution', 'refreshRateHz', 'peakBrightnessNits', 'protection'])
+        && d.keys().hasOnly(['sizeInches', 'type', 'resolution', 'refreshRateHz', 'peakBrightnessNits', 'protection'])
+        && d.sizeInches is number && d.sizeInches >= 2 && d.sizeInches <= 12
+        && isNonEmptyString(d.type, 120)
+        && isNonEmptyString(d.resolution, 120)
+        && d.refreshRateHz is number && d.refreshRateHz >= 30 && d.refreshRateHz <= 240
+        && d.peakBrightnessNits is number && d.peakBrightnessNits >= 100 && d.peakBrightnessNits <= 10000
+        && isNonEmptyString(d.protection, 120);
+    }
+
+    function isValidPerformanceSpecs(p) {
+      return p is map
+        && p.keys().hasAll(['chipset', 'cpu', 'gpu', 'os'])
+        && p.keys().hasOnly(['chipset', 'cpu', 'gpu', 'os', 'antutuScore'])
+        && isNonEmptyString(p.chipset, 160)
+        && isNonEmptyString(p.cpu, 160)
+        && isNonEmptyString(p.gpu, 120)
+        && isNonEmptyString(p.os, 160)
+        && (!('antutuScore' in p) || (p.antutuScore is number && p.antutuScore > 0 && p.antutuScore <= 10000000));
+    }
+
+    function isValidMemorySpecs(m) {
+      return m is map
+        && m.keys().hasAll(['ramOptionsGb', 'storageOptionsGb', 'storageType', 'cardSlot'])
+        && m.keys().hasOnly(['ramOptionsGb', 'storageOptionsGb', 'storageType', 'cardSlot'])
+        && m.ramOptionsGb is list && m.ramOptionsGb.size() >= 1 && m.ramOptionsGb.size() <= 8
+        && m.ramOptionsGb[0] is number && m.ramOptionsGb[0] >= 1
+        && m.storageOptionsGb is list && m.storageOptionsGb.size() >= 1 && m.storageOptionsGb.size() <= 8
+        && m.storageOptionsGb[0] is number && m.storageOptionsGb[0] >= 8
+        && isNonEmptyString(m.storageType, 60)
+        && isNonEmptyString(m.cardSlot, 80);
+    }
+
+    function isValidCameraSpecs(c) {
+      return c is map
+        && c.keys().hasAll(['mainMp', 'rearSetup', 'rearFeatures', 'video', 'frontMp', 'frontDetails'])
+        && c.keys().hasOnly(['mainMp', 'rearSetup', 'rearFeatures', 'video', 'frontMp', 'frontDetails'])
+        && c.mainMp is number && c.mainMp >= 1 && c.mainMp <= 1000
+        && isNonEmptyString(c.rearSetup, 240)
+        && isNonEmptyString(c.rearFeatures, 200)
+        && isNonEmptyString(c.video, 120)
+        && c.frontMp is number && c.frontMp >= 1 && c.frontMp <= 200
+        && isNonEmptyString(c.frontDetails, 160);
+    }
+
+    function isValidBatterySpecs(b) {
+      return b is map
+        && b.keys().hasAll(['capacityMah', 'wiredChargingW', 'chargingNote'])
+        && b.keys().hasOnly(['capacityMah', 'wiredChargingW', 'wirelessChargingW', 'chargingNote'])
+        && b.capacityMah is number && b.capacityMah >= 500 && b.capacityMah <= 25000
+        && b.wiredChargingW is number && b.wiredChargingW >= 1 && b.wiredChargingW <= 500
+        && (!('wirelessChargingW' in b) || (b.wirelessChargingW is number && b.wirelessChargingW > 0 && b.wirelessChargingW <= 200))
+        && isNonEmptyString(b.chargingNote, 160);
+    }
+
+    function isValidConnectivitySpecs(conn) {
+      return conn is map
+        && conn.keys().hasAll(['network', 'sim', 'wifi', 'bluetooth', 'usb', 'nfc'])
+        && conn.keys().hasOnly(['network', 'sim', 'wifi', 'bluetooth', 'usb', 'nfc'])
+        && conn.network in ['5G', '4G LTE']
+        && isNonEmptyString(conn.sim, 100)
+        && isNonEmptyString(conn.wifi, 80)
+        && isNonEmptyString(conn.bluetooth, 40)
+        && isNonEmptyString(conn.usb, 100)
+        && conn.nfc is bool;
+    }
+
+    function isValidBuildSpecs(b) {
+      return b is map
+        && b.keys().hasAll(['dimensionsMm', 'weightG', 'materials', 'ipRating', 'biometrics'])
+        && b.keys().hasOnly(['dimensionsMm', 'weightG', 'materials', 'ipRating', 'biometrics'])
+        && isNonEmptyString(b.dimensionsMm, 80)
+        && b.weightG is number && b.weightG >= 50 && b.weightG <= 1000
+        && isNonEmptyString(b.materials, 160)
+        && isNonEmptyString(b.ipRating, 60)
+        && isNonEmptyString(b.biometrics, 120);
+    }
+
+    function isValidSpecs(s) {
+      return s is map
+        && s.keys().hasAll(['display', 'performance', 'memory', 'camera', 'battery', 'connectivity', 'build'])
+        && s.keys().hasOnly(['display', 'performance', 'memory', 'camera', 'battery', 'connectivity', 'build'])
+        && isValidDisplaySpecs(s.display)
+        && isValidPerformanceSpecs(s.performance)
+        && isValidMemorySpecs(s.memory)
+        && isValidCameraSpecs(s.camera)
+        && isValidBatterySpecs(s.battery)
+        && isValidConnectivitySpecs(s.connectivity)
+        && isValidBuildSpecs(s.build);
+    }
+
+    function isValidSmartphone(data, phoneId) {
+      return data.keys().hasAll([
+          'id', 'slug', 'brand', 'brandSlug', 'model', 'releaseDate',
+          'pricePkr', 'ptaStatus', 'warranty', 'popularityRank',
+          'cameraStyle', 'colors', 'variants', 'specs', 'summary', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'slug', 'brand', 'brandSlug', 'model', 'releaseDate',
+          'pricePkr', 'nonPtaPricePkr', 'ptaStatus', 'warranty', 'featured',
+          'popularityRank', 'imageUrl', 'cameraStyle', 'curvedDisplay',
+          'colors', 'variants', 'specs', 'summary', 'updatedAt'
+        ])
+        && data.id == phoneId
+        && isValidId(data.slug)
+        && data.brand in ['Samsung', 'Apple', 'Xiaomi', 'Vivo', 'Oppo', 'Infinix', 'Tecno', 'Realme']
+        && data.brandSlug in ['samsung', 'apple', 'xiaomi', 'vivo', 'oppo', 'infinix', 'tecno', 'realme']
+        && isNonEmptyString(data.model, 120)
+        && isNonEmptyString(data.releaseDate, 60)
+        && data.pricePkr is number && data.pricePkr >= 1000 && data.pricePkr <= 5000000
+        && (!('nonPtaPricePkr' in data) || (data.nonPtaPricePkr is number && data.nonPtaPricePkr > 0 && data.nonPtaPricePkr <= 5000000))
+        && data.ptaStatus in ['PTA Approved', 'Non-PTA (Factory Unlocked)', 'Official PTA']
+        && isNonEmptyString(data.warranty, 160)
+        && (!('featured' in data) || data.featured is bool)
+        && data.popularityRank is number && data.popularityRank >= 1 && data.popularityRank <= 10000
+        && (!('imageUrl' in data) || isValidImageUrl(data.imageUrl))
+        && data.cameraStyle in ['quad-vertical', 'pro-triangle', 'square-matrix', 'pill-aura', 'halo-circle', 'triple-vertical', 'dual-ring']
+        && (!('curvedDisplay' in data) || data.curvedDisplay is bool)
+        && data.colors is list && data.colors.size() >= 1 && data.colors.size() <= 12
+        && data.colors[0] is map && isNonEmptyString(data.colors[0].name, 80) && isNonEmptyString(data.colors[0].hex, 16)
+        && data.variants is list && data.variants.size() >= 1 && data.variants.size() <= 12
+        && data.variants[0] is map
+        && data.variants[0].ramGb is number && data.variants[0].ramGb >= 1
+        && data.variants[0].storageGb is number && data.variants[0].storageGb >= 8
+        && isNonEmptyString(data.variants[0].label, 60)
+        && data.variants[0].pricePkr is number && data.variants[0].pricePkr >= 1000
+        && isValidSpecs(data.specs)
+        && isNonEmptyString(data.summary, 600)
+        && data.updatedAt is string && data.updatedAt.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    match /phones/{phoneId} {
+      // Public visitors can read catalog smartphones
+      allow list: if true;
+      allow get: if isValidId(phoneId);
+
+      // Only the authorized Admin UID can create, update, or delete records
+      allow create: if isAuthorizedAdmin()
+        && isValidId(phoneId)
+        && isValidSmartphone(incoming(), phoneId);
+
+      allow update: if isAuthorizedAdmin()
+        && isValidId(phoneId)
+        && isValidSmartphone(incoming(), phoneId)
+        && incoming().id == existing().id
+        && incoming().slug == existing().slug;
+
+      allow delete: if isAuthorizedAdmin() && isValidId(phoneId);
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "name": "PakSpecs — Pakistan Smartphone Specifications & PKR Prices",
-  "description": "Explore detailed smartphone specifications, official PTA-approved prices in Pakistani Rupees (PKR), brand filters, and side-by-side phone comparisons for Pakistan.",
+  "name": "Specora — Explore Technology.",
+  "description": "Specora – Explore Technology. Explore detailed smartphone specifications, verified regional pricing in Pakistani Rupees (PKR), brand filters, and side-by-side phone comparisons.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

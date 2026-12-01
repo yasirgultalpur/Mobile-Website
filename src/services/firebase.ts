@@ -1,0 +1,174 @@
+import { Analytics, getAnalytics, isSupported as isAnalyticsSupported } from 'firebase/analytics';
+import { FirebaseApp, getApp, getApps, initializeApp } from 'firebase/app';
+import { Auth, User, getAuth } from 'firebase/auth';
+import { Firestore, doc, getDocFromServer, getFirestore } from 'firebase/firestore';
+
+const viteEnv: Record<string, string | undefined> =
+  typeof import.meta !== 'undefined' &&
+  (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env
+    ? ((import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env ?? {})
+    : {};
+
+export const AUTHORIZED_ADMIN_UID =
+  viteEnv.VITE_FIREBASE_ADMIN_UID?.trim() || 'BoU6NZM9AUWVzJPFB3YgjcG3xfz2';
+
+const firebaseConfig = {
+  apiKey: viteEnv.VITE_FIREBASE_API_KEY?.trim() || '',
+  authDomain: viteEnv.VITE_FIREBASE_AUTH_DOMAIN?.trim() || '',
+  projectId: viteEnv.VITE_FIREBASE_PROJECT_ID?.trim() || '',
+  storageBucket: viteEnv.VITE_FIREBASE_STORAGE_BUCKET?.trim() || '',
+  messagingSenderId: viteEnv.VITE_FIREBASE_MESSAGING_SENDER_ID?.trim() || '',
+  appId: viteEnv.VITE_FIREBASE_APP_ID?.trim() || '',
+  measurementId: viteEnv.VITE_FIREBASE_MEASUREMENT_ID?.trim() || undefined,
+};
+
+export const isFirebaseConfigured = Boolean(
+  firebaseConfig.apiKey &&
+    firebaseConfig.authDomain &&
+    firebaseConfig.projectId &&
+    firebaseConfig.appId
+);
+
+let firebaseApp: FirebaseApp | null = null;
+let auth: Auth | null = null;
+let db: Firestore | null = null;
+let analyticsPromise: Promise<Analytics | null> = Promise.resolve(null);
+
+if (isFirebaseConfigured) {
+  firebaseApp = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+  auth = getAuth(firebaseApp);
+  db = getFirestore(firebaseApp);
+
+  if (typeof window !== 'undefined' && firebaseConfig.measurementId) {
+    analyticsPromise = isAnalyticsSupported()
+      .then((supported) => (supported && firebaseApp ? getAnalytics(firebaseApp) : null))
+      .catch(() => null);
+  }
+}
+
+export { firebaseApp, auth, db, analyticsPromise };
+
+export function isAuthorizedAdminUser(user: User | null | undefined): boolean {
+  return Boolean(user && user.uid === AUTHORIZED_ADMIN_UID);
+}
+
+export enum OperationType {
+  CREATE = 'create',
+  UPDATE = 'update',
+  DELETE = 'delete',
+  LIST = 'list',
+  GET = 'get',
+  WRITE = 'write',
+}
+
+export interface FirestoreErrorInfo {
+  error: string;
+  operationType: OperationType;
+  path: string | null;
+  authInfo: {
+    userId?: string | null;
+    email?: string | null;
+    emailVerified?: boolean | null;
+    isAnonymous?: boolean | null;
+    tenantId?: string | null;
+    providerInfo: {
+      providerId?: string | null;
+      email?: string | null;
+    }[];
+  };
+}
+
+export function handleFirestoreError(
+  error: unknown,
+  operationType: OperationType,
+  path: string | null
+): never {
+  const currentUser = auth?.currentUser;
+  const errInfo: FirestoreErrorInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    authInfo: {
+      userId: currentUser?.uid ?? null,
+      email: currentUser?.email ?? null,
+      emailVerified: currentUser?.emailVerified ?? null,
+      isAnonymous: currentUser?.isAnonymous ?? null,
+      tenantId: currentUser?.tenantId ?? null,
+      providerInfo:
+        currentUser?.providerData?.map((provider) => ({
+          providerId: provider.providerId,
+          email: provider.email,
+        })) ?? [],
+    },
+    operationType,
+    path,
+  };
+  console.error('Firestore Error:', JSON.stringify(errInfo));
+  throw new Error(JSON.stringify(errInfo));
+}
+
+export function isFirestorePermissionError(error: unknown): boolean {
+  const code =
+    typeof error === 'object' && error !== null && 'code' in error
+      ? String((error as { code?: unknown }).code).toLowerCase()
+      : '';
+  const raw = error instanceof Error ? error.message.toLowerCase() : String(error).toLowerCase();
+  return (
+    code.includes('permission-denied') ||
+    raw.includes('permission-denied') ||
+    raw.includes('missing or insufficient permissions')
+  );
+}
+
+export function getFriendlyFirebaseError(error: unknown, fallback = 'Unable to complete catalog operation.'): string {
+  const raw = error instanceof Error ? error.message.toLowerCase() : String(error).toLowerCase();
+  if (isFirestorePermissionError(error)) {
+    return 'Firestore permissions require publishing firestore.rules in your Firebase Console (or signing in with the authorized admin account).';
+  }
+  if (raw.includes('the client is offline') || raw.includes('unavailable') || raw.includes('network')) {
+    return 'Unable to reach the cloud database right now. Check your connection and try again.';
+  }
+  if (raw.includes('quota exceeded')) {
+    return 'Daily cloud database quota reached. Please try again later.';
+  }
+  return fallback;
+}
+
+export function getFriendlyAuthError(error: unknown): string {
+  const code =
+    typeof error === 'object' && error !== null && 'code' in error
+      ? String((error as { code?: unknown }).code)
+      : '';
+
+  switch (code) {
+    case 'auth/invalid-credential':
+    case 'auth/wrong-password':
+    case 'auth/user-not-found':
+    case 'auth/invalid-email':
+      return 'Invalid email or password.';
+    case 'auth/user-disabled':
+      return 'This administrator account is currently disabled.';
+    case 'auth/too-many-requests':
+      return 'Too many failed sign-in attempts. Please wait a moment and try again.';
+    case 'auth/network-request-failed':
+      return 'Network error while signing in. Check your internet connection and retry.';
+    default:
+      return 'Unable to sign in. Please verify your credentials and try again.';
+  }
+}
+
+let connectionVerified = false;
+
+export async function testFirestoreConnection(force = false): Promise<boolean> {
+  if (!db) return false;
+  if (connectionVerified && !force) return true;
+  try {
+    await getDocFromServer(doc(db, 'phones', 'connection-check'));
+    connectionVerified = true;
+    return true;
+  } catch (error) {
+    connectionVerified = false;
+    if (error instanceof Error && error.message.includes('the client is offline')) {
+      console.error('Please check your Firebase configuration (client is offline).');
+    }
+    return false;
+  }
+}

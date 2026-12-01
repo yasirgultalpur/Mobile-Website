@@ -5,6 +5,7 @@ interface SeoPayload {
   title: string;
   description: string;
   path: string;
+  robots?: string;
   structuredData?: Record<string, unknown>;
 }
 
@@ -28,20 +29,29 @@ function upsertCanonical(url: string) {
   link.setAttribute('href', url);
 }
 
-export function applySeo({ title, description, path, structuredData }: SeoPayload) {
+export function applySeo({
+  title,
+  description,
+  path,
+  robots = 'index, follow',
+  structuredData,
+}: SeoPayload) {
   document.title = title;
   upsertMeta('meta[name="description"]', 'name', 'description', description);
+  upsertMeta('meta[name="robots"]', 'name', 'robots', robots);
   upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
   upsertMeta('meta[property="og:description"]', 'property', 'og:description', description);
   upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
   upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
-  const canonical = `${window.location.origin}${path}`;
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const canonical = `${window.location.origin}${normalizedPath}`;
   upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonical);
   upsertCanonical(canonical);
 
+  const existingScript = document.getElementById('structured-data') as HTMLScriptElement | null;
   if (structuredData) {
-    let script = document.getElementById('structured-data') as HTMLScriptElement | null;
+    let script = existingScript;
     if (!script) {
       script = document.createElement('script');
       script.id = 'structured-data';
@@ -49,6 +59,8 @@ export function applySeo({ title, description, path, structuredData }: SeoPayloa
       document.head.appendChild(script);
     }
     script.textContent = JSON.stringify(structuredData);
+  } else if (existingScript) {
+    existingScript.remove();
   }
 }
 
@@ -78,8 +90,17 @@ export function buildPhoneProductSchema(phone: Smartphone) {
   };
 }
 
+export function buildCollectionSchema(name: string, description: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    description,
+  };
+}
+
 export function buildPhoneSeoTitle(phone: Smartphone): string {
-  return `${phone.brand} ${phone.model} Price in Pakistan (${formatPkr(phone.pricePkr)}) & Specs`;
+  return `${phone.brand} ${phone.model} Price in Pakistan (${formatPkr(phone.pricePkr)}) & Specs | Specora`;
 }
 
 export function buildPhoneSeoDescription(phone: Smartphone): string {

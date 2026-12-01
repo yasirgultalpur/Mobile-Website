@@ -1,3 +1,5 @@
+import { Smartphone, StorageVariant } from '../types/smartphone';
+
 export function formatPkr(amount: number): string {
   return `Rs. ${new Intl.NumberFormat('en-PK').format(Math.round(amount))}`;
 }
@@ -8,6 +10,48 @@ export function slugify(value: string): string {
     .trim()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '');
+}
+
+export function getPositivePrice(amount?: number | null): number | undefined {
+  return typeof amount === 'number' && Number.isFinite(amount) && amount > 0
+    ? Math.round(amount)
+    : undefined;
+}
+
+const LOCAL_ASSET_REGEX = /^\/src\/assets\/images\/[a-zA-Z0-9_-]+\.(webp|png|jpg|jpeg)$/;
+
+export function isValidPhoneImageUrl(raw?: string | null): boolean {
+  if (!raw || !raw.trim()) return true;
+  const trimmed = raw.trim();
+  if (trimmed.includes('..') || trimmed.includes('\\')) return false;
+  if (LOCAL_ASSET_REGEX.test(trimmed)) return true;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+export function sanitizeImageUrl(raw?: string | null): string | undefined {
+  if (!raw) return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed || !isValidPhoneImageUrl(trimmed)) return undefined;
+  if (trimmed.startsWith('/src/assets/images/') && trimmed.endsWith('.jpg')) {
+    return trimmed.replace(/\.jpg$/, '.webp');
+  }
+  return trimmed;
+}
+
+export function getPrimaryVariant(phone: Smartphone): StorageVariant | undefined {
+  if (!phone.variants || phone.variants.length === 0) return undefined;
+  return phone.variants.find((v) => v.pricePkr === phone.pricePkr) ?? phone.variants[0];
+}
+
+export function getPrimaryVariantIndex(phone: Smartphone): number {
+  if (!phone.variants || phone.variants.length === 0) return 0;
+  const idx = phone.variants.findIndex((v) => v.pricePkr === phone.pricePkr);
+  return idx >= 0 ? idx : 0;
 }
 
 export type PriceRangeKey = 'all' | 'under-50k' | '50k-100k' | '100k-250k' | '250k-plus';

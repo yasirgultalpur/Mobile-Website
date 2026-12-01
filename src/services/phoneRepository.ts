@@ -1,12 +1,312 @@
-import { INITIAL_PHONES } from '../data/phones';
-import { Smartphone } from '../types/smartphone';
+import {
+  Unsubscribe,
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  limit,
+  onSnapshot,
+  query,
+  setDoc,
+  where,
+} from 'firebase/firestore';
+import { BRANDS, INITIAL_PHONES } from '../data/phones';
+import {
+  BrandName,
+  BrandSlug,
+  CameraIslandStyle,
+  PTAStatus,
+  PhoneColorOption,
+  Smartphone,
+  StorageVariant,
+} from '../types/smartphone';
+import { getPositivePrice, sanitizeImageUrl } from '../utils/formatters';
+import {
+  OperationType,
+  db,
+  handleFirestoreError,
+  isFirebaseConfigured,
+} from './firebase';
 
-const STORAGE_KEY = 'pakspecs_catalog_v1';
+const STORAGE_KEY = 'specora_catalog_v1';
+const LEGACY_STORAGE_KEY = 'pakspecs_catalog_v1';
+export const PHONES_COLLECTION = 'phones';
+
+const VALID_BRANDS = new Set<BrandName>(BRANDS.map((b) => b.name));
+const VALID_BRAND_SLUGS = new Set<BrandSlug>(BRANDS.map((b) => b.slug));
+const VALID_PTA_STATUS = new Set<PTAStatus>([
+  'PTA Approved',
+  'Non-PTA (Factory Unlocked)',
+  'Official PTA',
+]);
+const VALID_CAMERA_STYLES = new Set<CameraIslandStyle>([
+  'quad-vertical',
+  'pro-triangle',
+  'square-matrix',
+  'pill-aura',
+  'halo-circle',
+  'triple-vertical',
+  'dual-ring',
+]);
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function asBoundedString(value: unknown, fallback: string, maxLen: number): string {
+  const str = typeof value === 'string' && value.trim().length > 0 ? value.trim() : fallback;
+  return str.slice(0, maxLen);
+}
+
+function asBoundedNumber(value: unknown, fallback: number, min: number, max: number): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return fallback;
+  if (value < min) return min;
+  if (value > max) return max;
+  return value;
+}
+
+function asNumberArray(value: unknown, fallback: number[], minVal: number): number[] {
+  if (!Array.isArray(value)) return fallback;
+  const nums = value.filter(
+    (n): n is number => typeof n === 'number' && Number.isFinite(n) && n >= minVal
+  );
+  return nums.length > 0 ? Array.from(new Set(nums)).slice(0, 8) : fallback;
+}
+
+function normalizeId(rawId: string): string {
+  const cleaned = rawId
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+    .slice(0, 128);
+  return cleaned || 'device';
+}
+
+function sanitizeVariant(raw: unknown): StorageVariant | null {
+  if (!isRecord(raw)) return null;
+  const rawPrice = getPositivePrice(typeof raw.pricePkr === 'number' ? raw.pricePkr : undefined);
+  if (!rawPrice) return null;
+  const pricePkr = Math.max(1000, Math.min(5000000, rawPrice));
+  const ramGb = asBoundedNumber(raw.ramGb, 8, 1, 128);
+  const storageGb = asBoundedNumber(raw.storageGb, 128, 8, 4096);
+  const nonPtaRaw = getPositivePrice(
+    typeof raw.nonPtaPricePkr === 'number' ? raw.nonPtaPricePkr : undefined
+  );
+  const nonPtaPricePkr =
+    nonPtaRaw !== undefined ? Math.min(5000000, nonPtaRaw) : undefined;
+  return {
+    ramGb,
+    storageGb,
+    label: asBoundedString(raw.label, `${ramGb}GB / ${storageGb}GB`, 60),
+    pricePkr,
+    ...(nonPtaPricePkr !== undefined ? { nonPtaPricePkr } : {}),
+  };
+}
+
+function sanitizeColors(raw: unknown): PhoneColorOption[] {
+  if (!Array.isArray(raw)) return [{ name: 'Obsidian Black', hex: '#23252A' }];
+  const colors = raw
+    .filter(isRecord)
+    .slice(0, 12)
+    .map((c) => ({
+      name: asBoundedString(c.name, 'Standard', 80),
+      hex:
+        typeof c.hex === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(c.hex.trim())
+          ? c.hex.trim().slice(0, 16)
+          : '#334155',
+    }));
+  return colors.length > 0 ? colors : [{ name: 'Obsidian Black', hex: '#23252A' }];
+}
+
+export function sanitizeSmartphone(raw: unknown): Smartphone | null {
+  if (!isRecord(raw)) return null;
+  if (typeof raw.id !== 'string' || !raw.id.trim()) return null;
+  if (typeof raw.slug !== 'string' || !raw.slug.trim()) return null;
+  if (typeof raw.model !== 'string' || !raw.model.trim()) return null;
+
+  const rawPrice = getPositivePrice(typeof raw.pricePkr === 'number' ? raw.pricePkr : undefined);
+  if (!rawPrice) return null;
+  const pricePkr = Math.max(1000, Math.min(5000000, rawPrice));
+
+  if (!isRecord(raw.specs)) return null;
+  const rawSpecs = raw.specs;
+  if (
+    !isRecord(rawSpecs.display) ||
+    !isRecord(rawSpecs.performance) ||
+    !isRecord(rawSpecs.memory) ||
+    !isRecord(rawSpecs.camera) ||
+    !isRecord(rawSpecs.battery) ||
+    !isRecord(rawSpecs.connectivity) ||
+    !isRecord(rawSpecs.build)
+  ) {
+    return null;
+  }
+
+  const id = normalizeId(raw.id);
+  const slug = normalizeId(raw.slug);
+
+  const brand: BrandName = VALID_BRANDS.has(raw.brand as BrandName)
+    ? (raw.brand as BrandName)
+    : 'Samsung';
+  const brandSlug: BrandSlug = VALID_BRAND_SLUGS.has(raw.brandSlug as BrandSlug)
+    ? (raw.brandSlug as BrandSlug)
+    : (brand.toLowerCase() as BrandSlug);
+
+  const ptaStatus: PTAStatus = VALID_PTA_STATUS.has(raw.ptaStatus as PTAStatus)
+    ? (raw.ptaStatus as PTAStatus)
+    : 'PTA Approved';
+
+  const cameraStyle: CameraIslandStyle = VALID_CAMERA_STYLES.has(
+    raw.cameraStyle as CameraIslandStyle
+  )
+    ? (raw.cameraStyle as CameraIslandStyle)
+    : 'triple-vertical';
+
+  const variantsRaw = Array.isArray(raw.variants)
+    ? raw.variants
+        .slice(0, 12)
+        .map(sanitizeVariant)
+        .filter((v): v is StorageVariant => v !== null)
+    : [];
+  const variants: StorageVariant[] =
+    variantsRaw.length > 0
+      ? variantsRaw
+      : [{ ramGb: 8, storageGb: 256, label: '8GB / 256GB', pricePkr }];
+
+  const nonPtaRaw = getPositivePrice(
+    typeof raw.nonPtaPricePkr === 'number' ? raw.nonPtaPricePkr : undefined
+  );
+  const nonPtaPricePkr = nonPtaRaw !== undefined ? Math.min(5000000, nonPtaRaw) : undefined;
+
+  const wirelessRaw = getPositivePrice(
+    typeof rawSpecs.battery.wirelessChargingW === 'number'
+      ? rawSpecs.battery.wirelessChargingW
+      : undefined
+  );
+  const wirelessChargingW = wirelessRaw !== undefined ? Math.min(200, wirelessRaw) : undefined;
+
+  const antutuRaw = getPositivePrice(
+    typeof rawSpecs.performance.antutuScore === 'number'
+      ? rawSpecs.performance.antutuScore
+      : undefined
+  );
+  const antutuScore = antutuRaw !== undefined ? Math.min(10000000, antutuRaw) : undefined;
+
+  const imageUrlRaw = sanitizeImageUrl(
+    typeof raw.imageUrl === 'string' ? raw.imageUrl : undefined
+  );
+  const imageUrl = imageUrlRaw ? imageUrlRaw.slice(0, 500) : undefined;
+
+  const updatedAtRaw =
+    typeof raw.updatedAt === 'string' && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(raw.updatedAt.trim())
+      ? raw.updatedAt.trim()
+      : new Date().toISOString().slice(0, 10);
+
+  return {
+    id,
+    slug,
+    brand,
+    brandSlug,
+    model: asBoundedString(raw.model, 'Smartphone', 120),
+    releaseDate: asBoundedString(raw.releaseDate, '2026', 60),
+    pricePkr,
+    ...(nonPtaPricePkr !== undefined ? { nonPtaPricePkr } : {}),
+    ptaStatus,
+    warranty: asBoundedString(raw.warranty, `1 Year Official ${brand} Warranty`, 160),
+    featured: Boolean(raw.featured),
+    popularityRank: asBoundedNumber(raw.popularityRank, 99, 1, 10000),
+    ...(imageUrl ? { imageUrl } : {}),
+    cameraStyle,
+    curvedDisplay: Boolean(raw.curvedDisplay),
+    colors: sanitizeColors(raw.colors),
+    variants,
+    specs: {
+      display: {
+        sizeInches: asBoundedNumber(rawSpecs.display.sizeInches, 6.7, 2, 12),
+        type: asBoundedString(rawSpecs.display.type, 'AMOLED', 120),
+        resolution: asBoundedString(rawSpecs.display.resolution, '1080 x 2400 px (FHD+)', 120),
+        refreshRateHz: asBoundedNumber(rawSpecs.display.refreshRateHz, 120, 30, 240),
+        peakBrightnessNits: asBoundedNumber(rawSpecs.display.peakBrightnessNits, 1200, 100, 10000),
+        protection: asBoundedString(rawSpecs.display.protection, 'Corning Gorilla Glass', 120),
+      },
+      performance: {
+        chipset: asBoundedString(rawSpecs.performance.chipset, 'Octa-core Processor', 160),
+        cpu: asBoundedString(rawSpecs.performance.cpu, 'Octa-core', 160),
+        gpu: asBoundedString(rawSpecs.performance.gpu, 'Integrated GPU', 120),
+        os: asBoundedString(rawSpecs.performance.os, 'Android 14', 160),
+        ...(antutuScore !== undefined ? { antutuScore } : {}),
+      },
+      memory: {
+        ramOptionsGb: asNumberArray(
+          rawSpecs.memory.ramOptionsGb,
+          Array.from(new Set(variants.map((v) => v.ramGb))),
+          1
+        ),
+        storageOptionsGb: asNumberArray(
+          rawSpecs.memory.storageOptionsGb,
+          Array.from(new Set(variants.map((v) => v.storageGb))),
+          8
+        ),
+        storageType: asBoundedString(rawSpecs.memory.storageType, 'UFS 3.1', 60),
+        cardSlot: asBoundedString(rawSpecs.memory.cardSlot, 'No', 80),
+      },
+      camera: {
+        mainMp: asBoundedNumber(rawSpecs.camera.mainMp, 50, 1, 1000),
+        rearSetup: asBoundedString(rawSpecs.camera.rearSetup, '50 MP Primary Camera', 240),
+        rearFeatures: asBoundedString(rawSpecs.camera.rearFeatures, 'PDAF, HDR', 200),
+        video: asBoundedString(rawSpecs.camera.video, '4K@30fps', 120),
+        frontMp: asBoundedNumber(rawSpecs.camera.frontMp, 16, 1, 200),
+        frontDetails: asBoundedString(rawSpecs.camera.frontDetails, '16 MP Selfie Camera', 160),
+      },
+      battery: {
+        capacityMah: asBoundedNumber(rawSpecs.battery.capacityMah, 5000, 500, 25000),
+        wiredChargingW: asBoundedNumber(rawSpecs.battery.wiredChargingW, 33, 1, 500),
+        ...(wirelessChargingW !== undefined ? { wirelessChargingW } : {}),
+        chargingNote: asBoundedString(rawSpecs.battery.chargingNote, 'Fast Charging', 160),
+      },
+      connectivity: {
+        network: rawSpecs.connectivity.network === '4G LTE' ? '4G LTE' : '5G',
+        sim: asBoundedString(rawSpecs.connectivity.sim, 'Dual Nano-SIM', 100),
+        wifi: asBoundedString(rawSpecs.connectivity.wifi, 'Wi-Fi 6', 80),
+        bluetooth: asBoundedString(rawSpecs.connectivity.bluetooth, '5.3', 40),
+        usb: asBoundedString(rawSpecs.connectivity.usb, 'USB Type-C', 100),
+        nfc: Boolean(rawSpecs.connectivity.nfc),
+      },
+      build: {
+        dimensionsMm: asBoundedString(rawSpecs.build.dimensionsMm, '162.0 x 75.5 x 7.9', 80),
+        weightG: asBoundedNumber(rawSpecs.build.weightG, 190, 50, 1000),
+        materials: asBoundedString(rawSpecs.build.materials, 'Glass Front, Composite Frame', 160),
+        ipRating: asBoundedString(rawSpecs.build.ipRating, 'IP54', 60),
+        biometrics: asBoundedString(rawSpecs.build.biometrics, 'Fingerprint Sensor', 120),
+      },
+    },
+    summary: asBoundedString(raw.summary, `${brand} ${raw.model.trim()} smartphone listing.`, 600),
+    updatedAt: updatedAtRaw,
+  };
+}
 
 /**
- * Repository abstraction structured for seamless migration from local seed/storage
- * to Firebase Firestore (`phones` collection) + Firebase Auth protected Admin CRUD.
+ * Produces a Firestore-safe document payload matching `firestore.rules` and
+ * omitting any `undefined` keys recursively.
  */
+export function toFirestorePhonePayload(phone: Smartphone): Smartphone {
+  const sanitized = sanitizeSmartphone(phone);
+  if (!sanitized) {
+    throw new Error('Invalid smartphone payload cannot be written to Firestore.');
+  }
+  return JSON.parse(JSON.stringify(sanitized)) as Smartphone;
+}
+
+export interface MigrationResult {
+  totalSeed: number;
+  created: number;
+  skipped: number;
+  updated: number;
+  errors: string[];
+}
+
 export interface PhoneRepository {
   listPhones(): Promise<Smartphone[]>;
   getPhoneBySlug(slug: string): Promise<Smartphone | undefined>;
@@ -16,17 +316,28 @@ export interface PhoneRepository {
 }
 
 /**
- * Current local repository backed by INITIAL_PHONES + localStorage persistence.
- * Replace with `FirestorePhoneRepository` once Firebase is provisioned.
+ * Local fallback / backup repository backed by INITIAL_PHONES + localStorage persistence.
  */
-class LocalPhoneRepository implements PhoneRepository {
-  private readStore(): Smartphone[] {
+export class LocalPhoneRepository implements PhoneRepository {
+  readStore(): Smartphone[] {
     if (typeof window === 'undefined') return INITIAL_PHONES;
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return INITIAL_PHONES;
-      const parsed = JSON.parse(raw) as Smartphone[];
-      return Array.isArray(parsed) && parsed.length > 0 ? parsed : INITIAL_PHONES;
+      const raw =
+        window.localStorage.getItem(STORAGE_KEY) ??
+        window.localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (raw === null) return INITIAL_PHONES;
+
+      const parsed: unknown = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return INITIAL_PHONES;
+
+      // Preserve an intentionally emptied catalog (`[]`)
+      if (parsed.length === 0) return [];
+
+      const sanitized = parsed
+        .map(sanitizeSmartphone)
+        .filter((phone): phone is Smartphone => phone !== null);
+
+      return sanitized.length > 0 ? sanitized : INITIAL_PHONES;
     } catch {
       return INITIAL_PHONES;
     }
@@ -53,16 +364,20 @@ class LocalPhoneRepository implements PhoneRepository {
   async savePhone(phone: Smartphone): Promise<Smartphone> {
     const phones = this.readStore();
     const index = phones.findIndex((p) => p.id === phone.id);
-    const updated: Smartphone = {
+    const sanitized = sanitizeSmartphone({
+      ...phone,
+      updatedAt: new Date().toISOString().slice(0, 10),
+    });
+    const toPersist = sanitized ?? {
       ...phone,
       updatedAt: new Date().toISOString().slice(0, 10),
     };
     const next =
       index >= 0
-        ? phones.map((p, idx) => (idx === index ? updated : p))
-        : [updated, ...phones];
+        ? phones.map((p, idx) => (idx === index ? toPersist : p))
+        : [toPersist, ...phones];
     this.writeStore(next);
-    return updated;
+    return toPersist;
   }
 
   async deletePhone(id: string): Promise<void> {
@@ -78,26 +393,188 @@ class LocalPhoneRepository implements PhoneRepository {
 }
 
 /**
- * Blueprint for future Firebase Firestore integration:
- *
- * export class FirestorePhoneRepository implements PhoneRepository {
- *   // Collection: 'phones' (document ID = phone.id, indexed on 'brandSlug', 'pricePkr', 'slug')
- *   // Admin writes protected via Firestore Security Rules checking request.auth.token.admin == true
- * }
+ * Cloud Firestore repository backed by the `phones` collection with stable document IDs,
+ * runtime schema validation, structured error diagnostics, and idempotent seed migration.
  */
-export const phoneRepository: PhoneRepository = new LocalPhoneRepository();
+export class FirestorePhoneRepository implements PhoneRepository {
+  private requireDb() {
+    if (!db) {
+      throw new Error('Firebase Firestore is not configured.');
+    }
+    return db;
+  }
+
+  async listPhones(): Promise<Smartphone[]> {
+    const firestore = this.requireDb();
+    try {
+      const snapshot = await getDocs(collection(firestore, PHONES_COLLECTION));
+      const items = snapshot.docs
+        .map((docSnap) => sanitizeSmartphone({ ...docSnap.data(), id: docSnap.id }))
+        .filter((phone): phone is Smartphone => phone !== null);
+      return items.sort(
+        (a, b) => a.popularityRank - b.popularityRank || a.model.localeCompare(b.model)
+      );
+    } catch (error) {
+      handleFirestoreError(error, OperationType.LIST, PHONES_COLLECTION);
+    }
+  }
+
+  subscribeToPhones(
+    onData: (phones: Smartphone[]) => void,
+    onError: (error: unknown) => void
+  ): Unsubscribe {
+    const firestore = this.requireDb();
+    return onSnapshot(
+      collection(firestore, PHONES_COLLECTION),
+      (snapshot) => {
+        const items = snapshot.docs
+          .map((docSnap) => sanitizeSmartphone({ ...docSnap.data(), id: docSnap.id }))
+          .filter((phone): phone is Smartphone => phone !== null)
+          .sort(
+            (a, b) => a.popularityRank - b.popularityRank || a.model.localeCompare(b.model)
+          );
+        onData(items);
+      },
+      (error) => {
+        onError(error);
+      }
+    );
+  }
+
+  async getPhoneBySlug(slug: string): Promise<Smartphone | undefined> {
+    const firestore = this.requireDb();
+    const normalizedSlug = normalizeId(slug);
+    const docPath = `${PHONES_COLLECTION}/${normalizedSlug}`;
+    try {
+      const directSnap = await getDoc(doc(firestore, PHONES_COLLECTION, normalizedSlug));
+      if (directSnap.exists()) {
+        return sanitizeSmartphone({ ...directSnap.data(), id: directSnap.id }) ?? undefined;
+      }
+
+      const q = query(
+        collection(firestore, PHONES_COLLECTION),
+        where('slug', '==', normalizedSlug),
+        limit(1)
+      );
+      const querySnap = await getDocs(q);
+      if (querySnap.empty) return undefined;
+      const matchedDoc = querySnap.docs[0];
+      return sanitizeSmartphone({ ...matchedDoc.data(), id: matchedDoc.id }) ?? undefined;
+    } catch (error) {
+      handleFirestoreError(error, OperationType.GET, docPath);
+    }
+  }
+
+  async savePhone(phone: Smartphone): Promise<Smartphone> {
+    const firestore = this.requireDb();
+    const payload = toFirestorePhonePayload({
+      ...phone,
+      updatedAt: new Date().toISOString().slice(0, 10),
+    });
+    const docRef = doc(firestore, PHONES_COLLECTION, payload.id);
+    const docPath = `${PHONES_COLLECTION}/${payload.id}`;
+    try {
+      await setDoc(docRef, payload);
+      return payload;
+    } catch (error) {
+      handleFirestoreError(error, OperationType.WRITE, docPath);
+    }
+  }
+
+  async deletePhone(id: string): Promise<void> {
+    const firestore = this.requireDb();
+    const normalized = normalizeId(id);
+    const docPath = `${PHONES_COLLECTION}/${normalized}`;
+    try {
+      await deleteDoc(doc(firestore, PHONES_COLLECTION, normalized));
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, docPath);
+    }
+  }
+
+  /**
+   * Idempotent migration using stable document IDs (`setDoc` on `doc(db, 'phones', phone.id)`).
+   * When `overwriteExisting` is false (default), existing Firestore docs are preserved untouched.
+   */
+  async migrateSeedPhones(options?: { overwriteExisting?: boolean }): Promise<MigrationResult> {
+    const firestore = this.requireDb();
+    const overwriteExisting = Boolean(options?.overwriteExisting);
+    const result: MigrationResult = {
+      totalSeed: INITIAL_PHONES.length,
+      created: 0,
+      skipped: 0,
+      updated: 0,
+      errors: [],
+    };
+
+    for (const seedPhone of INITIAL_PHONES) {
+      const payload = toFirestorePhonePayload(seedPhone);
+      const docRef = doc(firestore, PHONES_COLLECTION, payload.id);
+      const docPath = `${PHONES_COLLECTION}/${payload.id}`;
+      try {
+        const existingSnap = await getDoc(docRef);
+        if (existingSnap.exists()) {
+          if (overwriteExisting) {
+            await setDoc(docRef, payload);
+            result.updated += 1;
+          } else {
+            result.skipped += 1;
+          }
+        } else {
+          await setDoc(docRef, payload);
+          result.created += 1;
+        }
+      } catch (error) {
+        result.errors.push(
+          `${payload.id}: ${error instanceof Error ? error.message : String(error)}`
+        );
+        handleFirestoreError(error, OperationType.WRITE, docPath);
+      }
+    }
+
+    return result;
+  }
+
+  async resetCatalog(): Promise<Smartphone[]> {
+    await this.migrateSeedPhones({ overwriteExisting: true });
+    return this.listPhones();
+  }
+}
+
+export const localPhoneRepository = new LocalPhoneRepository();
+export const firestorePhoneRepository =
+  isFirebaseConfigured && db ? new FirestorePhoneRepository() : null;
+
+export const phoneRepository: PhoneRepository =
+  firestorePhoneRepository ?? localPhoneRepository;
 
 export const FIRESTORE_SCHEMA_BLUEPRINT = {
   collections: {
     phones: {
-      documentId: 'string (e.g. samsung-galaxy-s24-ultra)',
-      fields: ['slug', 'brand', 'brandSlug', 'model', 'pricePkr', 'nonPtaPricePkr', 'ptaStatus', 'variants[]', 'specs{}', 'updatedAt'],
-      indexes: ['brandSlug + pricePkr', 'popularityRank'],
-    },
-    brands: {
-      documentId: 'BrandSlug (samsung | apple | xiaomi | vivo | oppo | infinix | tecno | realme)',
-      fields: ['name', 'slug', 'tagline', 'distributor'],
+      documentId: 'string (stable slug/id, e.g. samsung-galaxy-s24-ultra)',
+      fields: [
+        'id',
+        'slug',
+        'brand',
+        'brandSlug',
+        'model',
+        'releaseDate',
+        'pricePkr',
+        'nonPtaPricePkr',
+        'ptaStatus',
+        'warranty',
+        'featured',
+        'popularityRank',
+        'imageUrl',
+        'cameraStyle',
+        'curvedDisplay',
+        'colors[]',
+        'variants[]',
+        'specs{}',
+        'summary',
+        'updatedAt',
+      ],
+      securityModel: 'Public list/get; create/update/delete strictly restricted to Authorized Admin UID.',
     },
   },
-  securityRulesSummary: 'Public read on /phones & /brands; write restricted to authenticated users with custom claim role == "admin".',
 };
