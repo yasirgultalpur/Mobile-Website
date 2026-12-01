@@ -1,0 +1,237 @@
+import { useState } from 'react';
+import { Smartphone } from '../types/smartphone';
+
+interface PhoneHardwareVisualProps {
+  phone: Smartphone;
+  selectedHex?: string;
+  forceVector?: boolean;
+  className?: string;
+}
+
+export function PhoneHardwareVisual({
+  phone,
+  selectedHex,
+  forceVector = false,
+  className = '',
+}: PhoneHardwareVisualProps) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const bodyColor = selectedHex ?? phone.colors[0]?.hex ?? '#334155';
+  const showImage = Boolean(phone.imageUrl) && !imgFailed && !forceVector;
+
+  if (showImage && phone.imageUrl) {
+    return (
+      <div className={`relative w-full h-full overflow-hidden bg-[#F1F5F9] ${className}`}>
+        <img
+          src={phone.imageUrl}
+          alt={`${phone.brand} ${phone.model} smartphone studio view`}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          onError={() => setImgFailed(true)}
+          className="w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`relative w-full h-full flex items-center justify-center bg-gradient-to-br from-[#F1F5F9] via-[#E8EDF3] to-[#E2E8F0] p-4 select-none ${className}`}
+      aria-label={`${phone.brand} ${phone.model} hardware render`}
+    >
+      <svg
+        viewBox="0 0 280 220"
+        className="w-full h-full max-h-[220px] drop-shadow-[0_14px_24px_rgba(15,23,42,0.14)]"
+        role="img"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={`screen-${phone.id}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#0F172A" />
+            <stop offset="55%" stopColor="#1E293B" />
+            <stop offset="100%" stopColor="#047857" stopOpacity="0.45" />
+          </linearGradient>
+          <linearGradient id={`shine-${phone.id}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.28" />
+            <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.04" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0.18" />
+          </linearGradient>
+        </defs>
+
+        {/* Front Display Chassis (slightly behind on left) */}
+        <g transform="translate(52, 22)">
+          <rect
+            x="0"
+            y="0"
+            width="86"
+            height="176"
+            rx={phone.brand === 'Samsung' && phone.model.includes('Ultra') ? 6 : 15}
+            fill="#1E293B"
+            stroke="#475569"
+            strokeWidth="1.5"
+          />
+          <rect
+            x="3.5"
+            y="3.5"
+            width="79"
+            height="169"
+            rx={phone.brand === 'Samsung' && phone.model.includes('Ultra') ? 4 : 12}
+            fill={`url(#screen-${phone.id})`}
+          />
+          {/* Curved edge highlight */}
+          {phone.curvedDisplay && (
+            <rect
+              x="3.5"
+              y="3.5"
+              width="79"
+              height="169"
+              rx="12"
+              fill="none"
+              stroke="#FFFFFF"
+              strokeOpacity="0.16"
+              strokeWidth="1"
+            />
+          )}
+          {/* Dynamic Island or Punch-hole */}
+          {phone.brand === 'Apple' ? (
+            <rect x="31" y="9" width="24" height="6.5" rx="3.25" fill="#020617" />
+          ) : (
+            <circle cx="43" cy="11" r="2.4" fill="#020617" />
+          )}
+          {/* Minimalist wallpaper geometric arc */}
+          <path
+            d="M4 128 C 28 96, 56 112, 82 74 L 82 172 L 4 172 Z"
+            fill="#047857"
+            fillOpacity="0.22"
+          />
+          <text
+            x="43"
+            y="54"
+            textAnchor="middle"
+            fill="#F8FAFC"
+            fillOpacity="0.88"
+            fontSize="13"
+            fontWeight="600"
+            fontFamily="IBM Plex Mono, monospace"
+          >
+            {phone.specs.display.refreshRateHz}Hz
+          </text>
+          <text
+            x="43"
+            y="68"
+            textAnchor="middle"
+            fill="#94A3B8"
+            fontSize="7"
+            fontFamily="DM Sans, sans-serif"
+          >
+            {phone.specs.display.sizeInches}" AMOLED
+          </text>
+        </g>
+
+        {/* Rear Camera & Chassis View (foreground right) */}
+        <g transform="translate(128, 16)">
+          <rect
+            x="0"
+            y="0"
+            width="92"
+            height="186"
+            rx={phone.brand === 'Samsung' && phone.model.includes('Ultra') ? 6 : 16}
+            fill={bodyColor}
+            stroke="#0F172A"
+            strokeOpacity="0.22"
+            strokeWidth="1.5"
+          />
+          <rect
+            x="0"
+            y="0"
+            width="92"
+            height="186"
+            rx={phone.brand === 'Samsung' && phone.model.includes('Ultra') ? 6 : 16}
+            fill={`url(#shine-${phone.id})`}
+          />
+
+          {/* Camera Island Variants */}
+          {phone.cameraStyle === 'pro-triangle' && (
+            <g transform="translate(10, 10)">
+              <rect x="0" y="0" width="42" height="44" rx="10" fill="#0F172A" fillOpacity="0.16" stroke="#FFFFFF" strokeOpacity="0.25" />
+              <circle cx="13" cy="13" r="6.5" fill="#0F172A" stroke="#CBD5E1" strokeWidth="1.2" />
+              <circle cx="13" cy="31" r="6.5" fill="#0F172A" stroke="#CBD5E1" strokeWidth="1.2" />
+              <circle cx="30" cy="22" r="6.5" fill="#0F172A" stroke="#CBD5E1" strokeWidth="1.2" />
+              <circle cx="30" cy="10" r="2.2" fill="#FEF3C7" />
+            </g>
+          )}
+
+          {phone.cameraStyle === 'square-matrix' && (
+            <g transform="translate(10, 10)">
+              <rect x="0" y="0" width="42" height="44" rx="9" fill="#0F172A" fillOpacity="0.82" stroke="#FFFFFF" strokeOpacity="0.18" />
+              <circle cx="13" cy="13" r="6" fill="#1E293B" stroke="#94A3B8" strokeWidth="1.1" />
+              <circle cx="29" cy="13" r="6" fill="#1E293B" stroke="#94A3B8" strokeWidth="1.1" />
+              <circle cx="13" cy="31" r="6" fill="#1E293B" stroke="#94A3B8" strokeWidth="1.1" />
+              <circle cx="29" cy="31" r="3" fill="#FEF3C7" />
+            </g>
+          )}
+
+          {phone.cameraStyle === 'halo-circle' && (
+            <g transform="translate(22, 14)">
+              <circle cx="24" cy="24" r="23" fill="#0F172A" fillOpacity="0.88" stroke="#94A3B8" strokeWidth="1.5" />
+              <circle cx="24" cy="24" r="19" fill="none" stroke="#FFFFFF" strokeOpacity="0.18" strokeWidth="0.8" />
+              <circle cx="16" cy="18" r="5.5" fill="#1E293B" stroke="#64748B" strokeWidth="1" />
+              <circle cx="32" cy="18" r="5.5" fill="#1E293B" stroke="#64748B" strokeWidth="1" />
+              <circle cx="24" cy="33" r="5.5" fill="#1E293B" stroke="#64748B" strokeWidth="1" />
+            </g>
+          )}
+
+          {phone.cameraStyle === 'triple-vertical' && (
+            <g transform="translate(12, 12)">
+              <circle cx="10" cy="10" r="6.5" fill="#0F172A" stroke="#E2E8F0" strokeWidth="1.2" />
+              <circle cx="10" cy="27" r="6.5" fill="#0F172A" stroke="#E2E8F0" strokeWidth="1.2" />
+              <circle cx="10" cy="44" r="6.5" fill="#0F172A" stroke="#E2E8F0" strokeWidth="1.2" />
+              <circle cx="24" cy="18" r="2.2" fill="#FEF3C7" />
+            </g>
+          )}
+
+          {phone.cameraStyle === 'quad-vertical' && (
+            <g transform="translate(10, 10)">
+              <circle cx="10" cy="10" r="6.5" fill="#0F172A" stroke="#CBD5E1" strokeWidth="1.2" />
+              <circle cx="10" cy="27" r="6.5" fill="#0F172A" stroke="#CBD5E1" strokeWidth="1.2" />
+              <circle cx="10" cy="44" r="6.5" fill="#0F172A" stroke="#CBD5E1" strokeWidth="1.2" />
+              <circle cx="24" cy="18" r="4" fill="#0F172A" stroke="#CBD5E1" strokeWidth="1" />
+              <circle cx="24" cy="33" r="4" fill="#0F172A" stroke="#CBD5E1" strokeWidth="1" />
+            </g>
+          )}
+
+          {phone.cameraStyle === 'pill-aura' && (
+            <g transform="translate(12, 12)">
+              <rect x="0" y="0" width="24" height="58" rx="12" fill="#0F172A" fillOpacity="0.82" stroke="#CBD5E1" strokeWidth="1" />
+              <circle cx="12" cy="12" r="6" fill="#1E293B" stroke="#94A3B8" strokeWidth="1" />
+              <circle cx="12" cy="28" r="6" fill="#1E293B" stroke="#94A3B8" strokeWidth="1" />
+              <circle cx="12" cy="45" r="5" fill="none" stroke="#FEF3C7" strokeWidth="1.6" />
+            </g>
+          )}
+
+          {phone.cameraStyle === 'dual-ring' && (
+            <g transform="translate(12, 12)">
+              <rect x="0" y="0" width="26" height="46" rx="8" fill="#0F172A" fillOpacity="0.16" stroke="#FFFFFF" strokeOpacity="0.28" />
+              <circle cx="13" cy="13" r="7" fill="#0F172A" stroke="#E2E8F0" strokeWidth="1.2" />
+              <circle cx="13" cy="33" r="7" fill="#0F172A" stroke="#E2E8F0" strokeWidth="1.2" />
+            </g>
+          )}
+
+          {/* Subtle Brand Wordmark on back */}
+          <text
+            x="46"
+            y="162"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fillOpacity="0.48"
+            fontSize="8"
+            fontWeight="600"
+            letterSpacing="1.5"
+            fontFamily="Plus Jakarta Sans, sans-serif"
+          >
+            {phone.brand.toUpperCase()}
+          </text>
+        </g>
+      </svg>
+    </div>
+  );
+}

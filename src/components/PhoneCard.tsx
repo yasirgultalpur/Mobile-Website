@@ -1,0 +1,146 @@
+import { ArrowLeftRight, Check, ChevronRight } from 'lucide-react';
+import { Smartphone } from '../types/smartphone';
+import { formatPkr } from '../utils/formatters';
+import { PhoneHardwareVisual } from './PhoneHardwareVisual';
+
+interface PhoneCardProps {
+  phone: Smartphone;
+  isCompared: boolean;
+  onSelectPhone: (slug: string) => void;
+  onToggleCompare: (id: string) => void;
+}
+
+export function PhoneCard({
+  phone,
+  isCompared,
+  onSelectPhone,
+  onToggleCompare,
+}: PhoneCardProps) {
+  const defaultVariant = phone.variants[0];
+  const shortChipset = phone.specs.performance.chipset
+    .replace('Qualcomm ', '')
+    .replace('MediaTek ', '')
+    .replace('Samsung ', '')
+    .replace(/\s*\([^)]*\)/g, '');
+
+  return (
+    <article className="group bg-white border border-[#E2E8F0] rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-8px_rgba(15,23,42,0.08)]">
+      {/* Image Stage */}
+      <a
+        href={`/phones/${phone.slug}`}
+        onClick={(e) => {
+          e.preventDefault();
+          onSelectPhone(phone.slug);
+        }}
+        className="block aspect-[4/3] w-full bg-[#F1F5F9] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#047857]"
+      >
+        <PhoneHardwareVisual phone={phone} />
+      </a>
+
+      {/* Card Body */}
+      <div className="p-5 flex-1 flex flex-col">
+        {/* Unboxed Metadata Kicker (Zero-Pill Discipline) */}
+        <div className="flex items-center gap-2 text-xs text-[#64748B] mb-1.5 truncate">
+          <span className="font-medium text-[#475569]">{phone.brand}</span>
+          <span aria-hidden="true">·</span>
+          <span>{phone.specs.connectivity.network}</span>
+          <span aria-hidden="true">·</span>
+          <span>{phone.ptaStatus}</span>
+        </div>
+
+        {/* Phone Model Name */}
+        <h3 className="font-display text-[17px] font-semibold text-[#0F172A] leading-snug mb-3">
+          <a
+            href={`/phones/${phone.slug}`}
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectPhone(phone.slug);
+            }}
+            className="hover:text-[#047857] transition-colors"
+          >
+            {phone.model}
+          </a>
+        </h3>
+
+        {/* Clean 2x2 Tabular Hardware Specs */}
+        <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs border-t border-[#F1F5F9] pt-3 mb-4">
+          <div>
+            <dt className="text-[#64748B]">Display</dt>
+            <dd className="font-mono tabular-nums font-medium text-[#0F172A] truncate">
+              {phone.specs.display.sizeInches}" {phone.specs.display.refreshRateHz}Hz
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[#64748B]">Memory</dt>
+            <dd className="font-mono tabular-nums font-medium text-[#0F172A] truncate">
+              {defaultVariant?.label ?? `${phone.specs.memory.ramOptionsGb[0]}GB`}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[#64748B]">Processor</dt>
+            <dd className="font-medium text-[#0F172A] truncate" title={phone.specs.performance.chipset}>
+              {shortChipset}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[#64748B]">Battery</dt>
+            <dd className="font-mono tabular-nums font-medium text-[#0F172A] truncate">
+              {phone.specs.battery.capacityMah} mAh · {phone.specs.battery.wiredChargingW}W
+            </dd>
+          </div>
+        </dl>
+
+        {/* Price & Actions Footer */}
+        <div className="mt-auto pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-2">
+          <div>
+            <div className="font-mono tabular-nums text-base font-semibold text-[#0F172A]">
+              {formatPkr(phone.pricePkr)}
+            </div>
+            {phone.nonPtaPricePkr && (
+              <div className="font-mono tabular-nums text-[11px] text-[#64748B]">
+                Non-PTA {formatPkr(phone.nonPtaPricePkr)}
+              </div>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => onToggleCompare(phone.id)}
+              aria-pressed={isCompared}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                isCompared
+                  ? 'bg-[#047857] border-[#047857] text-white'
+                  : 'bg-white border-[#CBD5E1] text-[#334155] hover:border-[#0F172A] hover:text-[#0F172A]'
+              }`}
+            >
+              {isCompared ? (
+                <>
+                  <Check className="w-3.5 h-3.5" />
+                  Added
+                </>
+              ) : (
+                <>
+                  <ArrowLeftRight className="w-3.5 h-3.5" />
+                  Compare
+                </>
+              )}
+            </button>
+
+            <a
+              href={`/phones/${phone.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectPhone(phone.slug);
+              }}
+              aria-label={`View full specifications for ${phone.brand} ${phone.model}`}
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0] transition-colors shrink-0"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
