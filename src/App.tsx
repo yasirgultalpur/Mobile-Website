@@ -81,17 +81,34 @@ export default function App() {
       return;
     }
 
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setCatalogLoading(false);
+      setCatalogErrorIsPermission(false);
+      setCatalogError('You appear to be offline. Displaying local backup catalog.');
+      setFallbackPhones(localPhoneRepository.readStore());
+      const handleOnline = () => setRetryNonce((prev) => prev + 1);
+      window.addEventListener('online', handleOnline);
+      return () => window.removeEventListener('online', handleOnline);
+    }
+
     let active = true;
     setCatalogLoading(true);
     setCatalogError(null);
     setCatalogErrorIsPermission(false);
     setCatalogNoticeDismissed(false);
 
+    const fallbackTimer = window.setTimeout(() => {
+      if (!active) return;
+      setCatalogLoading(false);
+      setFallbackPhones(localPhoneRepository.readStore());
+    }, 8000);
+
     void testFirestoreConnection(retryNonce > 0);
 
     const unsubscribe = firestorePhoneRepository.subscribeToPhones(
       (loaded) => {
         if (!active) return;
+        window.clearTimeout(fallbackTimer);
         setFirestorePhones(loaded);
         setCatalogError(null);
         setCatalogErrorIsPermission(false);
@@ -103,6 +120,7 @@ export default function App() {
       },
       (error) => {
         if (!active) return;
+        window.clearTimeout(fallbackTimer);
         setCatalogErrorIsPermission(isFirestorePermissionError(error));
         setCatalogError(
           getFriendlyFirebaseError(
@@ -117,6 +135,7 @@ export default function App() {
 
     return () => {
       active = false;
+      window.clearTimeout(fallbackTimer);
       unsubscribe();
     };
   }, [retryNonce, firebaseAuth.user?.uid]);

@@ -1,7 +1,13 @@
 import { Analytics, getAnalytics, isSupported as isAnalyticsSupported } from 'firebase/analytics';
 import { FirebaseApp, getApp, getApps, initializeApp } from 'firebase/app';
 import { Auth, User, getAuth } from 'firebase/auth';
-import { Firestore, doc, getDocFromServer, getFirestore } from 'firebase/firestore';
+import {
+  Firestore,
+  doc,
+  getDocFromServer,
+  getFirestore,
+  initializeFirestore,
+} from 'firebase/firestore';
 
 const viteEnv: Record<string, string | undefined> =
   typeof import.meta !== 'undefined' &&
@@ -37,7 +43,13 @@ let analyticsPromise: Promise<Analytics | null> = Promise.resolve(null);
 if (isFirebaseConfigured) {
   firebaseApp = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
   auth = getAuth(firebaseApp);
-  db = getFirestore(firebaseApp);
+  try {
+    db = initializeFirestore(firebaseApp, {
+      experimentalAutoDetectLongPolling: true,
+    });
+  } catch {
+    db = getFirestore(firebaseApp);
+  }
 
   if (typeof window !== 'undefined' && firebaseConfig.measurementId) {
     analyticsPromise = isAnalyticsSupported()
@@ -159,16 +171,16 @@ let connectionVerified = false;
 
 export async function testFirestoreConnection(force = false): Promise<boolean> {
   if (!db) return false;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return false;
+  }
   if (connectionVerified && !force) return true;
   try {
     await getDocFromServer(doc(db, 'phones', 'connection-check'));
     connectionVerified = true;
     return true;
-  } catch (error) {
+  } catch {
     connectionVerified = false;
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration (client is offline).');
-    }
     return false;
   }
 }
