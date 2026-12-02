@@ -2,23 +2,58 @@ export type BrandName =
   | 'Samsung'
   | 'Apple'
   | 'Xiaomi'
+  | 'Redmi'
+  | 'POCO'
   | 'Vivo'
   | 'Oppo'
   | 'Infinix'
   | 'Tecno'
-  | 'Realme';
+  | 'Realme'
+  | 'HONOR'
+  | 'Motorola'
+  | 'OnePlus'
+  | 'Google Pixel'
+  | 'Nothing'
+  | 'itel'
+  | 'Huawei'
+  | 'Nokia / HMD'
+  | 'Sparx'
+  | 'Dcode'
+  | 'VGO TEL'
+  | 'ZTE / Nubia';
 
 export type BrandSlug =
   | 'samsung'
   | 'apple'
   | 'xiaomi'
+  | 'redmi'
+  | 'poco'
   | 'vivo'
   | 'oppo'
   | 'infinix'
   | 'tecno'
-  | 'realme';
+  | 'realme'
+  | 'honor'
+  | 'motorola'
+  | 'oneplus'
+  | 'google-pixel'
+  | 'nothing'
+  | 'itel'
+  | 'huawei'
+  | 'nokia-hmd'
+  | 'sparx'
+  | 'dcode'
+  | 'vgotel'
+  | 'zte-nubia';
 
 export type PTAStatus = 'PTA Approved' | 'Non-PTA (Factory Unlocked)' | 'Official PTA';
+
+export type BrandAvailabilityTier =
+  | 'official-local-assembly'
+  | 'official-distributor'
+  | 'mixed-import'
+  | 'unofficial-import'
+  | 'limited-legacy';
 
 export type CameraIslandStyle =
   | 'quad-vertical'
@@ -95,6 +130,24 @@ export interface SmartphoneSpecs {
   };
 }
 
+export interface PhoneVerificationSource {
+  label: string;
+  url: string;
+}
+
+export interface PhoneVerificationMeta {
+  status:
+    | 'verified-official'
+    | 'verified-market'
+    | 'import-unapproved'
+    | 'limited-availability'
+    | 'ai-draft';
+  priceStatus: 'verified-pkr' | 'market-estimate' | 'non-pta-import' | 'unverified';
+  availabilitySummary: string;
+  unverifiedFields?: string[];
+  sources?: PhoneVerificationSource[];
+}
+
 export interface Smartphone {
   id: string;
   slug: string;
@@ -116,6 +169,8 @@ export interface Smartphone {
   specs: SmartphoneSpecs;
   summary: string;
   updatedAt: string;
+  /** Optional catalog/source provenance metadata (stripped before Firestore writes) */
+  verification?: PhoneVerificationMeta;
 }
 
 export interface BrandMeta {
@@ -123,4 +178,31 @@ export interface BrandMeta {
   slug: BrandSlug;
   tagline: string;
   distributor: string;
+  availabilityTier: BrandAvailabilityTier;
+  availabilityLabel: string;
+  ptaSummary: string;
+  firestoreRulesCompatible: boolean;
+  parentBrandSlug?: BrandSlug;
+}
+
+export interface DiscoverySourceRef {
+  title: string;
+  uri: string;
+}
+
+export interface DiscoveryCandidate {
+  draftId: string;
+  phone: Smartphone;
+  confidence: 'high' | 'medium' | 'low';
+  missingFields: string[];
+  verificationNotes: string;
+  sources: DiscoverySourceRef[];
+  duplicateMatches: {
+    id: string;
+    slug: string;
+    brand: BrandName;
+    model: string;
+    matchReason: 'exact-id' | 'exact-slug' | 'similar-model';
+  }[];
+  decision: 'pending' | 'approved' | 'rejected';
 }

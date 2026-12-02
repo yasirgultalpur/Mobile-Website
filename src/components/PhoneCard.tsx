@@ -28,6 +28,10 @@ export function PhoneCard({
     .replace('Samsung ', '')
     .replace(/\s*\([^)]*\)/g, '');
 
+  const memorySummary = primaryVariant?.label ?? `${phone.specs.memory.ramOptionsGb[0]}GB`;
+  const extraVariantLabel =
+    phone.variants.length > 1 ? ` (+${phone.variants.length - 1})` : '';
+
   return (
     <article className="group bg-white border border-[#E2E8F0] rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-8px_rgba(15,23,42,0.08)]">
       {/* Image Stage */}
@@ -78,7 +82,8 @@ export function PhoneCard({
           <div>
             <dt className="text-[#475569]">Memory</dt>
             <dd className="font-mono tabular-nums font-medium text-[#0F172A] truncate">
-              {primaryVariant?.label ?? `${phone.specs.memory.ramOptionsGb[0]}GB`}
+              {memorySummary}
+              {extraVariantLabel}
             </dd>
           </div>
           <div>

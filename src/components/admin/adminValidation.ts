@@ -1,7 +1,6 @@
-import { BRANDS } from '../../data/phones';
+import { BRANDS, getBrandMeta } from '../../data/brands';
 import {
   BrandName,
-  BrandSlug,
   CameraIslandStyle,
   PTAStatus,
   Smartphone,
@@ -568,7 +567,7 @@ export function buildPhoneRecordFromForm(
     };
   });
 
-  const brandSlug = form.brand.toLowerCase() as BrandSlug;
+  const brandSlug = getBrandMeta(form.brand)?.slug ?? 'samsung';
   const parsedMainMp = Math.max(1, Math.min(1000, Number(form.mainMp) || 50));
   const parsedFrontMp = Math.max(1, Math.min(200, Number(form.frontMp) || 16));
   const parsedBattery = Math.max(500, Math.min(25000, Math.round(Number(form.batteryMah) || 5000)));

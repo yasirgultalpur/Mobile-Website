@@ -1,9 +1,15 @@
 import { ArrowRight, Search, SlidersHorizontal, X } from 'lucide-react';
 import { FormEvent, KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { PhoneCard } from '../components/PhoneCard';
-import { BRANDS } from '../data/phones';
+import { BRANDS } from '../data/brands';
 import { BrandSlug, Smartphone } from '../types/smartphone';
-import { PRICE_RANGES, PriceRangeKey } from '../utils/formatters';
+import { PRICE_RANGES, PriceRangeKey, getPositivePrice, getPrimaryVariant } from '../utils/formatters';
+
+export type NetworkFilter = 'all' | '5G' | '4G LTE';
+export type PtaFilter = 'all' | 'pta-ready' | 'official-pta' | 'non-pta-available';
+export type RamFilter = 'all' | '6' | '8' | '12';
+export type FeatureFilter = 'all' | 'battery-5000' | 'refresh-120' | 'wireless' | 'nfc';
+export type SortOption = 'popular' | 'price-asc' | 'price-desc' | 'battery-desc' | 'camera-desc';
 
 interface HomePageProps {
   phones: Smartphone[];
@@ -11,6 +17,11 @@ interface HomePageProps {
   initialBrand?: BrandSlug | 'all';
   initialQuery?: string;
   initialBudget?: PriceRangeKey;
+  initialNetwork?: NetworkFilter;
+  initialPta?: PtaFilter;
+  initialRam?: RamFilter;
+  initialFeature?: FeatureFilter;
+  initialSort?: SortOption;
   isCatalogView?: boolean;
   isLoadingCatalog?: boolean;
   onSelectPhone: (slug: string) => void;
@@ -18,16 +29,36 @@ interface HomePageProps {
   onNavigate: (path: string, options?: { hash?: string; scrollTop?: boolean; replace?: boolean }) => void;
 }
 
-type SortOption = 'popular' | 'price-asc' | 'price-desc';
-
 const TAB_KEYS: (BrandSlug | 'all')[] = ['all', ...BRANDS.map((b) => b.slug)];
 
-function buildCatalogUrl(brand: BrandSlug | 'all', query: string, budget: PriceRangeKey, isHomeBase: boolean): string {
-  const base = brand !== 'all' ? `/brand/${brand}` : isHomeBase ? '/' : '/phones';
+function buildCatalogUrl(
+  paramsState: {
+    brand: BrandSlug | 'all';
+    query: string;
+    budget: PriceRangeKey;
+    network: NetworkFilter;
+    pta: PtaFilter;
+    ram: RamFilter;
+    feature: FeatureFilter;
+    sort: SortOption;
+  },
+  isHomeBase: boolean
+): string {
+  const base =
+    paramsState.brand !== 'all'
+      ? `/brand/${paramsState.brand}`
+      : isHomeBase
+      ? '/'
+      : '/phones';
   const params = new URLSearchParams();
-  const trimmed = query.trim();
+  const trimmed = paramsState.query.trim();
   if (trimmed) params.set('q', trimmed);
-  if (budget !== 'all') params.set('budget', budget);
+  if (paramsState.budget !== 'all') params.set('budget', paramsState.budget);
+  if (paramsState.network !== 'all') params.set('network', paramsState.network);
+  if (paramsState.pta !== 'all') params.set('pta', paramsState.pta);
+  if (paramsState.ram !== 'all') params.set('ram', paramsState.ram);
+  if (paramsState.feature !== 'all') params.set('feature', paramsState.feature);
+  if (paramsState.sort !== 'popular') params.set('sort', paramsState.sort);
   const qs = params.toString();
   return qs ? `${base}?${qs}` : base;
 }
@@ -38,6 +69,11 @@ export function HomePage({
   initialBrand = 'all',
   initialQuery = '',
   initialBudget = 'all',
+  initialNetwork = 'all',
+  initialPta = 'all',
+  initialRam = 'all',
+  initialFeature = 'all',
+  initialSort = 'popular',
   isCatalogView = false,
   isLoadingCatalog = false,
   onSelectPhone,
@@ -48,7 +84,17 @@ export function HomePage({
   const [searchInput, setSearchInput] = useState(initialQuery);
   const [heroSearch, setHeroSearch] = useState(initialQuery);
   const [budget, setBudget] = useState<PriceRangeKey>(initialBudget);
-  const [sortBy, setSortBy] = useState<SortOption>('popular');
+  const [networkFilter, setNetworkFilter] = useState<NetworkFilter>(initialNetwork);
+  const [ptaFilter, setPtaFilter] = useState<PtaFilter>(initialPta);
+  const [ramFilter, setRamFilter] = useState<RamFilter>(initialRam);
+  const [featureFilter, setFeatureFilter] = useState<FeatureFilter>(initialFeature);
+  const [sortBy, setSortBy] = useState<SortOption>(initialSort);
+  const [specFiltersOpen, setSpecFiltersOpen] = useState<boolean>(
+    initialNetwork !== 'all' ||
+      initialPta !== 'all' ||
+      initialRam !== 'all' ||
+      initialFeature !== 'all'
+  );
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   // Sync external URL changes (e.g., browser back/forward)
@@ -65,26 +111,106 @@ export function HomePage({
     setBudget(initialBudget);
   }, [initialBudget]);
 
+  useEffect(() => {
+    setNetworkFilter(initialNetwork);
+    setPtaFilter(initialPta);
+    setRamFilter(initialRam);
+    setFeatureFilter(initialFeature);
+    setSortBy(initialSort);
+    if (
+      initialNetwork !== 'all' ||
+      initialPta !== 'all' ||
+      initialRam !== 'all' ||
+      initialFeature !== 'all'
+    ) {
+      setSpecFiltersOpen(true);
+    }
+  }, [initialNetwork, initialPta, initialRam, initialFeature, initialSort]);
+
   const activeBrandMeta = useMemo(
     () => BRANDS.find((b) => b.slug === selectedBrand),
     [selectedBrand]
   );
 
+  const brandCounts = useMemo(() => {
+    const map = new Map<BrandSlug, number>();
+    for (const b of BRANDS) map.set(b.slug, 0);
+    for (const p of phones) {
+      map.set(p.brandSlug, (map.get(p.brandSlug) ?? 0) + 1);
+    }
+    return map;
+  }, [phones]);
+
   const filteredPhones = useMemo(() => {
     const query = searchInput.trim().toLowerCase();
     const budgetDef = PRICE_RANGES.find((r) => r.key === budget) ?? PRICE_RANGES[0];
+    const minRam = ramFilter === 'all' ? 0 : Number(ramFilter);
 
     const list = phones.filter((phone) => {
+      const effectivePrice = getPrimaryVariant(phone)?.pricePkr ?? phone.pricePkr;
+
       if (selectedBrand !== 'all' && phone.brandSlug !== selectedBrand) return false;
-      if (phone.pricePkr < budgetDef.min || phone.pricePkr > budgetDef.max) return false;
+      if (effectivePrice < budgetDef.min || effectivePrice > budgetDef.max) return false;
+
+      if (networkFilter !== 'all' && phone.specs.connectivity.network !== networkFilter) {
+        return false;
+      }
+
+      if (ptaFilter === 'pta-ready' && phone.ptaStatus === 'Non-PTA (Factory Unlocked)') {
+        return false;
+      }
+      if (ptaFilter === 'official-pta' && phone.ptaStatus !== 'Official PTA') {
+        return false;
+      }
+      if (ptaFilter === 'non-pta-available') {
+        const hasNonPta =
+          phone.ptaStatus === 'Non-PTA (Factory Unlocked)' ||
+          getPositivePrice(phone.nonPtaPricePkr) !== undefined ||
+          phone.variants.some((v) => getPositivePrice(v.nonPtaPricePkr) !== undefined);
+        if (!hasNonPta) return false;
+      }
+
+      if (minRam > 0) {
+        const maxPhoneRam = Math.max(
+          ...phone.specs.memory.ramOptionsGb,
+          ...phone.variants.map((v) => v.ramGb),
+          0
+        );
+        if (maxPhoneRam < minRam) return false;
+      }
+
+      if (featureFilter === 'battery-5000' && phone.specs.battery.capacityMah < 5000) {
+        return false;
+      }
+      if (featureFilter === 'refresh-120' && phone.specs.display.refreshRateHz < 120) {
+        return false;
+      }
+      if (
+        featureFilter === 'wireless' &&
+        getPositivePrice(phone.specs.battery.wirelessChargingW) === undefined
+      ) {
+        return false;
+      }
+      if (featureFilter === 'nfc' && !phone.specs.connectivity.nfc) {
+        return false;
+      }
+
       if (!query) return true;
 
       const haystack = [
         phone.brand,
         phone.model,
+        phone.slug,
         phone.specs.performance.chipset,
+        phone.specs.performance.cpu,
+        phone.specs.performance.os,
         phone.specs.display.type,
+        phone.specs.camera.rearSetup,
+        phone.specs.connectivity.network,
         phone.ptaStatus,
+        ...phone.specs.memory.ramOptionsGb.map((r) => `${r}gb`),
+        ...phone.specs.memory.storageOptionsGb.map((s) => `${s}gb`),
+        phone.summary,
       ]
         .join(' ')
         .toLowerCase();
@@ -92,45 +218,96 @@ export function HomePage({
     });
 
     return [...list].sort((a, b) => {
-      if (sortBy === 'price-asc') return a.pricePkr - b.pricePkr;
-      if (sortBy === 'price-desc') return b.pricePkr - a.pricePkr;
+      const aPrice = getPrimaryVariant(a)?.pricePkr ?? a.pricePkr;
+      const bPrice = getPrimaryVariant(b)?.pricePkr ?? b.pricePkr;
+      if (sortBy === 'price-asc') return aPrice - bPrice;
+      if (sortBy === 'price-desc') return bPrice - aPrice;
+      if (sortBy === 'battery-desc') {
+        return b.specs.battery.capacityMah - a.specs.battery.capacityMah;
+      }
+      if (sortBy === 'camera-desc') {
+        return b.specs.camera.mainMp - a.specs.camera.mainMp;
+      }
       return a.popularityRank - b.popularityRank;
     });
-  }, [phones, selectedBrand, searchInput, budget, sortBy]);
+  }, [
+    phones,
+    selectedBrand,
+    searchInput,
+    budget,
+    networkFilter,
+    ptaFilter,
+    ramFilter,
+    featureFilter,
+    sortBy,
+  ]);
 
-  const syncUrlParams = (nextBrand: BrandSlug | 'all', nextQuery: string, nextBudget: PriceRangeKey) => {
-    const targetUrl = buildCatalogUrl(nextBrand, nextQuery, nextBudget, !isCatalogView);
-    onNavigate(targetUrl, { replace: true, scrollTop: false });
+  const syncUrlParams = (
+    overrides: Partial<{
+      brand: BrandSlug | 'all';
+      query: string;
+      budget: PriceRangeKey;
+      network: NetworkFilter;
+      pta: PtaFilter;
+      ram: RamFilter;
+      feature: FeatureFilter;
+      sort: SortOption;
+    }>,
+    scrollTop = false
+  ) => {
+    const nextState = {
+      brand: overrides.brand ?? selectedBrand,
+      query: overrides.query ?? searchInput,
+      budget: overrides.budget ?? budget,
+      network: overrides.network ?? networkFilter,
+      pta: overrides.pta ?? ptaFilter,
+      ram: overrides.ram ?? ramFilter,
+      feature: overrides.feature ?? featureFilter,
+      sort: overrides.sort ?? sortBy,
+    };
+    const isHome = nextState.brand === 'all' && !isCatalogView;
+    const targetUrl = buildCatalogUrl(nextState, isHome);
+    onNavigate(targetUrl, { replace: true, scrollTop });
   };
 
   const handleSearchChange = (value: string) => {
     setSearchInput(value);
     setHeroSearch(value);
-    syncUrlParams(selectedBrand, value, budget);
+    syncUrlParams({ query: value });
   };
 
   const handleHeroSearchSubmit = (e: FormEvent) => {
     e.preventDefault();
     setSearchInput(heroSearch);
-    syncUrlParams(selectedBrand, heroSearch, budget);
+    syncUrlParams({ query: heroSearch });
     const catalogEl = document.getElementById('catalog');
     catalogEl?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleBudgetChange = (nextBudget: PriceRangeKey) => {
     setBudget(nextBudget);
-    syncUrlParams(selectedBrand, searchInput, nextBudget);
+    syncUrlParams({ budget: nextBudget });
   };
 
   const handleBrandTab = (slug: BrandSlug | 'all', fromKeyboard = false) => {
     setSelectedBrand(slug);
-    const targetUrl = buildCatalogUrl(slug, searchInput, budget, false);
+    const nextState = {
+      brand: slug,
+      query: searchInput,
+      budget,
+      network: networkFilter,
+      pta: ptaFilter,
+      ram: ramFilter,
+      feature: featureFilter,
+      sort: sortBy,
+    };
     if (slug === 'all' && !isCatalogView) {
-      const homeUrl = buildCatalogUrl('all', searchInput, budget, true);
-      onNavigate(homeUrl, { scrollTop: false });
+      onNavigate(buildCatalogUrl(nextState, true), { scrollTop: false });
       return;
     }
-    onNavigate(targetUrl, { scrollTop: !fromKeyboard && !isCatalogView });
+    onNavigate(buildCatalogUrl(nextState, false), {
+      scrollTop: !fromKeyboard && !isCatalogView,
+    });
   };
 
   const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -155,11 +332,28 @@ export function HomePage({
     }
   };
 
+  const activeSpecFilterCount =
+    (networkFilter !== 'all' ? 1 : 0) +
+    (ptaFilter !== 'all' ? 1 : 0) +
+    (ramFilter !== 'all' ? 1 : 0) +
+    (featureFilter !== 'all' ? 1 : 0);
+
+  const hasAnyFilter =
+    selectedBrand !== 'all' ||
+    Boolean(searchInput.trim()) ||
+    budget !== 'all' ||
+    activeSpecFilterCount > 0 ||
+    sortBy !== 'popular';
+
   const resetFilters = () => {
     setSelectedBrand('all');
     setSearchInput('');
     setHeroSearch('');
     setBudget('all');
+    setNetworkFilter('all');
+    setPtaFilter('all');
+    setRamFilter('all');
+    setFeatureFilter('all');
     setSortBy('popular');
     onNavigate(isCatalogView ? '/phones' : '/', { scrollTop: false });
   };
@@ -182,7 +376,7 @@ export function HomePage({
                   Verified mobile specs and PKR rates, side by side.
                 </h1>
                 <p className="mt-4 text-base text-[#475569] leading-relaxed max-w-xl">
-                  Compare PTA-approved prices, AMOLED displays, camera sensors, chipsets, and battery charging across Samsung, Apple, Xiaomi, Vivo, Oppo, Infinix, Tecno, and Realme.
+                  Compare PTA-approved prices, AMOLED displays, camera sensors, chipsets, and battery charging across {BRANDS.length} active smartphone brands in Pakistan including Samsung, Apple, Xiaomi, Redmi, POCO, Vivo, Oppo, Infinix, Tecno, Realme, HONOR, OnePlus, Motorola, Nothing, and local manufacturers.
                 </p>
 
                 {/* Primary Hero Search (synchronized with catalog search & URL ?q=) */}
@@ -196,7 +390,7 @@ export function HomePage({
                       type="search"
                       value={heroSearch}
                       onChange={(e) => handleSearchChange(e.target.value)}
-                      placeholder="Search Galaxy S24 Ultra, iPhone 16, Infinix Note 40..."
+                      placeholder="Search Galaxy S24 Ultra, iPhone 16, Snapdragon, 5G..."
                       aria-label="Search smartphones by model or processor"
                       className="w-full h-11 pl-10 pr-4 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-sm text-[#0F172A] placeholder:text-[#475569] focus:border-[#047857] focus-visible:ring-2 focus-visible:ring-[#047857]/25"
                     />
@@ -282,10 +476,10 @@ export function HomePage({
               </div>
               <div>
                 <div className="font-mono tabular-nums text-2xl font-semibold text-[#0F172A]">
-                  8 Brands
+                  {BRANDS.length} Brands
                 </div>
                 <p className="text-xs text-[#475569] mt-1">
-                  Samsung, Apple, Xiaomi, Vivo, Oppo, Infinix, Tecno, Realme
+                  Official local assembly, authorized distributors &amp; import channels
                 </p>
               </div>
               <div>
@@ -331,34 +525,46 @@ export function HomePage({
                 ? `${activeBrandMeta.name} Mobile Prices & Specs in Pakistan`
                 : 'All Smartphone Specifications & PKR Prices'}
             </h1>
-            <p className="mt-1.5 text-sm text-[#475569] max-w-2xl">
+            <p className="mt-1.5 text-sm text-[#475569] max-w-3xl">
               {activeBrandMeta
-                ? `${activeBrandMeta.tagline} · ${activeBrandMeta.distributor}`
-                : 'Filter across 8 leading mobile brands in Pakistan by PKR budget, hardware processor, or model name.'}
+                ? `${activeBrandMeta.tagline} · ${activeBrandMeta.availabilityLabel} · ${activeBrandMeta.distributor}`
+                : `Filter across ${BRANDS.length} active smartphone brands in Pakistan by PKR budget, hardware specifications, PTA status, or model name.`}
             </p>
+            {activeBrandMeta && (
+              <p className="mt-1.5 text-xs text-[#475569]">
+                <strong className="font-medium text-[#0F172A]">PTA &amp; Market Status:</strong>{' '}
+                {activeBrandMeta.ptaSummary}
+              </p>
+            )}
           </div>
         </section>
       )}
 
       {/* Catalog & Filter Section */}
       <section id="catalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div id="brands" className="flex flex-col gap-5 mb-8">
+        <div id="brands" className="flex flex-col gap-4 mb-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <h2 className="font-display text-2xl font-bold text-[#0F172A]">
                 Browse Smartphones
               </h2>
               <p className="text-sm text-[#475569] mt-0.5">
-                Showing <span className="font-mono tabular-nums font-semibold text-[#0F172A]">{filteredPhones.length}</span> devices
-                {selectedBrand !== 'all' && activeBrandMeta ? ` from ${activeBrandMeta.name}` : ' across all brands'}
+                Showing{' '}
+                <span className="font-mono tabular-nums font-semibold text-[#0F172A]">
+                  {filteredPhones.length}
+                </span>{' '}
+                {filteredPhones.length === 1 ? 'device' : 'devices'}
+                {selectedBrand !== 'all' && activeBrandMeta
+                  ? ` from ${activeBrandMeta.name}`
+                  : ' across all brands'}
               </p>
             </div>
 
-            {(selectedBrand !== 'all' || searchInput || budget !== 'all') && (
+            {hasAnyFilter && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="self-start sm:self-auto inline-flex items-center gap-1.5 min-h-[44px] px-2 text-xs font-medium text-[#047857] hover:text-[#065F46] cursor-pointer rounded-md"
+                className="self-start sm:self-auto inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-xs font-medium text-[#047857] hover:text-[#065F46] cursor-pointer rounded-md whitespace-nowrap"
               >
                 <X className="w-3.5 h-3.5" />
                 Reset all filters
@@ -374,10 +580,11 @@ export function HomePage({
           >
             {TAB_KEYS.map((slug, index) => {
               const active = selectedBrand === slug;
-              const label =
+              const brandName =
                 slug === 'all'
                   ? 'All Brands'
                   : BRANDS.find((b) => b.slug === slug)?.name ?? slug;
+              const count = slug === 'all' ? phones.length : brandCounts.get(slug) ?? 0;
               return (
                 <button
                   key={slug}
@@ -392,19 +599,22 @@ export function HomePage({
                   tabIndex={active ? 0 : -1}
                   onClick={() => handleBrandTab(slug)}
                   onKeyDown={(e) => handleTabKeyDown(e, index)}
-                  className={`px-3.5 min-h-[44px] inline-flex items-center text-sm font-medium rounded-t-lg border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3.5 min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium rounded-t-lg border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'border-[#047857] text-[#047857] bg-[#047857]/5'
                       : 'border-transparent text-[#475569] hover:text-[#0F172A]'
                   }`}
                 >
-                  {label}
+                  <span>{brandName}</span>
+                  <span className="font-mono text-xs tabular-nums text-[#64748B]">
+                    ({count})
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          {/* Search, Budget & Sort Controls */}
+          {/* Primary Search, Budget, Sort & Spec Filters Toggle */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
             <div className="md:col-span-5 relative">
               <Search className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -412,14 +622,23 @@ export function HomePage({
                 type="search"
                 value={searchInput}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="Filter by phone name, chipset (Snapdragon, Dimensity)..."
-                aria-label="Filter phones by name"
-                className="w-full h-11 pl-10 pr-4 bg-white border border-[#CBD5E1] rounded-lg text-sm text-[#0F172A] placeholder:text-[#475569] focus:border-[#047857] focus-visible:ring-2 focus-visible:ring-[#047857]/25"
+                placeholder="Search model, chipset, RAM, camera, or PTA status..."
+                aria-label="Filter phones by name or specifications"
+                className="w-full h-11 pl-10 pr-10 bg-white border border-[#CBD5E1] rounded-lg text-sm text-[#0F172A] placeholder:text-[#475569] focus:border-[#047857] focus-visible:ring-2 focus-visible:ring-[#047857]/25"
               />
+              {searchInput.trim().length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => handleSearchChange('')}
+                  aria-label="Clear search query"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 inline-flex items-center justify-center rounded-md text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
             </div>
 
-            <div className="md:col-span-4 flex items-center gap-2">
-              <SlidersHorizontal className="w-4 h-4 text-[#475569] shrink-0" />
+            <div className="md:col-span-3">
               <select
                 value={budget}
                 onChange={(e) => handleBudgetChange(e.target.value as PriceRangeKey)}
@@ -434,19 +653,132 @@ export function HomePage({
               </select>
             </div>
 
-            <div className="md:col-span-3">
+            <div className="md:col-span-2">
               <select
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
+                onChange={(e) => {
+                  const next = e.target.value as SortOption;
+                  setSortBy(next);
+                  syncUrlParams({ sort: next });
+                }}
                 aria-label="Sort smartphones"
                 className="w-full h-11 px-3 bg-white border border-[#CBD5E1] rounded-lg text-sm text-[#0F172A] focus:border-[#047857]"
               >
-                <option value="popular">Sort: Most Popular</option>
-                <option value="price-asc">Price: Low to High (PKR)</option>
-                <option value="price-desc">Price: High to Low (PKR)</option>
+                <option value="popular">Sort: Popular</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="battery-desc">Battery: Largest</option>
+                <option value="camera-desc">Camera: Highest MP</option>
               </select>
             </div>
+
+            <div className="md:col-span-2">
+              <button
+                type="button"
+                aria-expanded={specFiltersOpen}
+                onClick={() => setSpecFiltersOpen((prev) => !prev)}
+                className={`w-full h-11 px-3 inline-flex items-center justify-center gap-2 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
+                  specFiltersOpen || activeSpecFilterCount > 0
+                    ? 'bg-[#047857]/10 border-[#047857] text-[#065F46]'
+                    : 'bg-white border-[#CBD5E1] text-[#334155] hover:border-[#0F172A]'
+                }`}
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
+                <span>
+                  Spec Filters{activeSpecFilterCount > 0 ? ` (${activeSpecFilterCount})` : ''}
+                </span>
+              </button>
+            </div>
           </div>
+
+          {/* Expandable Specification Filters (Network, PTA Status, RAM, Key Hardware) */}
+          {specFiltersOpen && (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 p-3.5 bg-white border border-[#E2E8F0] rounded-xl">
+              <div>
+                <label htmlFor="filter-network" className="block text-[11px] font-medium text-[#475569] mb-1">
+                  Network
+                </label>
+                <select
+                  id="filter-network"
+                  value={networkFilter}
+                  onChange={(e) => {
+                    const next = e.target.value as NetworkFilter;
+                    setNetworkFilter(next);
+                    syncUrlParams({ network: next });
+                  }}
+                  className="w-full h-11 px-2.5 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A]"
+                >
+                  <option value="all">All Networks (5G &amp; 4G)</option>
+                  <option value="5G">5G Capable Only</option>
+                  <option value="4G LTE">4G LTE Only</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="filter-pta" className="block text-[11px] font-medium text-[#475569] mb-1">
+                  PTA Compliance
+                </label>
+                <select
+                  id="filter-pta"
+                  value={ptaFilter}
+                  onChange={(e) => {
+                    const next = e.target.value as PtaFilter;
+                    setPtaFilter(next);
+                    syncUrlParams({ pta: next });
+                  }}
+                  className="w-full h-11 px-2.5 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A]"
+                >
+                  <option value="all">All PTA Statuses</option>
+                  <option value="pta-ready">PTA Approved &amp; Official</option>
+                  <option value="official-pta">Official PTA Only</option>
+                  <option value="non-pta-available">Non-PTA Price Listed</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="filter-ram" className="block text-[11px] font-medium text-[#475569] mb-1">
+                  Minimum RAM
+                </label>
+                <select
+                  id="filter-ram"
+                  value={ramFilter}
+                  onChange={(e) => {
+                    const next = e.target.value as RamFilter;
+                    setRamFilter(next);
+                    syncUrlParams({ ram: next });
+                  }}
+                  className="w-full h-11 px-2.5 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A]"
+                >
+                  <option value="all">Any RAM Capacity</option>
+                  <option value="6">6 GB RAM or higher</option>
+                  <option value="8">8 GB RAM or higher</option>
+                  <option value="12">12 GB RAM or higher</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="filter-feature" className="block text-[11px] font-medium text-[#475569] mb-1">
+                  Hardware Feature
+                </label>
+                <select
+                  id="filter-feature"
+                  value={featureFilter}
+                  onChange={(e) => {
+                    const next = e.target.value as FeatureFilter;
+                    setFeatureFilter(next);
+                    syncUrlParams({ feature: next });
+                  }}
+                  className="w-full h-11 px-2.5 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A]"
+                >
+                  <option value="all">All Hardware Features</option>
+                  <option value="battery-5000">5,000 mAh+ Battery</option>
+                  <option value="refresh-120">120 Hz+ Smooth Display</option>
+                  <option value="wireless">Wireless Charging</option>
+                  <option value="nfc">NFC Enabled</option>
+                </select>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Phone Grid Tabpanel */}
@@ -488,7 +820,7 @@ export function HomePage({
                 No smartphones match these filters
               </h3>
               <p className="text-sm text-[#475569] mt-1">
-                Try clearing your search term or switching to a broader PKR price range.
+                Try clearing your search term or relaxing one of the specification or budget filters.
               </p>
               <button
                 type="button"
@@ -520,7 +852,7 @@ export function HomePage({
                 01. PTA Approved vs Non-PTA Rates
               </h3>
               <p className="text-sm text-[#475569] leading-relaxed">
-                Locally assembled brands (Samsung, Xiaomi, Vivo, Oppo, Infinix, Tecno, Realme) ship factory PTA-approved. Imported flagships like Apple iPhones list both Official Mercantile PTA and Non-PTA factory-unlocked prices.
+                Locally assembled brands (Samsung, Xiaomi/Redmi, Vivo, Oppo, Infinix, Tecno, Realme, itel, Sparx, VGO TEL, Dcode) ship factory PTA-approved. Imported models like Apple, OnePlus, and Google Pixel list Non-PTA or Mercantile PTA rates where verified.
               </p>
             </div>
             <div>

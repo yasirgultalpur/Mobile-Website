@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { AdminCatalogOverview } from '../components/admin/AdminCatalogOverview';
+import { PhoneDiscoveryPanel } from '../components/admin/PhoneDiscoveryPanel';
 import { SmartphoneForm } from '../components/admin/SmartphoneForm';
 import {
   FieldErrors,
@@ -28,10 +29,10 @@ import {
   phoneToFormState,
   validatePhoneForm,
 } from '../components/admin/adminValidation';
-import { BRANDS } from '../data/phones';
+import { BRANDS } from '../data/brands';
 import { getFriendlyFirebaseError } from '../services/firebase';
 import { FIRESTORE_SCHEMA_BLUEPRINT, MigrationResult } from '../services/phoneRepository';
-import { BrandSlug, Smartphone } from '../types/smartphone';
+import { BrandSlug, DiscoveryCandidate, Smartphone } from '../types/smartphone';
 import { formatPkr, getPrimaryVariant, getPrimaryVariantIndex } from '../utils/formatters';
 
 export interface AdminAuthProps {
@@ -55,7 +56,7 @@ interface AdminPageProps {
   isMigrating: boolean;
   lastMigrationResult: MigrationResult | null;
   auth: AdminAuthProps;
-  onSavePhone: (phone: Smartphone) => Promise<void>;
+  onSavePhone: (phone: Smartphone) => Promise<'firestore' | 'local-directory' | void>;
   onDeletePhone: (id: string) => Promise<void>;
   onResetCatalog: () => Promise<void>;
   onMigrateSeedPhones: (options?: { overwriteExisting?: boolean }) => Promise<MigrationResult | null>;
@@ -97,6 +98,8 @@ export function AdminPage({
   const [adminBrandFilter, setAdminBrandFilter] = useState<BrandSlug | 'all'>('all');
   const [confirmAction, setConfirmAction] = useState<ConfirmAction>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [discoveryCandidates, setDiscoveryCandidates] = useState<DiscoveryCandidate[]>([]);
+  const [activeDraft, setActiveDraft] = useState<DiscoveryCandidate | null>(null);
 
   const formRef = useRef<HTMLFormElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -192,6 +195,7 @@ export function AdminPage({
 
   const openCreateForm = () => {
     setEditingPhone(null);
+    setActiveDraft(null);
     setForm(createEmptyForm(phones.length + 1));
     setFormError(null);
     setFieldErrors({});
@@ -201,7 +205,18 @@ export function AdminPage({
 
   const openEditForm = (phone: Smartphone) => {
     setEditingPhone(phone);
+    setActiveDraft(null);
     setForm(phoneToFormState(phone));
+    setFormError(null);
+    setFieldErrors({});
+    setFormOpen(true);
+    window.requestAnimationFrame(() => formRef.current?.scrollIntoView({ behavior: 'smooth' }));
+  };
+
+  const loadDiscoveryDraftIntoEditor = (candidate: DiscoveryCandidate) => {
+    setEditingPhone(null);
+    setActiveDraft(candidate);
+    setForm(phoneToFormState(candidate.phone));
     setFormError(null);
     setFieldErrors({});
     setFormOpen(true);
@@ -211,6 +226,7 @@ export function AdminPage({
   const closeForm = () => {
     setFormOpen(false);
     setEditingPhone(null);
+    setActiveDraft(null);
     setFormError(null);
     setFieldErrors({});
   };
@@ -262,16 +278,50 @@ export function AdminPage({
       return;
     }
 
-    const phoneRecord = buildPhoneRecordFromForm(form, phones, editingPhone);
+    const builtRecord = buildPhoneRecordFromForm(form, phones, editingPhone);
+    const phoneRecord: Smartphone = activeDraft
+      ? {
+          ...builtRecord,
+          verification: {
+            status: 'verified-market',
+            priceStatus:
+              builtRecord.ptaStatus === 'Non-PTA (Factory Unlocked)'
+                ? 'non-pta-import'
+                : 'verified-pkr',
+            availabilitySummary: `Admin-verified draft from ${
+              activeDraft.sources.length > 0 ? 'Search-grounded AI discovery' : 'manual JSON audit'
+            }`,
+            ...(activeDraft.sources.length > 0
+              ? {
+                  sources: activeDraft.sources.slice(0, 8).map((s) => ({
+                    label: s.title,
+                    url: s.uri,
+                  })),
+                }
+              : {}),
+          },
+        }
+      : builtRecord;
 
     setActionError(null);
     setFormError(null);
     setFieldErrors({});
     setIsBusy(true);
     try {
-      await onSavePhone(phoneRecord);
+      const saveTarget = await onSavePhone(phoneRecord);
+      if (activeDraft) {
+        const draftId = activeDraft.draftId;
+        setDiscoveryCandidates((prev) =>
+          prev.map((item) => (item.draftId === draftId ? { ...item, decision: 'approved' } : item))
+        );
+      }
       closeForm();
-      const targetLabel = catalogSource === 'firestore' ? 'Firestore' : 'local catalog';
+      const targetLabel =
+        saveTarget === 'local-directory'
+          ? 'Local Pakistan Directory (firestore.rules currently whitelists 8 core brands)'
+          : catalogSource === 'firestore'
+          ? 'Firestore'
+          : 'local catalog';
       setStatusMessage(
         editingPhone
           ? `Saved changes to ${phoneRecord.brand} ${phoneRecord.model} in ${targetLabel}.`
@@ -284,6 +334,44 @@ export function AdminPage({
       );
       setFormError(message);
       setActionError(message);
+    } finally {
+      setIsBusy(false);
+    }
+  };
+
+  const handleApproveDiscoveryCandidate = async (candidate: DiscoveryCandidate) => {
+    if (isBusy || isMigrating) return;
+    setActionError(null);
+    setIsBusy(true);
+    try {
+      const approvedRecord: Smartphone = {
+        ...candidate.phone,
+        verification: candidate.phone.verification
+          ? {
+              ...candidate.phone.verification,
+              status: 'verified-market',
+            }
+          : undefined,
+      };
+      const saveTarget = await onSavePhone(approvedRecord);
+      setDiscoveryCandidates((prev) =>
+        prev.map((item) =>
+          item.draftId === candidate.draftId ? { ...item, decision: 'approved' } : item
+        )
+      );
+      const targetLabel =
+        saveTarget === 'local-directory'
+          ? 'Local Pakistan Directory (firestore.rules currently whitelists 8 core brands)'
+          : catalogSource === 'firestore'
+          ? 'Firestore'
+          : 'local catalog';
+      setStatusMessage(
+        `Approved and saved ${candidate.phone.brand} ${candidate.phone.model} to ${targetLabel}.`
+      );
+    } catch (error) {
+      setActionError(
+        getFriendlyFirebaseError(error, 'Failed to publish discovered smartphone draft.')
+      );
     } finally {
       setIsBusy(false);
     }
@@ -304,7 +392,11 @@ export function AdminPage({
       } else if (confirmAction.type === 'reset') {
         await onResetCatalog();
         closeForm();
-        setStatusMessage('Reset catalog to default dataset (16 smartphones restored).');
+        setStatusMessage(
+          catalogSource === 'firestore'
+            ? 'Reset Firestore seed catalog (16 initial smartphones restored).'
+            : 'Reset local catalog to default Pakistan smartphone dataset.'
+        );
       }
       setConfirmAction(null);
     } catch (error) {
@@ -725,6 +817,23 @@ export function AdminPage({
           </button>
         </div>
       </div>
+
+      {/* AI-Assisted Smartphone Discovery & Review Queue */}
+      <PhoneDiscoveryPanel
+        authUser={auth.user}
+        existingPhones={phones}
+        candidates={discoveryCandidates}
+        isBusy={isBusy || isMigrating}
+        onAddCandidates={(next) => setDiscoveryCandidates((prev) => [...next, ...prev])}
+        onUpdateDecision={(draftId, decision) =>
+          setDiscoveryCandidates((prev) =>
+            prev.map((item) => (item.draftId === draftId ? { ...item, decision } : item))
+          )
+        }
+        onLoadIntoEditor={loadDiscoveryDraftIntoEditor}
+        onApproveCandidate={handleApproveDiscoveryCandidate}
+        onClearQueue={() => setDiscoveryCandidates([])}
+      />
 
       {/* 7-Section Add / Edit Smartphone Form */}
       {formOpen && (

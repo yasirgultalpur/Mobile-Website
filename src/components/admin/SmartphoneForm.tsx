@@ -142,7 +142,7 @@ export function SmartphoneForm({
   const slugPreview = useMemo(() => {
     if (editingPhone) return editingPhone.slug;
     const raw = slugify(`${form.brand}-${form.model}`);
-    if (!raw) return `${form.brand.toLowerCase()}-model`;
+    if (!raw) return `${slugify(form.brand) || 'device'}-model`;
     return phones.some((p) => p.slug === raw) ? `${raw}-XXXX` : raw;
   }, [editingPhone, form.brand, form.model, phones]);
 

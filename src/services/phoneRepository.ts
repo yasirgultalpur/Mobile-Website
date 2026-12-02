@@ -11,13 +11,20 @@ import {
   setDoc,
   where,
 } from 'firebase/firestore';
-import { BRANDS, INITIAL_PHONES } from '../data/phones';
+import {
+  BRANDS,
+  getBrandMeta,
+  isFirestoreBrandWhitelisted,
+} from '../data/brands';
+import { EXPANDED_PAKISTAN_PHONES } from '../data/pakistanCatalog';
+import { INITIAL_PHONES } from '../data/phones';
 import {
   BrandName,
   BrandSlug,
   CameraIslandStyle,
   PTAStatus,
   PhoneColorOption,
+  PhoneVerificationMeta,
   Smartphone,
   StorageVariant,
 } from '../types/smartphone';
@@ -31,7 +38,25 @@ import {
 
 const STORAGE_KEY = 'specora_catalog_v1';
 const LEGACY_STORAGE_KEY = 'pakspecs_catalog_v1';
+const EXPANSION_MERGE_KEY = 'specora_catalog_expansion_v1';
+const DELETED_LOCAL_IDS_KEY = 'specora_deleted_local_ids_v1';
 export const PHONES_COLLECTION = 'phones';
+
+export const INITIAL_SEED_ID_SET = new Set<string>(INITIAL_PHONES.map((p) => p.id));
+
+export const DEFAULT_FULL_CATALOG: Smartphone[] = (() => {
+  const seenIds = new Set<string>(INITIAL_PHONES.map((p) => p.id));
+  const seenSlugs = new Set<string>(INITIAL_PHONES.map((p) => p.slug));
+  const merged = [...INITIAL_PHONES];
+  for (const phone of EXPANDED_PAKISTAN_PHONES) {
+    if (!seenIds.has(phone.id) && !seenSlugs.has(phone.slug)) {
+      seenIds.add(phone.id);
+      seenSlugs.add(phone.slug);
+      merged.push(phone);
+    }
+  }
+  return merged;
+})();
 
 const VALID_BRANDS = new Set<BrandName>(BRANDS.map((b) => b.name));
 const VALID_BRAND_SLUGS = new Set<BrandSlug>(BRANDS.map((b) => b.slug));
@@ -113,11 +138,60 @@ function sanitizeColors(raw: unknown): PhoneColorOption[] {
     .map((c) => ({
       name: asBoundedString(c.name, 'Standard', 80),
       hex:
-        typeof c.hex === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(c.hex.trim())
+        typeof c.hex === 'string' &&
+        /^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(c.hex.trim())
           ? c.hex.trim().slice(0, 16)
           : '#334155',
     }));
   return colors.length > 0 ? colors : [{ name: 'Obsidian Black', hex: '#23252A' }];
+}
+
+function sanitizeVerification(raw: unknown): PhoneVerificationMeta | undefined {
+  if (!isRecord(raw)) return undefined;
+  const validStatuses = new Set([
+    'verified-official',
+    'verified-market',
+    'import-unapproved',
+    'limited-availability',
+    'ai-draft',
+  ]);
+  const validPriceStatuses = new Set([
+    'verified-pkr',
+    'market-estimate',
+    'non-pta-import',
+    'unverified',
+  ]);
+  const status =
+    typeof raw.status === 'string' && validStatuses.has(raw.status)
+      ? (raw.status as PhoneVerificationMeta['status'])
+      : 'verified-market';
+  const priceStatus =
+    typeof raw.priceStatus === 'string' && validPriceStatuses.has(raw.priceStatus)
+      ? (raw.priceStatus as PhoneVerificationMeta['priceStatus'])
+      : 'market-estimate';
+  const availabilitySummary = asBoundedString(
+    raw.availabilitySummary,
+    'Pakistan Market Listing',
+    200
+  );
+  const unverifiedFields = Array.isArray(raw.unverifiedFields)
+    ? raw.unverifiedFields.filter((item): item is string => typeof item === 'string' && item.trim().length > 0).slice(0, 12)
+    : undefined;
+  const sources = Array.isArray(raw.sources)
+    ? raw.sources
+        .filter(isRecord)
+        .filter((s) => typeof s.label === 'string' && typeof s.url === 'string')
+        .slice(0, 8)
+        .map((s) => ({ label: String(s.label), url: String(s.url) }))
+    : undefined;
+
+  return {
+    status,
+    priceStatus,
+    availabilitySummary,
+    ...(unverifiedFields && unverifiedFields.length > 0 ? { unverifiedFields } : {}),
+    ...(sources && sources.length > 0 ? { sources } : {}),
+  };
 }
 
 export function sanitizeSmartphone(raw: unknown): Smartphone | null {
@@ -147,12 +221,17 @@ export function sanitizeSmartphone(raw: unknown): Smartphone | null {
   const id = normalizeId(raw.id);
   const slug = normalizeId(raw.slug);
 
+  const matchedBrand =
+    typeof raw.brand === 'string' ? getBrandMeta(raw.brand) : undefined;
   const brand: BrandName = VALID_BRANDS.has(raw.brand as BrandName)
     ? (raw.brand as BrandName)
-    : 'Samsung';
-  const brandSlug: BrandSlug = VALID_BRAND_SLUGS.has(raw.brandSlug as BrandSlug)
-    ? (raw.brandSlug as BrandSlug)
-    : (brand.toLowerCase() as BrandSlug);
+    : matchedBrand?.name ?? 'Samsung';
+  const brandMeta = getBrandMeta(brand);
+  const brandSlug: BrandSlug =
+    brandMeta?.slug ??
+    (VALID_BRAND_SLUGS.has(raw.brandSlug as BrandSlug)
+      ? (raw.brandSlug as BrandSlug)
+      : 'samsung');
 
   const ptaStatus: PTAStatus = VALID_PTA_STATUS.has(raw.ptaStatus as PTAStatus)
     ? (raw.ptaStatus as PTAStatus)
@@ -203,6 +282,8 @@ export function sanitizeSmartphone(raw: unknown): Smartphone | null {
     typeof raw.updatedAt === 'string' && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(raw.updatedAt.trim())
       ? raw.updatedAt.trim()
       : new Date().toISOString().slice(0, 10);
+
+  const verification = sanitizeVerification(raw.verification);
 
   return {
     id,
@@ -284,19 +365,21 @@ export function sanitizeSmartphone(raw: unknown): Smartphone | null {
     },
     summary: asBoundedString(raw.summary, `${brand} ${raw.model.trim()} smartphone listing.`, 600),
     updatedAt: updatedAtRaw,
+    ...(verification ? { verification } : {}),
   };
 }
 
 /**
- * Produces a Firestore-safe document payload matching `firestore.rules` and
- * omitting any `undefined` keys recursively.
+ * Produces a Firestore-safe document payload matching `firestore.rules` (strictly 20 top-level
+ * keys, omitting UI-only `verification` provenance and any `undefined` keys recursively).
  */
 export function toFirestorePhonePayload(phone: Smartphone): Smartphone {
   const sanitized = sanitizeSmartphone(phone);
   if (!sanitized) {
     throw new Error('Invalid smartphone payload cannot be written to Firestore.');
   }
-  return JSON.parse(JSON.stringify(sanitized)) as Smartphone;
+  const { verification: _omitted, ...firestoreFields } = sanitized;
+  return JSON.parse(JSON.stringify(firestoreFields)) as Smartphone;
 }
 
 export interface MigrationResult {
@@ -316,19 +399,46 @@ export interface PhoneRepository {
 }
 
 /**
- * Local fallback / backup repository backed by INITIAL_PHONES + localStorage persistence.
+ * Local fallback / Pakistan expanded directory repository backed by
+ * `INITIAL_PHONES` + `EXPANDED_PAKISTAN_PHONES` + localStorage persistence.
  */
 export class LocalPhoneRepository implements PhoneRepository {
+  private readDeletedIds(): Set<string> {
+    if (typeof window === 'undefined') return new Set();
+    try {
+      const raw = window.localStorage.getItem(DELETED_LOCAL_IDS_KEY);
+      if (!raw) return new Set();
+      const parsed: unknown = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return new Set();
+      return new Set(parsed.filter((item): item is string => typeof item === 'string'));
+    } catch {
+      return new Set();
+    }
+  }
+
+  private writeDeletedIds(ids: Set<string>): void {
+    if (typeof window === 'undefined') return;
+    try {
+      if (ids.size === 0) {
+        window.localStorage.removeItem(DELETED_LOCAL_IDS_KEY);
+      } else {
+        window.localStorage.setItem(DELETED_LOCAL_IDS_KEY, JSON.stringify(Array.from(ids)));
+      }
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
   readStore(): Smartphone[] {
-    if (typeof window === 'undefined') return INITIAL_PHONES;
+    if (typeof window === 'undefined') return DEFAULT_FULL_CATALOG;
     try {
       const raw =
         window.localStorage.getItem(STORAGE_KEY) ??
         window.localStorage.getItem(LEGACY_STORAGE_KEY);
-      if (raw === null) return INITIAL_PHONES;
+      if (raw === null) return DEFAULT_FULL_CATALOG;
 
       const parsed: unknown = JSON.parse(raw);
-      if (!Array.isArray(parsed)) return INITIAL_PHONES;
+      if (!Array.isArray(parsed)) return DEFAULT_FULL_CATALOG;
 
       // Preserve an intentionally emptied catalog (`[]`)
       if (parsed.length === 0) return [];
@@ -337,9 +447,26 @@ export class LocalPhoneRepository implements PhoneRepository {
         .map(sanitizeSmartphone)
         .filter((phone): phone is Smartphone => phone !== null);
 
-      return sanitized.length > 0 ? sanitized : INITIAL_PHONES;
+      if (sanitized.length === 0) return DEFAULT_FULL_CATALOG;
+
+      // Non-destructively merge any missing bundled expanded models across deployments
+      // while preserving all local edits and honoring explicit admin deletions.
+      const existingIds = new Set(sanitized.map((p) => p.id));
+      const existingSlugs = new Set(sanitized.map((p) => p.slug));
+      const deletedIds = this.readDeletedIds();
+      const additions = EXPANDED_PAKISTAN_PHONES.filter(
+        (p) => !existingIds.has(p.id) && !existingSlugs.has(p.slug) && !deletedIds.has(p.id)
+      );
+
+      if (additions.length > 0) {
+        const combined = [...sanitized, ...additions];
+        this.writeStore(combined);
+        return combined;
+      }
+
+      return sanitized;
     } catch {
-      return INITIAL_PHONES;
+      return DEFAULT_FULL_CATALOG;
     }
   }
 
@@ -347,6 +474,7 @@ export class LocalPhoneRepository implements PhoneRepository {
     if (typeof window === 'undefined') return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(phones));
+      window.localStorage.setItem(EXPANSION_MERGE_KEY, '1');
     } catch {
       // Ignore quota errors cleanly
     }
@@ -376,6 +504,10 @@ export class LocalPhoneRepository implements PhoneRepository {
       index >= 0
         ? phones.map((p, idx) => (idx === index ? toPersist : p))
         : [toPersist, ...phones];
+    const deletedIds = this.readDeletedIds();
+    if (deletedIds.delete(toPersist.id)) {
+      this.writeDeletedIds(deletedIds);
+    }
     this.writeStore(next);
     return toPersist;
   }
@@ -383,12 +515,16 @@ export class LocalPhoneRepository implements PhoneRepository {
   async deletePhone(id: string): Promise<void> {
     const phones = this.readStore();
     const next = phones.filter((p) => p.id !== id);
+    const deletedIds = this.readDeletedIds();
+    deletedIds.add(id);
+    this.writeDeletedIds(deletedIds);
     this.writeStore(next);
   }
 
   async resetCatalog(): Promise<Smartphone[]> {
-    this.writeStore(INITIAL_PHONES);
-    return INITIAL_PHONES;
+    this.writeDeletedIds(new Set());
+    this.writeStore(DEFAULT_FULL_CATALOG);
+    return DEFAULT_FULL_CATALOG;
   }
 }
 
@@ -471,6 +607,11 @@ export class FirestorePhoneRepository implements PhoneRepository {
       ...phone,
       updatedAt: new Date().toISOString().slice(0, 10),
     });
+    if (!isFirestoreBrandWhitelisted(payload.brand)) {
+      throw new Error(
+        `Brand "${payload.brand}" is not in the current firestore.rules brand whitelist.`
+      );
+    }
     const docRef = doc(firestore, PHONES_COLLECTION, payload.id);
     const docPath = `${PHONES_COLLECTION}/${payload.id}`;
     try {
@@ -494,7 +635,7 @@ export class FirestorePhoneRepository implements PhoneRepository {
 
   /**
    * Idempotent migration using stable document IDs (`setDoc` on `doc(db, 'phones', phone.id)`).
-   * When `overwriteExisting` is false (default), existing Firestore docs are preserved untouched.
+   * Preserves all 16 initial seed models without overwriting existing Firestore docs.
    */
   async migrateSeedPhones(options?: { overwriteExisting?: boolean }): Promise<MigrationResult> {
     const firestore = this.requireDb();

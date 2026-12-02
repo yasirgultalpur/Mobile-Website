@@ -4,24 +4,45 @@ import { BrandSlug } from '../types/smartphone';
 
 const VALID_BRAND_SLUGS = new Set<string>(BRANDS.map((b) => b.slug));
 
+export interface CatalogFilterParams {
+  query?: string;
+  budget?: string;
+  network?: string;
+  pta?: string;
+  ram?: string;
+  feature?: string;
+  sort?: string;
+}
+
 export type AppRoute =
-  | { page: 'home'; query?: string; budget?: string }
-  | { page: 'catalog'; query?: string; brand?: BrandSlug | 'all'; budget?: string }
-  | { page: 'brand'; brandSlug: BrandSlug; query?: string; budget?: string }
+  | ({ page: 'home' } & CatalogFilterParams)
+  | ({ page: 'catalog'; brand?: BrandSlug | 'all' } & CatalogFilterParams)
+  | ({ page: 'brand'; brandSlug: BrandSlug } & CatalogFilterParams)
   | { page: 'phone'; slug: string }
   | { page: 'compare'; slugs?: string[] }
   | { page: 'admin' }
   | { page: 'not-found'; path: string; reason?: 'page' | 'brand'; brandSlug?: string };
 
+function parseCatalogParams(params: URLSearchParams): CatalogFilterParams {
+  return {
+    query: params.get('q') ?? undefined,
+    budget: params.get('budget') ?? undefined,
+    network: params.get('network') ?? undefined,
+    pta: params.get('pta') ?? undefined,
+    ram: params.get('ram') ?? undefined,
+    feature: params.get('feature') ?? undefined,
+    sort: params.get('sort') ?? undefined,
+  };
+}
+
 function parseLocation(): AppRoute {
   const rawPathname = window.location.pathname.replace(/\/+$/, '') || '/';
   const pathname = rawPathname;
   const params = new URLSearchParams(window.location.search);
-  const query = params.get('q') ?? undefined;
-  const budget = params.get('budget') ?? undefined;
+  const catalogParams = parseCatalogParams(params);
 
   if (pathname === '/') {
-    return { page: 'home', query, budget };
+    return { page: 'home', ...catalogParams };
   }
 
   if (pathname === '/phones') {
@@ -36,9 +57,8 @@ function parseLocation(): AppRoute {
     }
     return {
       page: 'catalog',
-      query,
       brand: (brandParam?.toLowerCase() as BrandSlug | 'all') ?? 'all',
-      budget,
+      ...catalogParams,
     };
   }
 
@@ -52,7 +72,7 @@ function parseLocation(): AppRoute {
         brandSlug: brandSlug || undefined,
       };
     }
-    return { page: 'brand', brandSlug: brandSlug as BrandSlug, query, budget };
+    return { page: 'brand', brandSlug: brandSlug as BrandSlug, ...catalogParams };
   }
 
   if (pathname.startsWith('/phones/')) {

@@ -1,55 +1,5 @@
-import { BrandMeta, Smartphone } from '../types/smartphone';
-
-export const BRANDS: BrandMeta[] = [
-  {
-    name: 'Samsung',
-    slug: 'samsung',
-    tagline: 'Flagship Galaxy S & mid-range Galaxy A series with official local assembly',
-    distributor: 'Airlink / M&P Official Warranty',
-  },
-  {
-    name: 'Apple',
-    slug: 'apple',
-    tagline: 'Official Mercantile iPhones and PTA-approved Pro flagships',
-    distributor: 'Mercantile Authorized Distributor',
-  },
-  {
-    name: 'Xiaomi',
-    slug: 'xiaomi',
-    tagline: 'Leica co-engineered Xiaomi T-series and high-value Redmi Note lineups',
-    distributor: 'SmartLink / Airlink Official Warranty',
-  },
-  {
-    name: 'Vivo',
-    slug: 'vivo',
-    tagline: 'ZEISS portrait optics and slim AMOLED designs across V and Y series',
-    distributor: 'Vivo Pakistan Official Warranty',
-  },
-  {
-    name: 'Oppo',
-    slug: 'oppo',
-    tagline: 'Durable Reno portrait phones and everyday A-series smartphones',
-    distributor: 'Oppo Pakistan Official Warranty',
-  },
-  {
-    name: 'Infinix',
-    slug: 'infinix',
-    tagline: 'Fast-charging Note and Hot series engineered for Pakistani gamers & creators',
-    distributor: 'Carlcare Official Warranty',
-  },
-  {
-    name: 'Tecno',
-    slug: 'tecno',
-    tagline: 'Camon camera specialists and accessible Spark series devices',
-    distributor: 'Carlcare Official Warranty',
-  },
-  {
-    name: 'Realme',
-    slug: 'realme',
-    tagline: 'Performance-focused number series and dependable C-series handsets',
-    distributor: 'Realme Pakistan Official Warranty',
-  },
-];
+import { Smartphone } from '../types/smartphone';
+export { BRANDS } from './brands';
 
 export const INITIAL_PHONES: Smartphone[] = [
   {

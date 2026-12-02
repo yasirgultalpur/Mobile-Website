@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { BRANDS } from '../../data/phones';
+import { BRANDS } from '../../data/brands';
 import { BrandSlug, Smartphone } from '../../types/smartphone';
 import { formatPkr, getPrimaryVariant } from '../../utils/formatters';
 
@@ -150,7 +150,7 @@ export function AdminCatalogOverview({
           )}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
           {BRANDS.map((brand) => {
             const count = stats.brandCounts.get(brand.slug) ?? 0;
             const isSelected = selectedBrand === brand.slug;
@@ -159,6 +159,9 @@ export function AdminCatalogOverview({
                 key={brand.slug}
                 type="button"
                 aria-pressed={isSelected}
+                title={`${brand.name} — ${brand.availabilityLabel}${
+                  brand.firestoreRulesCompatible ? '' : ' (Local Directory)'
+                }`}
                 onClick={() => onSelectBrand(isSelected ? 'all' : brand.slug)}
                 className={`min-h-[44px] px-3 py-2 rounded-lg border text-left transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                   isSelected

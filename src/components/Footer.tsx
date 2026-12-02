@@ -1,10 +1,11 @@
-import { BRANDS } from '../data/phones';
+import { BRANDS } from '../data/brands';
 
 interface FooterProps {
   onNavigate: (path: string, options?: { hash?: string }) => void;
 }
 
 export function Footer({ onNavigate }: FooterProps) {
+  const featuredFooterBrands = BRANDS.slice(0, 12);
   return (
     <footer className="bg-white border-t border-[#E2E8F0] mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -31,7 +32,7 @@ export function Footer({ onNavigate }: FooterProps) {
           <div>
             <h4 className="font-display text-sm font-semibold text-[#0F172A] mb-3">Popular Brands</h4>
             <ul className="grid grid-cols-2 gap-y-0.5 gap-x-4 text-sm text-[#475569]">
-              {BRANDS.map((brand) => (
+              {featuredFooterBrands.map((brand) => (
                 <li key={brand.slug}>
                   <a
                     href={`/brand/${brand.slug}`}
@@ -45,6 +46,18 @@ export function Footer({ onNavigate }: FooterProps) {
                   </a>
                 </li>
               ))}
+              <li className="col-span-2">
+                <a
+                  href="/phones"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/phones');
+                  }}
+                  className="inline-flex items-center min-h-[44px] py-1 text-xs font-medium text-[#047857] hover:text-[#065F46]"
+                >
+                  Browse all {BRANDS.length} Pakistani market brands →
+                </a>
+              </li>
             </ul>
           </div>
 

@@ -3,12 +3,19 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CompareTray } from './components/CompareTray';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { BRANDS } from './data/phones';
+import { BRANDS, isFirestoreBrandWhitelisted } from './data/brands';
 import { useFirebaseAuth } from './hooks/useFirebaseAuth';
 import { useRouter } from './hooks/useRouter';
 import { AdminPage } from './pages/AdminPage';
 import { ComparePage } from './pages/ComparePage';
-import { HomePage } from './pages/HomePage';
+import {
+  FeatureFilter,
+  HomePage,
+  NetworkFilter,
+  PtaFilter,
+  RamFilter,
+  SortOption,
+} from './pages/HomePage';
 import { PhoneDetailPage } from './pages/PhoneDetailPage';
 import {
   getFriendlyFirebaseError,
@@ -17,6 +24,7 @@ import {
   testFirestoreConnection,
 } from './services/firebase';
 import {
+  INITIAL_SEED_ID_SET,
   MigrationResult,
   firestorePhoneRepository,
   localPhoneRepository,
@@ -27,6 +35,7 @@ import { PriceRangeKey } from './utils/formatters';
 import {
   applySeo,
   buildCollectionSchema,
+  buildCompareSeo,
   buildPhoneProductSchema,
   buildPhoneSeoDescription,
   buildPhoneSeoTitle,
@@ -152,9 +161,23 @@ export default function App() {
       return [];
     }
     if (catalogSource === 'firestore') {
-      return firestorePhones;
+      const firestoreIdSet = new Set(firestorePhones.map((p) => p.id));
+      const firestoreSlugSet = new Set(firestorePhones.map((p) => p.slug));
+      // Append verified Pakistan catalog expansion & local non-whitelisted brand models
+      // while letting Firestore remain authoritative for synced docs & seed deletions.
+      const directoryExtras = fallbackPhones.filter(
+        (p) =>
+          !firestoreIdSet.has(p.id) &&
+          !firestoreSlugSet.has(p.slug) &&
+          !INITIAL_SEED_ID_SET.has(p.id)
+      );
+      return [...firestorePhones, ...directoryExtras].sort(
+        (a, b) => a.popularityRank - b.popularityRank || a.model.localeCompare(b.model)
+      );
     }
-    return fallbackPhones;
+    return [...fallbackPhones].sort(
+      (a, b) => a.popularityRank - b.popularityRank || a.model.localeCompare(b.model)
+    );
   }, [catalogLoading, catalogSource, firestorePhones, fallbackPhones]);
 
   // Prune invalid comparison IDs once catalog has finished loading
@@ -180,9 +203,17 @@ export default function App() {
     return phones.find((p) => p.slug === route.slug);
   }, [route, phones]);
 
-  // Dynamic SEO title, description, robots, canonical URL, and JSON-LD Schema.org updates
+  const comparedPhonesForSeo = useMemo(() => {
+    if (route.page !== 'compare') return [];
+    const resolved = compareIds
+      .map((id) => phones.find((p) => p.id === id))
+      .filter((p): p is Smartphone => Boolean(p));
+    return resolved.length > 0 ? resolved.slice(0, 3) : phones.slice(0, 2);
+  }, [route.page, compareIds, phones]);
+
+  // Dynamic SEO title, description, robots, canonical URL, OpenGraph, and JSON-LD Schema.org updates
   useEffect(() => {
-    const currentUrlPath = `${window.location.pathname}${window.location.search}`;
+    const cleanPathname = window.location.pathname || '/';
 
     if (route.page === 'phone' && activePhone) {
       applySeo({
@@ -190,6 +221,8 @@ export default function App() {
         description: buildPhoneSeoDescription(activePhone),
         path: `/phones/${activePhone.slug}`,
         robots: 'index, follow',
+        ogType: 'product',
+        image: activePhone.imageUrl,
         structuredData: buildPhoneProductSchema(activePhone),
       });
       return;
@@ -200,7 +233,7 @@ export default function App() {
         applySeo({
           title: 'Loading Smartphone Specifications – Specora',
           description: 'Loading verified smartphone specifications and PKR pricing from Specora.',
-          path: window.location.pathname,
+          path: cleanPathname,
           robots: 'index, follow',
         });
         return;
@@ -208,7 +241,7 @@ export default function App() {
       applySeo({
         title: 'Smartphone Not Found (404) – Specora',
         description: 'The requested smartphone specification page could not be found in the Specora catalog.',
-        path: window.location.pathname,
+        path: cleanPathname,
         robots: 'noindex, nofollow',
       });
       return;
@@ -232,23 +265,25 @@ export default function App() {
       const name = brand?.name ?? 'Smartphones';
       const title = `${name} Mobile Prices in Pakistan & Specs – Specora`;
       const description = `Explore Technology with Specora. Browse official ${name} smartphone specifications, PTA-approved PKR prices, cameras, and processors.`;
+      const canonicalBrandPath = `/brand/${route.brandSlug}`;
       applySeo({
         title,
         description,
-        path: currentUrlPath,
+        path: canonicalBrandPath,
         robots: 'index, follow',
-        structuredData: buildCollectionSchema(title, description),
+        structuredData: buildCollectionSchema(title, description, canonicalBrandPath, name),
       });
       return;
     }
 
     if (route.page === 'compare') {
+      const compareSeo = buildCompareSeo(comparedPhonesForSeo);
       applySeo({
-        title: 'Compare Smartphone Specs & Prices – Specora',
-        description:
-          'Explore Technology with Specora. Compare up to 3 smartphones side by side across display, chipset, camera, battery, and PKR pricing.',
-        path: currentUrlPath,
+        title: compareSeo.title,
+        description: compareSeo.description,
+        path: cleanPathname,
         robots: 'index, follow',
+        structuredData: compareSeo.structuredData,
       });
       return;
     }
@@ -270,9 +305,9 @@ export default function App() {
       applySeo({
         title,
         description,
-        path: currentUrlPath,
+        path: '/phones',
         robots: 'index, follow',
-        structuredData: buildCollectionSchema(title, description),
+        structuredData: buildCollectionSchema(title, description, '/phones'),
       });
       return;
     }
@@ -281,17 +316,18 @@ export default function App() {
       title: 'Specora – Explore Technology. | Smartphone Specs & Prices',
       description:
         'Specora – Explore Technology. Compare smartphone specifications, verified PKR prices, cameras, processors, and battery life across leading global mobile brands.',
-      path: currentUrlPath,
+      path: '/',
       robots: 'index, follow',
       structuredData: {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         name: 'Specora',
+        url: `${window.location.origin}/`,
         description:
           'Explore Technology. Smartphone specifications and regional pricing directory built for global markets.',
       },
     });
-  }, [route, activePhone, catalogLoading]);
+  }, [route, activePhone, catalogLoading, comparedPhonesForSeo]);
 
   const handleToggleCompare = (id: string) => {
     setCompareIds((prev) => {
@@ -329,29 +365,33 @@ export default function App() {
     }
   }, [firebaseAuth.isAuthorizedAdmin]);
 
-  const handleSavePhone = async (phone: Smartphone) => {
+  const handleSavePhone = async (
+    phone: Smartphone
+  ): Promise<'firestore' | 'local-directory'> => {
     assertAuthorizedWrite();
-    await phoneRepository.savePhone(phone);
-    if (firestorePhoneRepository) {
+    if (firestorePhoneRepository && isFirestoreBrandWhitelisted(phone.brand)) {
+      await firestorePhoneRepository.savePhone(phone);
       persistFirestoreActiveFlag();
       setFirestoreCatalogActive(true);
-    } else {
-      const updated = await phoneRepository.listPhones();
-      setFallbackPhones(updated);
+      return 'firestore';
     }
+    await localPhoneRepository.savePhone(phone);
+    const updated = await localPhoneRepository.listPhones();
+    setFallbackPhones(updated);
+    return 'local-directory';
   };
 
   const handleDeletePhone = async (id: string) => {
     assertAuthorizedWrite();
-    if (firestorePhoneRepository) {
+    const isInFirestore = firestorePhones.some((p) => p.id === id);
+    if (firestorePhoneRepository && isInFirestore) {
       persistFirestoreActiveFlag();
       setFirestoreCatalogActive(true);
+      await firestorePhoneRepository.deletePhone(id);
     }
-    await phoneRepository.deletePhone(id);
-    if (!firestorePhoneRepository) {
-      const updated = await phoneRepository.listPhones();
-      setFallbackPhones(updated);
-    }
+    await localPhoneRepository.deletePhone(id);
+    const updatedLocal = await localPhoneRepository.listPhones();
+    setFallbackPhones(updatedLocal);
     setCompareIds((prev) => prev.filter((c) => c !== id));
   };
 
@@ -459,6 +499,11 @@ export default function App() {
             }
             initialQuery={route.query ?? ''}
             initialBudget={(route.budget as PriceRangeKey) ?? 'all'}
+            initialNetwork={(route.network as NetworkFilter) ?? 'all'}
+            initialPta={(route.pta as PtaFilter) ?? 'all'}
+            initialRam={(route.ram as RamFilter) ?? 'all'}
+            initialFeature={(route.feature as FeatureFilter) ?? 'all'}
+            initialSort={(route.sort as SortOption) ?? 'popular'}
             isCatalogView={route.page !== 'home'}
             isLoadingCatalog={catalogLoading}
             onSelectPhone={(slug) => navigate(`/phones/${slug}`)}
@@ -532,7 +577,7 @@ export default function App() {
             </h1>
             <p className="text-sm text-[#475569] mt-2">
               {route.reason === 'brand'
-                ? `The brand "${route.brandSlug ?? ''}" is not in Specora's supported directory yet. Browse Samsung, Apple, Xiaomi, Vivo, Oppo, Infinix, Tecno, or Realme.`
+                ? `The brand "${route.brandSlug ?? ''}" is not in Specora's supported directory yet. Browse all ${BRANDS.length} Pakistani market smartphone brands in our catalog.`
                 : `We could not find a page matching "${route.path}".`}
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
