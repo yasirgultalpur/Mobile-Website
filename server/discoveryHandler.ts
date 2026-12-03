@@ -105,7 +105,7 @@ function getAuthorizedAdminUid(): string {
   return raw;
 }
 
-function getConfiguredGeminiKey(): string | null {
+export function getConfiguredGeminiKey(): string | null {
   const key = process.env.GEMINI_API_KEY?.trim();
   if (!key || key === 'MY_GEMINI_API_KEY') {
     return null;
@@ -272,7 +272,7 @@ export async function verifyFirebaseAdminRequest(
   };
 }
 
-function extractJsonPayload(rawText: string): unknown {
+export function extractJsonPayload(rawText: string): unknown {
   const trimmed = rawText.trim();
   if (!trimmed) {
     throw new Error('Model returned an empty response.');
@@ -291,6 +291,27 @@ function extractJsonPayload(rawText: string): unknown {
     }
     throw new Error('Discovery response did not contain valid JSON.');
   }
+}
+
+export function extractGroundingSources(
+  rawChunks: ReadonlyArray<{ web?: { uri?: string; title?: string } }>
+): GroundingSource[] {
+  const seenUris = new Set<string>();
+  const groundingSources: GroundingSource[] = [];
+  for (const chunk of rawChunks) {
+    const uri = chunk?.web?.uri;
+    if (typeof uri === 'string' && /^https?:\/\//i.test(uri) && !seenUris.has(uri)) {
+      seenUris.add(uri);
+      groundingSources.push({
+        title:
+          typeof chunk?.web?.title === 'string' && chunk.web.title.trim()
+            ? chunk.web.title.trim()
+            : uri,
+        uri,
+      });
+    }
+  }
+  return groundingSources;
 }
 
 function buildDiscoveryPrompt(query: string, brandHint?: string): string {
@@ -418,21 +439,7 @@ export async function processDiscoveryRequest(params: {
     const rawCandidates = Array.isArray(parsed?.candidates) ? parsed.candidates : [];
 
     const rawChunks = response.candidates?.[0]?.groundingMetadata?.groundingChunks ?? [];
-    const seenUris = new Set<string>();
-    const groundingSources: GroundingSource[] = [];
-    for (const chunk of rawChunks) {
-      const uri = chunk?.web?.uri;
-      if (typeof uri === 'string' && /^https?:\/\//i.test(uri) && !seenUris.has(uri)) {
-        seenUris.add(uri);
-        groundingSources.push({
-          title:
-            typeof chunk?.web?.title === 'string' && chunk.web.title.trim()
-              ? chunk.web.title.trim()
-              : uri,
-          uri,
-        });
-      }
-    }
+    const groundingSources = extractGroundingSources(rawChunks);
 
     if (rawCandidates.length === 0) {
       return {

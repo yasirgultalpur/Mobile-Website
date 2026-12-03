@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { AdminCatalogOverview } from '../components/admin/AdminCatalogOverview';
+import { ImageManagementPanel } from '../components/admin/ImageManagementPanel';
 import { PhoneDiscoveryPanel } from '../components/admin/PhoneDiscoveryPanel';
 import { SmartphoneForm } from '../components/admin/SmartphoneForm';
 import {
@@ -833,6 +834,19 @@ export function AdminPage({
         onLoadIntoEditor={loadDiscoveryDraftIntoEditor}
         onApproveCandidate={handleApproveDiscoveryCandidate}
         onClearQueue={() => setDiscoveryCandidates([])}
+      />
+
+      {/* Official Product Image Discovery & Media Review */}
+      <ImageManagementPanel
+        authUser={auth.user}
+        phones={phones}
+        isBusy={isBusy || isMigrating}
+        onSavePhone={onSavePhone}
+        onStatusMessage={(msg) => {
+          setActionError(null);
+          setStatusMessage(msg);
+        }}
+        onErrorMessage={(msg) => setActionError(msg)}
       />
 
       {/* 7-Section Add / Edit Smartphone Form */}

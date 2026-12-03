@@ -6,10 +6,16 @@
 [functions]
   node_bundler = "esbuild"
 
-# Route AI discovery API requests to the Netlify Function before the SPA catch-all
+# Route AI discovery API requests to Netlify Functions before the SPA catch-all
 [[redirects]]
   from = "/api/admin/discover-phones"
   to = "/.netlify/functions/discover-phones"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/admin/discover-images"
+  to = "/.netlify/functions/discover-images"
   status = 200
   force = true
 

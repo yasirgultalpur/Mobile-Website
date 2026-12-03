@@ -17,7 +17,7 @@ function getShortPanelLabel(displayType: string): string {
   return 'HD+';
 }
 
-function buildResponsiveWebpSrcSet(imageUrl: string): string | undefined {
+export function buildResponsiveWebpSrcSet(imageUrl: string): string | undefined {
   if (!imageUrl.startsWith('/src/assets/images/') || !imageUrl.endsWith('.webp')) {
     return undefined;
   }
@@ -47,21 +47,28 @@ export function PhoneHardwareVisual({
   const panelLabel = getShortPanelLabel(phone.specs.display.type);
 
   if (showImage && safeImageUrl) {
+    const isLocalStudio = safeImageUrl.startsWith('/src/assets/images/');
     const srcSet = buildResponsiveWebpSrcSet(safeImageUrl);
     return (
-      <div className={`relative w-full h-full overflow-hidden bg-[#F1F5F9] ${className}`}>
+      <div
+        className={`relative w-full h-full overflow-hidden ${
+          isLocalStudio ? 'bg-[#F1F5F9]' : 'bg-white'
+        } ${className}`}
+      >
         <img
           src={safeImageUrl}
           srcSet={srcSet}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
           width={960}
           height={717}
-          alt={`${phone.brand} ${phone.model} smartphone studio view`}
+          alt={`${phone.brand} ${phone.model} official product photo`}
           referrerPolicy="no-referrer"
           loading="lazy"
           decoding="async"
           onError={() => setImgFailed(true)}
-          className="w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+          className={`w-full h-full transition-transform duration-300 ease-out group-hover:scale-[1.03] ${
+            isLocalStudio ? 'object-cover object-center' : 'object-contain object-center p-3'
+          }`}
         />
       </div>
     );

@@ -4,6 +4,7 @@ import type { Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { processDiscoveryRequest } from './server/discoveryHandler.ts';
+import { processImageDiscoveryRequest } from './server/imageDiscoveryHandler.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
@@ -14,6 +15,15 @@ async function startServer() {
 
   app.post('/api/admin/discover-phones', async (req: Request, res: Response) => {
     const result = await processDiscoveryRequest({
+      authorizationHeader: req.headers.authorization,
+      body: req.body,
+    });
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(result.status).json(result.body);
+  });
+
+  app.post('/api/admin/discover-images', async (req: Request, res: Response) => {
+    const result = await processImageDiscoveryRequest({
       authorizationHeader: req.headers.authorization,
       body: req.body,
     });

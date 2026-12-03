@@ -17,6 +17,7 @@ import {
   SortOption,
 } from './pages/HomePage';
 import { PhoneDetailPage } from './pages/PhoneDetailPage';
+import { trackPublicPageView } from './services/analytics';
 import {
   getFriendlyFirebaseError,
   isFirebaseConfigured,
@@ -211,20 +212,23 @@ export default function App() {
     return resolved.length > 0 ? resolved.slice(0, 3) : phones.slice(0, 2);
   }, [route.page, compareIds, phones]);
 
-  // Dynamic SEO title, description, robots, canonical URL, OpenGraph, and JSON-LD Schema.org updates
+  // Dynamic SEO title, description, robots, canonical URL, OpenGraph, JSON-LD, and GA4 SPA page views
   useEffect(() => {
     const cleanPathname = window.location.pathname || '/';
 
     if (route.page === 'phone' && activePhone) {
+      const title = buildPhoneSeoTitle(activePhone);
+      const path = `/phones/${activePhone.slug}`;
       applySeo({
-        title: buildPhoneSeoTitle(activePhone),
+        title,
         description: buildPhoneSeoDescription(activePhone),
-        path: `/phones/${activePhone.slug}`,
+        path,
         robots: 'index, follow',
         ogType: 'product',
         image: activePhone.imageUrl,
         structuredData: buildPhoneProductSchema(activePhone),
       });
+      trackPublicPageView({ route, title, path });
       return;
     }
 
@@ -238,25 +242,29 @@ export default function App() {
         });
         return;
       }
+      const title = 'Smartphone Not Found (404) – Specora';
       applySeo({
-        title: 'Smartphone Not Found (404) – Specora',
+        title,
         description: 'The requested smartphone specification page could not be found in the Specora catalog.',
         path: cleanPathname,
         robots: 'noindex, nofollow',
       });
+      trackPublicPageView({ route, title, path: cleanPathname, isNotFoundPhone: true });
       return;
     }
 
     if (route.page === 'not-found') {
+      const title =
+        route.reason === 'brand'
+          ? 'Brand Not Found (404) – Specora'
+          : 'Page Not Found (404) – Specora';
       applySeo({
-        title:
-          route.reason === 'brand'
-            ? 'Brand Not Found (404) – Specora'
-            : 'Page Not Found (404) – Specora',
+        title,
         description: 'The requested page or smartphone brand does not exist on Specora.',
         path: route.path,
         robots: 'noindex, nofollow',
       });
+      trackPublicPageView({ route, title, path: route.path });
       return;
     }
 
@@ -273,6 +281,7 @@ export default function App() {
         robots: 'index, follow',
         structuredData: buildCollectionSchema(title, description, canonicalBrandPath, name),
       });
+      trackPublicPageView({ route, title, path: canonicalBrandPath });
       return;
     }
 
@@ -285,16 +294,21 @@ export default function App() {
         robots: 'index, follow',
         structuredData: compareSeo.structuredData,
       });
+      if (!catalogLoading) {
+        trackPublicPageView({ route, title: compareSeo.title, path: cleanPathname });
+      }
       return;
     }
 
     if (route.page === 'admin') {
+      const title = 'Catalog Admin – Specora';
       applySeo({
-        title: 'Catalog Admin – Specora',
+        title,
         description: 'Manage smartphone listings and regional market pricing in the Specora catalog.',
         path: '/admin',
         robots: 'noindex, nofollow',
       });
+      trackPublicPageView({ route, title, path: '/admin' });
       return;
     }
 
@@ -309,11 +323,13 @@ export default function App() {
         robots: 'index, follow',
         structuredData: buildCollectionSchema(title, description, '/phones'),
       });
+      trackPublicPageView({ route, title, path: '/phones' });
       return;
     }
 
+    const homeTitle = 'Specora – Explore Technology. | Smartphone Specs & Prices';
     applySeo({
-      title: 'Specora – Explore Technology. | Smartphone Specs & Prices',
+      title: homeTitle,
       description:
         'Specora – Explore Technology. Compare smartphone specifications, verified PKR prices, cameras, processors, and battery life across leading global mobile brands.',
       path: '/',
@@ -327,6 +343,7 @@ export default function App() {
           'Explore Technology. Smartphone specifications and regional pricing directory built for global markets.',
       },
     });
+    trackPublicPageView({ route, title: homeTitle, path: '/' });
   }, [route, activePhone, catalogLoading, comparedPhonesForSeo]);
 
   const handleToggleCompare = (id: string) => {

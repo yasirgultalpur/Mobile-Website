@@ -1,4 +1,10 @@
-import { Analytics, getAnalytics, isSupported as isAnalyticsSupported } from 'firebase/analytics';
+import {
+  Analytics,
+  getAnalytics,
+  initializeAnalytics,
+  isSupported as isAnalyticsSupported,
+  setAnalyticsCollectionEnabled,
+} from 'firebase/analytics';
 import { FirebaseApp, getApp, getApps, initializeApp } from 'firebase/app';
 import { Auth, User, getAuth } from 'firebase/auth';
 import {
@@ -39,6 +45,82 @@ let firebaseApp: FirebaseApp | null = null;
 let auth: Auth | null = null;
 let db: Firestore | null = null;
 let analyticsPromise: Promise<Analytics | null> = Promise.resolve(null);
+let analyticsInitializationStarted = false;
+let analyticsPausedForAdmin = false;
+
+function initAnalyticsOnSupportedBrowser(): Promise<Analytics | null> {
+  if (
+    !firebaseApp ||
+    typeof window === 'undefined' ||
+    !firebaseConfig.measurementId
+  ) {
+    return Promise.resolve(null);
+  }
+
+  analyticsInitializationStarted = true;
+  const appInstance = firebaseApp;
+
+  return isAnalyticsSupported()
+    .then((supported) => {
+      if (!supported) return null;
+      let instance: Analytics;
+      try {
+        // Disable automatic initial page_view so SPA route tracking prevents duplicates and excludes /admin
+        instance = initializeAnalytics(appInstance, {
+          config: {
+            send_page_view: false,
+          },
+        });
+      } catch {
+        instance = getAnalytics(appInstance);
+      }
+      if (analyticsPausedForAdmin) {
+        setAnalyticsCollectionEnabled(instance, false);
+      }
+      return instance;
+    })
+    .catch(() => null);
+}
+
+export function getPublicAnalytics(): Promise<Analytics | null> {
+  if (
+    !firebaseApp ||
+    typeof window === 'undefined' ||
+    !firebaseConfig.measurementId ||
+    analyticsPausedForAdmin
+  ) {
+    return Promise.resolve(null);
+  }
+  if (!analyticsInitializationStarted) {
+    analyticsPromise = initAnalyticsOnSupportedBrowser();
+  }
+  return analyticsPromise;
+}
+
+export function setAdminAnalyticsPaused(paused: boolean): void {
+  if (paused) {
+    analyticsPausedForAdmin = true;
+    if (analyticsInitializationStarted) {
+      void analyticsPromise.then((instance) => {
+        if (instance && analyticsPausedForAdmin) {
+          setAnalyticsCollectionEnabled(instance, false);
+        }
+      });
+    }
+    return;
+  }
+
+  if (analyticsPausedForAdmin) {
+    analyticsPausedForAdmin = false;
+    if (analyticsInitializationStarted) {
+      void analyticsPromise.then((instance) => {
+        if (instance && !analyticsPausedForAdmin) {
+          setAnalyticsCollectionEnabled(instance, true);
+        }
+      });
+    }
+  }
+}
 
 if (isFirebaseConfigured) {
   firebaseApp = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
@@ -52,9 +134,12 @@ if (isFirebaseConfigured) {
   }
 
   if (typeof window !== 'undefined' && firebaseConfig.measurementId) {
-    analyticsPromise = isAnalyticsSupported()
-      .then((supported) => (supported && firebaseApp ? getAnalytics(firebaseApp) : null))
-      .catch(() => null);
+    const initialPath = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (initialPath === '/admin' || initialPath.startsWith('/admin/')) {
+      analyticsPausedForAdmin = true;
+    } else {
+      analyticsPromise = initAnalyticsOnSupportedBrowser();
+    }
   }
 }
 

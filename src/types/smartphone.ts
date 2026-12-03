@@ -206,3 +206,43 @@ export interface DiscoveryCandidate {
   }[];
   decision: 'pending' | 'approved' | 'rejected';
 }
+
+export type ImageViewAngle = 'hero' | 'front' | 'rear' | 'side' | 'color-variant';
+
+export type ImageSourceType =
+  | 'official-manufacturer'
+  | 'official-press'
+  | 'authorized-distributor'
+  | 'local-verified';
+
+export interface PhoneImageAsset {
+  assetId: string;
+  url: string;
+  viewAngle: ImageViewAngle;
+  colorName?: string;
+  sourcePageUrl?: string;
+  sourceType: ImageSourceType;
+  attribution: string;
+  permissionNote: string;
+  status: 'approved' | 'pending' | 'rejected';
+  width?: number;
+  height?: number;
+  verifiedAt: string;
+}
+
+export interface PhoneImageDiscoveryCandidate {
+  candidateId: string;
+  phoneId: string;
+  brand: BrandName;
+  model: string;
+  imageUrl: string;
+  sourcePageUrl: string;
+  sourceType: ImageSourceType;
+  viewAngle: ImageViewAngle;
+  colorName?: string;
+  attribution: string;
+  permissionNote: string;
+  reachabilityStatus: 'verified-reachable' | 'needs-browser-check' | 'unreachable' | 'unavailable';
+  detectedContentType?: string;
+  notes: string;
+}
