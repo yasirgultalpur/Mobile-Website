@@ -25,7 +25,6 @@ import {
   testFirestoreConnection,
 } from './services/firebase';
 import {
-  INITIAL_SEED_ID_SET,
   MigrationResult,
   firestorePhoneRepository,
   localPhoneRepository,
@@ -162,21 +161,33 @@ export default function App() {
       return [];
     }
     if (catalogSource === 'firestore') {
-      const firestoreIdSet = new Set(firestorePhones.map((p) => p.id));
-      const firestoreSlugSet = new Set(firestorePhones.map((p) => p.slug));
-      // Append verified Pakistan catalog expansion & local non-whitelisted brand models
-      // while letting Firestore remain authoritative for synced docs & seed deletions.
-      const directoryExtras = fallbackPhones.filter(
-        (p) =>
-          !firestoreIdSet.has(p.id) &&
-          !firestoreSlugSet.has(p.slug) &&
-          !INITIAL_SEED_ID_SET.has(p.id)
-      );
+      const seenIds = new Set(firestorePhones.map((p) => p.id));
+      const seenSlugs = new Set(firestorePhones.map((p) => p.slug));
+      // Append un-migrated seed models, verified Pakistan catalog expansion, and local
+      // non-whitelisted brand models while letting Firestore remain authoritative for synced docs.
+      const directoryExtras: Smartphone[] = [];
+      for (const p of fallbackPhones) {
+        if (!seenIds.has(p.id) && !seenSlugs.has(p.slug)) {
+          seenIds.add(p.id);
+          seenSlugs.add(p.slug);
+          directoryExtras.push(p);
+        }
+      }
       return [...firestorePhones, ...directoryExtras].sort(
         (a, b) => a.popularityRank - b.popularityRank || a.model.localeCompare(b.model)
       );
     }
-    return [...fallbackPhones].sort(
+    const seenIds = new Set<string>();
+    const seenSlugs = new Set<string>();
+    const uniqueFallback: Smartphone[] = [];
+    for (const p of fallbackPhones) {
+      if (!seenIds.has(p.id) && !seenSlugs.has(p.slug)) {
+        seenIds.add(p.id);
+        seenSlugs.add(p.slug);
+        uniqueFallback.push(p);
+      }
+    }
+    return uniqueFallback.sort(
       (a, b) => a.popularityRank - b.popularityRank || a.model.localeCompare(b.model)
     );
   }, [catalogLoading, catalogSource, firestorePhones, fallbackPhones]);

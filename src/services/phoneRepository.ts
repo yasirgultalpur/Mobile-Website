@@ -449,12 +449,12 @@ export class LocalPhoneRepository implements PhoneRepository {
 
       if (sanitized.length === 0) return DEFAULT_FULL_CATALOG;
 
-      // Non-destructively merge any missing bundled expanded models across deployments
-      // while preserving all local edits and honoring explicit admin deletions.
+      // Non-destructively merge any missing bundled catalog models (16 original + 49 expanded)
+      // across deployments while preserving all local edits and honoring explicit admin deletions.
       const existingIds = new Set(sanitized.map((p) => p.id));
       const existingSlugs = new Set(sanitized.map((p) => p.slug));
       const deletedIds = this.readDeletedIds();
-      const additions = EXPANDED_PAKISTAN_PHONES.filter(
+      const additions = DEFAULT_FULL_CATALOG.filter(
         (p) => !existingIds.has(p.id) && !existingSlugs.has(p.slug) && !deletedIds.has(p.id)
       );
 

@@ -13,17 +13,19 @@ service cloud.firestore {
     }
 
     function isValidId(id) {
-      return id is string
-        && id.size() <= 128
-        && id.matches('^[a-z0-9][a-z0-9\\-]*$');
+      let s = id;
+      return s is string
+        && s.size() <= 128
+        && s.matches('^[a-z0-9][a-z0-9\\-]*$');
     }
 
     function isValidImageUrl(url) {
-      return url is string
-        && url.size() <= 500
+      let u = url;
+      return u is string
+        && u.size() <= 500
         && (
-          url.lower().matches('^https://.*')
-          || url.matches('^/src/assets/images/[a-zA-Z0-9_\\-]+\\.(webp|png|jpg|jpeg)$')
+          u.lower().matches('^https://.*')
+          || u.matches('^/src/assets/images/[a-zA-Z0-9_\\-]+\\.(webp|png|jpg|jpeg)$')
         );
     }
 
@@ -35,108 +37,117 @@ service cloud.firestore {
     }
 
     function isValidNumList(arr, minVal) {
-      let n = arr.size();
+      let list = arr;
+      let n = list.size();
       return n >= 1 && n <= 8
-        && arr[0] is number && arr[0] >= minVal
-        && (n < 2 || (arr[1] is number && arr[1] >= minVal
-          && (n < 3 || (arr[2] is number && arr[2] >= minVal
-            && (n < 4 || (arr[3] is number && arr[3] >= minVal
-              && (n < 5 || isValidNumListTail(arr, n, minVal))))))));
+        && list[0] is number && list[0] >= minVal
+        && (n < 2 || (list[1] is number && list[1] >= minVal
+          && (n < 3 || (list[2] is number && list[2] >= minVal
+            && (n < 4 || (list[3] is number && list[3] >= minVal
+              && (n < 5 || isValidNumListTail(list, n, minVal))))))));
     }
 
-    function isValidSpecsSections(d, p, m, c, b, conn, bd) {
+    function isValidSpecsSections(s) {
+      let d = s.display;
+      let p = s.performance;
+      let m = s.memory;
+      let c = s.camera;
+      let b = s.battery;
+      let conn = s.connectivity;
+      let bd = s.build;
       return d is map && d.size() == 6
         && d.sizeInches is number && d.refreshRateHz is number && d.peakBrightnessNits is number
-        && d.type is string && d.resolution is string && d.protection is string
         && p is map
-        && p.chipset is string && p.cpu is string && p.gpu is string && p.os is string
-        && (p.size() == 4 || (p.size() == 5 && 'antutuScore' in p && p.antutuScore is number))
+        && (p.size() == 4 || (p.size() == 5 && p.antutuScore is number))
         && m is map && m.size() == 4
         && m.ramOptionsGb is list && isValidNumList(m.ramOptionsGb, 1)
         && m.storageOptionsGb is list && isValidNumList(m.storageOptionsGb, 8)
-        && m.storageType is string && m.cardSlot is string
         && c is map && c.size() == 6
         && c.mainMp is number && c.frontMp is number
-        && c.rearSetup is string && c.rearFeatures is string && c.video is string && c.frontDetails is string
         && b is map
-        && b.capacityMah is number && b.wiredChargingW is number && b.chargingNote is string
-        && (b.size() == 3 || (b.size() == 4 && 'wirelessChargingW' in b && b.wirelessChargingW is number))
+        && b.capacityMah is number && b.wiredChargingW is number
+        && (b.size() == 3 || (b.size() == 4 && b.wirelessChargingW is number))
         && conn is map && conn.size() == 6
         && conn.network in ['5G', '4G LTE'] && conn.nfc is bool
-        && conn.sim is string && conn.wifi is string && conn.bluetooth is string && conn.usb is string
         && bd is map && bd.size() == 5
-        && bd.weightG is number
-        && bd.dimensionsMm is string && bd.materials is string && bd.ipRating is string && bd.biometrics is string;
-    }
-
-    function isValidSpecs(s) {
-      return s is map && s.size() == 7
-        && isValidSpecsSections(s.display, s.performance, s.memory, s.camera, s.battery, s.connectivity, s.build);
+        && bd.weightG is number;
     }
 
     function isValidColor(c) {
-      return c is map && c.size() == 2
-        && c.name is string && c.name != ''
-        && c.hex is string && c.hex.matches('^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$');
+      let col = c;
+      return col is map && col.size() == 2
+        && col.name is string && col.name != ''
+        && col.hex is string && col.hex.matches('^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$');
     }
 
-    function isValidColorsTail(colors, n) {
-      return (n < 7 || isValidColor(colors[6]))
-        && (n < 8 || isValidColor(colors[7]))
-        && (n < 9 || isValidColor(colors[8]))
-        && (n < 10 || isValidColor(colors[9]))
-        && (n < 11 || isValidColor(colors[10]))
-        && (n < 12 || isValidColor(colors[11]));
+    function isValidColorsTail(cs, n) {
+      return (n < 7 || isValidColor(cs[6]))
+        && (n < 8 || isValidColor(cs[7]))
+        && (n < 9 || isValidColor(cs[8]))
+        && (n < 10 || isValidColor(cs[9]))
+        && (n < 11 || isValidColor(cs[10]))
+        && (n < 12 || isValidColor(cs[11]));
     }
 
     function isValidColors(colors) {
-      let n = colors.size();
+      let cs = colors;
+      let n = cs.size();
       return n >= 1 && n <= 12
-        && isValidColor(colors[0])
-        && (n < 2 || (isValidColor(colors[1])
-          && (n < 3 || (isValidColor(colors[2])
-            && (n < 4 || (isValidColor(colors[3])
-              && (n < 5 || (isValidColor(colors[4])
-                && (n < 6 || (isValidColor(colors[5])
-                  && (n < 7 || isValidColorsTail(colors, n))))))))))));
+        && isValidColor(cs[0])
+        && (n < 2 || (isValidColor(cs[1])
+          && (n < 3 || (isValidColor(cs[2])
+            && (n < 4 || (isValidColor(cs[3])
+              && (n < 5 || (isValidColor(cs[4])
+                && (n < 6 || (isValidColor(cs[5])
+                  && (n < 7 || isValidColorsTail(cs, n))))))))))));
     }
 
     function isValidVariant(v) {
-      return v is map
-        && v.keys().hasOnly(['ramGb', 'storageGb', 'label', 'pricePkr', 'nonPtaPricePkr'])
-        && v.ramGb is number && v.storageGb is number
-        && v.label is string && v.label != ''
-        && v.pricePkr is number && v.pricePkr >= 1000 && v.pricePkr <= 5000000
-        && (v.size() == 4 || (v.size() == 5 && 'nonPtaPricePkr' in v && v.nonPtaPricePkr is number && v.nonPtaPricePkr > 0 && v.nonPtaPricePkr <= 5000000));
+      let item = v;
+      return item is map
+        && item.ramGb is number && item.storageGb is number
+        && item.label is string && item.label != ''
+        && item.pricePkr is number && item.pricePkr >= 1000 && item.pricePkr <= 5000000
+        && (item.size() == 4 || (item.size() == 5 && 'nonPtaPricePkr' in item && item.nonPtaPricePkr is number && item.nonPtaPricePkr > 0 && item.nonPtaPricePkr <= 5000000));
     }
 
-    function isValidVariantsTail(variants, n) {
-      return (n < 7 || isValidVariant(variants[6]))
-        && (n < 8 || isValidVariant(variants[7]))
-        && (n < 9 || isValidVariant(variants[8]))
-        && (n < 10 || isValidVariant(variants[9]))
-        && (n < 11 || isValidVariant(variants[10]))
-        && (n < 12 || isValidVariant(variants[11]));
+    function isValidVariantsTail(vs, n) {
+      return (n < 7 || isValidVariant(vs[6]))
+        && (n < 8 || isValidVariant(vs[7]))
+        && (n < 9 || isValidVariant(vs[8]))
+        && (n < 10 || isValidVariant(vs[9]))
+        && (n < 11 || isValidVariant(vs[10]))
+        && (n < 12 || isValidVariant(vs[11]));
     }
 
     function isValidVariants(variants) {
-      let n = variants.size();
+      let vs = variants;
+      let n = vs.size();
       return n >= 1 && n <= 12
-        && isValidVariant(variants[0])
-        && (n < 2 || (isValidVariant(variants[1])
-          && (n < 3 || (isValidVariant(variants[2])
-            && (n < 4 || (isValidVariant(variants[3])
-              && (n < 5 || (isValidVariant(variants[4])
-                && (n < 6 || (isValidVariant(variants[5])
-                  && (n < 7 || isValidVariantsTail(variants, n))))))))))));
+        && isValidVariant(vs[0])
+        && (n < 2 || (isValidVariant(vs[1])
+          && (n < 3 || (isValidVariant(vs[2])
+            && (n < 4 || (isValidVariant(vs[3])
+              && (n < 5 || (isValidVariant(vs[4])
+                && (n < 6 || (isValidVariant(vs[5])
+                  && (n < 7 || isValidVariantsTail(vs, n))))))))))));
     }
 
-    function isValidSmartphoneFields(data, phoneId) {
+    function isValidSmartphone(phoneId) {
+      let data = request.resource.data;
       let br = data.brand;
       let pr = data.pricePkr;
       let rk = data.popularityRank;
-      return data.id == phoneId
-        && isValidId(data.slug)
+      let sp = data.specs;
+      return data is map
+        && data.keys().hasOnly([
+          'id', 'slug', 'brand', 'brandSlug', 'model', 'releaseDate',
+          'pricePkr', 'nonPtaPricePkr', 'ptaStatus', 'warranty', 'featured',
+          'popularityRank', 'imageUrl', 'cameraStyle', 'curvedDisplay',
+          'colors', 'variants', 'specs', 'summary', 'updatedAt'
+        ])
+        && data.id == phoneId
+        && (data.slug == phoneId || isValidId(data.slug))
         && br in ['Samsung', 'Apple', 'Xiaomi', 'Vivo', 'Oppo', 'Infinix', 'Tecno', 'Realme']
         && data.brandSlug == br.lower()
         && data.model is string && data.model != '' && data.model.size() <= 120
@@ -152,20 +163,9 @@ service cloud.firestore {
         && (!('curvedDisplay' in data) || data.curvedDisplay is bool)
         && data.colors is list && isValidColors(data.colors)
         && data.variants is list && isValidVariants(data.variants)
-        && isValidSpecs(data.specs)
+        && sp is map && sp.size() == 7 && isValidSpecsSections(sp)
         && data.summary is string && data.summary != '' && data.summary.size() <= 600
         && data.updatedAt is string && data.updatedAt.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
-    }
-
-    function isValidSmartphone(data, phoneId) {
-      return data is map
-        && data.keys().hasOnly([
-          'id', 'slug', 'brand', 'brandSlug', 'model', 'releaseDate',
-          'pricePkr', 'nonPtaPricePkr', 'ptaStatus', 'warranty', 'featured',
-          'popularityRank', 'imageUrl', 'cameraStyle', 'curvedDisplay',
-          'colors', 'variants', 'specs', 'summary', 'updatedAt'
-        ])
-        && isValidSmartphoneFields(data, phoneId);
     }
 
     match /phones/{phoneId} {
@@ -176,11 +176,11 @@ service cloud.firestore {
       // Only the authorized Admin UID can create, update, or delete records
       allow create: if isAuthorizedAdmin()
         && isValidId(phoneId)
-        && isValidSmartphone(request.resource.data, phoneId);
+        && isValidSmartphone(phoneId);
 
       allow update: if isAuthorizedAdmin()
         && isValidId(phoneId)
-        && isValidSmartphone(request.resource.data, phoneId)
+        && isValidSmartphone(phoneId)
         && request.resource.data.id == resource.data.id
         && request.resource.data.slug == resource.data.slug;
 
