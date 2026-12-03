@@ -183,9 +183,10 @@ export function ImageManagementPanel({
   }, []);
 
   const coverageSummary = useMemo(() => {
+    void mediaVersion;
     let withPrimary = 0;
     for (const p of phones) {
-      if (sanitizeImageUrl(p.imageUrl)) {
+      if (imageMediaRepository.getPrimaryProductImageUrl(p)) {
         withPrimary += 1;
       }
     }
@@ -194,13 +195,14 @@ export function ImageManagementPanel({
       withPrimary,
       missing: Math.max(0, phones.length - withPrimary),
     };
-  }, [phones]);
+  }, [phones, mediaVersion]);
 
   const filteredPhones = useMemo(() => {
+    void mediaVersion;
     const q = searchQuery.trim().toLowerCase();
     return phones.filter((phone) => {
       if (brandFilter !== 'all' && phone.brandSlug !== brandFilter) return false;
-      const hasPrimary = Boolean(sanitizeImageUrl(phone.imageUrl));
+      const hasPrimary = Boolean(imageMediaRepository.getPrimaryProductImageUrl(phone));
       if (coverageFilter === 'missing' && hasPrimary) return false;
       if (coverageFilter === 'has-image' && !hasPrimary) return false;
       if (!q) return true;
@@ -210,7 +212,7 @@ export function ImageManagementPanel({
         phone.slug.toLowerCase().includes(q)
       );
     });
-  }, [phones, brandFilter, coverageFilter, searchQuery]);
+  }, [phones, brandFilter, coverageFilter, searchQuery, mediaVersion]);
 
   const selectedPhone = useMemo(
     () =>
@@ -458,8 +460,8 @@ export function ImageManagementPanel({
           </div>
           <p className="text-xs text-[#475569] leading-relaxed max-w-3xl">
             Discover official manufacturer, pressroom, or authorized distributor product shots
-            across all 22 brands and 65 models. Existing approved photos are never replaced without
-            explicit confirmation.
+            across all {BRANDS.length} brands and {phones.length} models. Existing approved photos
+            are never replaced without explicit confirmation.
           </p>
         </div>
 
@@ -487,7 +489,7 @@ export function ImageManagementPanel({
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Filter 65 models..."
+                  placeholder={`Filter ${phones.length} models...`}
                   aria-label="Filter models for image review"
                   className="w-full h-11 pl-9 pr-3 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A] focus:bg-white focus:border-[#047857]"
                 />
@@ -500,7 +502,7 @@ export function ImageManagementPanel({
                   aria-label="Filter image manager by brand"
                   className="h-11 px-2.5 bg-white border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A]"
                 >
-                  <option value="all">All Brands (22)</option>
+                  <option value="all">All Brands ({BRANDS.length})</option>
                   {BRANDS.map((b) => (
                     <option key={b.slug} value={b.slug}>
                       {b.name}
@@ -544,7 +546,7 @@ export function ImageManagementPanel({
               >
                 {filteredPhones.map((phone) => {
                   const isSelected = selectedPhone?.id === phone.id;
-                  const safeThumb = sanitizeImageUrl(phone.imageUrl);
+                  const safeThumb = imageMediaRepository.getPrimaryProductImageUrl(phone);
                   return (
                     <button
                       key={phone.id}
@@ -559,14 +561,14 @@ export function ImageManagementPanel({
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-10 h-10 rounded-md border border-[#E2E8F0] bg-[#F1F5F9] overflow-hidden shrink-0 flex items-center justify-center">
+                        <div className={`w-10 h-10 rounded-md border border-[#E2E8F0] overflow-hidden shrink-0 flex items-center justify-center ${safeThumb?.startsWith('/src/assets/images/') ? 'bg-[#F1F5F9]' : 'bg-white'}`}>
                           {safeThumb ? (
                             <img
                               src={safeThumb}
                               alt=""
                               loading="lazy"
                               referrerPolicy="no-referrer"
-                              className="w-full h-full object-cover"
+                              className={`w-full h-full ${safeThumb.startsWith('/src/assets/images/') ? 'object-cover' : 'object-contain p-0.5'}`}
                             />
                           ) : (
                             <ImageIcon className="w-4 h-4 text-[#94A3B8]" />

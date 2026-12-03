@@ -18,6 +18,19 @@ const VIEW_ANGLE_LABELS: Record<ImageViewAngle, string> = {
   'color-variant': 'Color Variant',
 };
 
+function normalizeColorName(name: string | undefined): string {
+  return (name ?? '').trim().toLowerCase();
+}
+
+function findColorAsset(
+  assets: PhoneImageAsset[],
+  colorName: string | undefined
+): PhoneImageAsset | undefined {
+  const target = normalizeColorName(colorName);
+  if (!target) return undefined;
+  return assets.find((asset) => normalizeColorName(asset.colorName) === target);
+}
+
 export function PhoneGallery({
   phone,
   selectedColorIdx,
@@ -51,22 +64,24 @@ export function PhoneGallery({
   useEffect(() => {
     setFailedUrls({});
     setLightboxOpen(false);
-    if (workingAssets.length > 0) {
+    const initialColorName = phone.colors[0]?.name;
+    const matched = findColorAsset(approvedAssets, initialColorName);
+    if (matched) {
       setActiveSlideMode('photo');
-      setSelectedAssetId(workingAssets[0].assetId);
-    } else {
-      setActiveSlideMode('finish');
-      setSelectedAssetId(null);
+      setSelectedAssetId(matched.assetId);
+      return;
     }
+    const generalHero = approvedAssets.find((asset) => !normalizeColorName(asset.colorName));
+    if (generalHero) {
+      setActiveSlideMode('photo');
+      setSelectedAssetId(generalHero.assetId);
+      return;
+    }
+    setActiveSlideMode('finish');
+    setSelectedAssetId(null);
     // Reset cleanly when switching smartphones or primary image
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phone.id, phone.imageUrl]);
-
-  useEffect(() => {
-    if (workingAssets.length > 0 && !selectedAssetId && activeSlideMode === 'photo') {
-      setSelectedAssetId(workingAssets[0].assetId);
-    }
-  }, [workingAssets, selectedAssetId, activeSlideMode]);
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -89,25 +104,48 @@ export function PhoneGallery({
 
   const activeColor = phone.colors[selectedColorIdx] ?? phone.colors[0];
   const activeAsset =
-    workingAssets.find((a) => a.assetId === selectedAssetId) ?? workingAssets[0] ?? null;
+    (selectedAssetId ? workingAssets.find((a) => a.assetId === selectedAssetId) : undefined) ??
+    null;
   const showingPhoto = activeSlideMode === 'photo' && activeAsset !== null;
   const isLocalStudioPhoto = Boolean(activeAsset?.url.startsWith('/src/assets/images/'));
 
-  const handleSelectSwatch = (idx: number) => {
+  const handleSelectColor = (idx: number) => {
     onSelectColor(idx);
-    const chosenColor = phone.colors[idx]?.name.trim().toLowerCase();
-    if (chosenColor && workingAssets.length > 0) {
-      const matchingPhoto = workingAssets.find(
-        (asset) => asset.colorName?.trim().toLowerCase() === chosenColor
-      );
-      if (matchingPhoto) {
-        setSelectedAssetId(matchingPhoto.assetId);
-        setActiveSlideMode('photo');
-        return;
-      }
+    const chosenColor = phone.colors[idx]?.name;
+    const matchingPhoto = findColorAsset(workingAssets, chosenColor);
+    if (matchingPhoto) {
+      setSelectedAssetId(matchingPhoto.assetId);
+      setActiveSlideMode('photo');
+      return;
     }
+    setSelectedAssetId(null);
     setActiveSlideMode('finish');
   };
+
+  const uncoloredAssets = useMemo(
+    () => workingAssets.filter((asset) => !normalizeColorName(asset.colorName)),
+    [workingAssets]
+  );
+
+  const primaryColorAssetIds = useMemo(() => {
+    const ids = new Set<string>();
+    for (const color of phone.colors) {
+      const match = findColorAsset(workingAssets, color.name);
+      if (match) ids.add(match.assetId);
+    }
+    return ids;
+  }, [phone.colors, workingAssets]);
+
+  const extraColorAssets = useMemo(
+    () =>
+      workingAssets.filter(
+        (asset) =>
+          Boolean(normalizeColorName(asset.colorName)) && !primaryColorAssetIds.has(asset.assetId)
+      ),
+    [workingAssets, primaryColorAssetIds]
+  );
+
+  const activeColorHasPhoto = Boolean(findColorAsset(workingAssets, activeColor?.name));
 
   return (
     <div>
@@ -134,10 +172,22 @@ export function PhoneGallery({
               onError={() => {
                 const failedUrl = activeAsset.url;
                 setFailedUrls((prev) => ({ ...prev, [failedUrl]: true }));
-                const fallbackNext = workingAssets.find((a) => a.url !== failedUrl);
-                if (fallbackNext) {
-                  setSelectedAssetId(fallbackNext.assetId);
+                const targetColorKey = normalizeColorName(
+                  activeAsset.colorName ?? activeColor?.name
+                );
+                const sameColorFallback = targetColorKey
+                  ? workingAssets.find(
+                      (a) =>
+                        a.url !== failedUrl &&
+                        normalizeColorName(a.colorName) === targetColorKey
+                    )
+                  : workingAssets.find(
+                      (a) => a.url !== failedUrl && !normalizeColorName(a.colorName)
+                    );
+                if (sameColorFallback) {
+                  setSelectedAssetId(sameColorFallback.assetId);
                 } else {
+                  setSelectedAssetId(null);
                   setActiveSlideMode('finish');
                 }
               }}
@@ -167,7 +217,131 @@ export function PhoneGallery({
 
       {/* Interactive Gallery Thumbnails Strip */}
       <div className="mt-3 flex items-center gap-2 overflow-x-auto pb-1">
-        {workingAssets.map((asset) => {
+        {uncoloredAssets.map((asset) => {
+          const isSelectedAsset = showingPhoto && activeAsset?.assetId === asset.assetId;
+          const isLocalThumb = asset.url.startsWith('/src/assets/images/');
+          return (
+            <button
+              key={asset.assetId}
+              type="button"
+              onClick={() => {
+                setSelectedAssetId(asset.assetId);
+                setActiveSlideMode('photo');
+              }}
+              aria-pressed={isSelectedAsset}
+              aria-label={`View ${VIEW_ANGLE_LABELS[asset.viewAngle]}`}
+              title={VIEW_ANGLE_LABELS[asset.viewAngle]}
+              className={`relative w-20 h-16 rounded-lg overflow-hidden border shrink-0 cursor-pointer transition-colors ${
+                isLocalThumb ? 'bg-[#F1F5F9]' : 'bg-white'
+              } ${
+                isSelectedAsset
+                  ? 'border-[#047857] ring-2 ring-[#047857]/25'
+                  : 'border-[#CBD5E1] hover:border-[#0F172A]'
+              }`}
+            >
+              <img
+                src={asset.url}
+                srcSet={buildResponsiveWebpSrcSet(asset.url)}
+                sizes="80px"
+                width={80}
+                height={64}
+                alt={`${phone.model} ${VIEW_ANGLE_LABELS[asset.viewAngle]}`}
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                onError={() =>
+                  setFailedUrls((prev) => ({
+                    ...prev,
+                    [asset.url]: true,
+                  }))
+                }
+                className={`w-full h-full ${
+                  isLocalThumb ? 'object-cover' : 'object-contain p-1.5'
+                }`}
+              />
+              <span className="sr-only">{VIEW_ANGLE_LABELS[asset.viewAngle]}</span>
+            </button>
+          );
+        })}
+
+        {phone.colors.map((color, idx) => {
+          const colorAsset = findColorAsset(workingAssets, color.name);
+          if (colorAsset) {
+            const isSelectedColorPhoto =
+              showingPhoto &&
+              selectedColorIdx === idx &&
+              activeAsset?.assetId === colorAsset.assetId;
+            const isLocalThumb = colorAsset.url.startsWith('/src/assets/images/');
+            return (
+              <button
+                key={`gallery-color-${color.name}-${idx}`}
+                type="button"
+                onClick={() => handleSelectColor(idx)}
+                aria-pressed={isSelectedColorPhoto}
+                aria-label={`View ${color.name} product photo`}
+                title={`${color.name} · ${VIEW_ANGLE_LABELS[colorAsset.viewAngle]}`}
+                className={`relative w-20 h-16 rounded-lg overflow-hidden border shrink-0 cursor-pointer transition-colors ${
+                  isLocalThumb ? 'bg-[#F1F5F9]' : 'bg-white'
+                } ${
+                  isSelectedColorPhoto
+                    ? 'border-[#047857] ring-2 ring-[#047857]/25'
+                    : 'border-[#CBD5E1] hover:border-[#0F172A]'
+                }`}
+              >
+                <img
+                  src={colorAsset.url}
+                  srcSet={buildResponsiveWebpSrcSet(colorAsset.url)}
+                  sizes="80px"
+                  width={80}
+                  height={64}
+                  alt={`${phone.model} in ${color.name}`}
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  onError={() =>
+                    setFailedUrls((prev) => ({
+                      ...prev,
+                      [colorAsset.url]: true,
+                    }))
+                  }
+                  className={`w-full h-full ${
+                    isLocalThumb ? 'object-cover' : 'object-contain p-1.5'
+                  }`}
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-1 left-1 w-2.5 h-2.5 rounded-full border border-[#0F172A]/25 shadow-xs"
+                  style={{ backgroundColor: color.hex }}
+                />
+              </button>
+            );
+          }
+
+          const isActiveFinish = !showingPhoto && selectedColorIdx === idx;
+          return (
+            <button
+              key={`gallery-finish-${color.name}-${idx}`}
+              type="button"
+              onClick={() => handleSelectColor(idx)}
+              aria-pressed={isActiveFinish}
+              aria-label={`Preview ${color.name} hardware finish`}
+              title={`${color.name} (photo unavailable — hardware render)`}
+              className={`w-20 h-16 rounded-lg border bg-[#F8F9FA] shrink-0 cursor-pointer flex flex-col items-center justify-center gap-1 px-1.5 transition-colors ${
+                isActiveFinish
+                  ? 'border-[#047857] ring-2 ring-[#047857]/25 bg-white'
+                  : 'border-[#CBD5E1] hover:border-[#0F172A]'
+              }`}
+            >
+              <span
+                className="w-6 h-6 rounded-full border border-[#0F172A]/20 shrink-0"
+                style={{ backgroundColor: color.hex }}
+              />
+              <span className="text-[10px] font-medium text-[#334155] truncate max-w-full">
+                {color.name}
+              </span>
+            </button>
+          );
+        })}
+
+        {extraColorAssets.map((asset) => {
           const isSelectedAsset = showingPhoto && activeAsset?.assetId === asset.assetId;
           const isLocalThumb = asset.url.startsWith('/src/assets/images/');
           return (
@@ -179,7 +353,7 @@ export function PhoneGallery({
                 setActiveSlideMode('photo');
                 if (asset.colorName) {
                   const matchIdx = phone.colors.findIndex(
-                    (c) => c.name.trim().toLowerCase() === asset.colorName!.trim().toLowerCase()
+                    (c) => normalizeColorName(c.name) === normalizeColorName(asset.colorName)
                   );
                   if (matchIdx >= 0) onSelectColor(matchIdx);
                 }
@@ -218,53 +392,52 @@ export function PhoneGallery({
                   isLocalThumb ? 'object-cover' : 'object-contain p-1.5'
                 }`}
               />
-              <span className="sr-only">{VIEW_ANGLE_LABELS[asset.viewAngle]}</span>
             </button>
           );
         })}
 
-        {phone.colors.map((color, idx) => {
-          const isActiveFinish = !showingPhoto && selectedColorIdx === idx;
-          return (
-            <button
-              key={`${color.name}-${color.hex}-${idx}`}
-              type="button"
-              onClick={() => {
-                onSelectColor(idx);
-                setActiveSlideMode('finish');
-              }}
-              aria-pressed={isActiveFinish}
-              aria-label={`Preview ${color.name} hardware finish`}
-              title={`${color.name} finish`}
-              className={`w-20 h-16 rounded-lg border bg-[#F8F9FA] shrink-0 cursor-pointer flex flex-col items-center justify-center gap-1 px-1.5 transition-colors ${
-                isActiveFinish
-                  ? 'border-[#047857] ring-2 ring-[#047857]/25 bg-white'
-                  : 'border-[#CBD5E1] hover:border-[#0F172A]'
-              }`}
-            >
-              <span
-                className="w-6 h-6 rounded-full border border-[#0F172A]/20 shrink-0"
-                style={{ backgroundColor: color.hex }}
-              />
-              <span className="text-[10px] font-medium text-[#334155] truncate max-w-full">
-                {color.name}
-              </span>
-            </button>
-          );
-        })}
+        {workingAssets.length > 0 && (
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedAssetId(null);
+              setActiveSlideMode('finish');
+            }}
+            aria-pressed={!showingPhoto}
+            aria-label={`Preview ${activeColor?.name ?? 'Standard'} hardware spec render`}
+            title={`Spec Render · ${activeColor?.name ?? 'Standard'}`}
+            className={`w-20 h-16 rounded-lg border bg-[#F8F9FA] shrink-0 cursor-pointer flex flex-col items-center justify-center gap-1 px-1.5 transition-colors ${
+              !showingPhoto
+                ? 'border-[#047857] ring-2 ring-[#047857]/25 bg-white'
+                : 'border-[#CBD5E1] hover:border-[#0F172A]'
+            }`}
+          >
+            <span
+              className="w-5 h-5 rounded-full border border-[#0F172A]/20 shrink-0"
+              style={{ backgroundColor: activeColor?.hex ?? '#334155' }}
+            />
+            <span className="text-[10px] font-medium text-[#334155] truncate max-w-full">
+              Spec Render
+            </span>
+          </button>
+        )}
       </div>
 
       {/* Subtle Attribution / Availability Caption */}
       <div className="mt-2 text-[11px] text-[#475569] flex flex-wrap items-center justify-between gap-2">
         {showingPhoto && activeAsset ? (
           <span>
-            {VIEW_ANGLE_LABELS[activeAsset.viewAngle]} · Source: {activeAsset.attribution}
+            {VIEW_ANGLE_LABELS[activeAsset.viewAngle]}
+            {activeAsset.colorName ? ` · ${activeAsset.colorName}` : ''} · Source:{' '}
+            {activeAsset.attribution}
           </span>
         ) : (
           <span>
             {workingAssets.length === 0
               ? 'Official product photography pending verification — showing calibrated hardware spec render'
-              : `Finish render · ${activeColor?.name ?? 'Standard'}`}
+              : !activeColorHasPhoto && activeColor
+                ? `Official photo unavailable for ${activeColor.name} — showing calibrated hardware spec render`
+                : `Finish render · ${activeColor?.name ?? 'Standard'}`}
           </span>
         )}
         {showingPhoto && activeAsset?.sourcePageUrl && (
@@ -299,7 +472,7 @@ export function PhoneGallery({
             <button
               key={`swatch-${color.name}-${idx}`}
               type="button"
-              onClick={() => handleSelectSwatch(idx)}
+              onClick={() => handleSelectColor(idx)}
               title={color.name}
               aria-label={`Select ${color.name} colorway`}
               aria-pressed={selectedColorIdx === idx}

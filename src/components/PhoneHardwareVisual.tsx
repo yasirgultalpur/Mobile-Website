@@ -1,6 +1,6 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
+import { MEDIA_UPDATED_EVENT, imageMediaRepository } from '../services/imageMediaRepository';
 import { Smartphone } from '../types/smartphone';
-import { sanitizeImageUrl } from '../utils/formatters';
 
 interface PhoneHardwareVisualProps {
   phone: Smartphone;
@@ -32,11 +32,27 @@ export function PhoneHardwareVisual({
   className = '',
 }: PhoneHardwareVisualProps) {
   const [imgFailed, setImgFailed] = useState(false);
+  const [mediaVersion, setMediaVersion] = useState(0);
   const uid = useId().replace(/:/g, '');
   const screenGradId = `screen-${uid}`;
   const shineGradId = `shine-${uid}`;
 
-  const safeImageUrl = sanitizeImageUrl(phone.imageUrl);
+  useEffect(() => {
+    const refresh = () => setMediaVersion((v) => v + 1);
+    window.addEventListener(MEDIA_UPDATED_EVENT, refresh);
+    return () => window.removeEventListener(MEDIA_UPDATED_EVENT, refresh);
+  }, []);
+
+  const matchedColorName = useMemo(() => {
+    if (!selectedHex) return undefined;
+    const normalizedHex = selectedHex.trim().toLowerCase();
+    return phone.colors.find((c) => c.hex.trim().toLowerCase() === normalizedHex)?.name;
+  }, [phone.colors, selectedHex]);
+
+  const safeImageUrl = useMemo(() => {
+    void mediaVersion;
+    return imageMediaRepository.getPrimaryProductImageUrl(phone, matchedColorName);
+  }, [phone, matchedColorName, mediaVersion]);
 
   useEffect(() => {
     setImgFailed(false);
@@ -61,7 +77,7 @@ export function PhoneHardwareVisual({
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
           width={960}
           height={717}
-          alt={`${phone.brand} ${phone.model} official product photo`}
+          alt={`${phone.brand} ${phone.model}${matchedColorName ? ` in ${matchedColorName}` : ''} official product photo`}
           referrerPolicy="no-referrer"
           loading="lazy"
           decoding="async"
