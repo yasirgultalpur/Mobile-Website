@@ -652,16 +652,19 @@ export class FirestorePhoneRepository implements PhoneRepository {
       const payload = toFirestorePhonePayload(seedPhone);
       const docRef = doc(firestore, PHONES_COLLECTION, payload.id);
       const docPath = `${PHONES_COLLECTION}/${payload.id}`;
+      let currentOp: OperationType = OperationType.GET;
       try {
         const existingSnap = await getDoc(docRef);
         if (existingSnap.exists()) {
           if (overwriteExisting) {
+            currentOp = OperationType.UPDATE;
             await setDoc(docRef, payload);
             result.updated += 1;
           } else {
             result.skipped += 1;
           }
         } else {
+          currentOp = OperationType.CREATE;
           await setDoc(docRef, payload);
           result.created += 1;
         }
@@ -669,7 +672,7 @@ export class FirestorePhoneRepository implements PhoneRepository {
         result.errors.push(
           `${payload.id}: ${error instanceof Error ? error.message : String(error)}`
         );
-        handleFirestoreError(error, OperationType.WRITE, docPath);
+        handleFirestoreError(error, currentOp, docPath);
       }
     }
 

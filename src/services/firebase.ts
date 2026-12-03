@@ -160,6 +160,7 @@ export enum OperationType {
 
 export interface FirestoreErrorInfo {
   error: string;
+  code?: string | null;
   operationType: OperationType;
   path: string | null;
   authInfo: {
@@ -175,14 +176,39 @@ export interface FirestoreErrorInfo {
   };
 }
 
+function parseFirestoreErrorInfo(error: unknown): FirestoreErrorInfo | null {
+  if (!(error instanceof Error)) return null;
+  const msg = error.message.trim();
+  if (!msg.startsWith('{')) return null;
+  try {
+    const parsed = JSON.parse(msg) as Partial<FirestoreErrorInfo>;
+    if (
+      parsed &&
+      typeof parsed === 'object' &&
+      typeof parsed.error === 'string' &&
+      typeof parsed.operationType === 'string'
+    ) {
+      return parsed as FirestoreErrorInfo;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 export function handleFirestoreError(
   error: unknown,
   operationType: OperationType,
   path: string | null
 ): never {
   const currentUser = auth?.currentUser;
+  const code =
+    typeof error === 'object' && error !== null && 'code' in error
+      ? String((error as { code?: unknown }).code)
+      : null;
   const errInfo: FirestoreErrorInfo = {
     error: error instanceof Error ? error.message : String(error),
+    code,
     authInfo: {
       userId: currentUser?.uid ?? null,
       email: currentUser?.email ?? null,
@@ -203,11 +229,13 @@ export function handleFirestoreError(
 }
 
 export function isFirestorePermissionError(error: unknown): boolean {
+  const info = parseFirestoreErrorInfo(error);
   const code =
-    typeof error === 'object' && error !== null && 'code' in error
+    info?.code?.toLowerCase() ??
+    (typeof error === 'object' && error !== null && 'code' in error
       ? String((error as { code?: unknown }).code).toLowerCase()
-      : '';
-  const raw = error instanceof Error ? error.message.toLowerCase() : String(error).toLowerCase();
+      : '');
+  const raw = (info?.error ?? (error instanceof Error ? error.message : String(error))).toLowerCase();
   return (
     code.includes('permission-denied') ||
     raw.includes('permission-denied') ||
@@ -216,15 +244,49 @@ export function isFirestorePermissionError(error: unknown): boolean {
 }
 
 export function getFriendlyFirebaseError(error: unknown, fallback = 'Unable to complete catalog operation.'): string {
-  const raw = error instanceof Error ? error.message.toLowerCase() : String(error).toLowerCase();
-  if (isFirestorePermissionError(error)) {
-    return 'Firestore permissions require publishing firestore.rules in your Firebase Console (or signing in with the authorized admin account).';
-  }
-  if (raw.includes('the client is offline') || raw.includes('unavailable') || raw.includes('network')) {
+  const info = parseFirestoreErrorInfo(error);
+  const directCode =
+    typeof error === 'object' && error !== null && 'code' in error
+      ? String((error as { code?: unknown }).code)
+      : null;
+  const effectiveCode = (info?.code ?? directCode ?? '').toLowerCase();
+  const effectiveMessage = info?.error ?? (error instanceof Error ? error.message : String(error));
+  const lower = effectiveMessage.toLowerCase();
+
+  if (
+    effectiveCode.includes('unavailable') ||
+    lower.includes('the client is offline') ||
+    lower.includes('unavailable') ||
+    lower.includes('network')
+  ) {
     return 'Unable to reach the cloud database right now. Check your connection and try again.';
   }
-  if (raw.includes('quota exceeded')) {
+  if (effectiveCode.includes('resource-exhausted') || lower.includes('quota exceeded')) {
     return 'Daily cloud database quota reached. Please try again later.';
+  }
+  if (effectiveCode.includes('unauthenticated') || lower.includes('unauthenticated')) {
+    return 'Your administrator session expired. Please sign out and sign in again.';
+  }
+  if (isFirestorePermissionError(error)) {
+    if (lower.includes('administrator authentication is required')) {
+      return 'Administrator sign-in with the authorized admin account is required.';
+    }
+    if (info) {
+      if (!info.authInfo?.userId || info.authInfo.userId !== AUTHORIZED_ADMIN_UID) {
+        return 'Administrator sign-in with the authorized admin account is required to write to Firestore.';
+      }
+      if (info.operationType !== OperationType.LIST && info.operationType !== OperationType.GET) {
+        const target = info.path ? ` on ${info.path}` : '';
+        const detail = info.code ? `${info.code}: ${info.error}` : info.error;
+        return `Firestore rejected ${info.operationType}${target} (${detail}). Admin UID is authorized, so verify published firestore.rules schema validation and expression limits for this payload.`;
+      }
+    }
+    return 'Firestore permissions require publishing firestore.rules in your Firebase Console (or signing in with the authorized admin account).';
+  }
+  if (info?.error) {
+    const target = info.path ? ` (${info.path})` : '';
+    const detail = info.code ? `${info.code}: ${info.error}` : info.error;
+    return `${fallback} [${info.operationType}${target} — ${detail}]`;
   }
   return fallback;
 }
