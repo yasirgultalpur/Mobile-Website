@@ -409,7 +409,7 @@ export function PhoneDiscoveryPanel({
                           <div className="text-[11px] text-[#475569]">
                             {firestoreEligible
                               ? 'Routes to Cloud Firestore'
-                              : 'Routes to Local Pakistan Directory'}
+                              : 'Routes to Local Catalog'}
                           </div>
                         </div>
                       </div>

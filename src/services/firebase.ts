@@ -244,6 +244,10 @@ export function isFirestorePermissionError(error: unknown): boolean {
 }
 
 export function getFriendlyFirebaseError(error: unknown, fallback = 'Unable to complete catalog operation.'): string {
+  if (error instanceof Error && error.name === 'AdminApiError') {
+    return error.message;
+  }
+
   const info = parseFirestoreErrorInfo(error);
   const directCode =
     typeof error === 'object' && error !== null && 'code' in error
@@ -272,16 +276,15 @@ export function getFriendlyFirebaseError(error: unknown, fallback = 'Unable to c
       return 'Administrator sign-in with the authorized admin account is required.';
     }
     if (info) {
+      if (info.operationType === OperationType.LIST || info.operationType === OperationType.GET) {
+        return 'Firestore read access requires publishing the locked-down public-read firestore.rules in Firebase Console.';
+      }
       if (!info.authInfo?.userId || info.authInfo.userId !== AUTHORIZED_ADMIN_UID) {
-        return 'Administrator sign-in with the authorized admin account is required to write to Firestore.';
+        return 'Administrator sign-in with the authorized admin account is required.';
       }
-      if (info.operationType !== OperationType.LIST && info.operationType !== OperationType.GET) {
-        const target = info.path ? ` on ${info.path}` : '';
-        const detail = info.code ? `${info.code}: ${info.error}` : info.error;
-        return `Firestore rejected ${info.operationType}${target} (${detail}). Admin UID is authorized, so verify published firestore.rules schema validation and expression limits for this payload.`;
-      }
+      return 'Direct browser writes are blocked by security rules. Catalog writes must run through the server Admin SDK API.';
     }
-    return 'Firestore permissions require publishing firestore.rules in your Firebase Console (or signing in with the authorized admin account).';
+    return 'Firestore permissions require publishing firestore.rules in your Firebase Console.';
   }
   if (info?.error) {
     const target = info.path ? ` (${info.path})` : '';

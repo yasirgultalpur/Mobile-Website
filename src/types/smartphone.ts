@@ -48,6 +48,8 @@ export type BrandSlug =
 
 export type PTAStatus = 'PTA Approved' | 'Non-PTA (Factory Unlocked)' | 'Official PTA';
 
+export type DeviceCondition = 'official-new' | 'imported-like-new' | 'used';
+
 export type BrandAvailabilityTier =
   | 'official-local-assembly'
   | 'official-distributor'
@@ -155,9 +157,13 @@ export interface Smartphone {
   brandSlug: BrandSlug;
   model: string;
   releaseDate: string;
+  releaseDateIso?: string;
   pricePkr: number;
   nonPtaPricePkr?: number;
   ptaStatus: PTAStatus;
+  condition?: DeviceCondition;
+  likeNewPricePkr?: number;
+  usedPricePkr?: number;
   warranty: string;
   featured?: boolean;
   popularityRank: number;

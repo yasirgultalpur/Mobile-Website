@@ -1,34 +1,44 @@
 import {
   Unsubscribe,
   collection,
-  deleteDoc,
   doc,
   getDoc,
   getDocs,
   limit,
   onSnapshot,
   query,
-  setDoc,
   where,
 } from 'firebase/firestore';
 import {
   BRANDS,
   getBrandMeta,
-  isFirestoreBrandWhitelisted,
 } from '../data/brands';
+import { BATCH_1_PHONES } from '../data/batch1Catalog';
 import { EXPANDED_PAKISTAN_PHONES } from '../data/pakistanCatalog';
 import { INITIAL_PHONES } from '../data/phones';
 import {
   BrandName,
   BrandSlug,
   CameraIslandStyle,
+  DeviceCondition,
   PTAStatus,
   PhoneColorOption,
   PhoneVerificationMeta,
   Smartphone,
   StorageVariant,
 } from '../types/smartphone';
-import { getPositivePrice, sanitizeImageUrl } from '../utils/formatters';
+import {
+  ISO_RELEASE_DATE_REGEX,
+  getPositivePrice,
+  parseReleaseDateToIso,
+  sanitizeImageUrl,
+} from '../utils/formatters';
+import {
+  createSmartphoneViaAdminApi,
+  deleteSmartphoneViaAdminApi,
+  migrateSmartphonesBatchViaAdminApi,
+  updateSmartphoneViaAdminApi,
+} from './adminApi';
 import {
   OperationType,
   db,
@@ -48,7 +58,7 @@ export const DEFAULT_FULL_CATALOG: Smartphone[] = (() => {
   const seenIds = new Set<string>(INITIAL_PHONES.map((p) => p.id));
   const seenSlugs = new Set<string>(INITIAL_PHONES.map((p) => p.slug));
   const merged = [...INITIAL_PHONES];
-  for (const phone of EXPANDED_PAKISTAN_PHONES) {
+  for (const phone of [...EXPANDED_PAKISTAN_PHONES, ...BATCH_1_PHONES]) {
     if (!seenIds.has(phone.id) && !seenSlugs.has(phone.slug)) {
       seenIds.add(phone.id);
       seenSlugs.add(phone.slug);
@@ -64,6 +74,11 @@ const VALID_PTA_STATUS = new Set<PTAStatus>([
   'PTA Approved',
   'Non-PTA (Factory Unlocked)',
   'Official PTA',
+]);
+const VALID_DEVICE_CONDITIONS = new Set<DeviceCondition>([
+  'official-new',
+  'imported-like-new',
+  'used',
 ]);
 const VALID_CAMERA_STYLES = new Set<CameraIslandStyle>([
   'quad-vertical',
@@ -278,6 +293,30 @@ export function sanitizeSmartphone(raw: unknown): Smartphone | null {
   );
   const imageUrl = imageUrlRaw ? imageUrlRaw.slice(0, 500) : undefined;
 
+  const releaseDate = asBoundedString(raw.releaseDate, '2026', 60);
+  const rawIso =
+    typeof raw.releaseDateIso === 'string' && ISO_RELEASE_DATE_REGEX.test(raw.releaseDateIso.trim())
+      ? raw.releaseDateIso.trim()
+      : parseReleaseDateToIso(releaseDate);
+
+  const condition: DeviceCondition | undefined =
+    typeof raw.condition === 'string' &&
+    VALID_DEVICE_CONDITIONS.has(raw.condition as DeviceCondition)
+      ? (raw.condition as DeviceCondition)
+      : undefined;
+
+  const likeNewRaw = getPositivePrice(
+    typeof raw.likeNewPricePkr === 'number' ? raw.likeNewPricePkr : undefined
+  );
+  const likeNewPricePkr =
+    likeNewRaw !== undefined ? Math.max(1000, Math.min(5000000, likeNewRaw)) : undefined;
+
+  const usedRaw = getPositivePrice(
+    typeof raw.usedPricePkr === 'number' ? raw.usedPricePkr : undefined
+  );
+  const usedPricePkr =
+    usedRaw !== undefined ? Math.max(1000, Math.min(5000000, usedRaw)) : undefined;
+
   const updatedAtRaw =
     typeof raw.updatedAt === 'string' && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(raw.updatedAt.trim())
       ? raw.updatedAt.trim()
@@ -291,10 +330,14 @@ export function sanitizeSmartphone(raw: unknown): Smartphone | null {
     brand,
     brandSlug,
     model: asBoundedString(raw.model, 'Smartphone', 120),
-    releaseDate: asBoundedString(raw.releaseDate, '2026', 60),
+    releaseDate,
+    ...(rawIso ? { releaseDateIso: rawIso } : {}),
     pricePkr,
     ...(nonPtaPricePkr !== undefined ? { nonPtaPricePkr } : {}),
     ptaStatus,
+    ...(condition ? { condition } : {}),
+    ...(likeNewPricePkr !== undefined ? { likeNewPricePkr } : {}),
+    ...(usedPricePkr !== undefined ? { usedPricePkr } : {}),
     warranty: asBoundedString(raw.warranty, `1 Year Official ${brand} Warranty`, 160),
     featured: Boolean(raw.featured),
     popularityRank: asBoundedNumber(raw.popularityRank, 99, 1, 10000),
@@ -382,18 +425,34 @@ export function toFirestorePhonePayload(phone: Smartphone): Smartphone {
   return JSON.parse(JSON.stringify(firestoreFields)) as Smartphone;
 }
 
+export interface MigrationRecordOutcome {
+  id: string;
+  brand: BrandName;
+  status: 'created' | 'updated' | 'skipped' | 'failed';
+  reason?: string;
+}
+
+export interface MigrationProgress {
+  completedBatches: number;
+  totalBatches: number;
+  processedPhones: number;
+  totalPhones: number;
+}
+
 export interface MigrationResult {
   totalSeed: number;
   created: number;
   skipped: number;
   updated: number;
+  failed: number;
   errors: string[];
+  details: MigrationRecordOutcome[];
 }
 
 export interface PhoneRepository {
   listPhones(): Promise<Smartphone[]>;
   getPhoneBySlug(slug: string): Promise<Smartphone | undefined>;
-  savePhone(phone: Smartphone): Promise<Smartphone>;
+  savePhone(phone: Smartphone, mode?: 'create' | 'update'): Promise<Smartphone>;
   deletePhone(id: string): Promise<void>;
   resetCatalog(): Promise<Smartphone[]>;
 }
@@ -449,7 +508,7 @@ export class LocalPhoneRepository implements PhoneRepository {
 
       if (sanitized.length === 0) return DEFAULT_FULL_CATALOG;
 
-      // Non-destructively merge any missing bundled catalog models (16 original + 49 expanded)
+      // Non-destructively merge any missing bundled catalog models (16 original + 49 expanded + 15 new)
       // across deployments while preserving all local edits and honoring explicit admin deletions.
       const existingIds = new Set(sanitized.map((p) => p.id));
       const existingSlugs = new Set(sanitized.map((p) => p.slug));
@@ -529,8 +588,8 @@ export class LocalPhoneRepository implements PhoneRepository {
 }
 
 /**
- * Cloud Firestore repository backed by the `phones` collection with stable document IDs,
- * runtime schema validation, structured error diagnostics, and idempotent seed migration.
+ * Cloud Firestore repository backed by public read-only client queries (`phones`)
+ * and server-side Firebase Admin SDK Cloud Functions / Express API for all writes.
  */
 export class FirestorePhoneRepository implements PhoneRepository {
   private requireDb() {
@@ -601,86 +660,130 @@ export class FirestorePhoneRepository implements PhoneRepository {
     }
   }
 
-  async savePhone(phone: Smartphone): Promise<Smartphone> {
+  async createPhone(phone: Smartphone): Promise<Smartphone> {
+    const payload = toFirestorePhonePayload({
+      ...phone,
+      updatedAt: new Date().toISOString().slice(0, 10),
+    });
+    const created = await createSmartphoneViaAdminApi(payload);
+    return sanitizeSmartphone(created) ?? payload;
+  }
+
+  async updatePhone(phone: Smartphone): Promise<Smartphone> {
+    const payload = toFirestorePhonePayload({
+      ...phone,
+      updatedAt: new Date().toISOString().slice(0, 10),
+    });
+    const updated = await updateSmartphoneViaAdminApi(payload);
+    return sanitizeSmartphone(updated) ?? payload;
+  }
+
+  async savePhone(phone: Smartphone, mode?: 'create' | 'update'): Promise<Smartphone> {
+    if (mode === 'create') {
+      return this.createPhone(phone);
+    }
+    if (mode === 'update') {
+      return this.updatePhone(phone);
+    }
+
     const firestore = this.requireDb();
     const payload = toFirestorePhonePayload({
       ...phone,
       updatedAt: new Date().toISOString().slice(0, 10),
     });
-    if (!isFirestoreBrandWhitelisted(payload.brand)) {
-      throw new Error(
-        `Brand "${payload.brand}" is not in the current firestore.rules brand whitelist.`
-      );
-    }
-    const docRef = doc(firestore, PHONES_COLLECTION, payload.id);
-    const docPath = `${PHONES_COLLECTION}/${payload.id}`;
-    try {
-      await setDoc(docRef, payload);
-      return payload;
-    } catch (error) {
-      handleFirestoreError(error, OperationType.WRITE, docPath);
-    }
+    const snap = await getDoc(doc(firestore, PHONES_COLLECTION, payload.id));
+    return snap.exists() ? this.updatePhone(payload) : this.createPhone(payload);
   }
 
   async deletePhone(id: string): Promise<void> {
-    const firestore = this.requireDb();
     const normalized = normalizeId(id);
-    const docPath = `${PHONES_COLLECTION}/${normalized}`;
-    try {
-      await deleteDoc(doc(firestore, PHONES_COLLECTION, normalized));
-    } catch (error) {
-      handleFirestoreError(error, OperationType.DELETE, docPath);
-    }
+    await deleteSmartphoneViaAdminApi(normalized);
   }
 
   /**
-   * Idempotent migration using stable document IDs (`setDoc` on `doc(db, 'phones', phone.id)`).
-   * Preserves all 16 initial seed models without overwriting existing Firestore docs.
+   * Resumable chunked migration through trusted Firebase Admin SDK server API.
+   * Migrates all bundled catalog models (`DEFAULT_FULL_CATALOG`) safely:
+   * - Sends chunks of 20 models per request (re-running resumes & skips created docs)
+   * - Preserves existing document IDs, slugs, variants, prices, specs, and images
+   * - Never overwrites newer or more complete remote records
+   * - Never deletes localStorage backup
    */
-  async migrateSeedPhones(options?: { overwriteExisting?: boolean }): Promise<MigrationResult> {
-    const firestore = this.requireDb();
+  async migrateCatalogPhones(options?: {
+    overwriteExisting?: boolean;
+    onProgress?: (progress: MigrationProgress) => void;
+  }): Promise<MigrationResult> {
+    this.requireDb();
     const overwriteExisting = Boolean(options?.overwriteExisting);
-    const result: MigrationResult = {
-      totalSeed: INITIAL_PHONES.length,
+    const payloads = DEFAULT_FULL_CATALOG.map((phone) => toFirestorePhonePayload(phone));
+    const CHUNK_SIZE = 20;
+    const totalBatches = Math.max(1, Math.ceil(payloads.length / CHUNK_SIZE));
+
+    const aggregate: MigrationResult = {
+      totalSeed: payloads.length,
       created: 0,
       skipped: 0,
       updated: 0,
+      failed: 0,
       errors: [],
+      details: [],
     };
 
-    for (const seedPhone of INITIAL_PHONES) {
-      const payload = toFirestorePhonePayload(seedPhone);
-      const docRef = doc(firestore, PHONES_COLLECTION, payload.id);
-      const docPath = `${PHONES_COLLECTION}/${payload.id}`;
-      let currentOp: OperationType = OperationType.GET;
+    let completedBatches = 0;
+    let processedPhones = 0;
+
+    for (let start = 0; start < payloads.length; start += CHUNK_SIZE) {
+      const chunk = payloads.slice(start, start + CHUNK_SIZE);
       try {
-        const existingSnap = await getDoc(docRef);
-        if (existingSnap.exists()) {
-          if (overwriteExisting) {
-            currentOp = OperationType.UPDATE;
-            await setDoc(docRef, payload);
-            result.updated += 1;
-          } else {
-            result.skipped += 1;
-          }
-        } else {
-          currentOp = OperationType.CREATE;
-          await setDoc(docRef, payload);
-          result.created += 1;
-        }
+        const batchRes = await migrateSmartphonesBatchViaAdminApi(chunk, overwriteExisting);
+        aggregate.created += batchRes.created;
+        aggregate.updated += batchRes.updated;
+        aggregate.skipped += batchRes.skipped;
+        aggregate.failed += batchRes.failed;
+        aggregate.errors.push(...batchRes.errors);
+        aggregate.details.push(...batchRes.details);
+
+        completedBatches += 1;
+        processedPhones += chunk.length;
+        options?.onProgress?.({
+          completedBatches,
+          totalBatches,
+          processedPhones,
+          totalPhones: payloads.length,
+        });
       } catch (error) {
-        result.errors.push(
-          `${payload.id}: ${error instanceof Error ? error.message : String(error)}`
+        if (completedBatches === 0) {
+          throw error;
+        }
+        const reason = error instanceof Error ? error.message : String(error);
+        const remaining = payloads.slice(start);
+        aggregate.failed += remaining.length;
+        aggregate.errors.push(
+          `Batch ${completedBatches + 1}/${totalBatches} failed (${reason}). Completed chunks were saved; click Migrate again to resume.`
         );
-        handleFirestoreError(error, currentOp, docPath);
+        for (const item of remaining) {
+          aggregate.details.push({
+            id: item.id,
+            brand: item.brand,
+            status: 'failed',
+            reason,
+          });
+        }
+        break;
       }
     }
 
-    return result;
+    return aggregate;
+  }
+
+  async migrateSeedPhones(options?: {
+    overwriteExisting?: boolean;
+    onProgress?: (progress: MigrationProgress) => void;
+  }): Promise<MigrationResult> {
+    return this.migrateCatalogPhones(options);
   }
 
   async resetCatalog(): Promise<Smartphone[]> {
-    await this.migrateSeedPhones({ overwriteExisting: true });
+    await this.migrateCatalogPhones({ overwriteExisting: true });
     return this.listPhones();
   }
 }
@@ -703,9 +806,13 @@ export const FIRESTORE_SCHEMA_BLUEPRINT = {
         'brandSlug',
         'model',
         'releaseDate',
+        'releaseDateIso',
         'pricePkr',
         'nonPtaPricePkr',
         'ptaStatus',
+        'condition',
+        'likeNewPricePkr',
+        'usedPricePkr',
         'warranty',
         'featured',
         'popularityRank',
@@ -718,7 +825,8 @@ export const FIRESTORE_SCHEMA_BLUEPRINT = {
         'summary',
         'updatedAt',
       ],
-      securityModel: 'Public list/get; create/update/delete strictly restricted to Authorized Admin UID.',
+      securityModel:
+        'Public read-only (list/get); all browser writes denied. Creates, updates, deletes, and bulk migration execute strictly server-side via Firebase Admin SDK restricted to Authorized Admin UID.',
     },
   },
 };

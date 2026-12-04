@@ -12,6 +12,7 @@ export interface CatalogFilterParams {
   ram?: string;
   feature?: string;
   sort?: string;
+  pageNumber?: number;
 }
 
 export type AppRoute =
@@ -23,6 +24,12 @@ export type AppRoute =
   | { page: 'admin' }
   | { page: 'not-found'; path: string; reason?: 'page' | 'brand'; brandSlug?: string };
 
+function parsePageParam(raw: string | null): number | undefined {
+  if (!raw) return undefined;
+  const parsed = Number.parseInt(raw, 10);
+  return Number.isFinite(parsed) && parsed >= 1 ? parsed : undefined;
+}
+
 function parseCatalogParams(params: URLSearchParams): CatalogFilterParams {
   return {
     query: params.get('q') ?? undefined,
@@ -32,6 +39,7 @@ function parseCatalogParams(params: URLSearchParams): CatalogFilterParams {
     ram: params.get('ram') ?? undefined,
     feature: params.get('feature') ?? undefined,
     sort: params.get('sort') ?? undefined,
+    pageNumber: parsePageParam(params.get('page')),
   };
 }
 

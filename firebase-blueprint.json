@@ -21,11 +21,57 @@
         },
         "brand": {
           "type": "string",
-          "enum": ["Samsung", "Apple", "Xiaomi", "Vivo", "Oppo", "Infinix", "Tecno", "Realme"]
+          "enum": [
+            "Samsung",
+            "Apple",
+            "Xiaomi",
+            "Redmi",
+            "POCO",
+            "Vivo",
+            "Oppo",
+            "Infinix",
+            "Tecno",
+            "Realme",
+            "HONOR",
+            "itel",
+            "Sparx",
+            "VGO TEL",
+            "Dcode",
+            "ZTE / Nubia",
+            "Nokia / HMD",
+            "Motorola",
+            "Nothing",
+            "OnePlus",
+            "Google Pixel",
+            "Huawei"
+          ]
         },
         "brandSlug": {
           "type": "string",
-          "enum": ["samsung", "apple", "xiaomi", "vivo", "oppo", "infinix", "tecno", "realme"]
+          "enum": [
+            "samsung",
+            "apple",
+            "xiaomi",
+            "redmi",
+            "poco",
+            "vivo",
+            "oppo",
+            "infinix",
+            "tecno",
+            "realme",
+            "honor",
+            "itel",
+            "sparx",
+            "vgotel",
+            "dcode",
+            "zte-nubia",
+            "nokia-hmd",
+            "motorola",
+            "nothing",
+            "oneplus",
+            "google-pixel",
+            "huawei"
+          ]
         },
         "model": {
           "type": "string",
@@ -37,9 +83,14 @@
           "minLength": 1,
           "maxLength": 60
         },
+        "releaseDateIso": {
+          "type": "string",
+          "description": "Optional structured YYYY-MM or YYYY-MM-DD release date for sorting.",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])(-[0-9]{2})?$"
+        },
         "pricePkr": {
           "type": "number",
-          "description": "Official price in Pakistani Rupees (PKR)."
+          "description": "Official or primary price in Pakistani Rupees (PKR)."
         },
         "nonPtaPricePkr": {
           "type": "number",
@@ -48,6 +99,19 @@
         "ptaStatus": {
           "type": "string",
           "enum": ["PTA Approved", "Non-PTA (Factory Unlocked)", "Official PTA"]
+        },
+        "condition": {
+          "type": "string",
+          "description": "Optional device market condition tier (separate from PTA approval status).",
+          "enum": ["official-new", "imported-like-new", "used"]
+        },
+        "likeNewPricePkr": {
+          "type": "number",
+          "description": "Optional Imported / Like-New condition price in PKR."
+        },
+        "usedPricePkr": {
+          "type": "number",
+          "description": "Optional Used market condition price in PKR."
         },
         "warranty": {
           "type": "string",

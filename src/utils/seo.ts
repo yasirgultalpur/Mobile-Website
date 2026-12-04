@@ -1,3 +1,4 @@
+import { imageMediaRepository } from '../services/imageMediaRepository';
 import { Smartphone } from '../types/smartphone';
 import { formatPkr, getPositivePrice, getPrimaryVariant, sanitizeImageUrl } from './formatters';
 
@@ -94,7 +95,8 @@ export function applySeo({
 export function buildPhoneProductSchema(phone: Smartphone): Record<string, unknown> {
   const origin = window.location.origin;
   const productUrl = `${origin}/phones/${phone.slug}`;
-  const safeImage = sanitizeImageUrl(phone.imageUrl);
+  const safeImage =
+    sanitizeImageUrl(phone.imageUrl) ?? imageMediaRepository.getPrimaryProductImageUrl(phone);
   const imageUrl = resolveAbsoluteUrl(safeImage ?? DEFAULT_OG_IMAGE_PATH);
 
   const offerEntries: Record<string, unknown>[] = [];

@@ -4,7 +4,12 @@ import { PhoneCard } from '../components/PhoneCard';
 import { PhoneGallery } from '../components/PhoneGallery';
 import { getBrandMeta } from '../data/brands';
 import { Smartphone } from '../types/smartphone';
-import { formatPkr, getPositivePrice, getPrimaryVariantIndex } from '../utils/formatters';
+import {
+  formatConditionLabel,
+  formatPkr,
+  getPositivePrice,
+  getPrimaryVariantIndex,
+} from '../utils/formatters';
 
 interface PhoneDetailPageProps {
   phone: Smartphone;
@@ -38,6 +43,8 @@ export function PhoneDetailPage({
   const activeNonPta = getPositivePrice(
     activeVariant?.nonPtaPricePkr ?? phone.nonPtaPricePkr
   );
+  const likeNewMarketPrice = getPositivePrice(phone.likeNewPricePkr);
+  const usedMarketPrice = getPositivePrice(phone.usedPricePkr);
   const ptaPriceDifference =
     activeNonPta !== undefined && activePrice > activeNonPta
       ? activePrice - activeNonPta
@@ -193,6 +200,9 @@ export function PhoneDetailPage({
           value: phone.colors.map((c) => c.name).join(', '),
         },
         { label: 'Release Date', value: phone.releaseDate },
+        ...(phone.condition
+          ? [{ label: 'Device Condition', value: formatConditionLabel(phone.condition) }]
+          : []),
         { label: 'PTA Compliance', value: phone.ptaStatus },
         { label: 'Official Warranty', value: phone.warranty },
       ],
@@ -268,6 +278,12 @@ export function PhoneDetailPage({
               <span>{phone.specs.connectivity.network}</span>
               <span aria-hidden="true">·</span>
               <span>{phone.ptaStatus}</span>
+              {phone.condition && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{formatConditionLabel(phone.condition)}</span>
+                </>
+              )}
             </div>
 
             <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0F172A] tracking-tight text-balance">
@@ -322,6 +338,31 @@ export function PhoneDetailPage({
                   </div>
                 )}
               </div>
+
+              {(likeNewMarketPrice !== undefined || usedMarketPrice !== undefined) && (
+                <div className="mt-3.5 pt-3 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {likeNewMarketPrice !== undefined && (
+                    <div>
+                      <span className="block text-xs text-[#475569]">
+                        Imported / Like-New Market (PKR)
+                      </span>
+                      <span className="mt-0.5 block font-mono tabular-nums text-sm font-semibold text-[#0F172A]">
+                        {formatPkr(likeNewMarketPrice)}
+                      </span>
+                    </div>
+                  )}
+                  {usedMarketPrice !== undefined && (
+                    <div>
+                      <span className="block text-xs text-[#475569]">
+                        Used Market Estimate (PKR)
+                      </span>
+                      <span className="mt-0.5 block font-mono tabular-nums text-sm font-semibold text-[#0F172A]">
+                        {formatPkr(usedMarketPrice)}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
 
               <div className="mt-3.5 pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
                 <span className="inline-flex items-center gap-2">

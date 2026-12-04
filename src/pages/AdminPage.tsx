@@ -31,8 +31,14 @@ import {
   validatePhoneForm,
 } from '../components/admin/adminValidation';
 import { BRANDS } from '../data/brands';
+import { getAdminWriteTransportLabel } from '../services/adminApi';
 import { getFriendlyFirebaseError } from '../services/firebase';
-import { FIRESTORE_SCHEMA_BLUEPRINT, MigrationResult } from '../services/phoneRepository';
+import {
+  DEFAULT_FULL_CATALOG,
+  FIRESTORE_SCHEMA_BLUEPRINT,
+  MigrationProgress,
+  MigrationResult,
+} from '../services/phoneRepository';
 import { BrandSlug, DiscoveryCandidate, Smartphone } from '../types/smartphone';
 import { formatPkr, getPrimaryVariant, getPrimaryVariantIndex } from '../utils/formatters';
 
@@ -55,6 +61,7 @@ interface AdminPageProps {
   catalogLoading: boolean;
   catalogError: string | null;
   isMigrating: boolean;
+  migrationProgress?: MigrationProgress | null;
   lastMigrationResult: MigrationResult | null;
   auth: AdminAuthProps;
   onSavePhone: (phone: Smartphone) => Promise<'firestore' | 'local-directory' | void>;
@@ -77,6 +84,7 @@ export function AdminPage({
   catalogLoading,
   catalogError,
   isMigrating,
+  migrationProgress,
   lastMigrationResult,
   auth,
   onSavePhone,
@@ -318,11 +326,9 @@ export function AdminPage({
       }
       closeForm();
       const targetLabel =
-        saveTarget === 'local-directory'
-          ? 'Local Pakistan Directory (firestore.rules currently whitelists 8 core brands)'
-          : catalogSource === 'firestore'
-          ? 'Firestore'
-          : 'local catalog';
+        saveTarget === 'local-directory' || catalogSource !== 'firestore'
+          ? 'local catalog'
+          : 'Firestore';
       setStatusMessage(
         editingPhone
           ? `Saved changes to ${phoneRecord.brand} ${phoneRecord.model} in ${targetLabel}.`
@@ -361,11 +367,9 @@ export function AdminPage({
         )
       );
       const targetLabel =
-        saveTarget === 'local-directory'
-          ? 'Local Pakistan Directory (firestore.rules currently whitelists 8 core brands)'
-          : catalogSource === 'firestore'
-          ? 'Firestore'
-          : 'local catalog';
+        saveTarget === 'local-directory' || catalogSource !== 'firestore'
+          ? 'local catalog'
+          : 'Firestore';
       setStatusMessage(
         `Approved and saved ${candidate.phone.brand} ${candidate.phone.model} to ${targetLabel}.`
       );
@@ -395,7 +399,7 @@ export function AdminPage({
         closeForm();
         setStatusMessage(
           catalogSource === 'firestore'
-            ? 'Reset Firestore seed catalog (16 initial smartphones restored).'
+            ? `Reset Firestore catalog (all ${DEFAULT_FULL_CATALOG.length} catalog smartphones restored).`
             : 'Reset local catalog to default Pakistan smartphone dataset.'
         );
       }
@@ -414,12 +418,17 @@ export function AdminPage({
     try {
       const result = await onMigrateSeedPhones({ overwriteExisting: false });
       if (result) {
-        setStatusMessage(
-          `Migration complete: ${result.created} created, ${result.skipped} already present in Firestore (${result.totalSeed} seed models checked).`
-        );
+        const summary = `Migration complete: ${result.created} created, ${result.updated} updated, ${result.skipped} skipped, ${result.failed} failed (${result.totalSeed} catalog models checked).`;
+        if (result.failed > 0) {
+          setActionError(
+            `${summary}${result.errors[0] ? ` First error: ${result.errors[0]}` : ''}`
+          );
+        } else {
+          setStatusMessage(summary);
+        }
       }
     } catch (error) {
-      setActionError(getFriendlyFirebaseError(error, 'Seed migration could not be completed.'));
+      setActionError(getFriendlyFirebaseError(error, 'Catalog migration could not be completed.'));
     }
   };
 
@@ -603,8 +612,9 @@ export function AdminPage({
             , which is not authorized to administer Specora&apos;s catalog.
           </p>
           <p className="text-xs text-[#64748B] mt-2">
-            Both client access control and Firestore Security Rules restrict catalog writes strictly
-            to the designated administrator UID.
+            Both client access control and server-side Firebase Admin SDK verification restrict
+            catalog writes strictly to the designated administrator UID, while Firestore rules block
+            all direct browser writes.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
@@ -774,24 +784,38 @@ export function AdminPage({
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
             <Cloud className="w-4 h-4 text-[#047857]" />
-            <span>Firestore Seed Migration (16 Smartphones)</span>
+            <span>Server-Side Firestore Catalog Migration (All {DEFAULT_FULL_CATALOG.length} Models)</span>
           </div>
           <p className="text-xs text-[#475569] leading-relaxed max-w-2xl">
-            Safely seeds any missing initial models into the{' '}
-            <code className="font-mono bg-[#F1F5F9] px-1 rounded">phones</code> collection using
-            deterministic document IDs. Existing Firestore records are skipped automatically, and
-            localStorage backup remains intact.
+            Safely seeds missing models across all 22 brands in resumable batches of 20 via{' '}
+            <code className="font-mono bg-[#F1F5F9] px-1 rounded">
+              {getAdminWriteTransportLabel()}
+            </code>
+            . Existing Firestore records are skipped automatically, and localStorage backup remains
+            intact.
           </p>
           <div className="pt-1 flex flex-wrap items-center gap-3 text-xs font-mono tabular-nums text-[#334155]">
             <span>
               Firestore collection:{' '}
               <strong>{catalogLoading ? '...' : `${firestoreCount} docs`}</strong>
             </span>
+            {isMigrating && migrationProgress && (
+              <span className="text-[#047857]">
+                Batch {migrationProgress.completedBatches}/{migrationProgress.totalBatches} (
+                {migrationProgress.processedPhones}/{migrationProgress.totalPhones} phones)
+              </span>
+            )}
             {lastMigrationResult && (
-              <span className="inline-flex items-center gap-1 text-[#047857]">
+              <span
+                className={`inline-flex items-center gap-1 ${
+                  lastMigrationResult.failed > 0 ? 'text-amber-700' : 'text-[#047857]'
+                }`}
+              >
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Last run: {lastMigrationResult.created} created, {lastMigrationResult.skipped}{' '}
                 skipped
+                {lastMigrationResult.updated > 0 ? `, ${lastMigrationResult.updated} updated` : ''}
+                {lastMigrationResult.failed > 0 ? `, ${lastMigrationResult.failed} failed` : ''}
               </span>
             )}
           </div>
@@ -807,12 +831,14 @@ export function AdminPage({
             {isMigrating ? (
               <>
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                Migrating Seed Phones...
+                {migrationProgress
+                  ? `Migrating (${migrationProgress.processedPhones}/${migrationProgress.totalPhones})...`
+                  : 'Migrating Catalog Phones...'}
               </>
             ) : (
               <>
                 <Database className="w-3.5 h-3.5" />
-                Migrate 16 Seed Phones (Safe)
+                Migrate All {DEFAULT_FULL_CATALOG.length} Phones (Safe)
               </>
             )}
           </button>
@@ -1182,14 +1208,16 @@ export function AdminPage({
         </summary>
         <div className="mt-4 pt-4 border-t border-[#E2E8F0]">
           <p className="text-xs text-[#475569] mb-4 leading-relaxed">
-            Catalog reads and writes run through{' '}
+            Public catalog reads run through{' '}
             <code className="font-mono bg-[#F1F5F9] px-1 rounded">FirestorePhoneRepository</code>{' '}
             in{' '}
             <code className="font-mono bg-[#F1F5F9] px-1 rounded">
               src/services/phoneRepository.ts
             </code>
-            , secured by Firebase Email/Password Authentication and UID-restricted{' '}
-            <code className="font-mono bg-[#F1F5F9] px-1 rounded">firestore.rules</code> with{' '}
+            . Direct browser writes are denied in{' '}
+            <code className="font-mono bg-[#F1F5F9] px-1 rounded">firestore.rules</code>; all admin
+            creates, updates, deletes, and bulk migrations route through Firebase ID-token
+            authenticated server endpoints using the Firebase Admin SDK, with{' '}
             <code className="font-mono bg-[#F1F5F9] px-1 rounded">LocalPhoneRepository</code>{' '}
             preserved as fallback.
           </p>
@@ -1222,8 +1250,8 @@ export function AdminPage({
             </h3>
             <p id="confirm-dialog-desc" className="mt-2 text-sm text-[#475569] leading-relaxed">
               {confirmAction.type === 'delete'
-                ? 'This will remove the smartphone from the active catalog. You can restore seed items later with Migrate 16 Seed Phones.'
-                : 'All 16 default smartphones will be written to the active catalog, overwriting any changes on matching seed IDs.'}
+                ? 'This will remove the smartphone from the active catalog. You can restore catalog items later with Migrate All 80 Phones.'
+                : 'All 80 default catalog smartphones will be written to the active catalog, skipping any remote records with newer or more complete metadata.'}
             </p>
             <div className="mt-6 flex items-center justify-end gap-3">
               <button

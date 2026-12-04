@@ -1,9 +1,9 @@
 import { AlertTriangle, Loader2, RefreshCw } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CompareTray } from './components/CompareTray';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { BRANDS, isFirestoreBrandWhitelisted } from './data/brands';
+import { BRANDS } from './data/brands';
 import { useFirebaseAuth } from './hooks/useFirebaseAuth';
 import { useRouter } from './hooks/useRouter';
 import { AdminPage } from './pages/AdminPage';
@@ -24,7 +24,9 @@ import {
   isFirestorePermissionError,
   testFirestoreConnection,
 } from './services/firebase';
+import { imageMediaRepository } from './services/imageMediaRepository';
 import {
+  MigrationProgress,
   MigrationResult,
   firestorePhoneRepository,
   localPhoneRepository,
@@ -80,8 +82,13 @@ export default function App() {
   const [catalogNoticeDismissed, setCatalogNoticeDismissed] = useState(false);
   const [retryNonce, setRetryNonce] = useState(0);
   const [isMigrating, setIsMigrating] = useState(false);
+  const [migrationProgress, setMigrationProgress] = useState<MigrationProgress | null>(null);
   const [lastMigrationResult, setLastMigrationResult] = useState<MigrationResult | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
+
+  const lastPublicFetchKeyRef = useRef<string | null>(null);
+  const directSlugCheckedRef = useRef<Set<string>>(new Set());
+  const isAdminRoute = route.page === 'admin';
 
   useEffect(() => {
     if (!firestorePhoneRepository) {
@@ -98,6 +105,65 @@ export default function App() {
       const handleOnline = () => setRetryNonce((prev) => prev + 1);
       window.addEventListener('online', handleOnline);
       return () => window.removeEventListener('online', handleOnline);
+    }
+
+    const fetchKey = `${retryNonce}:${firebaseAuth.user?.uid ?? 'anon'}`;
+
+    // Reserve persistent real-time onSnapshot listener for the Admin console only;
+    // public routes use cached one-shot getDocs reads to minimize listener fan-out.
+    if (!isAdminRoute) {
+      if (lastPublicFetchKeyRef.current === fetchKey) {
+        setCatalogLoading(false);
+        return;
+      }
+
+      let active = true;
+      setCatalogLoading(true);
+      setCatalogError(null);
+      setCatalogErrorIsPermission(false);
+      setCatalogNoticeDismissed(false);
+
+      const fallbackTimer = window.setTimeout(() => {
+        if (!active) return;
+        setCatalogLoading(false);
+        setFallbackPhones(localPhoneRepository.readStore());
+      }, 8000);
+
+      void testFirestoreConnection(retryNonce > 0);
+
+      firestorePhoneRepository
+        .listPhones()
+        .then((loaded) => {
+          if (!active) return;
+          window.clearTimeout(fallbackTimer);
+          lastPublicFetchKeyRef.current = fetchKey;
+          setFirestorePhones(loaded);
+          setCatalogError(null);
+          setCatalogErrorIsPermission(false);
+          setCatalogLoading(false);
+          if (loaded.length > 0) {
+            persistFirestoreActiveFlag();
+            setFirestoreCatalogActive(true);
+          }
+        })
+        .catch((error) => {
+          if (!active) return;
+          window.clearTimeout(fallbackTimer);
+          setCatalogErrorIsPermission(isFirestorePermissionError(error));
+          setCatalogError(
+            getFriendlyFirebaseError(
+              error,
+              'Live cloud catalog is temporarily unavailable. Displaying backup data.'
+            )
+          );
+          setCatalogLoading(false);
+          setFallbackPhones(localPhoneRepository.readStore());
+        });
+
+      return () => {
+        active = false;
+        window.clearTimeout(fallbackTimer);
+      };
     }
 
     let active = true;
@@ -118,6 +184,7 @@ export default function App() {
       (loaded) => {
         if (!active) return;
         window.clearTimeout(fallbackTimer);
+        lastPublicFetchKeyRef.current = fetchKey;
         setFirestorePhones(loaded);
         setCatalogError(null);
         setCatalogErrorIsPermission(false);
@@ -147,7 +214,7 @@ export default function App() {
       window.clearTimeout(fallbackTimer);
       unsubscribe();
     };
-  }, [retryNonce, firebaseAuth.user?.uid]);
+  }, [isAdminRoute, retryNonce, firebaseAuth.user?.uid]);
 
   const catalogSource: 'firestore' | 'local-fallback' | 'local-only' = useMemo(() => {
     if (!firestorePhoneRepository) return 'local-only';
@@ -215,6 +282,37 @@ export default function App() {
     return phones.find((p) => p.slug === route.slug);
   }, [route, phones]);
 
+  // Direct single-doc lookup fallback if a visitor opens a newly published phone URL not in the initial snapshot
+  useEffect(() => {
+    if (
+      route.page !== 'phone' ||
+      activePhone ||
+      catalogLoading ||
+      !firestorePhoneRepository ||
+      directSlugCheckedRef.current.has(route.slug)
+    ) {
+      return;
+    }
+    directSlugCheckedRef.current.add(route.slug);
+    let active = true;
+    firestorePhoneRepository
+      .getPhoneBySlug(route.slug)
+      .then((found) => {
+        if (!active || !found) return;
+        setFirestorePhones((prev) =>
+          prev.some((p) => p.id === found.id) ? prev : [...prev, found]
+        );
+        persistFirestoreActiveFlag();
+        setFirestoreCatalogActive(true);
+      })
+      .catch(() => {
+        // Ignore; standard 404 or fallback handling already covers missing slugs
+      });
+    return () => {
+      active = false;
+    };
+  }, [route, activePhone, catalogLoading]);
+
   const comparedPhonesForSeo = useMemo(() => {
     if (route.page !== 'compare') return [];
     const resolved = compareIds
@@ -236,7 +334,8 @@ export default function App() {
         path,
         robots: 'index, follow',
         ogType: 'product',
-        image: activePhone.imageUrl,
+        image:
+          imageMediaRepository.getPrimaryProductImageUrl(activePhone) ?? activePhone.imageUrl,
         structuredData: buildPhoneProductSchema(activePhone),
       });
       trackPublicPageView({ route, title, path });
@@ -397,10 +496,15 @@ export default function App() {
     phone: Smartphone
   ): Promise<'firestore' | 'local-directory'> => {
     assertAuthorizedWrite();
-    if (firestorePhoneRepository && isFirestoreBrandWhitelisted(phone.brand)) {
-      await firestorePhoneRepository.savePhone(phone);
+    if (firestorePhoneRepository) {
+      const saved = await firestorePhoneRepository.savePhone(phone);
       persistFirestoreActiveFlag();
       setFirestoreCatalogActive(true);
+      setFirestorePhones((prev) =>
+        prev.some((p) => p.id === saved.id)
+          ? prev.map((p) => (p.id === saved.id ? saved : p))
+          : [saved, ...prev]
+      );
       return 'firestore';
     }
     await localPhoneRepository.savePhone(phone);
@@ -416,6 +520,7 @@ export default function App() {
       persistFirestoreActiveFlag();
       setFirestoreCatalogActive(true);
       await firestorePhoneRepository.deletePhone(id);
+      setFirestorePhones((prev) => prev.filter((p) => p.id !== id));
     }
     await localPhoneRepository.deletePhone(id);
     const updatedLocal = await localPhoneRepository.listPhones();
@@ -442,8 +547,12 @@ export default function App() {
     assertAuthorizedWrite();
     if (!firestorePhoneRepository) return null;
     setIsMigrating(true);
+    setMigrationProgress(null);
     try {
-      const result = await firestorePhoneRepository.migrateSeedPhones(options);
+      const result = await firestorePhoneRepository.migrateSeedPhones({
+        overwriteExisting: options?.overwriteExisting,
+        onProgress: (progress) => setMigrationProgress(progress),
+      });
       setLastMigrationResult(result);
       persistFirestoreActiveFlag();
       setFirestoreCatalogActive(true);
@@ -452,6 +561,7 @@ export default function App() {
       return result;
     } finally {
       setIsMigrating(false);
+      setMigrationProgress(null);
     }
   };
 
@@ -532,6 +642,7 @@ export default function App() {
             initialRam={(route.ram as RamFilter) ?? 'all'}
             initialFeature={(route.feature as FeatureFilter) ?? 'all'}
             initialSort={(route.sort as SortOption) ?? 'popular'}
+            initialPage={route.pageNumber ?? 1}
             isCatalogView={route.page !== 'home'}
             isLoadingCatalog={catalogLoading}
             onSelectPhone={(slug) => navigate(`/phones/${slug}`)}
@@ -644,6 +755,7 @@ export default function App() {
             catalogLoading={catalogLoading}
             catalogError={catalogError}
             isMigrating={isMigrating}
+            migrationProgress={migrationProgress}
             lastMigrationResult={lastMigrationResult}
             auth={{
               user: firebaseAuth.user,

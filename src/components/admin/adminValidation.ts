@@ -2,13 +2,16 @@ import { BRANDS, getBrandMeta } from '../../data/brands';
 import {
   BrandName,
   CameraIslandStyle,
+  DeviceCondition,
   PTAStatus,
   Smartphone,
 } from '../../types/smartphone';
 import {
+  ISO_RELEASE_DATE_REGEX,
   getPositivePrice,
   getPrimaryVariantIndex,
   isValidPhoneImageUrl,
+  parseReleaseDateToIso,
   sanitizeImageUrl,
   slugify,
 } from '../../utils/formatters';
@@ -29,7 +32,11 @@ export interface PhoneFormState {
   brand: BrandName;
   model: string;
   releaseDate: string;
+  releaseDateIso: string;
   ptaStatus: PTAStatus;
+  condition: '' | DeviceCondition;
+  likeNewPricePkr: string;
+  usedPricePkr: string;
   warranty: string;
   popularityRank: string;
   featured: boolean;
@@ -119,7 +126,11 @@ export function createEmptyForm(nextRank: number): PhoneFormState {
     brand: 'Samsung',
     model: '',
     releaseDate: 'November 2026',
+    releaseDateIso: '2026-11',
     ptaStatus: 'PTA Approved',
+    condition: '',
+    likeNewPricePkr: '',
+    usedPricePkr: '',
     warranty: '1 Year Official Samsung Pakistan Warranty',
     popularityRank: String(Math.max(1, nextRank)),
     featured: false,
@@ -211,7 +222,17 @@ export function phoneToFormState(phone: Smartphone): PhoneFormState {
     brand: phone.brand,
     model: phone.model,
     releaseDate: phone.releaseDate,
+    releaseDateIso: phone.releaseDateIso ?? parseReleaseDateToIso(phone.releaseDate) ?? '',
     ptaStatus: phone.ptaStatus,
+    condition: phone.condition ?? '',
+    likeNewPricePkr:
+      getPositivePrice(phone.likeNewPricePkr) !== undefined
+        ? String(getPositivePrice(phone.likeNewPricePkr))
+        : '',
+    usedPricePkr:
+      getPositivePrice(phone.usedPricePkr) !== undefined
+        ? String(getPositivePrice(phone.usedPricePkr))
+        : '',
     warranty: phone.warranty,
     popularityRank: String(phone.popularityRank),
     featured: Boolean(phone.featured),
@@ -296,6 +317,25 @@ export function validatePhoneForm(form: PhoneFormState): {
     setErr('releaseDate', 'Release date is required.');
   } else if (releaseDate.length > 60) {
     setErr('releaseDate', 'Release date must be 60 characters or fewer.');
+  }
+
+  const releaseDateIso = form.releaseDateIso.trim();
+  if (releaseDateIso && !ISO_RELEASE_DATE_REGEX.test(releaseDateIso)) {
+    setErr('releaseDateIso', 'Use YYYY-MM or YYYY-MM-DD (e.g. 2026-03).');
+  }
+
+  if (form.likeNewPricePkr.trim()) {
+    const likeNewPrice = parseFiniteNumber(form.likeNewPricePkr);
+    if (likeNewPrice === null || likeNewPrice < 1000 || likeNewPrice > 5000000) {
+      setErr('likeNewPricePkr', 'Like-new price must be Rs. 1,000 – 5,000,000 (or leave blank).');
+    }
+  }
+
+  if (form.usedPricePkr.trim()) {
+    const usedPrice = parseFiniteNumber(form.usedPricePkr);
+    if (usedPrice === null || usedPrice < 1000 || usedPrice > 5000000) {
+      setErr('usedPricePkr', 'Used price must be Rs. 1,000 – 5,000,000 (or leave blank).');
+    }
   }
 
   const warranty = form.warranty.trim();
@@ -602,18 +642,39 @@ export function buildPhoneRecordFromForm(
     ? `${baseSlug}-${Date.now().toString().slice(-4)}`
     : baseSlug;
 
+  const releaseDateValue = form.releaseDate.trim() || 'November 2026';
+  const releaseDateIsoValue =
+    form.releaseDateIso.trim() && ISO_RELEASE_DATE_REGEX.test(form.releaseDateIso.trim())
+      ? form.releaseDateIso.trim()
+      : parseReleaseDateToIso(releaseDateValue);
+  const likeNewRaw = getPositivePrice(
+    form.likeNewPricePkr.trim() ? Number(form.likeNewPricePkr) : undefined
+  );
+  const parsedLikeNewPrice =
+    likeNewRaw !== undefined ? Math.max(1000, Math.min(5000000, likeNewRaw)) : undefined;
+  const usedRaw = getPositivePrice(
+    form.usedPricePkr.trim() ? Number(form.usedPricePkr) : undefined
+  );
+  const parsedUsedPrice =
+    usedRaw !== undefined ? Math.max(1000, Math.min(5000000, usedRaw)) : undefined;
+  const parsedCondition = form.condition || undefined;
+
   return {
     id: editingPhone ? editingPhone.id : uniqueSlug,
     slug: uniqueSlug,
     brand: form.brand,
     brandSlug,
     model: form.model.trim(),
-    releaseDate: form.releaseDate.trim() || 'November 2026',
+    releaseDate: releaseDateValue,
+    ...(releaseDateIsoValue ? { releaseDateIso: releaseDateIsoValue } : {}),
     pricePkr: primaryVariant.pricePkr,
     ...(primaryVariant.nonPtaPricePkr !== undefined
       ? { nonPtaPricePkr: primaryVariant.nonPtaPricePkr }
       : {}),
     ptaStatus: form.ptaStatus,
+    ...(parsedCondition ? { condition: parsedCondition } : {}),
+    ...(parsedLikeNewPrice !== undefined ? { likeNewPricePkr: parsedLikeNewPrice } : {}),
+    ...(parsedUsedPrice !== undefined ? { usedPricePkr: parsedUsedPrice } : {}),
     warranty: form.warranty.trim() || getDefaultWarrantyForBrand(form.brand),
     featured: form.featured,
     popularityRank: parsedRank,

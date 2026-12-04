@@ -2,189 +2,24 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Global default-deny safety net
+    // Global default-deny safety net across all collections and subcollections
     match /{document=**} {
       allow read, write: if false;
     }
 
-    function isAuthorizedAdmin() {
-      return request.auth != null
-        && request.auth.uid == 'BoU6NZM9AUWVzJPFB3YgjcG3xfz2';
-    }
-
     function isValidId(id) {
-      let s = id;
-      return s is string
-        && s.size() <= 128
-        && s.matches('^[a-z0-9][a-z0-9\\-]*$');
-    }
-
-    function isValidImageUrl(url) {
-      let u = url;
-      return u is string
-        && u.size() <= 500
-        && (
-          u.lower().matches('^https://.*')
-          || u.matches('^/src/assets/images/[a-zA-Z0-9_\\-]+\\.(webp|png|jpg|jpeg)$')
-        );
-    }
-
-    function isValidNumListTail(arr, n, minVal) {
-      return (n < 5 || (arr[4] is number && arr[4] >= minVal))
-        && (n < 6 || (arr[5] is number && arr[5] >= minVal))
-        && (n < 7 || (arr[6] is number && arr[6] >= minVal))
-        && (n < 8 || (arr[7] is number && arr[7] >= minVal));
-    }
-
-    function isValidNumList(arr, minVal) {
-      let list = arr;
-      let n = list.size();
-      return n >= 1 && n <= 8
-        && list[0] is number && list[0] >= minVal
-        && (n < 2 || (list[1] is number && list[1] >= minVal
-          && (n < 3 || (list[2] is number && list[2] >= minVal
-            && (n < 4 || (list[3] is number && list[3] >= minVal
-              && (n < 5 || isValidNumListTail(list, n, minVal))))))));
-    }
-
-    function isValidSpecsSections(s) {
-      let d = s.display;
-      let p = s.performance;
-      let m = s.memory;
-      let c = s.camera;
-      let b = s.battery;
-      let conn = s.connectivity;
-      let bd = s.build;
-      return d is map && d.size() == 6
-        && d.sizeInches is number && d.refreshRateHz is number && d.peakBrightnessNits is number
-        && p is map
-        && (p.size() == 4 || (p.size() == 5 && p.antutuScore is number))
-        && m is map && m.size() == 4
-        && m.ramOptionsGb is list && isValidNumList(m.ramOptionsGb, 1)
-        && m.storageOptionsGb is list && isValidNumList(m.storageOptionsGb, 8)
-        && c is map && c.size() == 6
-        && c.mainMp is number && c.frontMp is number
-        && b is map
-        && b.capacityMah is number && b.wiredChargingW is number
-        && (b.size() == 3 || (b.size() == 4 && b.wirelessChargingW is number))
-        && conn is map && conn.size() == 6
-        && conn.network in ['5G', '4G LTE'] && conn.nfc is bool
-        && bd is map && bd.size() == 5
-        && bd.weightG is number;
-    }
-
-    function isValidColor(c) {
-      let col = c;
-      return col is map && col.size() == 2
-        && col.name is string && col.name != ''
-        && col.hex is string && col.hex.matches('^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$');
-    }
-
-    function isValidColorsTail(cs, n) {
-      return (n < 7 || isValidColor(cs[6]))
-        && (n < 8 || isValidColor(cs[7]))
-        && (n < 9 || isValidColor(cs[8]))
-        && (n < 10 || isValidColor(cs[9]))
-        && (n < 11 || isValidColor(cs[10]))
-        && (n < 12 || isValidColor(cs[11]));
-    }
-
-    function isValidColors(colors) {
-      let cs = colors;
-      let n = cs.size();
-      return n >= 1 && n <= 12
-        && isValidColor(cs[0])
-        && (n < 2 || (isValidColor(cs[1])
-          && (n < 3 || (isValidColor(cs[2])
-            && (n < 4 || (isValidColor(cs[3])
-              && (n < 5 || (isValidColor(cs[4])
-                && (n < 6 || (isValidColor(cs[5])
-                  && (n < 7 || isValidColorsTail(cs, n))))))))))));
-    }
-
-    function isValidVariant(v) {
-      let item = v;
-      return item is map
-        && item.ramGb is number && item.storageGb is number
-        && item.label is string && item.label != ''
-        && item.pricePkr is number && item.pricePkr >= 1000 && item.pricePkr <= 5000000
-        && (item.size() == 4 || (item.size() == 5 && 'nonPtaPricePkr' in item && item.nonPtaPricePkr is number && item.nonPtaPricePkr > 0 && item.nonPtaPricePkr <= 5000000));
-    }
-
-    function isValidVariantsTail(vs, n) {
-      return (n < 7 || isValidVariant(vs[6]))
-        && (n < 8 || isValidVariant(vs[7]))
-        && (n < 9 || isValidVariant(vs[8]))
-        && (n < 10 || isValidVariant(vs[9]))
-        && (n < 11 || isValidVariant(vs[10]))
-        && (n < 12 || isValidVariant(vs[11]));
-    }
-
-    function isValidVariants(variants) {
-      let vs = variants;
-      let n = vs.size();
-      return n >= 1 && n <= 12
-        && isValidVariant(vs[0])
-        && (n < 2 || (isValidVariant(vs[1])
-          && (n < 3 || (isValidVariant(vs[2])
-            && (n < 4 || (isValidVariant(vs[3])
-              && (n < 5 || (isValidVariant(vs[4])
-                && (n < 6 || (isValidVariant(vs[5])
-                  && (n < 7 || isValidVariantsTail(vs, n))))))))))));
-    }
-
-    function isValidSmartphone(phoneId) {
-      let data = request.resource.data;
-      let br = data.brand;
-      let pr = data.pricePkr;
-      let rk = data.popularityRank;
-      let sp = data.specs;
-      return data is map
-        && data.keys().hasOnly([
-          'id', 'slug', 'brand', 'brandSlug', 'model', 'releaseDate',
-          'pricePkr', 'nonPtaPricePkr', 'ptaStatus', 'warranty', 'featured',
-          'popularityRank', 'imageUrl', 'cameraStyle', 'curvedDisplay',
-          'colors', 'variants', 'specs', 'summary', 'updatedAt'
-        ])
-        && data.id == phoneId
-        && (data.slug == phoneId || isValidId(data.slug))
-        && br in ['Samsung', 'Apple', 'Xiaomi', 'Vivo', 'Oppo', 'Infinix', 'Tecno', 'Realme']
-        && data.brandSlug == br.lower()
-        && data.model is string && data.model != '' && data.model.size() <= 120
-        && data.releaseDate is string && data.releaseDate != '' && data.releaseDate.size() <= 60
-        && pr is number && pr >= 1000 && pr <= 5000000
-        && (!('nonPtaPricePkr' in data) || (data.nonPtaPricePkr is number && data.nonPtaPricePkr > 0 && data.nonPtaPricePkr <= 5000000))
-        && data.ptaStatus in ['PTA Approved', 'Non-PTA (Factory Unlocked)', 'Official PTA']
-        && data.warranty is string && data.warranty != '' && data.warranty.size() <= 160
-        && (!('featured' in data) || data.featured is bool)
-        && rk is number && rk >= 1 && rk <= 10000
-        && (!('imageUrl' in data) || isValidImageUrl(data.imageUrl))
-        && data.cameraStyle in ['quad-vertical', 'pro-triangle', 'square-matrix', 'pill-aura', 'halo-circle', 'triple-vertical', 'dual-ring']
-        && (!('curvedDisplay' in data) || data.curvedDisplay is bool)
-        && data.colors is list && isValidColors(data.colors)
-        && data.variants is list && isValidVariants(data.variants)
-        && sp is map && sp.size() == 7 && isValidSpecsSections(sp)
-        && data.summary is string && data.summary != '' && data.summary.size() <= 600
-        && data.updatedAt is string && data.updatedAt.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+      return id is string
+        && id.size() <= 128
+        && id.matches('^[a-z0-9][a-z0-9\\-]*$');
     }
 
     match /phones/{phoneId} {
-      // Public visitors can read catalog smartphones
+      // Public visitors can read published smartphone records
       allow list: if true;
       allow get: if isValidId(phoneId);
 
-      // Only the authorized Admin UID can create, update, or delete records
-      allow create: if isAuthorizedAdmin()
-        && isValidId(phoneId)
-        && isValidSmartphone(phoneId);
-
-      allow update: if isAuthorizedAdmin()
-        && isValidId(phoneId)
-        && isValidSmartphone(phoneId)
-        && request.resource.data.id == resource.data.id
-        && request.resource.data.slug == resource.data.slug;
-
-      allow delete: if isAuthorizedAdmin() && isValidId(phoneId);
+      // All creates, updates, and deletes are strictly server-side via Firebase Admin SDK
+      allow create, update, delete: if false;
     }
   }
 }

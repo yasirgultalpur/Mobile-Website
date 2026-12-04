@@ -1,9 +1,10 @@
 import { AlertCircle, Image as ImageIcon, Loader2, Plus, Trash2, X } from 'lucide-react';
 import { FormEvent, RefObject, useEffect, useMemo, useState } from 'react';
-import { BRANDS } from '../../data/phones';
+import { BRANDS } from '../../data/brands';
 import {
   BrandName,
   CameraIslandStyle,
+  DeviceCondition,
   PTAStatus,
   Smartphone,
 } from '../../types/smartphone';
@@ -81,9 +82,11 @@ export function SmartphoneForm({
     const keys = Object.keys(fieldErrors);
     return {
       'form-sec-1': keys.some((k) =>
-        ['model', 'releaseDate', 'warranty', 'popularityRank', 'summary'].includes(k)
+        ['model', 'releaseDate', 'releaseDateIso', 'warranty', 'popularityRank', 'summary'].includes(k)
       ),
-      'form-sec-2': keys.some((k) => k === 'ptaStatus'),
+      'form-sec-2': keys.some((k) =>
+        ['ptaStatus', 'condition', 'likeNewPricePkr', 'usedPricePkr'].includes(k)
+      ),
       'form-sec-3': keys.some(
         (k) =>
           k === 'variants' ||
@@ -480,7 +483,7 @@ export function SmartphoneForm({
             <FieldErrorText error={fieldErrors.popularityRank} />
           </div>
 
-          <div className="sm:col-span-2 lg:col-span-3">
+          <div className="sm:col-span-2 lg:col-span-2">
             <label htmlFor="admin-warranty" className="block text-xs font-medium text-[#334155] mb-1">
               Warranty Details *
             </label>
@@ -496,6 +499,25 @@ export function SmartphoneForm({
               )}`}
             />
             <FieldErrorText error={fieldErrors.warranty} />
+          </div>
+
+          <div>
+            <label htmlFor="admin-release-iso" className="block text-xs font-medium text-[#334155] mb-1">
+              Release ISO (YYYY-MM)
+            </label>
+            <input
+              id="admin-release-iso"
+              data-field-key="releaseDateIso"
+              type="text"
+              aria-invalid={Boolean(fieldErrors.releaseDateIso)}
+              value={form.releaseDateIso}
+              onChange={(e) => updateField('releaseDateIso', e.target.value)}
+              placeholder="e.g. 2026-11"
+              className={`w-full h-11 px-3 border rounded-lg text-sm font-mono tabular-nums ${inputBorderClass(
+                Boolean(fieldErrors.releaseDateIso)
+              )}`}
+            />
+            <FieldErrorText error={fieldErrors.releaseDateIso} />
           </div>
 
           <div className="flex items-end">
@@ -583,6 +605,68 @@ export function SmartphoneForm({
                 ? formatPkr(primaryNonPtaNumeric)
                 : 'Not Listed'}
             </span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start pt-1">
+          <div>
+            <label htmlFor="admin-condition" className="block text-xs font-medium text-[#334155] mb-1">
+              Device Condition (Optional)
+            </label>
+            <select
+              id="admin-condition"
+              data-field-key="condition"
+              value={form.condition}
+              onChange={(e) => updateField('condition', e.target.value as '' | DeviceCondition)}
+              className="w-full h-11 px-3 border border-[#CBD5E1] rounded-lg text-sm bg-white focus:border-[#047857]"
+            >
+              <option value="">Not Specified (Standard Official Listing)</option>
+              <option value="official-new">Official Box / Brand New</option>
+              <option value="imported-like-new">Imported / Like-New</option>
+              <option value="used">Used Market</option>
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="admin-like-new-price" className="block text-xs font-medium text-[#334155] mb-1">
+              Imported / Like-New PKR (Optional)
+            </label>
+            <input
+              id="admin-like-new-price"
+              data-field-key="likeNewPricePkr"
+              type="number"
+              min={0}
+              max={5000000}
+              aria-invalid={Boolean(fieldErrors.likeNewPricePkr)}
+              value={form.likeNewPricePkr}
+              onChange={(e) => updateField('likeNewPricePkr', e.target.value)}
+              placeholder="Optional"
+              className={`w-full h-11 px-3 border rounded-lg text-sm font-mono tabular-nums ${inputBorderClass(
+                Boolean(fieldErrors.likeNewPricePkr)
+              )}`}
+            />
+            <FieldErrorText error={fieldErrors.likeNewPricePkr} />
+          </div>
+
+          <div>
+            <label htmlFor="admin-used-price" className="block text-xs font-medium text-[#334155] mb-1">
+              Used Market PKR (Optional)
+            </label>
+            <input
+              id="admin-used-price"
+              data-field-key="usedPricePkr"
+              type="number"
+              min={0}
+              max={5000000}
+              aria-invalid={Boolean(fieldErrors.usedPricePkr)}
+              value={form.usedPricePkr}
+              onChange={(e) => updateField('usedPricePkr', e.target.value)}
+              placeholder="Optional"
+              className={`w-full h-11 px-3 border rounded-lg text-sm font-mono tabular-nums ${inputBorderClass(
+                Boolean(fieldErrors.usedPricePkr)
+              )}`}
+            />
+            <FieldErrorText error={fieldErrors.usedPricePkr} />
           </div>
         </div>
       </fieldset>

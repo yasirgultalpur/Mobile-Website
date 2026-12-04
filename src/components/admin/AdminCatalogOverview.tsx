@@ -159,9 +159,7 @@ export function AdminCatalogOverview({
                 key={brand.slug}
                 type="button"
                 aria-pressed={isSelected}
-                title={`${brand.name} — ${brand.availabilityLabel}${
-                  brand.firestoreRulesCompatible ? '' : ' (Local Directory)'
-                }`}
+                title={`${brand.name} — ${brand.availabilityLabel}`}
                 onClick={() => onSelectBrand(isSelected ? 'all' : brand.slug)}
                 className={`min-h-[44px] px-3 py-2 rounded-lg border text-left transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                   isSelected

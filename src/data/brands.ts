@@ -1,20 +1,5 @@
 import { BrandMeta, BrandName, BrandSlug } from '../types/smartphone';
 
-export const FIRESTORE_WHITELISTED_BRANDS = new Set<BrandName>([
-  'Samsung',
-  'Apple',
-  'Xiaomi',
-  'Vivo',
-  'Oppo',
-  'Infinix',
-  'Tecno',
-  'Realme',
-]);
-
-export function isFirestoreBrandWhitelisted(brand: BrandName): boolean {
-  return FIRESTORE_WHITELISTED_BRANDS.has(brand);
-}
-
 export const BRANDS: BrandMeta[] = [
   {
     name: 'Samsung',
@@ -54,7 +39,7 @@ export const BRANDS: BrandMeta[] = [
     availabilityTier: 'official-local-assembly',
     availabilityLabel: 'Official Pakistan Assembly',
     ptaSummary: 'Locally assembled Xiaomi sub-brand with pre-approved DIRBS IMEI',
-    firestoreRulesCompatible: false,
+    firestoreRulesCompatible: true,
     parentBrandSlug: 'xiaomi',
   },
   {
@@ -65,7 +50,7 @@ export const BRANDS: BrandMeta[] = [
     availabilityTier: 'official-distributor',
     availabilityLabel: 'Official Authorized Distributor',
     ptaSummary: 'Official PTA-approved stock available through SmartLink and retail partners',
-    firestoreRulesCompatible: false,
+    firestoreRulesCompatible: true,
     parentBrandSlug: 'xiaomi',
   },
   {
@@ -126,7 +111,7 @@ export const BRANDS: BrandMeta[] = [
     availabilityTier: 'official-distributor',
     availabilityLabel: 'Official Authorized Distributor',
     ptaSummary: 'Official PTA-approved stock with GMS and local service centers',
-    firestoreRulesCompatible: false,
+    firestoreRulesCompatible: true,
   },
   {
     name: 'itel',
@@ -136,7 +121,7 @@ export const BRANDS: BrandMeta[] = [
     availabilityTier: 'official-local-assembly',
     availabilityLabel: 'Official Pakistan Assembly',
     ptaSummary: 'Locally assembled under Transsion Pakistan with full PTA approval',
-    firestoreRulesCompatible: false,
+    firestoreRulesCompatible: true,
   },
   {
     name: 'Sparx',
@@ -146,7 +131,7 @@ export const BRANDS: BrandMeta[] = [
     availabilityTier: 'official-local-assembly',
     availabilityLabel: 'Official Pakistan Assembly',
     ptaSummary: 'Assembled in Pakistan with factory PTA approval and Deploy warranty',
-    firestoreRulesCompatible: false,
+    firestoreRulesCompatible: true,
   },
   {
     name: 'VGO TEL',
@@ -156,7 +141,7 @@ export const BRANDS: BrandMeta[] = [
     availabilityTier: 'official-local-assembly',
     availabilityLabel: 'Official Pakistan Assembly',
     ptaSummary: 'One of Pakistan’s largest PTA-registered local smartphone manufacturers',
-    firestoreRulesCompatible: false,
+    firestoreRulesCompatible: true,
   },
   {
     name: 'Dcode',
@@ -166,7 +151,7 @@ export const BRANDS: BrandMeta[] = [
     availabilityTier: 'official-local-assembly',
     availabilityLabel: 'Official Pakistan Assembly',
     ptaSummary: 'Locally assembled with out-of-the-box DIRBS PTA approval',
-    firestoreRulesCompatible: false,
+    firestoreRulesCompatible: true,
   },
   {
     name: 'ZTE / Nubia',
@@ -176,7 +161,7 @@ export const BRANDS: BrandMeta[] = [
     availabilityTier: 'official-local-assembly',
     availabilityLabel: 'Official Pakistan Assembly',
     ptaSummary: 'Official PTA-approved Blade and Nubia V/Focus units sold nationwide',
-    firestoreRulesCompatible: false,
+    firestoreRulesCompatible: true,
   },
   {
     name: 'Nokia / HMD',
@@ -186,7 +171,7 @@ export const BRANDS: BrandMeta[] = [
     availabilityTier: 'official-distributor',
     availabilityLabel: 'Official Authorized Distributor',
     ptaSummary: 'Official PTA-approved HMD and Nokia releases via local distributors',
-    firestoreRulesCompatible: false,
+    firestoreRulesCompatible: true,
   },
   {
     name: 'Motorola',
@@ -196,7 +181,7 @@ export const BRANDS: BrandMeta[] = [
     availabilityTier: 'mixed-import',
     availabilityLabel: 'Mixed Official & Import',
     ptaSummary: 'Select official PTA units alongside Non-PTA / kit imports depending on model',
-    firestoreRulesCompatible: false,
+    firestoreRulesCompatible: true,
   },
   {
     name: 'Nothing',
@@ -206,7 +191,7 @@ export const BRANDS: BrandMeta[] = [
     availabilityTier: 'mixed-import',
     availabilityLabel: 'Mixed Official & Import',
     ptaSummary: 'Available via major Pakistani e-commerce platforms; verify PTA seal per unit',
-    firestoreRulesCompatible: false,
+    firestoreRulesCompatible: true,
   },
   {
     name: 'OnePlus',
@@ -216,7 +201,7 @@ export const BRANDS: BrandMeta[] = [
     availabilityTier: 'unofficial-import',
     availabilityLabel: 'Import / Non-PTA Channel',
     ptaSummary: 'Primarily sold as Non-PTA imports; official PTA tax applies separately for SIM use',
-    firestoreRulesCompatible: false,
+    firestoreRulesCompatible: true,
   },
   {
     name: 'Google Pixel',
@@ -226,7 +211,7 @@ export const BRANDS: BrandMeta[] = [
     availabilityTier: 'unofficial-import',
     availabilityLabel: 'Import / Non-PTA Channel',
     ptaSummary: 'No official Google Pakistan distributor; sold primarily Non-PTA or custom-approved',
-    firestoreRulesCompatible: false,
+    firestoreRulesCompatible: true,
   },
   {
     name: 'Huawei',
@@ -236,9 +221,17 @@ export const BRANDS: BrandMeta[] = [
     availabilityTier: 'limited-legacy',
     availabilityLabel: 'Limited / Legacy Channel',
     ptaSummary: 'Limited smartphone retail presence; runs HMS / AppGallery (no native Play Store)',
-    firestoreRulesCompatible: false,
+    firestoreRulesCompatible: true,
   },
 ];
+
+export const FIRESTORE_WHITELISTED_BRANDS = new Set<BrandName>(
+  BRANDS.filter((b) => b.firestoreRulesCompatible).map((b) => b.name)
+);
+
+export function isFirestoreBrandWhitelisted(brand: BrandName): boolean {
+  return FIRESTORE_WHITELISTED_BRANDS.has(brand);
+}
 
 export function getBrandMeta(brandOrSlug: BrandName | BrandSlug | string): BrandMeta | undefined {
   const normalized = brandOrSlug.trim().toLowerCase();

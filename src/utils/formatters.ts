@@ -1,4 +1,4 @@
-import { Smartphone, StorageVariant } from '../types/smartphone';
+import { DeviceCondition, Smartphone, StorageVariant } from '../types/smartphone';
 
 export function formatPkr(amount: number): string {
   return `Rs. ${new Intl.NumberFormat('en-PK').format(Math.round(amount))}`;
@@ -16,6 +16,68 @@ export function getPositivePrice(amount?: number | null): number | undefined {
   return typeof amount === 'number' && Number.isFinite(amount) && amount > 0
     ? Math.round(amount)
     : undefined;
+}
+
+const MONTH_INDEX_BY_NAME: Record<string, string> = {
+  january: '01',
+  jan: '01',
+  february: '02',
+  feb: '02',
+  march: '03',
+  mar: '03',
+  april: '04',
+  apr: '04',
+  may: '05',
+  june: '06',
+  jun: '06',
+  july: '07',
+  jul: '07',
+  august: '08',
+  aug: '08',
+  september: '09',
+  sep: '09',
+  sept: '09',
+  october: '10',
+  oct: '10',
+  november: '11',
+  nov: '11',
+  december: '12',
+  dec: '12',
+};
+
+export const ISO_RELEASE_DATE_REGEX = /^[0-9]{4}-(0[1-9]|1[0-2])(-[0-9]{2})?$/;
+
+export function parseReleaseDateToIso(raw?: string | null): string | undefined {
+  if (!raw) return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed) return undefined;
+  if (ISO_RELEASE_DATE_REGEX.test(trimmed)) return trimmed;
+
+  const monthYear = trimmed.match(/^([A-Za-z]+)\s+(\d{4})$/);
+  if (monthYear) {
+    const month = MONTH_INDEX_BY_NAME[monthYear[1].toLowerCase()];
+    if (month) return `${monthYear[2]}-${month}`;
+  }
+
+  const yearOnly = trimmed.match(/^(\d{4})$/);
+  if (yearOnly) {
+    return `${yearOnly[1]}-01`;
+  }
+
+  return undefined;
+}
+
+export function formatConditionLabel(condition?: DeviceCondition): string {
+  switch (condition) {
+    case 'official-new':
+      return 'Official Box / Brand New';
+    case 'imported-like-new':
+      return 'Imported / Like-New';
+    case 'used':
+      return 'Used Market';
+    default:
+      return 'Not Specified';
+  }
 }
 
 const LOCAL_ASSET_REGEX = /^\/src\/assets\/images\/[a-zA-Z0-9_-]+\.(webp|png|jpg|jpeg)$/;

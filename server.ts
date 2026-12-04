@@ -3,6 +3,12 @@ import express from 'express';
 import type { Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
+import {
+  handleCreateSmartphone,
+  handleDeleteSmartphone,
+  handleMigrateSmartphones,
+  handleUpdateSmartphone,
+} from './server/adminPhonesHandler.ts';
 import { processDiscoveryRequest } from './server/discoveryHandler.ts';
 import { processImageDiscoveryRequest } from './server/imageDiscoveryHandler.ts';
 
@@ -12,6 +18,62 @@ const HOST = '0.0.0.0';
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
+
+  app.post('/api/admin/smartphones/create', async (req: Request, res: Response) => {
+    const result = await handleCreateSmartphone({
+      authorizationHeader: req.headers.authorization,
+      body: req.body,
+    });
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(result.status).json(result.body);
+  });
+
+  app.post('/api/admin/smartphones/update', async (req: Request, res: Response) => {
+    const result = await handleUpdateSmartphone({
+      authorizationHeader: req.headers.authorization,
+      body: req.body,
+    });
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(result.status).json(result.body);
+  });
+
+  app.put('/api/admin/smartphones/update', async (req: Request, res: Response) => {
+    const result = await handleUpdateSmartphone({
+      authorizationHeader: req.headers.authorization,
+      body: req.body,
+    });
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(result.status).json(result.body);
+  });
+
+  app.post('/api/admin/smartphones/delete', async (req: Request, res: Response) => {
+    const result = await handleDeleteSmartphone({
+      authorizationHeader: req.headers.authorization,
+      body: req.body,
+      queryId: typeof req.query.id === 'string' ? req.query.id : undefined,
+    });
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(result.status).json(result.body);
+  });
+
+  app.delete('/api/admin/smartphones/delete', async (req: Request, res: Response) => {
+    const result = await handleDeleteSmartphone({
+      authorizationHeader: req.headers.authorization,
+      body: req.body,
+      queryId: typeof req.query.id === 'string' ? req.query.id : undefined,
+    });
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(result.status).json(result.body);
+  });
+
+  app.post('/api/admin/smartphones/migrate', async (req: Request, res: Response) => {
+    const result = await handleMigrateSmartphones({
+      authorizationHeader: req.headers.authorization,
+      body: req.body,
+    });
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(result.status).json(result.body);
+  });
 
   app.post('/api/admin/discover-phones', async (req: Request, res: Response) => {
     const result = await processDiscoveryRequest({

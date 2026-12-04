@@ -207,6 +207,9 @@ export function normalizeDiscoveryCandidates(
       brandSlug,
       model: cleanedModel,
       releaseDate: asNonEmptyString(item.releaseDate) ?? '2026',
+      ...(asNonEmptyString(item.releaseDateIso)
+        ? { releaseDateIso: asNonEmptyString(item.releaseDateIso) }
+        : {}),
       pricePkr: resolvedPrimaryPrice ?? 50000,
       ...(directNonPta !== undefined ? { nonPtaPricePkr: directNonPta } : {}),
       ptaStatus:
@@ -217,6 +220,17 @@ export function normalizeDiscoveryCandidates(
           : brandMeta?.availabilityTier === 'unofficial-import'
           ? 'Non-PTA (Factory Unlocked)'
           : 'PTA Approved',
+      ...(item.condition === 'official-new' ||
+      item.condition === 'imported-like-new' ||
+      item.condition === 'used'
+        ? { condition: item.condition }
+        : {}),
+      ...(getPositivePrice(asOptionalNumber(item.likeNewPricePkr)) !== undefined
+        ? { likeNewPricePkr: getPositivePrice(asOptionalNumber(item.likeNewPricePkr)) }
+        : {}),
+      ...(getPositivePrice(asOptionalNumber(item.usedPricePkr)) !== undefined
+        ? { usedPricePkr: getPositivePrice(asOptionalNumber(item.usedPricePkr)) }
+        : {}),
       warranty:
         asNonEmptyString(item.warranty) ??
         (brandMeta
