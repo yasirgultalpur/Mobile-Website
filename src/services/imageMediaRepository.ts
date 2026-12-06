@@ -80,28 +80,26 @@ function po(
 
 const SEEDED_VERIFIED_MEDIA: Record<string, PhoneImageAsset[]> = {
   "samsung-galaxy-s24-ultra": [
-    seedColor("seed-samsung-galaxy-s24-ultra-titanium-gray", "Titanium Gray", "/src/assets/images/phone_samsung_s24_ultra_1796114072964.webp", 'local-verified', '', "Specora Local Studio Asset", "Bundled project WebP asset (960x717, responsive 480w/960w)", "hero", '2026-12-01', 960, 717),
+    seedColor("seed-samsung-galaxy-s24-ultra-titanium-gray", "Titanium Gray", "https://images.samsung.com/is/image/samsung/p6pim/uk/2401/gallery/uk-galaxy-s24-ultra-491396-sm-s928bztgeub-539464101?$1164_776_PNG$", 'official-manufacturer', 'https://www.samsung.com/uk/smartphones/galaxy-s24-ultra/buy/', "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset (external reference link)", "hero", '2026-12-05', 1164, 776),
     po("seed-samsung-galaxy-s24-ultra-titanium-black", "Titanium Black", "https://images.priceoye.pk/samsung-galaxy-s24-ultra-pakistan-priceoye-0kp8e-500x500.webp", "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s24-ultra"),
     po("seed-samsung-galaxy-s24-ultra-titanium-violet", "Titanium Violet", "https://images.priceoye.pk/samsung-galaxy-s24-ultra-pakistan-priceoye-k3tm5-500x500.webp", "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s24-ultra"),
   ],
   "apple-iphone-16-pro-max": [
-    seedColor("seed-apple-iphone-16-pro-max-desert-titanium", "Desert Titanium", "/src/assets/images/phone_iphone_16_pro_1796114074267.webp", 'local-verified', '', "Specora Local Studio Asset", "Bundled project WebP asset (960x717, responsive 480w/960w)", "hero", '2026-12-01', 960, 717),
+    seedColor("seed-apple-iphone-16-pro-max-desert-titanium", "Desert Titanium", "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/121032-iphone-16-pro-max.png", 'official-manufacturer', 'https://support.apple.com/en-us/121032', "Apple Official Tech Specs Asset", "Verified direct HTTPS Apple CDN asset (external reference link)", "hero", '2026-12-05', 1000, 1000),
     po("seed-apple-iphone-16-pro-max-natural-titanium", "Natural Titanium", "https://images.priceoye.pk/apple-iphone-16-pro-max-pakistan-priceoye-4kurn-500x500.webp", "https://priceoye.pk/mobiles/apple/apple-iphone-16-pro-max"),
     po("seed-apple-iphone-16-pro-max-black-titanium", "Black Titanium", "https://images.priceoye.pk/apple-iphone-16-pro-max-pakistan-priceoye-o2qpn-500x500.webp", "https://priceoye.pk/mobiles/apple/apple-iphone-16-pro-max"),
   ],
   "xiaomi-14t-pro": [
-    po("seed-xiaomi-14t-pro-titan-black", "Titan Black", "https://images.priceoye.pk/xiaomi-14t-pro-pakistan-priceoye-u48zd-500x500.webp", "https://priceoye.pk/mobiles/xiaomi/xiaomi-14t-pro"),
-    seedColor("seed-xiaomi-14t-pro-titan-gray", "Titan Gray", "/src/assets/images/phone_xiaomi_14t_pro_1796114075390.webp", 'local-verified', '', "Specora Local Studio Asset", "Bundled project WebP asset (960x717, responsive 480w/960w)", "hero", '2026-12-01', 960, 717),
+    po("seed-xiaomi-14t-pro-titan-black", "Titan Black", "https://images.priceoye.pk/xiaomi-14t-pro-pakistan-priceoye-u48zd-500x500.webp", "https://priceoye.pk/mobiles/xiaomi/xiaomi-14t-pro", "hero"),
     po("seed-xiaomi-14t-pro-titan-blue", "Titan Blue", "https://images.priceoye.pk/xiaomi-14t-pro-pakistan-priceoye-b4ov8-500x500.webp", "https://priceoye.pk/mobiles/xiaomi/xiaomi-14t-pro"),
   ],
   "vivo-v40-5g": [
-    seedHero("seed-vivo-v40-hero", "/src/assets/images/phone_vivo_v40_1796114074830.webp", "local-verified", "", "Specora Local Studio Asset", "Bundled project WebP asset (960x717, responsive 480w/960w)", "2026-12-01", 960, 717),
+    seedHero("seed-vivo-v40-hero", "https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1724299274550/c3ec6883e368956ed04f64504e860273.png", "official-manufacturer", "https://www.vivo.com/en/products/param/v40", "Vivo Official Product CDN", "Verified direct HTTPS Vivo product asset (external reference link)", "2026-12-05", 640, 640),
     po("seed-vivo-v40-5g-moonlight-silver", "Moonlight Silver", "https://images.priceoye.pk/vivo-v40-pakistan-priceoye-15rhx-500x500.webp", "https://priceoye.pk/mobiles/vivo/vivo-v40"),
     po("seed-vivo-v40-5g-nebula-purple", "Nebula Purple", "https://images.priceoye.pk/vivo-v40-pakistan-priceoye-msyhd-500x500.webp", "https://priceoye.pk/mobiles/vivo/vivo-v40"),
   ],
   "infinix-note-40-pro": [
-    seedColor("seed-infinix-note-40-pro-vintage-green", "Vintage Green", "/src/assets/images/phone_infinix_note40_pro_1796114075607.webp", 'local-verified', '', "Specora Local Studio Asset", "Bundled project WebP asset (960x717, responsive 480w/960w)", "hero", '2026-12-01', 960, 717),
-    po("seed-infinix-note-40-pro-titan-gold", "Titan Gold", "https://images.priceoye.pk/infinix-note-40-pro-pakistan-priceoye-n4uwu-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-note-40-pro"),
+    po("seed-infinix-note-40-pro-titan-gold", "Titan Gold", "https://images.priceoye.pk/infinix-note-40-pro-pakistan-priceoye-n4uwu-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-note-40-pro", "hero"),
   ],
   "samsung-galaxy-a55-5g": [
     po("seed-samsung-galaxy-a55-5g-awesome-iceblue", "Awesome Iceblue", "https://images.priceoye.pk/samsung-galaxy-a55-5g-pakistan-priceoye-y8qkp-500x500.webp", "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a55-5g", 'hero'),
@@ -144,8 +142,8 @@ const SEEDED_VERIFIED_MEDIA: Record<string, PhoneImageAsset[]> = {
     po("seed-tecno-spark-30c-orbit-white", "Orbit White", "https://images.priceoye.pk/tecno-spark-30c-pakistan-priceoye-uwx49-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-spark-30c"),
   ],
   "realme-13-plus-5g": [
-    seedColor("seed-realme-13-plus-5g-victory-gold", "Victory Gold", "https://static2.realme.net/images/realme-13-plus-5g/specs/gold.png", "official-manufacturer", "https://www.realme.com/in/realme-13-plus-5g", "Realme Official Product CDN", "Verified direct HTTPS Realme color variant asset", "hero"),
-    seedColor("seed-realme-13-plus-5g-speed-green", "Speed Green", "https://static2.realme.net/images/realme-13-plus-5g/specs/green.png", "official-manufacturer", "https://www.realme.com/in/realme-13-plus-5g", "Realme Official Product CDN", "Verified direct HTTPS Realme color variant asset"),
+    po("seed-realme-13-plus-5g-victory-gold", "Victory Gold", "https://images.priceoye.pk/realme-13-plus-5g-pakistan-priceoye-269o1-500x500.webp", "https://priceoye.pk/mobiles/realme/realme-13-plus-5g", "hero"),
+    po("seed-realme-13-plus-5g-speed-green", "Speed Green", "https://images.priceoye.pk/realme-13-plus-5g-pakistan-priceoye-le1dk-500x500.webp", "https://priceoye.pk/mobiles/realme/realme-13-plus-5g"),
   ],
   "realme-c67": [
     po("seed-realme-c67-sunny-oasis", "Sunny Oasis", "https://images.priceoye.pk/realme-c67-pakistan-priceoye-5qg8f-500x500.webp", "https://priceoye.pk/mobiles/realme/realme-c67", 'hero'),
@@ -312,9 +310,9 @@ const SEEDED_VERIFIED_MEDIA: Record<string, PhoneImageAsset[]> = {
     po("seed-nothing-phone-3a-blue", "Blue", "https://images.priceoye.pk/nothing-phone-3a-pakistan-priceoye-iu49p-500x500.webp", "https://priceoye.pk/mobiles/nothing/nothing-phone-3a"),
   ],
   "nothing-cmf-phone-1": [
-    seedColor("seed-nothing-cmf-phone-1-orange", "Orange", "https://cdn.shopify.com/s/files/1/0585/2479/5086/files/0000s_0059_CMF-Phone-1-Orange.png", "official-manufacturer", "https://intl.nothing.tech/pages/cmf-phone-1", "Nothing Official Product CDN", "Verified direct HTTPS Nothing CMF color variant asset", "hero"),
-    seedColor("seed-nothing-cmf-phone-1-black", "Black", "https://cdn.shopify.com/s/files/1/0585/2479/5086/files/0000s_0062_CMF-Phone-1-Black.png", "official-manufacturer", "https://intl.nothing.tech/pages/cmf-phone-1", "Nothing Official Product CDN", "Verified direct HTTPS Nothing CMF color variant asset"),
-    seedColor("seed-nothing-cmf-phone-1-light-green", "Light Green", "https://cdn.shopify.com/s/files/1/0585/2479/5086/files/0000s_0060_CMF-Phone-1-Lightgreen.png", "official-manufacturer", "https://intl.nothing.tech/pages/cmf-phone-1", "Nothing Official Product CDN", "Verified direct HTTPS Nothing CMF color variant asset"),
+    seedColor("seed-nothing-cmf-phone-1-orange", "Orange", "https://cdn.shopify.com/s/files/1/0585/2479/5086/files/0000s_0059_CMF-Phone-1-Orange.png?width=800", "official-manufacturer", "https://intl.nothing.tech/pages/cmf-phone-1", "Nothing Official Product CDN", "Verified direct HTTPS Nothing CMF color variant asset", "hero", "2026-12-06", 800, 800),
+    seedColor("seed-nothing-cmf-phone-1-black", "Black", "https://cdn.shopify.com/s/files/1/0585/2479/5086/files/0000s_0062_CMF-Phone-1-Black.png?width=800", "official-manufacturer", "https://intl.nothing.tech/pages/cmf-phone-1", "Nothing Official Product CDN", "Verified direct HTTPS Nothing CMF color variant asset", "color-variant", "2026-12-06", 800, 800),
+    seedColor("seed-nothing-cmf-phone-1-light-green", "Light Green", "https://cdn.shopify.com/s/files/1/0585/2479/5086/files/0000s_0060_CMF-Phone-1-Lightgreen.png?width=800", "official-manufacturer", "https://intl.nothing.tech/pages/cmf-phone-1", "Nothing Official Product CDN", "Verified direct HTTPS Nothing CMF color variant asset", "color-variant", "2026-12-06", 800, 800),
   ],
   "itel-s25-ultra": [
     po("seed-itel-s25-ultra-meteor-titanium", "Meteor Titanium", "https://images.priceoye.pk/itel-s25-ultra-pakistan-priceoye-o287r-500x500.webp", "https://priceoye.pk/mobiles/itel/itel-s25-ultra", 'hero'),
@@ -341,14 +339,14 @@ const SEEDED_VERIFIED_MEDIA: Record<string, PhoneImageAsset[]> = {
     po("seed-zte-nubia-v60-design-sunrise-violet", "Sunrise Violet", "https://images.priceoye.pk/zte-nubia-v60-design-pakistan-priceoye-yj6j3-500x500.webp", "https://priceoye.pk/mobiles/zte/zte-nubia-v60-design"),
   ],
   "hmd-crest-5g": [
-    seedColor("seed-hmd-crest-5g-midnight-blue", "Midnight Blue", "https://cdn.sanity.io/images/nsyec4mj/production/4a317a9cd44d096cc81f1a4dfb70c786f531399a-1886x4000.png", "official-manufacturer", "https://www.hmd.com", "HMD Official Product CDN", "Verified direct HTTPS HMD color variant asset", "hero"),
-    seedColor("seed-hmd-crest-5g-luxe-pink", "Luxe Pink", "https://cdn.sanity.io/images/nsyec4mj/production/8472decdbcbf151b59bc92bbbf57a51643c83fa9-1887x4000.png", "official-manufacturer", "https://www.hmd.com", "HMD Official Product CDN", "Verified direct HTTPS HMD color variant asset"),
-    seedColor("seed-hmd-crest-5g-royal-lilac", "Royal Lilac", "https://cdn.sanity.io/images/nsyec4mj/production/c72cdfb6295f545884f940f4eae04853b2e4f042-1886x4000.png", "official-manufacturer", "https://www.hmd.com", "HMD Official Product CDN", "Verified direct HTTPS HMD color variant asset"),
+    seedColor("seed-hmd-crest-5g-midnight-blue", "Midnight Blue", "https://cdn.sanity.io/images/nsyec4mj/production/4a317a9cd44d096cc81f1a4dfb70c786f531399a-1886x4000.png?w=800&fm=webp", "official-manufacturer", "https://www.hmd.com", "HMD Official Product CDN", "Verified direct HTTPS HMD color variant asset", "hero", "2026-12-06", 800, 1697),
+    seedColor("seed-hmd-crest-5g-luxe-pink", "Luxe Pink", "https://cdn.sanity.io/images/nsyec4mj/production/8472decdbcbf151b59bc92bbbf57a51643c83fa9-1887x4000.png?w=800&fm=webp", "official-manufacturer", "https://www.hmd.com", "HMD Official Product CDN", "Verified direct HTTPS HMD color variant asset", "color-variant", "2026-12-06", 800, 1696),
+    seedColor("seed-hmd-crest-5g-royal-lilac", "Royal Lilac", "https://cdn.sanity.io/images/nsyec4mj/production/c72cdfb6295f545884f940f4eae04853b2e4f042-1886x4000.png?w=800&fm=webp", "official-manufacturer", "https://www.hmd.com", "HMD Official Product CDN", "Verified direct HTTPS HMD color variant asset", "color-variant", "2026-12-06", 800, 1697),
   ],
   "hmd-pulse-pro": [
-    seedColor("seed-hmd-pulse-pro-black-ocean", "Black Ocean", "https://cdn.sanity.io/images/nsyec4mj/production/7d6c448b41ed57c073d6519379ceb25000793982-1850x4000.png", "official-manufacturer", "https://www.hmd.com", "HMD Official Product CDN", "Verified direct HTTPS HMD color variant asset", "hero"),
-    seedColor("seed-hmd-pulse-pro-glacier-green", "Glacier Green", "https://cdn.sanity.io/images/nsyec4mj/production/a97d10b579788c01d54405a54fecb3eabb224d2a-1850x4000.png", "official-manufacturer", "https://www.hmd.com", "HMD Official Product CDN", "Verified direct HTTPS HMD color variant asset"),
-    seedColor("seed-hmd-pulse-pro-twilight-purple", "Twilight Purple", "https://cdn.sanity.io/images/nsyec4mj/production/20bfe4960c407b634e5414075eec94cb83ef24b0-1850x4000.png", "official-manufacturer", "https://www.hmd.com", "HMD Official Product CDN", "Verified direct HTTPS HMD color variant asset"),
+    seedColor("seed-hmd-pulse-pro-black-ocean", "Black Ocean", "https://cdn.sanity.io/images/nsyec4mj/production/7d6c448b41ed57c073d6519379ceb25000793982-1850x4000.png?w=800&fm=webp", "official-manufacturer", "https://www.hmd.com", "HMD Official Product CDN", "Verified direct HTTPS HMD color variant asset", "hero", "2026-12-06", 800, 1730),
+    seedColor("seed-hmd-pulse-pro-glacier-green", "Glacier Green", "https://cdn.sanity.io/images/nsyec4mj/production/a97d10b579788c01d54405a54fecb3eabb224d2a-1850x4000.png?w=800&fm=webp", "official-manufacturer", "https://www.hmd.com", "HMD Official Product CDN", "Verified direct HTTPS HMD color variant asset", "color-variant", "2026-12-06", 800, 1730),
+    seedColor("seed-hmd-pulse-pro-twilight-purple", "Twilight Purple", "https://cdn.sanity.io/images/nsyec4mj/production/20bfe4960c407b634e5414075eec94cb83ef24b0-1850x4000.png?w=800&fm=webp", "official-manufacturer", "https://www.hmd.com", "HMD Official Product CDN", "Verified direct HTTPS HMD color variant asset", "color-variant", "2026-12-06", 800, 1730),
   ],
   "huawei-pura-70": [
     seedColor("seed-huawei-pura-70-black", "Black", "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/admin-image/phones/pura70/list-black.png", "official-manufacturer", "https://consumer.huawei.com/en/phones/pura70/", "Huawei Consumer Official CDN", "Verified direct HTTPS Huawei color variant asset", "hero"),
@@ -374,13 +372,11 @@ const SEEDED_VERIFIED_MEDIA: Record<string, PhoneImageAsset[]> = {
     po("seed-samsung-galaxy-a26-5g-peach-pink", "Peach Pink", "https://images.priceoye.pk/samsung-galaxy-a26-5g-pakistan-priceoye-in4eg-500x500.webp", "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a26-5g"),
   ],
   "apple-iphone-17-pro-max": [
-    seedHero("seed-iphone-17-pro-max-hero", "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-17-pro-17-pro-max-hero.png", "official-manufacturer", "https://www.apple.com", "Apple Official Tech Specs Asset", "Verified direct HTTPS Apple CDN asset (HTTP 200 image/png)", "2026-12-03"),
-    po("seed-apple-iphone-17-pro-max-cosmic-orange", "Cosmic Orange", "https://images.priceoye.pk/apple-17-pro-max-pakistan-priceoye-60rbn-500x500.webp", "https://priceoye.pk/mobiles/apple/apple-iphone-17-pro-max"),
-    po("seed-apple-iphone-17-pro-max-deep-blue", "Deep Blue", "https://images.priceoye.pk/apple-17-pro-max-pakistan-priceoye-5k9fi-500x500.webp", "https://priceoye.pk/mobiles/apple/apple-iphone-17-pro-max"),
+    seedHero("seed-apple-iphone-17-pro-max-hero", "https://images.priceoye.pk/apple-17-pro-max-pakistan-priceoye-5k9fi-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/apple/apple-iphone-17-pro-max", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS single-device studio cutout", "2026-12-06", 500, 500),
     po("seed-apple-iphone-17-pro-max-silver", "Silver", "https://images.priceoye.pk/apple-17-pro-max-pakistan-priceoye-jgn6b-500x500.webp", "https://priceoye.pk/mobiles/apple/apple-iphone-17-pro-max"),
   ],
   "apple-iphone-17": [
-    seedHero("seed-iphone-17-hero", "https://www.apple.com/v/iphone-17/k/images/meta/iphone-17_overview__cg0rlzmbhl7m_og.png", "official-manufacturer", "https://www.apple.com/iphone-17/", "Apple Official Product Overview Asset", "Verified direct HTTPS Apple asset (HTTP 200 image/png)", "2026-12-03"),
+    seedHero("seed-iphone-17-hero", "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-17-hero.png", "official-manufacturer", "https://support.apple.com/en-us/125089", "Apple Official Tech Specs Asset", "Verified direct HTTPS Apple CDN asset (external reference link)", "2026-12-05", 1000, 1000),
     po("seed-apple-iphone-17-black", "Black", "https://images.priceoye.pk/apple-iphone-17-pakistan-priceoye-wr7vg-500x500.webp", "https://priceoye.pk/mobiles/apple/apple-iphone-17"),
     po("seed-apple-iphone-17-white", "White", "https://images.priceoye.pk/apple-iphone-17-pakistan-priceoye-bhxgm-500x500.webp", "https://priceoye.pk/mobiles/apple/apple-iphone-17"),
     po("seed-apple-iphone-17-mist-blue", "Mist Blue", "https://images.priceoye.pk/apple-iphone-17-pakistan-priceoye-9fkkr-500x500.webp", "https://priceoye.pk/mobiles/apple/apple-iphone-17"),
@@ -388,8 +384,7 @@ const SEEDED_VERIFIED_MEDIA: Record<string, PhoneImageAsset[]> = {
     po("seed-apple-iphone-17-lavender", "Lavender", "https://images.priceoye.pk/apple-iphone-17-pakistan-priceoye-8ajbm-500x500.webp", "https://priceoye.pk/mobiles/apple/apple-iphone-17"),
   ],
   "xiaomi-15t-pro": [
-    seedHero("seed-xiaomi-15t-pro-hero", "https://i02.appmifile.com/866_operatorx_operatorx_xm/19/09/2025/f25258b1fe293171376412a95b902263.png", "official-manufacturer", "https://www.mi.com/global/product/xiaomi-15t-pro/", "Xiaomi Global Official CDN", "Verified direct HTTPS Xiaomi product asset (HTTP 200 image/png)", "2026-12-03"),
-    po("seed-xiaomi-15t-pro-black", "Black", "https://images.priceoye.pk/xiaomi-15t-pro-pakistan-priceoye-tckin-500x500.webp", "https://priceoye.pk/mobiles/xiaomi/xiaomi-15t-pro"),
+    po("seed-xiaomi-15t-pro-black", "Black", "https://images.priceoye.pk/xiaomi-15t-pro-pakistan-priceoye-tckin-500x500.webp", "https://priceoye.pk/mobiles/xiaomi/xiaomi-15t-pro", "hero"),
     po("seed-xiaomi-15t-pro-gray", "Gray", "https://images.priceoye.pk/xiaomi-15t-pro-pakistan-priceoye-p9x4t-500x500.webp", "https://priceoye.pk/mobiles/xiaomi/xiaomi-15t-pro"),
     po("seed-xiaomi-15t-pro-mocha-gold", "Mocha Gold", "https://images.priceoye.pk/xiaomi-15t-pro-pakistan-priceoye-pc5qt-500x500.webp", "https://priceoye.pk/mobiles/xiaomi/xiaomi-15t-pro"),
   ],
@@ -404,10 +399,8 @@ const SEEDED_VERIFIED_MEDIA: Record<string, PhoneImageAsset[]> = {
     po("seed-poco-m8-5g-frost-silver", "Frost Silver", "https://images.priceoye.pk/xiaomi-poco-m8-5g-pakistan-priceoye-85790-500x500.webp", "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-m8-5g"),
   ],
   "vivo-v50-lite-5g": [
-    seedHero("seed-vivo-v50-lite-5g-hero", "https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/product/1743651739554/zip/img/wap/vivo-v50-lite-5g.png", "official-manufacturer", "https://www.vivo.com", "Vivo Official Product CDN", "Verified direct HTTPS Vivo asset (HTTP 200 image/png)", "2026-12-03"),
-    po("seed-vivo-v50-lite-5g-titanium-gold", "Titanium Gold", "https://images.priceoye.pk/vivo-v50-lite-5g-pakistan-priceoye-34xq2-500x500.webp", "https://priceoye.pk/mobiles/vivo/vivo-v50-lite-5g"),
+    po("seed-vivo-v50-lite-5g-titanium-gold", "Titanium Gold", "https://images.priceoye.pk/vivo-v50-lite-5g-pakistan-priceoye-34xq2-500x500.webp", "https://priceoye.pk/mobiles/vivo/vivo-v50-lite-5g", "hero"),
     po("seed-vivo-v50-lite-5g-phantom-black", "Phantom Black", "https://images.priceoye.pk/vivo-v50-lite-5g-pakistan-priceoye-2w067-500x500.webp", "https://priceoye.pk/mobiles/vivo/vivo-v50-lite-5g"),
-    seedColor("seed-vivo-v50-lite-5g-fantasy-purple", "Fantasy Purple", "https://eu-exstatic-vivofs.vivo.com/8Xa6evfY85lu15Pb/1741761758816/fc78b50a42821149586500c58027bcbb.png", "official-manufacturer", "https://www.vivo.com/eu/products/param/v50-lite", "Vivo Official Product CDN", "Verified direct HTTPS Vivo color variant asset"),
   ],
   "oppo-a5-pro": [
     seedHero("seed-oppo-a5-pro-hero", "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/a5-pro/specs/a5-pro/brown-green-v1.png", "official-manufacturer", "https://www.oppo.com", "OPPO Official Product Spec Asset", "Verified direct HTTPS OPPO asset (HTTP 200 image/png)", "2026-12-03"),
@@ -429,8 +422,7 @@ const SEEDED_VERIFIED_MEDIA: Record<string, PhoneImageAsset[]> = {
     po("seed-realme-c75x-oceanic-blue", "Oceanic Blue", "https://images.priceoye.pk/realme-c75x-pakistan-priceoye-8hn7r-500x500.webp", "https://priceoye.pk/mobiles/realme/realme-c75x"),
   ],
   "honor-x7c": [
-    seedColor("seed-honor-x7c-midnight-black", "Midnight Black", "https://www-file.honor.com/content/dam/honor/np/specs/smartphone/honor-x7c/honor-x7c-black.png", "official-manufacturer", "https://www.honor.com", "HONOR Official Product Spec Asset", "Verified direct HTTPS HONOR asset", "hero"),
-    po("seed-honor-x7c-forest-green", "Forest Green", "https://images.priceoye.pk/honor-x7c-pakistan-priceoye-9icj5-500x500.webp", "https://priceoye.pk/mobiles/honor/honor-x7c"),
+    po("seed-honor-x7c-forest-green", "Forest Green", "https://images.priceoye.pk/honor-x7c-pakistan-priceoye-9icj5-500x500.webp", "https://priceoye.pk/mobiles/honor/honor-x7c", "hero"),
     po("seed-honor-x7c-moonlight-white", "Moonlight White", "https://images.priceoye.pk/honor-x7c-pakistan-priceoye-4bxx4-500x500.webp", "https://priceoye.pk/mobiles/honor/honor-x7c"),
   ],
   "motorola-edge-60-fusion": [
@@ -444,6 +436,341 @@ const SEEDED_VERIFIED_MEDIA: Record<string, PhoneImageAsset[]> = {
     seedColor("seed-google-pixel-9a-porcelain", "Porcelain", "https://lh3.googleusercontent.com/PoUGDl7bJcvvJGjrIIbfBs47ljadYZ7gsTuPCiT4k2wYjHpiPpOV67f1vRbHvEUDcDVrhXJMZ2EZBSLVINIGOCePMO-_lR5FQBtm=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-9a", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset"),
     seedColor("seed-google-pixel-9a-iris", "Iris", "https://lh3.googleusercontent.com/5B3wb1REWQicvtcEG3za4uiIE8LTK3_4HBnTXpIO3vVoBwg7OTj0g0VW5joV212s8qmu7HgIyTe6J0af7eKjPS4_L4kBXTqGdHk=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-9a", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset"),
     seedColor("seed-google-pixel-9a-peony", "Peony", "https://lh3.googleusercontent.com/DdR2a1nwEQRKbxD_Jt2OPtG7LD7Ct-niayBPWQ75i5sUUOpvdpieZH8kzlvlEjLH-YcTA3lGkhlc4mLuQX58VeV6XkajqOqmMg=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-9a", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset"),
+  ],
+  "samsung-galaxy-s25": [
+    seedHero("seed-samsung-galaxy-s25-hero", "https://images.samsung.com/is/image/samsung/p6pim/pk/2501/gallery/pk-galaxy-s25-s931-sm-s931bdbppkd-544666505?$1164_776_PNG$", "official-manufacturer", "https://www.samsung.com/pk/smartphones/galaxy-s25/buy/", "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset (external reference link)", "2026-12-05", 1164, 776),
+  ],
+  "samsung-galaxy-s25-plus": [
+    seedHero("seed-samsung-galaxy-s25-plus-hero", "https://images.samsung.com/is/image/samsung/p6pim/de/2501/gallery/de-galaxy-s25-s936-sm-s936bdbdeub-544649255?$1164_776_PNG$", "official-manufacturer", "https://www.samsung.com/de/smartphones/galaxy-s25/buy/", "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset (external reference link)", "2026-12-05", 1164, 776),
+  ],
+  "samsung-galaxy-s24": [
+    seedHero("seed-samsung-galaxy-s24-hero", "https://images.samsung.com/is/image/samsung/p6pim/uk/2401/gallery/uk-galaxy-s24-sm-s921bzkdeub-539353772?$1164_776_PNG$", "official-manufacturer", "https://www.samsung.com/uk/smartphones/galaxy-s24/buy/", "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset (external reference link)", "2026-12-05", 1164, 776),
+  ],
+  "samsung-galaxy-s24-fe": [
+    seedHero("seed-samsung-galaxy-s24-fe-hero", "https://images.samsung.com/is/image/samsung/p6pim/pk/sm-s721blbcpkd/gallery/pk-galaxy-s24-fe-s721-sm-s721blbcpkd-543637922?$1164_776_PNG$", "official-manufacturer", "https://www.samsung.com/pk/smartphones/galaxy-s24-fe/buy/", "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset (external reference link)", "2026-12-05", 1164, 776),
+  ],
+  "samsung-galaxy-s23-ultra": [
+    seedHero("seed-samsung-galaxy-s23-ultra-hero", "https://images.samsung.com/is/image/samsung/p6pim/uk/2302/gallery/uk-galaxy-s23-s918-sm-s918bzedeub-534793076?$1164_776_PNG$", "official-manufacturer", "https://www.samsung.com/uk/smartphones/galaxy-s23-ultra/buy/", "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset (external reference link)", "2026-12-05", 1164, 776),
+  ],
+  "samsung-galaxy-s23-fe": [
+    seedHero("seed-samsung-galaxy-s23-fe-hero", "https://images.samsung.com/is/image/samsung/p6pim/uk/sm-s711blgdeub/gallery/uk-galaxy-s23-fe-s711-sm-s711blgdeub-538686399?$1164_776_PNG$", "official-manufacturer", "https://www.samsung.com/uk/smartphones/galaxy-s23-fe/buy/", "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset (external reference link)", "2026-12-05", 1164, 776),
+  ],
+  "samsung-galaxy-z-fold-6": [
+    seedHero("seed-samsung-galaxy-z-fold-6-hero", "https://images.samsung.com/is/image/samsung/p6pim/nl/sm-f956bdbbeub/gallery/nl-galaxy-z-fold6-f956-sm-f956bdbbeub-543114187?$1164_776_PNG$", "official-manufacturer", "https://www.samsung.com/nl/smartphones/galaxy-z-fold6/buy/", "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset (external reference link)", "2026-12-05", 1164, 776),
+  ],
+  "samsung-galaxy-z-flip-6": [
+    seedHero("seed-samsung-galaxy-z-flip-6-hero", "https://images.samsung.com/is/image/samsung/p6pim/nl/sm-f741blbgeub/gallery/nl-galaxy-zflip6-f741-sm-f741blbgeub-543163315?$1164_776_PNG$", "official-manufacturer", "https://www.samsung.com/nl/smartphones/galaxy-z-flip6/buy/", "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset (external reference link)", "2026-12-05", 1164, 776),
+  ],
+  "samsung-galaxy-a15": [
+    seedHero("seed-samsung-galaxy-a15-hero", "https://images.samsung.com/is/image/samsung/p6pim/ae/sm-a155fzkdmea/gallery/ae-galaxy-a15-sm-a155-sm-a155fzkdmea-thumb-539461353?$684_547_PNG$", "official-manufacturer", "https://www.samsung.com/ae/smartphones/galaxy-a/galaxy-a15-blue-black-128gb-sm-a155fzkdmea/", "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset (external reference link)", "2026-12-05", 684, 547),
+  ],
+  "apple-iphone-17-pro": [
+    seedColor("seed-apple-iphone-17-pro-hero", "Cosmic Orange", "https://images.priceoye.pk/apple-iphone-17-pro-pakistan-priceoye-wflsi-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/apple/apple-iphone-17-pro", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS single-device studio cutout", "hero", "2026-12-06", 500, 500),
+  ],
+  "apple-iphone-16-pro": [
+    seedHero("seed-apple-iphone-16-pro-hero", "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/121031-iphone-16-pro.png", "official-manufacturer", "https://support.apple.com/en-us/121031", "Apple Official Tech Specs Asset", "Verified direct HTTPS Apple CDN asset (external reference link)", "2026-12-05", 1000, 1000),
+  ],
+  "apple-iphone-16-plus": [
+    seedHero("seed-apple-iphone-16-plus-hero", "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/121030-iphone-16-plus.png", "official-manufacturer", "https://support.apple.com/en-us/121030", "Apple Official Tech Specs Asset", "Verified direct HTTPS Apple CDN asset (external reference link)", "2026-12-05", 960, 960),
+  ],
+  "apple-iphone-15-pro-max": [
+    seedHero("seed-apple-iphone-15-pro-max-hero", "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-15-pro-max.png", "official-manufacturer", "https://support.apple.com/en-us/111828", "Apple Official Tech Specs Asset", "Verified direct HTTPS Apple CDN asset (external reference link)", "2026-12-05", 1000, 1000),
+  ],
+  "apple-iphone-15-pro": [
+    seedHero("seed-apple-iphone-15-pro-hero", "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone_15_pro.png", "official-manufacturer", "https://support.apple.com/en-us/111829", "Apple Official Tech Specs Asset", "Verified direct HTTPS Apple CDN asset (external reference link)", "2026-12-05", 1000, 1000),
+  ],
+  "apple-iphone-15-plus": [
+    seedColor("seed-apple-iphone-15-plus-hero", "Black", "https://images.priceoye.pk/apple-iphone-15-plus-pakistan-priceoye-tauhi-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/apple/apple-iphone-15-plus", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "hero", "2026-12-06", 500, 500),
+  ],
+  "apple-iphone-14-pro-max": [
+    seedHero("seed-apple-iphone-14-pro-max-hero", "https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111846_sp875-sp876-iphone14-pro-promax.png", "official-manufacturer", "https://support.apple.com/en-us/111846", "Apple Official Tech Specs Asset", "Verified direct HTTPS Apple CDN asset (external reference link)", "2026-12-05", 920, 674),
+  ],
+  "apple-iphone-14": [
+    seedHero("seed-apple-iphone-14-hero", "https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111850_iphone-14_1.png", "official-manufacturer", "https://support.apple.com/en-us/111850", "Apple Official Tech Specs Asset", "Verified direct HTTPS Apple CDN asset (external reference link)", "2026-12-05", 916, 646),
+  ],
+  "apple-iphone-13-pro-max": [
+    seedHero("seed-apple-iphone-13-pro-max-hero", "https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111870_iphone13-pro-max-colors-480.png", "official-manufacturer", "https://support.apple.com/en-us/111870", "Apple Official Tech Specs Asset", "Verified direct HTTPS Apple CDN asset (external reference link)", "2026-12-05", 472, 321),
+  ],
+  "apple-iphone-13": [
+    seedHero("seed-apple-iphone-13-hero", "https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111872_iphone13-colors-480.png", "official-manufacturer", "https://support.apple.com/en-us/111872", "Apple Official Tech Specs Asset", "Verified direct HTTPS Apple CDN asset (external reference link)", "2026-12-05", 472, 288),
+  ],
+  "xiaomi-15-ultra": [
+    seedHero("seed-xiaomi-15-ultra-hero", "https://images.priceoye.pk/xiaomi-15-ultra-pakistan-priceoye-u0nrx-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/xiaomi/xiaomi-15-ultra", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "2026-12-06", 500, 500),
+  ],
+  "xiaomi-15t": [
+    seedHero("seed-xiaomi-15t-hero", "https://images.priceoye.pk/xiaomi-15t-pakistan-priceoye-rofyi-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/xiaomi/xiaomi-15t", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "2026-12-06", 500, 500),
+  ],
+  "xiaomi-14t": [
+    seedHero("seed-xiaomi-14t-hero", "https://images.priceoye.pk/xiaomi-14t-pakistan-priceoye-ykxzz-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/xiaomi/xiaomi-14t", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "2026-12-06", 500, 500),
+  ],
+  "xiaomi-14": [
+    seedHero("seed-xiaomi-14-hero", "https://images.priceoye.pk/xiaomi-14-pakistan-priceoye-wl6f4-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/xiaomi/xiaomi-14", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "2026-12-06", 500, 500),
+  ],
+  "xiaomi-13t-pro": [
+    seedHero("seed-xiaomi-13t-pro-hero", "https://images.priceoye.pk/xiaomi-13t-pro-pakistan-priceoye-qc2xi-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/xiaomi/xiaomi-13t-pro", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "2026-12-06", 500, 500),
+  ],
+  "redmi-note-14-pro-5g": [
+    seedHero("seed-redmi-note-14-pro-5g-hero", "https://i02.appmifile.com/177_operatorx_operatorx_opx/10/01/2025/9e49d2cf6f1afe7ab8255aef590af500.png", "official-manufacturer", "https://www.mi.com/global/product/redmi-note-14-pro-5g/specs/", "Xiaomi Global Official CDN", "Verified direct HTTPS Xiaomi product asset (external reference link)", "2026-12-05", 1600, 1600),
+  ],
+  "redmi-note-14-5g": [
+    seedHero("seed-redmi-note-14-5g-hero", "https://i02.appmifile.com/613_operatorx_operatorx_opx/10/01/2025/7657db17736d4f4480de86d11341aabe.png", "official-manufacturer", "https://www.mi.com/global/product/redmi-note-14-5g/specs/", "Xiaomi Global Official CDN", "Verified direct HTTPS Xiaomi product asset (external reference link)", "2026-12-05", 1600, 1600),
+  ],
+  "redmi-note-14s": [
+    seedHero("seed-redmi-note-14s-hero", "https://i02.appmifile.com/779_operatorx_operatorx_opx/20/03/2025/2e0ec67e782186d247ff702c84126950.png", "official-manufacturer", "https://www.mi.com/global/product/redmi-note-14s/specs/", "Xiaomi Global Official CDN", "Verified direct HTTPS Xiaomi product asset (external reference link)", "2026-12-05", 1600, 1600),
+  ],
+  "redmi-note-13-pro-plus-5g": [
+    seedHero("seed-redmi-note-13-pro-plus-5g-hero", "https://images.priceoye.pk/redmi-note-13-pro-plus-pakistan-priceoye-sxs6b-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/xiaomi/redmi-note-13-pro-plus", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "2026-12-06", 500, 500),
+  ],
+  "redmi-note-13": [
+    seedHero("seed-redmi-note-13-hero", "https://images.priceoye.pk/xiaomi-redmi-note-13-pakistan-priceoye-7igla-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-note-13", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "2026-12-06", 500, 500),
+  ],
+  "redmi-13": [
+    seedHero("seed-redmi-13-hero", "https://images.priceoye.pk/redmi-13-pakistan-priceoye-lzhpt-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-13", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "2026-12-06", 500, 500),
+  ],
+  "redmi-13c": [
+    seedHero("seed-redmi-13c-hero", "https://images.priceoye.pk/xiaomi-redmi-13c-pakistan-priceoye-bp0bi-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-13c", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "2026-12-06", 500, 500),
+  ],
+  "redmi-a3": [
+    seedHero("seed-redmi-a3-hero", "https://images.priceoye.pk/xiaomi-redmi-a3-pakistan-priceoye-0sexf-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-a3", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "2026-12-06", 500, 500),
+  ],
+  "poco-f7-pro": [
+    seedHero("seed-poco-f7-pro-hero", "https://cdn.shopify.com/s/files/1/0231/3627/2464/files/Poco_F7_Pro_Product_Image_Silver.jpg?v=1745845708&width=800", "authorized-distributor", "https://mistore.pk/products/poco-f7-pro", "MiStore Pakistan Official Store", "Verified direct HTTPS MiStore Pakistan Shopify asset", "2026-12-06", 800, 800),
+  ],
+  "poco-f6": [
+    seedHero("seed-poco-f6-hero", "https://images.priceoye.pk/xiaomi-poco-f6-pakistan-priceoye-0x4ad-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/xiaomi/poco-f6", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "2026-12-06", 500, 500),
+  ],
+  "poco-x7-5g": [
+    seedHero("seed-poco-x7-5g-hero", "https://i02.appmifile.com/570_operatorx_operatorx_opx/09/01/2025/0adbdc473ff18bd313ae2278a0d961e3.png", "official-manufacturer", "https://www.mi.com/global/product/poco-x7/specs/", "Xiaomi / POCO Global Official CDN", "Verified direct HTTPS POCO product asset (external reference link)", "2026-12-05", 1600, 1600),
+  ],
+  "poco-x6-pro-5g": [
+    seedHero("seed-poco-x6-pro-5g-hero", "https://images.priceoye.pk/poco-x6-pro-5g-pakistan-priceoye-j8knh-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/xiaomi/poco-x6-pro-5g", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "2026-12-06", 500, 500),
+  ],
+  "poco-m7-pro-5g": [
+    seedHero("seed-poco-m7-pro-5g-hero", "https://i02.appmifile.com/434_operatorx_operatorx_opx/03/04/2025/a4dec0a716198d8fb4ead74c1ddfc600.png", "official-manufacturer", "https://www.mi.com/global/product/poco-m7-pro-5g/specs/", "Xiaomi / POCO Global Official CDN", "Verified direct HTTPS POCO product asset (external reference link)", "2026-12-05", 1600, 1600),
+  ],
+  "vivo-x200-pro": [
+    seedHero("seed-vivo-x200-pro-hero", "https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1731293591023/9e4fa6877ae4b32eea20a3a4c6d616a9.png", "official-manufacturer", "https://www.vivo.com/en/products/param/x200-pro", "Vivo Official Product CDN", "Verified direct HTTPS Vivo product asset (external reference link)", "2026-12-05", 640, 640),
+  ],
+  "vivo-x200": [
+    seedHero("seed-vivo-x200-hero", "https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1731293779230/e5dbebf91ead6bd033227371488fd687.png", "official-manufacturer", "https://www.vivo.com/en/products/param/x200", "Vivo Official Product CDN", "Verified direct HTTPS Vivo product asset (external reference link)", "2026-12-05", 640, 640),
+  ],
+  "vivo-v40e": [
+    seedHero("seed-vivo-v40e-hero", "https://in-exstatic-vivofs.vivo.com/gdHFRinHEMrj3yPG/1726630597368/ed965e22879b30719b20d95d63d70a92.png", "official-manufacturer", "https://www.vivo.com/in/products/param/v40e", "Vivo Official Product CDN", "Verified direct HTTPS Vivo product asset (external reference link)", "2026-12-05", 640, 640),
+  ],
+  "vivo-v30-5g": [
+    seedHero("seed-vivo-v30-5g-hero", "https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1709209809479/14d0527ff5b2d011971f978f72a7ee80.png", "official-manufacturer", "https://www.vivo.com/en/products/param/v30", "Vivo Official Product CDN", "Verified direct HTTPS Vivo product asset (external reference link)", "2026-12-05", 640, 640),
+  ],
+  "vivo-v30e": [
+    seedHero("seed-vivo-v30e-hero", "https://in-exstatic-vivofs.vivo.com/gdHFRinHEMrj3yPG/1713954730435/2790d5c514e887f3b87a593b3c3532db.png", "official-manufacturer", "https://www.vivo.com/in/products/param/v30e", "Vivo Official Product CDN", "Verified direct HTTPS Vivo product asset (external reference link)", "2026-12-05", 640, 640),
+  ],
+  "vivo-y28": [
+    seedHero("seed-vivo-y28-hero", "https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1715063961330/5eda7f2b71c5ea21c63d6bcfc7f0c92e.png", "official-manufacturer", "https://www.vivo.com/en/products/param/y28", "Vivo Official Product CDN", "Verified direct HTTPS Vivo product asset (external reference link)", "2026-12-05", 640, 640),
+  ],
+  "vivo-y19s": [
+    seedHero("seed-vivo-y19s-hero", "https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1728895061706/e9c0688f849188a57ecb6768b74044d5.png", "official-manufacturer", "https://www.vivo.com/en/products/param/y19s", "Vivo Official Product CDN", "Verified direct HTTPS Vivo product asset (external reference link)", "2026-12-05", 640, 640),
+  ],
+  "vivo-y18": [
+    seedHero("seed-vivo-y18-hero", "https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1713944139416/591073b2b43f06a4956de5ee67cfdba2.png", "official-manufacturer", "https://www.vivo.com/en/products/param/y18", "Vivo Official Product CDN", "Verified direct HTTPS Vivo product asset (external reference link)", "2026-12-05", 640, 640),
+  ],
+  "vivo-y03": [
+    seedHero("seed-vivo-y03-hero", "https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1710751699513/ffc5d757cfc72db980b8486a447b3c33.png", "official-manufacturer", "https://www.vivo.com/en/products/param/y03", "Vivo Official Product CDN", "Verified direct HTTPS Vivo product asset (external reference link)", "2026-12-05", 640, 640),
+  ],
+  "oppo-reno-14-5g": [
+    seedHero("seed-oppo-reno-14-5g-hero", "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/reno14-series/specs/reno14/green-white-v1.png", "official-manufacturer", "https://www.oppo.com/en/smartphones/series-reno/reno14/specs/", "OPPO Official Product Spec Asset", "Verified direct HTTPS OPPO product asset (external reference link)", "2026-12-05", 1224, 720),
+  ],
+  "oppo-reno-13-pro-5g": [
+    seedHero("seed-oppo-reno-13-pro-5g-hero", "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/reno13-series/specs/reno13-pro-5g/grey-purple.png", "official-manufacturer", "https://www.oppo.com/en/smartphones/series-reno/reno13-pro/specs/", "OPPO Official Product Spec Asset", "Verified direct HTTPS OPPO product asset (external reference link)", "2026-12-05", 718, 720),
+  ],
+  "oppo-reno-12f-4g": [
+    seedHero("seed-oppo-reno-12f-4g-hero", "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/reno12-f-4g-en/listpage/427-600-orange.png", "official-manufacturer", "https://www.oppo.com/pk/smartphones/series-reno/reno12-f-4g/", "OPPO Official Product Catalog Asset", "Verified direct HTTPS OPPO product asset (external reference link)", "2026-12-05", 427, 600),
+  ],
+  "oppo-a60": [
+    seedHero("seed-oppo-a60-hero", "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/oppo-a60/product-image/860-720-specs.png", "official-manufacturer", "https://www.oppo.com/pk/smartphones/series-a/a60/specs/", "OPPO Official Product Spec Asset", "Verified direct HTTPS OPPO product asset (external reference link)", "2026-12-05", 860, 720),
+  ],
+  "oppo-a3x": [
+    seedHero("seed-oppo-a3x-hero", "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/a20-a3x/listpage/427-600-blue.png", "official-manufacturer", "https://www.oppo.com/pk/smartphones/series-a/a3x/", "OPPO Official Product Catalog Asset", "Verified direct HTTPS OPPO product asset (external reference link)", "2026-12-05", 427, 600),
+  ],
+  "oppo-a38": [
+    seedHero("seed-oppo-a38-hero", "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/a38-en/specs/a38.png", "official-manufacturer", "https://www.oppo.com/pk/smartphones/series-a/a38/specs/", "OPPO Official Product Spec Asset", "Verified direct HTTPS OPPO product asset (external reference link)", "2026-12-05", 860, 720),
+  ],
+  "oppo-a18": [
+    seedHero("seed-oppo-a18-hero", "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/a18-en/listpage/a18-427_600-blue.png", "official-manufacturer", "https://www.oppo.com/pk/smartphones/series-a/a18/", "OPPO Official Product Catalog Asset", "Verified direct HTTPS OPPO product asset (external reference link)", "2026-12-05", 427, 600),
+  ],
+  "realme-gt-7-pro": [
+    seedHero("seed-realme-gt-7-pro-hero", "https://image01.realme.net/general/20241118/1731921216848a1184a3a0905421f997098cce4eaeb8f.png", "official-manufacturer", "https://www.realme.com/global/realme-gt-7-pro", "Realme Official Product CDN", "Verified direct HTTPS Realme product asset (external reference link)", "2026-12-05", 1080, 1080),
+  ],
+  "realme-gt-6": [
+    seedHero("seed-realme-gt-6-hero", "https://image01.realme.net/general/20240930/17276900542087384988e264e48b28f06e74590b36c55.png", "official-manufacturer", "https://www.realme.com/pk/realme-gt-6", "Realme Official Product CDN", "Verified direct HTTPS Realme product asset (external reference link)", "2026-12-05", 1440, 1440),
+  ],
+  "realme-gt-6t": [
+    seedHero("seed-realme-gt-6t-hero", "https://image01.realme.net/general/20250220/17400465158867526120e8c3a483db0d5d91fba90f8d8.webp", "official-manufacturer", "https://www.realme.com/global/realme-gt-6t", "Realme Official Product CDN", "Verified direct HTTPS Realme product asset (external reference link)", "2026-12-05", 1440, 1440),
+  ],
+  "realme-14-5g": [
+    seedHero("seed-realme-14-5g-hero", "https://images.priceoye.pk/realme-14-5g-pakistan-priceoye-ip3nh-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/realme/realme-14-5g", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "2026-12-06", 500, 500),
+  ],
+  "realme-narzo-70-pro-5g": [
+    seedHero("seed-realme-narzo-70-pro-5g-hero", "https://image01.realme.net/general/20250109/17363960259713a314f4e93ee4737befa7151166bec91.png", "official-manufacturer", "https://www.realme.com/global/realme-narzo-70-pro", "Realme Official Product CDN", "Verified direct HTTPS Realme product asset (external reference link)", "2026-12-05", 1440, 1440),
+  ],
+  "realme-note-60": [
+    seedHero("seed-realme-note-60-hero", "https://image01.realme.net/general/20240919/1726727360877317107e81a38435b84521b9aac3aa030.png", "official-manufacturer", "https://www.realme.com/pk/realme-note60", "Realme Official Product CDN", "Verified direct HTTPS Realme product asset (external reference link)", "2026-12-05", 1440, 1440),
+  ],
+  "honor-magic7-pro": [
+    seedHero("seed-honor-magic7-pro-hero", "https://www-file.honor.com/content/dam/honor/common/product-list/product-series/honor-magic7-pro/honor-magic7-pro-id-gary-back.png", "official-manufacturer", "https://www.honor.com/global/phones/honor-magic7-pro/", "HONOR Official Product Asset", "Verified direct HTTPS HONOR product asset (external reference link)", "2026-12-05", 255, 532),
+  ],
+  "honor-magic6-pro": [
+    seedHero("seed-honor-magic6-pro-hero", "https://www-file.honor.com/content/dam/honor/common/product-list/product-series/honor-magic6-pro/honor-magic6-pro-id-green-back.png", "official-manufacturer", "https://www.honor.com/global/phones/honor-magic6-pro/", "HONOR Official Product Asset", "Verified direct HTTPS HONOR product asset (external reference link)", "2026-12-05", 251, 532),
+  ],
+  "honor-magic-v3": [
+    seedHero("seed-honor-magic-v3-hero", "https://www-file.honor.com/content/dam/honor/common/product-list/product-series/honor-magic-v3/honor-magic-v3-id-green.png", "official-manufacturer", "https://www.honor.com/global/phones/honor-magic-v3/", "HONOR Official Product Asset", "Verified direct HTTPS HONOR product asset (external reference link)", "2026-12-05", 412, 532),
+  ],
+  "honor-200-pro": [
+    seedHero("seed-honor-200-pro-hero", "https://www-file.honor.com/content/dam/honor/common/product-list/product-series/honor-200-Pro/honor-200-pro-id-cyan-back.webp", "official-manufacturer", "https://www.honor.com/global/phones/honor-200-pro/", "HONOR Official Product Asset", "Verified direct HTTPS HONOR product asset (external reference link)", "2026-12-05", 240, 532),
+  ],
+  "honor-200": [
+    seedHero("seed-honor-200-hero", "https://www-file.honor.com/content/dam/honor/common/product-list/product-series/honor-200/honor-200-id-white-back.png", "official-manufacturer", "https://www.honor.com/global/phones/honor-200/", "HONOR Official Product Asset", "Verified direct HTTPS HONOR product asset (external reference link)", "2026-12-05", 241, 532),
+  ],
+  "honor-90": [
+    seedHero("seed-honor-90-hero", "https://www-file.honor.com/content/dam/honor/common/product-list/product-series/honor-90/honor-90-silver-back.png", "official-manufacturer", "https://www.honor.com/global/phones/honor-90/", "HONOR Official Product Asset", "Verified direct HTTPS HONOR product asset (external reference link)", "2026-12-05", 246, 532),
+  ],
+  "honor-x9b": [
+    seedHero("seed-honor-x9b-hero", "https://www-file.honor.com/content/dam/honor/common/product-list/product-series/honor-x9b/honor-x9b-orange-back.webp", "official-manufacturer", "https://www.honor.com/global/phones/honor-x9b/", "HONOR Official Product Asset", "Verified direct HTTPS HONOR product asset (external reference link)", "2026-12-05", 248, 532),
+  ],
+  "honor-x8c": [
+    seedHero("seed-honor-x8c-hero", "https://www-file.honor.com/content/dam/honor/common/product-list/product-series/honor-x8c/honor-x8c-g-back.png", "official-manufacturer", "https://www.honor.com/global/phones/honor-x8c/", "HONOR Official Product Asset", "Verified direct HTTPS HONOR product asset (external reference link)", "2026-12-05", 249, 532),
+  ],
+  "honor-x8b": [
+    seedHero("seed-honor-x8b-hero", "https://www-file.honor.com/content/dam/honor/common/product-list/product-series/honor-x8b/honor-x8b-id-green-back.png", "official-manufacturer", "https://www.honor.com/global/phones/honor-x8b/", "HONOR Official Product Asset", "Verified direct HTTPS HONOR product asset (external reference link)", "2026-12-05", 249, 532),
+  ],
+  "honor-x7b": [
+    seedHero("seed-honor-x7b-hero", "https://www-file.honor.com/content/dam/honor/common/product-list/product-series/honor-x7b-5g/honor-x7b-5g-id-silver-back.png", "official-manufacturer", "https://www.honor.com/global/phones/honor-x7b/", "HONOR Official Product Asset", "Verified direct HTTPS HONOR product asset (external reference link)", "2026-12-05", 246, 532),
+  ],
+  "motorola-edge-50-ultra": [
+    seedHero("seed-motorola-edge-50-ultra-hero", "https://p1-ofp.static.pub//medias/26452054156_ForestNew_202404120359051713183159323.png", "official-manufacturer", "https://www.motorola.com/gb/en/p/phones/motorola-edge/50-ultra", "Motorola Official Product CDN", "Verified direct HTTPS Motorola product asset (external reference link)", "2026-12-05", 420, 420),
+  ],
+  "motorola-edge-50-pro": [
+    seedHero("seed-motorola-edge-50-pro-hero", "https://p1-ofp.static.pub//medias/26451898033_motorolaedge50proBlackBeauty_202404120235291713183456570.png", "official-manufacturer", "https://www.motorola.com/gb/en/p/phones/motorola-edge/50-pro", "Motorola Official Product CDN", "Verified direct HTTPS Motorola product asset (external reference link)", "2026-12-05", 420, 420),
+  ],
+  "motorola-razr-50-ultra": [
+    seedHero("seed-motorola-razr-50-ultra-hero", "https://p1-ofp.static.pub//medias/26553667840_PeachFuzz_202406201010461718897134861.png", "official-manufacturer", "https://www.motorola.com/gb/en/p/phones/razr/razr-50-ultra", "Motorola Official Product CDN", "Verified direct HTTPS Motorola product asset (external reference link)", "2026-12-05", 420, 420),
+  ],
+  "motorola-moto-g85": [
+    seedHero("seed-motorola-moto-g85-hero", "https://p1-ofp.static.pub//medias/26557853810_UGnew_202406240523561719223663677.png", "official-manufacturer", "https://www.motorola.com/gb/en/p/phones/moto-g/moto-g85-5g", "Motorola Official Product CDN", "Verified direct HTTPS Motorola product asset (external reference link)", "2026-12-05", 420, 420),
+  ],
+  "motorola-moto-g34": [
+    seedHero("seed-motorola-moto-g34-hero", "https://p1-ofp.static.pub//medias/26298335705_Motog345GIceBlueIMG_202401240554171706094425170.png", "official-manufacturer", "https://www.motorola.com/gb/en/p/phones/moto-g/moto-g34-5g", "Motorola Official Product CDN", "Verified direct HTTPS Motorola product asset (external reference link)", "2026-12-05", 420, 420),
+  ],
+  "motorola-moto-g-stylus-5g-2024": [
+    seedHero("seed-motorola-moto-g-stylus-5g-2024-hero", "https://p1-ofp.static.pub/medias/moto-g-stylus-ecom-render-2-color1-mr7b3rsf1725071155037.png", "official-manufacturer", "https://www.motorola.com/us/en/p/phones/moto-g/moto-g-stylus-5g-2024", "Motorola Official Product CDN", "Verified direct HTTPS Motorola product asset (external reference link)", "2026-12-05", 1000, 1000),
+  ],
+  "oneplus-12r": [
+    seedHero("seed-oneplus-12r-hero", "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/product/aston/nav-blue.png", "official-manufacturer", "https://www.oneplus.com/12r", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus product asset (external reference link)", "2026-12-05", 296, 296),
+  ],
+  "oneplus-11": [
+    seedHero("seed-oneplus-11-hero", "https://oasis.opstatics.com/content/dam/oasis/page/2023/nav/OnePlus115G.png", "official-manufacturer", "https://www.oneplus.com/11", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus product asset (external reference link)", "2026-12-05", 296, 296),
+  ],
+  "oneplus-nord-3": [
+    seedHero("seed-oneplus-nord-3-hero", "https://oasis.opstatics.com/content/dam/oasis/page/2023/nav/Vitamin-black1.png", "official-manufacturer", "https://www.oneplus.com/nord-3", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus product asset (external reference link)", "2026-12-05", 296, 296),
+  ],
+  "oneplus-nord-ce-4-lite": [
+    seedHero("seed-oneplus-nord-ce-4-lite-hero", "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/product/fanli/nav_cyan.png", "official-manufacturer", "https://www.oneplus.com/nord-ce-4-lite", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus product asset (external reference link)", "2026-12-05", 296, 296),
+  ],
+  "google-pixel-9-pro": [
+    seedColor("seed-google-pixel-9-pro-obsidian", "Obsidian", "https://lh3.googleusercontent.com/Yiy7WDm3ohut3pyTX_nCkgE1y188AI1WDWTq8P86cyQB35gzGz_9YwKoUNHEpeVztkPwAzjkvSGQiGJ6WlS6PMtB1x5ZfQ97nDg=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-9-pro", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset (external reference link)", "hero", "2026-12-05", 800, 598),
+    seedColor("seed-google-pixel-9-pro-porcelain", "Porcelain", "https://lh3.googleusercontent.com/qJcDlY7jsK_q33r52eLXZBs0AuIE1Y8EQna0QkeMMBD8Qmgpe8uiwXdkSBs88Nsz6UA7S0A0AS72mcUFhjsXLKUnQrALmCy-3tQ=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-9-pro", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset (external reference link)", "color-variant", "2026-12-05", 800, 598),
+    seedColor("seed-google-pixel-9-pro-hazel", "Hazel", "https://lh3.googleusercontent.com/Niv7LjTmEEA6rGxiqKC3MGG4nKYIIVD2nQen-bsuvSgCCgZ193C8bLuDr1ME_UbEx3XoZQ8AFPMj161nN2AHcG59KCXSoMrwavdl=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-9-pro", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset (external reference link)", "color-variant", "2026-12-05", 800, 598),
+  ],
+  "google-pixel-9-pro-fold": [
+    seedColor("seed-google-pixel-9-pro-fold-obsidian", "Obsidian", "https://lh3.googleusercontent.com/lmKUNVGhMC7qWveQJmiX3wBkO1w_w9qdGCW4igZeXfULlbqkmPAB-thEa9Bk0ZalzWSlWOKQE496lyM3LXAVC35nJRz9dV8nTsCcxa46Ws13sJ5hKzJKHTlTUDqrrPs8x3EC=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-9-pro-fold", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset (external reference link)", "hero", "2026-12-05", 800, 800),
+    seedColor("seed-google-pixel-9-pro-fold-porcelain", "Porcelain", "https://lh3.googleusercontent.com/KYKj3eZHU5JbHDEcv9a715QZgUqMTsTN0a4CEh7Inlri50wOL714zRwE6jOYyyuR6hXrRsYBE_-6821g9VofYg9fW9AQyPzxQP7FxUkXIRZa8V9q1vWwAAsJMcKLvK9K3sDxOA=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-9-pro-fold", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset (external reference link)", "color-variant", "2026-12-05", 800, 800),
+  ],
+  "google-pixel-9": [
+    seedHero("seed-google-pixel-9-hero", "https://lh3.googleusercontent.com/XqkN2Gn3CXJj_WbyUJ9hUZKn8Ac2J5O70d90s0UNN_yuLdwkCRVjhkO2HFWoJHuzB3EOLxblHHrjYbx05C4GRAfnmJbir-SmfaA=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-9", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset (external reference link)", "2026-12-05", 800, 800),
+  ],
+  "nothing-phone-3a-pro": [
+    seedColor("seed-nothing-phone-3a-pro-grey", "Grey", "https://cdn.shopify.com/s/files/1/0585/2479/5086/files/0000s_0009_Phone-3a-Pro-grey.png?width=800", "official-manufacturer", "https://intl.nothing.tech/pages/phone-3a-pro", "Nothing Official Product CDN", "Verified direct HTTPS Nothing product asset (external reference link)", "hero", "2026-12-06", 800, 800),
+    seedColor("seed-nothing-phone-3a-pro-black", "Black", "https://cdn.shopify.com/s/files/1/0585/2479/5086/files/0000s_0010_Phone-3a-Pro-black.png?width=800", "official-manufacturer", "https://intl.nothing.tech/pages/phone-3a-pro", "Nothing Official Product CDN", "Verified direct HTTPS Nothing product asset (external reference link)", "color-variant", "2026-12-06", 800, 800),
+  ],
+  "nothing-phone-2a": [
+    seedColor("seed-nothing-phone-2a-milk", "Milk", "https://cdn.shopify.com/s/files/1/0585/2479/5086/files/0000s_0017_Phone-2a-milk.png?width=800", "official-manufacturer", "https://intl.nothing.tech/pages/phone-2a", "Nothing Official Product CDN", "Verified direct HTTPS Nothing product asset (external reference link)", "hero", "2026-12-06", 800, 800),
+    seedColor("seed-nothing-phone-2a-black", "Black", "https://cdn.shopify.com/s/files/1/0585/2479/5086/files/0000s_0020_Phone-2a-black.png?width=800", "official-manufacturer", "https://intl.nothing.tech/pages/phone-2a", "Nothing Official Product CDN", "Verified direct HTTPS Nothing product asset (external reference link)", "color-variant", "2026-12-06", 800, 800),
+  ],
+  "nothing-cmf-phone-2-pro": [
+    seedColor("seed-nothing-cmf-phone-2-pro-orange", "Orange", "https://cdn.shopify.com/s/files/1/0585/2479/5086/files/0000s_0054_CMF-Phone-2-Pro-Orange.png?width=800", "official-manufacturer", "https://intl.nothing.tech/pages/cmf-phone-2-pro", "Nothing Official Product CDN", "Verified direct HTTPS Nothing CMF product asset (external reference link)", "hero", "2026-12-06", 800, 800),
+    seedColor("seed-nothing-cmf-phone-2-pro-white", "White", "https://cdn.shopify.com/s/files/1/0585/2479/5086/files/0000s_0055_CMF-Phone-2-Pro-lightgrey.png?width=800", "official-manufacturer", "https://intl.nothing.tech/pages/cmf-phone-2-pro", "Nothing Official Product CDN", "Verified direct HTTPS Nothing CMF product asset (external reference link)", "color-variant", "2026-12-06", 800, 800),
+  ],
+  "huawei-mate-x6": [
+    seedColor("seed-huawei-mate-x6-nebula-red", "Nebula Red", "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/admin-image/phones/mate-x6/list/red.png", "official-manufacturer", "https://consumer.huawei.com/en/phones/mate-x6/specs/", "Huawei Consumer Official CDN", "Verified direct HTTPS Huawei product asset (external reference link)", "hero", "2026-12-05", 756, 960),
+    seedColor("seed-huawei-mate-x6-black", "Black", "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/admin-image/phones/mate-x6/specs/black.png", "official-manufacturer", "https://consumer.huawei.com/en/phones/mate-x6/specs/", "Huawei Consumer Official CDN", "Verified direct HTTPS Huawei product asset (external reference link)", "color-variant", "2026-12-05", 300, 800),
+  ],
+  "huawei-pura-70-ultra": [
+    seedColor("seed-huawei-pura-70-ultra-black", "Black", "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/admin-image/phones/pura70-ultra/list-black.png", "official-manufacturer", "https://consumer.huawei.com/en/phones/pura70-ultra/", "Huawei Consumer Official CDN", "Verified direct HTTPS Huawei product asset (external reference link)", "hero", "2026-12-05", 378, 480),
+    seedColor("seed-huawei-pura-70-ultra-chanson-green", "Chanson Green", "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/admin-image/phones/pura70-ultra/list-green.png", "official-manufacturer", "https://consumer.huawei.com/en/phones/pura70-ultra/", "Huawei Consumer Official CDN", "Verified direct HTTPS Huawei product asset (external reference link)", "color-variant", "2026-12-05", 378, 480),
+  ],
+  "huawei-pura-70-pro": [
+    seedColor("seed-huawei-pura-70-pro-white", "White", "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/admin-image/phones/pura70-pro/list-white.png", "official-manufacturer", "https://consumer.huawei.com/en/phones/pura70-pro/", "Huawei Consumer Official CDN", "Verified direct HTTPS Huawei product asset (external reference link)", "hero", "2026-12-05", 378, 480),
+  ],
+  "huawei-nova-13": [
+    seedColor("seed-huawei-nova-13-loden-green", "Loden Green", "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/admin-image/phones/nova13/list/green.png", "official-manufacturer", "https://consumer.huawei.com/en/phones/nova13/", "Huawei Consumer Official CDN", "Verified direct HTTPS Huawei product asset (external reference link)", "hero", "2026-12-05", 378, 480),
+    seedColor("seed-huawei-nova-13-feather-white", "Feather White", "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/admin-image/phones/nova13/list/white.png", "official-manufacturer", "https://consumer.huawei.com/en/phones/nova13/", "Huawei Consumer Official CDN", "Verified direct HTTPS Huawei product asset (external reference link)", "color-variant", "2026-12-05", 378, 480),
+    seedColor("seed-huawei-nova-13-black", "Black", "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/admin-image/phones/nova13/list/black.png", "official-manufacturer", "https://consumer.huawei.com/en/phones/nova13/", "Huawei Consumer Official CDN", "Verified direct HTTPS Huawei product asset (external reference link)", "color-variant", "2026-12-05", 378, 480),
+  ],
+  "huawei-nova-12i": [
+    seedColor("seed-huawei-nova-12i-emerald-green", "Emerald Green", "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/admin-image/phones/nova-12i/list/green.png", "official-manufacturer", "https://consumer.huawei.com/en/phones/nova-12i/", "Huawei Consumer Official CDN", "Verified direct HTTPS Huawei product asset (external reference link)", "hero", "2026-12-05", 378, 480),
+    seedColor("seed-huawei-nova-12i-midnight-black", "Midnight Black", "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/admin-image/phones/nova-12i/list/black.png", "official-manufacturer", "https://consumer.huawei.com/en/phones/nova-12i/", "Huawei Consumer Official CDN", "Verified direct HTTPS Huawei product asset (external reference link)", "color-variant", "2026-12-05", 378, 480),
+  ],
+  "hmd-skyline": [
+    seedHero("seed-hmd-skyline-hero", "https://cdn.sanity.io/images/nsyec4mj/production/0ff28bb8c1109ed2748a079a7546626b07ce54d3-2474x4000.png?w=800&fm=webp", "official-manufacturer", "https://www.hmd.com/en_int/hmd-skyline", "HMD Official Product CDN", "Verified direct HTTPS HMD product asset (external reference link)", "2026-12-05", 800, 1293),
+  ],
+  "hmd-fusion": [
+    seedHero("seed-hmd-fusion-hero", "https://cdn.sanity.io/images/nsyec4mj/production/b1301f4a7fbc9992b98d349ef549160ef92e041f-2200x4000.png?w=800&fm=webp", "official-manufacturer", "https://www.hmd.com/en_int/hmd-fusion", "HMD Official Product CDN", "Verified direct HTTPS HMD product asset (external reference link)", "2026-12-05", 800, 1455),
+  ],
+  "hmd-pulse-plus": [
+    seedHero("seed-hmd-pulse-plus-hero", "https://cdn.sanity.io/images/nsyec4mj/production/0358d950fde441ef2105c7437f49f7c069acc17f-1842x4000.png?w=800&fm=webp", "official-manufacturer", "https://www.hmd.com/en_int/hmd-pulse-plus", "HMD Official Product CDN", "Verified direct HTTPS HMD product asset (external reference link)", "2026-12-05", 800, 1737),
+  ],
+  "zte-redmagic-10-pro": [
+    seedHero("seed-zte-redmagic-10-pro-hero", "https://cdn.shopify.com/s/files/1/0024/0684/2441/files/10p_89ad42a7-c9bf-4053-88fd-7a75ef9be02d.png?v=1745412738&width=800", "official-manufacturer", "https://global.redmagic.gg/products/redmagic-10-pro", "REDMAGIC Official Product Storefront", "Verified direct HTTPS REDMAGIC product asset (external reference link)", "2026-12-06", 800, 800),
+  ],
+  "samsung-galaxy-s24-plus": [
+    seedColor("seed-samsung-galaxy-s24-plus-hero", "Onyx Black", "https://images.priceoye.pk/samsung-galaxy-s24-plus-pakistan-priceoye-lbaex-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/samsung/samsung-galaxy-s24-plus", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "hero", "2026-12-06"),
+  ],
+  "samsung-galaxy-a25-5g": [
+    seedColor("seed-samsung-galaxy-a25-5g-hero", "Brave Black", "https://images.priceoye.pk/samsung-galaxy-a25-pakistan-priceoye-pv407-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a25", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "hero", "2026-12-06"),
+  ],
+  "apple-iphone-air": [
+    seedHero("seed-apple-iphone-air-hero", "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-air-hero.png", "official-manufacturer", "https://support.apple.com/en-us/125072", "Apple Official Tech Specs Asset", "Verified direct HTTPS Apple CDN asset (external reference link)", "2026-12-06"),
+  ],
+  "apple-iphone-14-pro": [
+    seedColor("seed-apple-iphone-14-pro-hero", "Space Black", "https://images.priceoye.pk/iphone-14-pro-pakistan-priceoye-sibh5-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/apple/iphone-14-pro", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "hero", "2026-12-06"),
+  ],
+  "apple-iphone-13-pro": [
+    seedColor("seed-apple-iphone-13-pro-hero", "Graphite", "https://images.priceoye.pk/apple-iphone-13-pro-pakistan-priceoye-qvjw4-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/apple/apple-iphone-13-pro", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "hero", "2026-12-06"),
+  ],
+  "apple-iphone-12": [
+    seedColor("seed-apple-iphone-12-hero", "Black", "https://images.priceoye.pk/apple-iphone-12-pakistan-priceoye-3p8na-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/apple/apple-iphone-12", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "hero", "2026-12-06"),
+  ],
+  "xiaomi-14-ultra": [
+    seedColor("seed-xiaomi-14-ultra-hero", "Black", "https://images.priceoye.pk/xiaomi-14-ultra-pakistan-priceoye-lsl64-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/xiaomi/xiaomi-14-ultra", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "hero", "2026-12-06"),
+  ],
+  "xiaomi-13t": [
+    seedColor("seed-xiaomi-13t-hero", "Alpine Blue", "https://images.priceoye.pk/xiaomi-13t-pakistan-priceoye-6zv62-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/xiaomi/xiaomi-13t", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "hero", "2026-12-06"),
+  ],
+  "redmi-12": [
+    seedColor("seed-redmi-12-hero", "Midnight Black", "https://images.priceoye.pk/xiaomi-redmi-12-pakistan-priceoye-g4nsm-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/xiaomi/xiaomi-redmi-12", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "hero", "2026-12-06"),
+  ],
+  "poco-f7-ultra": [
+    seedColor("seed-poco-f7-ultra-hero", "Black", "https://images.priceoye.pk/xiaomi-poco-f7-ultra-pakistan-priceoye-961md-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/xiaomi/xiaomi-poco-f7-ultra", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "hero", "2026-12-06"),
+  ],
+  "motorola-razr-50": [
+    seedColor("seed-motorola-razr-50-hero", "Spritz Orange", "https://images.priceoye.pk/motorola-razr-50-pakistan-priceoye-eyz2d-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/motorola/motorola-razr-50", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "hero", "2026-12-06"),
+  ],
+  "vivo-v40-pro-5g": [
+    seedColor("seed-vivo-v40-pro-5g-hero", "Meteor Blue", "https://images.priceoye.pk/vivo-v40-pro-pakistan-priceoye-5qihy-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/vivo/vivo-v40-pro", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "hero", "2026-12-06"),
+  ],
+  "realme-gt-7": [
+    seedColor("seed-realme-gt-7-hero", "IceSense Blue", "https://images.priceoye.pk/realme-gt-7-pakistan-priceoye-27qz0-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/realme/realme-gt-7", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "hero", "2026-12-06"),
+  ],
+  "nothing-phone-3": [
+    seedColor("seed-nothing-phone-3-hero", "White", "https://images.priceoye.pk/nothing-phone-3-pakistan-priceoye-lr06s-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/nothing/nothing-phone-3", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "hero", "2026-12-06"),
   ],
 };
 

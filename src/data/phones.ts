@@ -15,7 +15,7 @@ export const INITIAL_PHONES: Smartphone[] = [
     warranty: '1 Year Official Samsung Pakistan Warranty',
     featured: true,
     popularityRank: 1,
-    imageUrl: '/src/assets/images/phone_samsung_s24_ultra_1796114072964.webp',
+    imageUrl: 'https://images.samsung.com/is/image/samsung/p6pim/uk/2401/gallery/uk-galaxy-s24-ultra-491396-sm-s928bztgeub-539464101?$1164_776_PNG$',
     cameraStyle: 'quad-vertical',
     colors: [
       { name: 'Titanium Gray', hex: '#7B7D7D' },
@@ -95,7 +95,7 @@ export const INITIAL_PHONES: Smartphone[] = [
     warranty: '1 Year Mercantile Authorized Apple Warranty',
     featured: true,
     popularityRank: 2,
-    imageUrl: '/src/assets/images/phone_iphone_16_pro_1796114074267.webp',
+    imageUrl: 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/121032-iphone-16-pro-max.png',
     cameraStyle: 'pro-triangle',
     colors: [
       { name: 'Desert Titanium', hex: '#BFA48F' },
@@ -174,7 +174,7 @@ export const INITIAL_PHONES: Smartphone[] = [
     warranty: '1 Year SmartLink Official Warranty',
     featured: true,
     popularityRank: 3,
-    imageUrl: '/src/assets/images/phone_xiaomi_14t_pro_1796114075390.webp',
+    imageUrl: 'https://images.priceoye.pk/xiaomi-14t-pro-pakistan-priceoye-u48zd-500x500.webp',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Titan Black', hex: '#222428' },
@@ -252,7 +252,7 @@ export const INITIAL_PHONES: Smartphone[] = [
     warranty: '1 Year Vivo Pakistan Official Warranty',
     featured: true,
     popularityRank: 4,
-    imageUrl: '/src/assets/images/phone_vivo_v40_1796114074830.webp',
+    imageUrl: 'https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1724299274550/c3ec6883e368956ed04f64504e860273.png',
     cameraStyle: 'pill-aura',
     curvedDisplay: true,
     colors: [
@@ -329,7 +329,7 @@ export const INITIAL_PHONES: Smartphone[] = [
     warranty: '1 Year Carlcare Official Warranty',
     featured: true,
     popularityRank: 5,
-    imageUrl: '/src/assets/images/phone_infinix_note40_pro_1796114075607.webp',
+    imageUrl: 'https://images.priceoye.pk/infinix-note-40-pro-pakistan-priceoye-n4uwu-500x500.webp',
     cameraStyle: 'square-matrix',
     curvedDisplay: true,
     colors: [
@@ -1091,7 +1091,7 @@ export const INITIAL_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Realme Pakistan Official Warranty',
     popularityRank: 15,
-    imageUrl: 'https://static2.realme.net/images/realme-13-plus-5g/specs/gold.png',
+    imageUrl: 'https://images.priceoye.pk/realme-13-plus-5g-pakistan-priceoye-269o1-500x500.webp',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Victory Gold', hex: '#C6B083' },

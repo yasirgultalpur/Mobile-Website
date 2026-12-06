@@ -1913,6 +1913,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Vivo Pakistan Warranty',
     popularityRank: 143,
+    imageUrl: 'https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1731293591023/9e4fa6877ae4b32eea20a3a4c6d616a9.png',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Titanium Grey', hex: '#7A7E85' },
@@ -1999,6 +2000,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Warranty / Seller Check',
     popularityRank: 144,
+    imageUrl: 'https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1731293779230/e5dbebf91ead6bd033227371488fd687.png',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Aurora Green', hex: '#6F9382' },
@@ -2083,6 +2085,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Vivo Pakistan Warranty',
     popularityRank: 145,
+    imageUrl: 'https://in-exstatic-vivofs.vivo.com/gdHFRinHEMrj3yPG/1726630597368/ed965e22879b30719b20d95d63d70a92.png',
     cameraStyle: 'pill-aura',
     curvedDisplay: true,
     colors: [
@@ -2253,6 +2256,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Vivo Pakistan Warranty',
     popularityRank: 147,
+    imageUrl: 'https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1709209809479/14d0527ff5b2d011971f978f72a7ee80.png',
     cameraStyle: 'square-matrix',
     curvedDisplay: true,
     colors: [
@@ -2339,6 +2343,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Vivo Pakistan Warranty',
     popularityRank: 148,
+    imageUrl: 'https://in-exstatic-vivofs.vivo.com/gdHFRinHEMrj3yPG/1713954730435/2790d5c514e887f3b87a593b3c3532db.png',
     cameraStyle: 'halo-circle',
     curvedDisplay: true,
     colors: [
@@ -2508,6 +2513,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Vivo Pakistan Warranty',
     popularityRank: 150,
+    imageUrl: 'https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1715063961330/5eda7f2b71c5ea21c63d6bcfc7f0c92e.png',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Agate Green', hex: '#4B7465' },
@@ -2593,6 +2599,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Vivo Pakistan Warranty',
     popularityRank: 151,
+    imageUrl: 'https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1728895061706/e9c0688f849188a57ecb6768b74044d5.png',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Pearl Silver', hex: '#D8DCE0' },
@@ -2679,6 +2686,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Vivo Pakistan Warranty',
     popularityRank: 152,
+    imageUrl: 'https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1713944139416/591073b2b43f06a4956de5ee67cfdba2.png',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Space Black', hex: '#23262A' },
@@ -2765,6 +2773,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Vivo Pakistan Warranty',
     popularityRank: 153,
+    imageUrl: 'https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1710751699513/ffc5d757cfc72db980b8486a447b3c33.png',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Space Black', hex: '#23262A' },
@@ -2852,6 +2861,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Oppo Pakistan Warranty',
     popularityRank: 154,
+    imageUrl: 'https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/reno14-series/specs/reno14/green-white-v1.png',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Tranquil Green', hex: '#4B7465' },
@@ -2938,6 +2948,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Oppo Pakistan Warranty',
     popularityRank: 155,
+    imageUrl: 'https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/reno13-series/specs/reno13-pro-5g/grey-purple.png',
     cameraStyle: 'square-matrix',
     curvedDisplay: true,
     colors: [
@@ -3109,6 +3120,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Oppo Pakistan Warranty',
     popularityRank: 157,
+    imageUrl: 'https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/reno12-f-4g-en/listpage/427-600-orange.png',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Amber Orange', hex: '#D98657' },
@@ -3444,6 +3456,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Oppo Pakistan Warranty',
     popularityRank: 161,
+    imageUrl: 'https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/oppo-a60/product-image/860-720-specs.png',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Ripple Blue', hex: '#5D87AC' },
@@ -3529,6 +3542,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Oppo Pakistan Warranty',
     popularityRank: 162,
+    imageUrl: 'https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/a20-a3x/listpage/427-600-blue.png',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Nebula Red', hex: '#A53D4D' },
@@ -3616,6 +3630,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Oppo Pakistan Warranty',
     popularityRank: 163,
+    imageUrl: 'https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/a38-en/specs/a38.png',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Glowing Black', hex: '#23262A' },
@@ -3701,6 +3716,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Oppo Pakistan Warranty',
     popularityRank: 164,
+    imageUrl: 'https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/a18-en/listpage/a18-427_600-blue.png',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Glowing Black', hex: '#23262A' },
@@ -3788,6 +3804,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Warranty / Seller Verification',
     popularityRank: 165,
+    imageUrl: 'https://image01.realme.net/general/20241118/1731921216848a1184a3a0905421f997098cce4eaeb8f.png',
     cameraStyle: 'square-matrix',
     curvedDisplay: true,
     colors: [
@@ -3871,6 +3888,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Realme Pakistan Warranty',
     popularityRank: 166,
+    imageUrl: 'https://image01.realme.net/general/20240930/17276900542087384988e264e48b28f06e74590b36c55.png',
     cameraStyle: 'triple-vertical',
     curvedDisplay: true,
     colors: [
@@ -3956,6 +3974,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: 'Seller / Regional Warranty',
     popularityRank: 167,
+    imageUrl: 'https://image01.realme.net/general/20250220/17400465158867526120e8c3a483db0d5d91fba90f8d8.webp',
     cameraStyle: 'dual-ring',
     curvedDisplay: true,
     colors: [
@@ -4039,6 +4058,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Realme Pakistan Warranty',
     popularityRank: 168,
+    imageUrl: 'https://images.priceoye.pk/realme-14-5g-pakistan-priceoye-ip3nh-500x500.webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Mecha Silver', hex: '#B9C0C8' },
@@ -4380,6 +4400,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: 'Seller / Regional Warranty',
     popularityRank: 172,
+    imageUrl: 'https://image01.realme.net/general/20250109/17363960259713a314f4e93ee4737befa7151166bec91.png',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Glass Green', hex: '#5D8E7F' },
@@ -4631,6 +4652,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Realme Pakistan Warranty',
     popularityRank: 175,
+    imageUrl: 'https://image01.realme.net/general/20240919/1726727360877317107e81a38435b84521b9aac3aa030.png',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Voyage Blue', hex: '#5D8AA8' },

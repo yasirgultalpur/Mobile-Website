@@ -2963,7 +2963,7 @@ export const EXPANDED_PAKISTAN_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: 'Retailer Warranty (Verify PTA Batch)',
     popularityRank: 50,
-    imageUrl: 'https://cdn.shopify.com/s/files/1/0585/2479/5086/files/0000s_0059_CMF-Phone-1-Orange.png',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0585/2479/5086/files/0000s_0059_CMF-Phone-1-Orange.png?width=800',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Orange', hex: '#E05A2B' },
@@ -3968,7 +3968,7 @@ export const EXPANDED_PAKISTAN_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year HMD Official Warranty',
     popularityRank: 62,
-    imageUrl: 'https://cdn.sanity.io/images/nsyec4mj/production/4a317a9cd44d096cc81f1a4dfb70c786f531399a-1886x4000.png',
+    imageUrl: 'https://cdn.sanity.io/images/nsyec4mj/production/4a317a9cd44d096cc81f1a4dfb70c786f531399a-1886x4000.png?w=800&fm=webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Midnight Blue', hex: '#27354D' },
@@ -4051,7 +4051,7 @@ export const EXPANDED_PAKISTAN_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year HMD Official Warranty',
     popularityRank: 63,
-    imageUrl: 'https://cdn.sanity.io/images/nsyec4mj/production/7d6c448b41ed57c073d6519379ceb25000793982-1850x4000.png',
+    imageUrl: 'https://cdn.sanity.io/images/nsyec4mj/production/7d6c448b41ed57c073d6519379ceb25000793982-1850x4000.png?w=800&fm=webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Black Ocean', hex: '#222830' },
@@ -4518,7 +4518,7 @@ export const EXPANDED_PAKISTAN_PHONES: Smartphone[] = [
     featured: true,
     popularityRank: 68,
     imageUrl:
-      'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-17-pro-17-pro-max-hero.png',
+      'https://images.priceoye.pk/apple-17-pro-max-pakistan-priceoye-5k9fi-500x500.webp',
     cameraStyle: 'pro-triangle',
     colors: [
       { name: 'Cosmic Orange', hex: '#D97236' },
@@ -4615,7 +4615,7 @@ export const EXPANDED_PAKISTAN_PHONES: Smartphone[] = [
     warranty: '1 Year Official Mercantile Apple Pakistan Warranty',
     popularityRank: 69,
     imageUrl:
-      'https://www.apple.com/v/iphone-17/k/images/meta/iphone-17_overview__cg0rlzmbhl7m_og.png',
+      'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-17-hero.png',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Black', hex: '#23262B' },
@@ -4715,7 +4715,7 @@ export const EXPANDED_PAKISTAN_PHONES: Smartphone[] = [
     featured: true,
     popularityRank: 70,
     imageUrl:
-      'https://i02.appmifile.com/866_operatorx_operatorx_xm/19/09/2025/f25258b1fe293171376412a95b902263.png',
+      'https://images.priceoye.pk/xiaomi-15t-pro-pakistan-priceoye-tckin-500x500.webp',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Black', hex: '#1E2024' },
@@ -5006,7 +5006,7 @@ export const EXPANDED_PAKISTAN_PHONES: Smartphone[] = [
     warranty: '1 Year Official Vivo Pakistan Warranty',
     popularityRank: 73,
     imageUrl:
-      'https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/product/1743651739554/zip/img/wap/vivo-v50-lite-5g.png',
+      'https://images.priceoye.pk/vivo-v50-lite-5g-pakistan-priceoye-34xq2-500x500.webp',
     cameraStyle: 'pill-aura',
     colors: [
       { name: 'Titanium Gold', hex: '#CBB79B' },
@@ -5482,7 +5482,7 @@ export const EXPANDED_PAKISTAN_PHONES: Smartphone[] = [
     warranty: '1 Year Official HONOR Pakistan Warranty',
     popularityRank: 78,
     imageUrl:
-      'https://www-file.honor.com/content/dam/honor/np/specs/smartphone/honor-x7c/honor-x7c-black.png',
+      'https://images.priceoye.pk/honor-x7c-pakistan-priceoye-9icj5-500x500.webp',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Midnight Black', hex: '#1F2227' },

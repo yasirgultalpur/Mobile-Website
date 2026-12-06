@@ -20,6 +20,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Samsung Pakistan Warranty',
     popularityRank: 81,
+    imageUrl: 'https://images.samsung.com/is/image/samsung/p6pim/pk/2501/gallery/pk-galaxy-s25-s931-sm-s931bdbppkd-544666505?$1164_776_PNG$',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Icyblue', hex: '#A8C2D8' },
@@ -108,6 +109,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Samsung Pakistan Warranty',
     popularityRank: 82,
+    imageUrl: 'https://images.samsung.com/is/image/samsung/p6pim/de/2501/gallery/de-galaxy-s25-s936-sm-s936bdbdeub-544649255?$1164_776_PNG$',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Navy', hex: '#283B5B' },
@@ -196,6 +198,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Samsung Pakistan Warranty',
     popularityRank: 83,
+    imageUrl: 'https://images.samsung.com/is/image/samsung/p6pim/uk/2401/gallery/uk-galaxy-s24-sm-s921bzkdeub-539353772?$1164_776_PNG$',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Onyx Black', hex: '#23252A' },
@@ -284,6 +287,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Samsung Pakistan Warranty',
     popularityRank: 84,
+    imageUrl: 'https://images.samsung.com/is/image/samsung/p6pim/pk/sm-s721blbcpkd/gallery/pk-galaxy-s24-fe-s721-sm-s721blbcpkd-543637922?$1164_776_PNG$',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Blue', hex: '#6488AC' },
@@ -375,6 +379,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     warranty: '1 Year Official Samsung Pakistan Warranty (Sealed) / Seller Warranty (Used)',
     popularityRank: 85,
     curvedDisplay: true,
+    imageUrl: 'https://images.samsung.com/is/image/samsung/p6pim/uk/2302/gallery/uk-galaxy-s23-s918-sm-s918bzedeub-534793076?$1164_776_PNG$',
     cameraStyle: 'quad-vertical',
     colors: [
       { name: 'Phantom Black', hex: '#232428' },
@@ -464,6 +469,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     likeNewPricePkr: 109000,
     warranty: '1 Year Official Samsung Pakistan Warranty',
     popularityRank: 86,
+    imageUrl: 'https://images.samsung.com/is/image/samsung/p6pim/uk/sm-s711blgdeub/gallery/uk-galaxy-s23-fe-s711-sm-s711blgdeub-538686399?$1164_776_PNG$',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Mint', hex: '#A5CDBB' },
@@ -549,6 +555,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Samsung Pakistan Warranty',
     popularityRank: 87,
+    imageUrl: 'https://images.samsung.com/is/image/samsung/p6pim/nl/sm-f956bdbbeub/gallery/nl-galaxy-z-fold6-f956-sm-f956bdbbeub-543114187?$1164_776_PNG$',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Silver Shadow', hex: '#9A9EA3' },
@@ -636,6 +643,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Samsung Pakistan Warranty',
     popularityRank: 88,
+    imageUrl: 'https://images.samsung.com/is/image/samsung/p6pim/nl/sm-f741blbgeub/gallery/nl-galaxy-zflip6-f741-sm-f741blbgeub-543163315?$1164_776_PNG$',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Silver Shadow', hex: '#A0A5AA' },
@@ -894,6 +902,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Samsung Pakistan Warranty',
     popularityRank: 91,
+    imageUrl: 'https://images.samsung.com/is/image/samsung/p6pim/ae/sm-a155fzkdmea/gallery/ae-galaxy-a15-sm-a155-sm-a155fzkdmea-thumb-539461353?$684_547_PNG$',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Brave Black', hex: '#23262E' },
@@ -1071,6 +1080,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     warranty: '1 Year Official Mercantile Apple Pakistan Warranty',
     featured: true,
     popularityRank: 93,
+    imageUrl: 'https://images.priceoye.pk/apple-iphone-17-pro-pakistan-priceoye-wflsi-500x500.webp',
     cameraStyle: 'pro-triangle',
     colors: [
       { name: 'Cosmic Orange', hex: '#D97236' },
@@ -1159,6 +1169,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Mercantile Authorized Apple Warranty',
     popularityRank: 94,
+    imageUrl: 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/121031-iphone-16-pro.png',
     cameraStyle: 'pro-triangle',
     colors: [
       { name: 'Desert Titanium', hex: '#BFA48F' },
@@ -1248,6 +1259,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Mercantile Authorized Apple Warranty',
     popularityRank: 95,
+    imageUrl: 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/121030-iphone-16-plus.png',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Ultramarine', hex: '#4C64C4' },
@@ -1337,6 +1349,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     usedPricePkr: 265000,
     warranty: '1 Year Mercantile PTA (New) / Seller Check Warranty (Imported)',
     popularityRank: 96,
+    imageUrl: 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-15-pro-max.png',
     cameraStyle: 'pro-triangle',
     colors: [
       { name: 'Natural Titanium', hex: '#949088' },
@@ -1425,6 +1438,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     usedPricePkr: 230000,
     warranty: 'Mercantile PTA / Importer Check Warranty',
     popularityRank: 97,
+    imageUrl: 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone_15_pro.png',
     cameraStyle: 'pro-triangle',
     colors: [
       { name: 'Natural Titanium', hex: '#949088' },
@@ -1512,6 +1526,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     likeNewPricePkr: 195000,
     warranty: 'Mercantile PTA / Importer Check Warranty',
     popularityRank: 98,
+    imageUrl: 'https://images.priceoye.pk/apple-iphone-15-plus-pakistan-priceoye-tauhi-500x500.webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Black', hex: '#26282B' },
@@ -1601,6 +1616,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     usedPricePkr: 175000,
     warranty: '15–30 Days Importer / Shop Check Warranty',
     popularityRank: 99,
+    imageUrl: 'https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111846_sp875-sp876-iphone14-pro-promax.png',
     cameraStyle: 'pro-triangle',
     colors: [
       { name: 'Deep Purple', hex: '#4F425E' },
@@ -1689,6 +1705,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     usedPricePkr: 118000,
     warranty: 'Mercantile PTA (Box) / Importer Check Warranty',
     popularityRank: 100,
+    imageUrl: 'https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111850_iphone-14_1.png',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Midnight', hex: '#232730' },
@@ -1777,6 +1794,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     usedPricePkr: 145000,
     warranty: 'Importer / Seller Check Warranty',
     popularityRank: 101,
+    imageUrl: 'https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111870_iphone13-pro-max-colors-480.png',
     cameraStyle: 'pro-triangle',
     colors: [
       { name: 'Sierra Blue', hex: '#90AFC8' },
@@ -1865,6 +1883,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     usedPricePkr: 98000,
     warranty: 'Mercantile PTA (Sealed) / Seller Check Warranty (Like-New)',
     popularityRank: 102,
+    imageUrl: 'https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111872_iphone13-colors-480.png',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Midnight', hex: '#23262E' },
@@ -1954,6 +1973,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     warranty: '1 Year SmartLink / Xiaomi Official Pakistan Warranty',
     featured: true,
     popularityRank: 103,
+    imageUrl: 'https://images.priceoye.pk/xiaomi-15-ultra-pakistan-priceoye-u0nrx-500x500.webp',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Black', hex: '#202226' },
@@ -2041,6 +2061,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Xiaomi Pakistan Official Warranty',
     popularityRank: 104,
+    imageUrl: 'https://images.priceoye.pk/xiaomi-15t-pakistan-priceoye-rofyi-500x500.webp',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Black', hex: '#202226' },
@@ -2126,6 +2147,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year SmartLink Official Warranty',
     popularityRank: 105,
+    imageUrl: 'https://images.priceoye.pk/xiaomi-14t-pakistan-priceoye-ykxzz-500x500.webp',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Titan Gray', hex: '#7D8288' },
@@ -2212,6 +2234,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year SmartLink Official Warranty',
     popularityRank: 106,
+    imageUrl: 'https://images.priceoye.pk/xiaomi-14-pakistan-priceoye-wl6f4-500x500.webp',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Black', hex: '#1E2024' },
@@ -2299,6 +2322,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     likeNewPricePkr: 165000,
     warranty: '1 Year SmartLink Official Warranty',
     popularityRank: 107,
+    imageUrl: 'https://images.priceoye.pk/xiaomi-13t-pro-pakistan-priceoye-qc2xi-500x500.webp',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Black', hex: '#212328' },
@@ -2384,6 +2408,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     warranty: '1 Year Official Xiaomi Pakistan Warranty (Airlink / SmartLink)',
     popularityRank: 108,
     curvedDisplay: true,
+    imageUrl: 'https://i02.appmifile.com/177_operatorx_operatorx_opx/10/01/2025/9e49d2cf6f1afe7ab8255aef590af500.png',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Midnight Black', hex: '#23252A' },
@@ -2470,6 +2495,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Xiaomi Pakistan Warranty',
     popularityRank: 109,
+    imageUrl: 'https://i02.appmifile.com/613_operatorx_operatorx_opx/10/01/2025/7657db17736d4f4480de86d11341aabe.png',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Midnight Black', hex: '#23262A' },
@@ -2552,6 +2578,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Xiaomi Pakistan Warranty',
     popularityRank: 110,
+    imageUrl: 'https://i02.appmifile.com/779_operatorx_operatorx_opx/20/03/2025/2e0ec67e782186d247ff702c84126950.png',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Midnight Black', hex: '#23252A' },
@@ -2638,6 +2665,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     warranty: '1 Year SmartLink / Airlink Official Warranty',
     popularityRank: 111,
     curvedDisplay: true,
+    imageUrl: 'https://images.priceoye.pk/redmi-note-13-pro-plus-pakistan-priceoye-sxs6b-500x500.webp',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Midnight Black', hex: '#23252A' },
@@ -2723,6 +2751,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year SmartLink / Airlink Official Warranty',
     popularityRank: 112,
+    imageUrl: 'https://images.priceoye.pk/xiaomi-redmi-note-13-pakistan-priceoye-7igla-500x500.webp',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Midnight Black', hex: '#23252A' },
@@ -2810,6 +2839,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year SmartLink / Airlink Official Warranty',
     popularityRank: 113,
+    imageUrl: 'https://images.priceoye.pk/redmi-13-pakistan-priceoye-lzhpt-500x500.webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Midnight Black', hex: '#23252A' },
@@ -2897,6 +2927,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year SmartLink / Airlink Official Warranty',
     popularityRank: 114,
+    imageUrl: 'https://images.priceoye.pk/xiaomi-redmi-13c-pakistan-priceoye-bp0bi-500x500.webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Midnight Black', hex: '#23252A' },
@@ -2985,6 +3016,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year SmartLink / Airlink Official Warranty',
     popularityRank: 115,
+    imageUrl: 'https://images.priceoye.pk/xiaomi-redmi-a3-pakistan-priceoye-0sexf-500x500.webp',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Midnight Black', hex: '#23252A' },
@@ -3074,6 +3106,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     warranty: '1 Year Official Xiaomi / POCO Pakistan Warranty',
     featured: true,
     popularityRank: 116,
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0231/3627/2464/files/Poco_F7_Pro_Product_Image_Silver.jpg?v=1745845708&width=800',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Black', hex: '#23252A' },
@@ -3160,6 +3193,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Xiaomi / POCO Pakistan Warranty',
     popularityRank: 117,
+    imageUrl: 'https://images.priceoye.pk/xiaomi-poco-f6-pakistan-priceoye-0x4ad-500x500.webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Black', hex: '#23252A' },
@@ -3246,6 +3280,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     warranty: '1 Year Official Xiaomi / POCO Pakistan Warranty',
     popularityRank: 118,
     curvedDisplay: true,
+    imageUrl: 'https://i02.appmifile.com/570_operatorx_operatorx_opx/09/01/2025/0adbdc473ff18bd313ae2278a0d961e3.png',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Black / Yellow', hex: '#E3B923' },
@@ -3329,6 +3364,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Xiaomi / POCO Pakistan Warranty',
     popularityRank: 119,
+    imageUrl: 'https://images.priceoye.pk/poco-x6-pro-5g-pakistan-priceoye-j8knh-500x500.webp',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Yellow (Vegan Leather)', hex: '#E5B822' },
@@ -3414,6 +3450,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Xiaomi / POCO Pakistan Warranty',
     popularityRank: 120,
+    imageUrl: 'https://i02.appmifile.com/434_operatorx_operatorx_opx/03/04/2025/a4dec0a716198d8fb4ead74c1ddfc600.png',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Green', hex: '#719A82' },

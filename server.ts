@@ -12,7 +12,22 @@ import {
 import { processDiscoveryRequest } from './server/discoveryHandler.ts';
 import { processImageDiscoveryRequest } from './server/imageDiscoveryHandler.ts';
 
-const PORT = Number(process.env.PORT) || 3000;
+function resolvePort(): number {
+  const portFlagIdx = process.argv.indexOf('--port');
+  if (portFlagIdx !== -1) {
+    const cliPort = Number(process.argv[portFlagIdx + 1]);
+    if (Number.isInteger(cliPort) && cliPort > 0) {
+      return cliPort;
+    }
+  }
+  const envPort = Number(process.env.PORT);
+  if (Number.isInteger(envPort) && envPort > 0) {
+    return envPort;
+  }
+  return 3000;
+}
+
+const PORT = resolvePort();
 const HOST = '0.0.0.0';
 
 async function startServer() {

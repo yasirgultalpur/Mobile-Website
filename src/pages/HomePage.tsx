@@ -172,6 +172,7 @@ export function HomePage({
     () => BRANDS.find((b) => b.slug === selectedBrand),
     [selectedBrand]
   );
+  const isBrandListingPage = selectedBrand !== 'all';
 
   const brandCounts = useMemo(() => {
     const map = new Map<BrandSlug, number>();
@@ -590,7 +591,7 @@ export function HomePage({
       ) : (
         <section className="bg-white border-b border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <nav aria-label="Breadcrumb" className="text-xs text-[#475569] mb-2 flex items-center gap-2">
+            <nav aria-label="Breadcrumb" className="text-xs text-[#475569] mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
               <a
                 href="/"
                 onClick={(e) => {
@@ -682,7 +683,7 @@ export function HomePage({
               {[0, 1].map((row) => (
                 <div key={row} className="space-y-4">
                   <div className="h-6 w-56 bg-[#E2E8F0] rounded animate-pulse" />
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 lg:gap-6">
                     {Array.from({ length: 6 }).map((_, idx) => (
                       <div
                         key={idx}
@@ -734,7 +735,7 @@ export function HomePage({
                     </a>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 lg:gap-6">
                     {category.phones.map((phone) => (
                       <PhoneCard
                         key={phone.id}
@@ -1041,13 +1042,20 @@ export function HomePage({
             aria-busy={isLoadingCatalog && phones.length === 0}
           >
             {isLoadingCatalog && phones.length === 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Loading smartphones">
-                {Array.from({ length: 6 }).map((_, idx) => (
+              <div
+                className={
+                  isBrandListingPage
+                    ? 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-5'
+                    : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'
+                }
+                aria-label="Loading smartphones"
+              >
+                {Array.from({ length: isBrandListingPage ? 8 : 6 }).map((_, idx) => (
                   <div
                     key={idx}
-                    className="bg-white border border-[#E2E8F0] rounded-xl p-5 animate-pulse space-y-4"
+                    className="bg-white border border-[#E2E8F0] rounded-xl p-3 sm:p-5 animate-pulse space-y-4"
                   >
-                    <div className="h-44 bg-[#F1F5F9] rounded-lg" />
+                    <div className="h-36 sm:h-44 bg-[#F1F5F9] rounded-lg" />
                     <div className="h-4 w-2/3 bg-[#E2E8F0] rounded" />
                     <div className="h-3 w-1/2 bg-[#F1F5F9] rounded" />
                     <div className="h-8 w-full bg-[#F1F5F9] rounded-lg" />
@@ -1056,7 +1064,13 @@ export function HomePage({
               </div>
             ) : paginatedPhones.length > 0 ? (
               <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div
+                  className={
+                    isBrandListingPage
+                      ? 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-5'
+                      : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'
+                  }
+                >
                   {paginatedPhones.map((phone) => (
                     <PhoneCard
                       key={phone.id}

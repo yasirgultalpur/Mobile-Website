@@ -1,5 +1,7 @@
-import { App, getApp, getApps, initializeApp } from 'firebase-admin/app';
-import { Firestore, getFirestore } from 'firebase-admin/firestore';
+import type { App } from 'firebase-admin/app';
+import { getApp, getApps, initializeApp } from 'firebase-admin/app';
+import type { Firestore } from 'firebase-admin/firestore';
+import { getFirestore } from 'firebase-admin/firestore';
 import { verifyFirebaseAdminRequest } from './discoveryHandler.ts';
 
 const PHONES_COLLECTION = 'phones';

@@ -15,6 +15,9 @@ import {
 } from '../data/brands';
 import { BATCH_1_PHONES } from '../data/batch1Catalog';
 import { BATCH_2_PHONES } from '../data/batch2Catalog';
+import { BATCH_3_PHONES } from '../data/batch3Catalog';
+import { BATCH_4_PHONES } from '../data/batch4Catalog';
+import { BATCH_5_PHONES } from '../data/batch5Catalog';
 import { EXPANDED_PAKISTAN_PHONES } from '../data/pakistanCatalog';
 import { INITIAL_PHONES } from '../data/phones';
 import {
@@ -59,7 +62,14 @@ export const DEFAULT_FULL_CATALOG: Smartphone[] = (() => {
   const seenIds = new Set<string>(INITIAL_PHONES.map((p) => p.id));
   const seenSlugs = new Set<string>(INITIAL_PHONES.map((p) => p.slug));
   const merged = [...INITIAL_PHONES];
-  for (const phone of [...EXPANDED_PAKISTAN_PHONES, ...BATCH_1_PHONES, ...BATCH_2_PHONES]) {
+  for (const phone of [
+    ...EXPANDED_PAKISTAN_PHONES,
+    ...BATCH_1_PHONES,
+    ...BATCH_2_PHONES,
+    ...BATCH_3_PHONES,
+    ...BATCH_4_PHONES,
+    ...BATCH_5_PHONES,
+  ]) {
     if (!seenIds.has(phone.id) && !seenSlugs.has(phone.slug)) {
       seenIds.add(phone.id);
       seenSlugs.add(phone.slug);
