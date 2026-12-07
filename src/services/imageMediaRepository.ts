@@ -772,6 +772,199 @@ const SEEDED_VERIFIED_MEDIA: Record<string, PhoneImageAsset[]> = {
   "nothing-phone-3": [
     seedColor("seed-nothing-phone-3-hero", "White", "https://images.priceoye.pk/nothing-phone-3-pakistan-priceoye-lr06s-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/nothing/nothing-phone-3", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "hero", "2026-12-06"),
   ],
+  "samsung-galaxy-a54-5g": [
+    po("seed-samsung-galaxy-a54-5g-awesome-graphite", "Awesome Graphite", "https://images.priceoye.pk/samsung-galaxy-a54-5g-pakistan-priceoye-sem0b-500x500.webp", "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a54-5g", "hero"),
+    po("seed-samsung-galaxy-a54-5g-awesome-lime", "Awesome Lime", "https://images.priceoye.pk/samsung-galaxy-a54-5g-pakistan-priceoye-wmmpy-500x500.webp", "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a54-5g"),
+    po("seed-samsung-galaxy-a54-5g-awesome-violet", "Awesome Violet", "https://images.priceoye.pk/samsung-galaxy-a54-5g-pakistan-priceoye-41gvz-500x500.webp", "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a54-5g"),
+    po("seed-samsung-galaxy-a54-5g-awesome-white", "Awesome White", "https://images.priceoye.pk/samsung-galaxy-a54-5g-pakistan-priceoye-nwjoh-500x500.webp", "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a54-5g"),
+  ],
+  "samsung-galaxy-a35-5g": [
+    po("seed-samsung-galaxy-a35-5g-awesome-iceblue", "Awesome Iceblue", "https://images.priceoye.pk/samsung-galaxy-a35-5g-pakistan-priceoye-ucxhj-500x500.webp", "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a35-5g", "hero"),
+    po("seed-samsung-galaxy-a35-5g-awesome-navy", "Awesome Navy", "https://images.priceoye.pk/samsung-galaxy-a35-5g-pakistan-priceoye-tv9l0-500x500.webp", "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a35-5g"),
+    po("seed-samsung-galaxy-a35-5g-awesome-lilac", "Awesome Lilac", "https://images.priceoye.pk/samsung-galaxy-a35-5g-pakistan-priceoye-qqryd-500x500.webp", "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a35-5g"),
+  ],
+  "samsung-galaxy-a05s": [
+    po("seed-samsung-galaxy-a05s-black", "Black", "https://images.priceoye.pk/samsung-galaxy-a05s-pakistan-priceoye-batq6-500x500.webp", "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a05s", "hero"),
+    po("seed-samsung-galaxy-a05s-silver", "Silver", "https://images.priceoye.pk/samsung-galaxy-a05s-pakistan-priceoye-b7x8a-500x500.webp", "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a05s"),
+    po("seed-samsung-galaxy-a05s-violet", "Violet", "https://images.priceoye.pk/samsung-galaxy-a05s-pakistan-priceoye-z59el-500x500.webp", "https://priceoye.pk/mobiles/samsung/samsung-galaxy-a05s"),
+  ],
+  "samsung-galaxy-z-fold7": [
+    seedColor("seed-samsung-galaxy-z-fold7-blue-shadow", "Blue Shadow", "https://images.samsung.com/uk/smartphones/galaxy-z-fold7/buy/05_Color_Selection/Q7_Color_Selection_BlueShadow_TAB.png?imbypass=true", "official-manufacturer", "https://www.samsung.com/uk/smartphones/galaxy-z-fold7/buy/", "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset", "hero", "2026-12-06", 944, 510),
+    seedColor("seed-samsung-galaxy-z-fold7-silver-shadow", "Silver Shadow", "https://images.samsung.com/uk/smartphones/galaxy-z-fold7/buy/05_Color_Selection/Q7_Color_Selection_SilverShadow_TAB.png?imbypass=true", "official-manufacturer", "https://www.samsung.com/uk/smartphones/galaxy-z-fold7/buy/", "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset", "color-variant", "2026-12-06", 944, 510),
+    seedColor("seed-samsung-galaxy-z-fold7-jetblack", "Jetblack", "https://images.samsung.com/uk/smartphones/galaxy-z-fold7/buy/05_Color_Selection/Q7_Color_Selection_Jetblack_TAB.png?imbypass=true", "official-manufacturer", "https://www.samsung.com/uk/smartphones/galaxy-z-fold7/buy/", "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset", "color-variant", "2026-12-06", 944, 510),
+  ],
+  "samsung-galaxy-z-flip7": [
+    seedColor("seed-samsung-galaxy-z-flip7-blue-shadow", "Blue Shadow", "https://images.samsung.com/uk/smartphones/galaxy-z-flip7/buy/05_Color_Selection/B7_Color_Selection_BlueShadow_TAB.png?imbypass=true", "official-manufacturer", "https://www.samsung.com/uk/smartphones/galaxy-z-flip7/buy/", "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset", "hero", "2026-12-06", 944, 510),
+    seedColor("seed-samsung-galaxy-z-flip7-jetblack", "Jetblack", "https://images.samsung.com/uk/smartphones/galaxy-z-flip7/buy/05_Color_Selection/B7_Color_Selection_Jetblack_TAB.png?imbypass=true", "official-manufacturer", "https://www.samsung.com/uk/smartphones/galaxy-z-flip7/buy/", "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset", "color-variant", "2026-12-06", 944, 510),
+    seedColor("seed-samsung-galaxy-z-flip7-coralred", "Coralred", "https://images.samsung.com/uk/smartphones/galaxy-z-flip7/buy/05_Color_Selection/B7_Color_Selection_Coralred_TAB.png?imbypass=true", "official-manufacturer", "https://www.samsung.com/uk/smartphones/galaxy-z-flip7/buy/", "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset", "color-variant", "2026-12-06", 944, 510),
+  ],
+  "samsung-galaxy-m55-5g": [
+    seedHero("seed-samsung-galaxy-m55-5g-hero", "https://images.samsung.com/is/image/samsung/p6pim/in/sm-m556blgains/gallery/in-galaxy-m55-5g-sm-m556-sm-m556blgains-thumb-541574407?$684_547_PNG$", "official-manufacturer", "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m55-5g-light-green-128gb-sm-m556blgains/", "Samsung Official Product Gallery", "Verified direct HTTPS Samsung product asset", "2026-12-06", 684, 547),
+  ],
+  "google-pixel-8-pro": [
+    seedColor("seed-google-pixel-8-pro-obsidian", "Obsidian", "https://lh3.googleusercontent.com/IJhf5ZCUbU31kma4RCM1XWEJ5bnmPRWVhjdl05h6MEOOwUCOF2VUm7kXc7UfbGElWSREDywALW_ZKkzgAee49KX4r3RKPM_YsC0=w800", "official-manufacturer", "https://store.google.com/us/config/refurbished_pixel_8_pro", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "hero", "2026-12-07", 512, 512),
+    seedColor("seed-google-pixel-8-pro-porcelain", "Porcelain", "https://lh3.googleusercontent.com/TOcZSwRVklpjJaBQWw5efaj9S0IG8566ayw3R40Rfbqma3o6w5qUOecqmKb9rCZFGl1dEq1an46wpcSuxAwn916MPkaz90odEaw=w800", "official-manufacturer", "https://store.google.com/us/config/refurbished_pixel_8_pro", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "color-variant", "2026-12-07", 512, 512),
+    seedColor("seed-google-pixel-8-pro-bay", "Bay", "https://lh3.googleusercontent.com/xkIzvLV45oPN-zmrtSsuminYVzLyebvK3WpJsHCbxS7Dt7Gu5TtGUBSCV0nLUQ-YOp1g5X7MtTZFoCieMpWZ7yKNiUPVDci9kqLO=w800", "official-manufacturer", "https://store.google.com/us/config/refurbished_pixel_8_pro", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "color-variant", "2026-12-07", 512, 512),
+    seedColor("seed-google-pixel-8-pro-mint", "Mint", "https://lh3.googleusercontent.com/6PiNYB6iFFFM2aEFn_8uxw-Fi9QR8A-eAPK21-D5pIbxjq9ipTaMTHogQuB18uh10lPtFW6QEMEhp_J_aFdKqe7i7CN0wWW8pNQ=w800", "official-manufacturer", "https://store.google.com/us/config/refurbished_pixel_8_pro", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "color-variant", "2026-12-07", 512, 512),
+  ],
+  "google-pixel-8": [
+    seedColor("seed-google-pixel-8-obsidian", "Obsidian", "https://lh3.googleusercontent.com/IigjdpP92zuyA1JFiHUMCdnxq0Lo2HtHF5VmSeQDkxmLsHLE85holHTfuFXq21OsMrxxYCwmVmEelST9Xi86j-iGlZTiVHO0NLg=w800", "official-manufacturer", "https://store.google.com/us/config/refurbished_pixel_8", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "hero", "2026-12-07", 512, 512),
+    seedColor("seed-google-pixel-8-hazel", "Hazel", "https://lh3.googleusercontent.com/mDtt--B3GKB8-L6LUk0TsSYiECRRcFQ2hh8E4RcCbudapfvymf0alNHxgSbpvKhknvOi8_39pCEjPmRm3_vM2UzhdpXSx2FzdhA=w800", "official-manufacturer", "https://store.google.com/us/config/refurbished_pixel_8", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "color-variant", "2026-12-07", 512, 512),
+    seedColor("seed-google-pixel-8-rose", "Rose", "https://lh3.googleusercontent.com/SX3p7XZRxFWEVTe67lwsl36XlVFehim9KsiKLBvw5MeHQiUwwcI9iBLyQM_hnee66zzsBYFWotKSOF46Ow4Jxu_ZBkjupt8Tses=w800", "official-manufacturer", "https://store.google.com/us/config/refurbished_pixel_8", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "color-variant", "2026-12-07", 512, 512),
+    seedColor("seed-google-pixel-8-mint", "Mint", "https://lh3.googleusercontent.com/eJAtZ8tTkDr0Cpp0AXdy8Z_jemoIYcrXT6fK01cRldcboPCQdOJgb-MH5Iu3xB4h3x1Aa3zlPBQbbGNIJ9BO-ZFvhJLGRWlZ_tk=w800", "official-manufacturer", "https://store.google.com/us/config/refurbished_pixel_8", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "color-variant", "2026-12-07", 512, 512),
+  ],
+  "google-pixel-8a": [
+    seedColor("seed-google-pixel-8a-obsidian", "Obsidian", "https://lh3.googleusercontent.com/nEPqkuCsXV-djpMJsKpmJ9RbiJIHUys0jhIL08vMmeXXM5VweRqRFVcrtiJLGs_W2sIwl8fNakAi1JqT-fZXpa4xUxszJoNZMbc=w800", "official-manufacturer", "https://store.google.com/us/config/refurbished_pixel_8a", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "hero", "2026-12-07", 512, 512),
+    seedColor("seed-google-pixel-8a-porcelain", "Porcelain", "https://lh3.googleusercontent.com/oLqC4LTjR3aBct3yjkLhQD989mODr_djv4QZZ7Awm1rkvC73reGsv7OuJkphbEhXb0QU2VLmKk30AxMXxPUpEYK37IJbP-TUf80=w800", "official-manufacturer", "https://store.google.com/us/config/refurbished_pixel_8a", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "color-variant", "2026-12-07", 320, 320),
+    seedColor("seed-google-pixel-8a-bay", "Bay", "https://lh3.googleusercontent.com/3tGshz_0HRlmq2QEU2nUayT6CoJnvZgqQJZMDrdSPcDNJyZU1aBHcEuufIYxFaMD4z_rQxBZbpnDjhUIwqNQECnFz6tpN5osS7yq=w800", "official-manufacturer", "https://store.google.com/us/config/refurbished_pixel_8a", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "color-variant", "2026-12-07", 512, 512),
+  ],
+  "google-pixel-7-pro": [
+    seedColor("seed-google-pixel-7-pro-obsidian", "Obsidian", "https://cdnlive.mymobile.pk/uploads/images/438-6a8305f969cfb-google-pixel-7-pro-3.webp", "authorized-distributor", "https://mymobile.pk/products/google-pixel-7-pro/", "MyMobile Pakistan Retail Catalog", "Verified direct HTTPS WebP cutout", "hero", "2026-12-07", 1200, 1400),
+    seedColor("seed-google-pixel-7-pro-snow", "Snow", "https://cdnlive.mymobile.pk/uploads/images/440-6a8306026a9de-google-pixel-7-pro-1.webp", "authorized-distributor", "https://mymobile.pk/products/google-pixel-7-pro/", "MyMobile Pakistan Retail Catalog", "Verified direct HTTPS WebP cutout", "color-variant", "2026-12-07", 1200, 1400),
+    seedColor("seed-google-pixel-7-pro-hazel", "Hazel", "https://cdnlive.mymobile.pk/uploads/images/439-6a8305fde3774-google-pixel-7-pro-2.webp", "authorized-distributor", "https://mymobile.pk/products/google-pixel-7-pro/", "MyMobile Pakistan Retail Catalog", "Verified direct HTTPS WebP cutout", "color-variant", "2026-12-07", 1200, 1400),
+  ],
+  "google-pixel-7": [
+    seedColor("seed-google-pixel-7-obsidian", "Obsidian", "https://cdnlive.mymobile.pk/uploads/images/374-6a7f154f753b4-google-pixel-7.webp", "authorized-distributor", "https://mymobile.pk/products/google-pixel-7/", "MyMobile Pakistan Retail Catalog", "Verified direct HTTPS WebP cutout", "hero", "2026-12-07", 1200, 1400),
+    seedColor("seed-google-pixel-7-snow", "Snow", "https://cdnlive.mymobile.pk/uploads/images/375-6a7f15527d53b-google-pixel-7-2.webp", "authorized-distributor", "https://mymobile.pk/products/google-pixel-7/", "MyMobile Pakistan Retail Catalog", "Verified direct HTTPS WebP cutout", "color-variant", "2026-12-07", 1200, 1400),
+    seedColor("seed-google-pixel-7-lemongrass", "Lemongrass", "https://cdnlive.mymobile.pk/uploads/images/376-6a7f15557a1f6-google-pixel-7-1.webp", "authorized-distributor", "https://mymobile.pk/products/google-pixel-7/", "MyMobile Pakistan Retail Catalog", "Verified direct HTTPS WebP cutout", "color-variant", "2026-12-07", 1200, 1400),
+  ],
+  "google-pixel-7a": [
+    seedColor("seed-google-pixel-7a-charcoal", "Charcoal", "https://lh3.googleusercontent.com/jR31PRNVGL5j75jo2nDrT4rvulxQrOBbcntDOoqIrjO9yaIDGO-5dK2FShQCkzml8vmixKQ4JG5VLJY9685xwmWxh3GbAk1_eks=w800", "official-manufacturer", "https://store.google.com/us/config/refurbished_pixel_7a", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "hero", "2026-12-07", 512, 512),
+    seedColor("seed-google-pixel-7a-snow", "Snow", "https://lh3.googleusercontent.com/5_eAQrXTDhaQ7pZ4jXZ3ZEZC0IUSP6X0brTemfMv77Ayx9vaL03iPARGgPdv9t9UNmNJeSGySN80R7I9oKGceFMCWxvpr1mcG0o=w800", "official-manufacturer", "https://store.google.com/us/config/refurbished_pixel_7a", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "color-variant", "2026-12-07", 512, 512),
+    seedColor("seed-google-pixel-7a-sea", "Sea", "https://lh3.googleusercontent.com/xYuKNBOFptSZK8xVRSWuS4mZrPOAWTjKZl0vXvsE7-bOJYbvDV6fNMhoaDtt4pgsPc15NN0ADS_Mv71qtCU_3plNQn-l5Boe-gKN=w800", "official-manufacturer", "https://store.google.com/us/config/refurbished_pixel_7a", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "color-variant", "2026-12-07", 512, 512),
+    seedColor("seed-google-pixel-7a-coral", "Coral", "https://lh3.googleusercontent.com/e1axBnq_hQ-QCj6iXHb-e5fqtOcg70AJXtugMCsCY5RRS5qxvMfOvPEgqtKAbXTAMxGY88bGucFIe_BA7WoKlJBitG1Y_GANfIg=w800", "official-manufacturer", "https://store.google.com/us/config/refurbished_pixel_7a", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "color-variant", "2026-12-07", 512, 512),
+  ],
+  "google-pixel-6-pro": [
+    po("seed-google-pixel-6-pro-stormy-black", "Stormy Black", "https://images.priceoye.pk/google-pixel-6-pro-pakistan-priceoye-lan48-500x500.webp", "https://priceoye.pk/mobiles/google/google-pixel-6-pro", "hero"),
+    seedColor("seed-google-pixel-6-pro-cloudy-white", "Cloudy White", "https://cdnlive.mymobile.pk/uploads/images/557-6a8ec098bb616-google-pixel-6-pro.webp", "authorized-distributor", "https://mymobile.pk/products/google-pixel-6-pro/", "MyMobile Pakistan Retail Catalog", "Verified direct HTTPS WebP cutout", "color-variant", "2026-12-07", 1200, 1400),
+  ],
+  "google-pixel-6": [
+    seedColor("seed-google-pixel-6-stormy-black", "Stormy Black", "https://cdnlive.mymobile.pk/uploads/images/357-6a7d92a259cdb-google-pixel-6.webp", "authorized-distributor", "https://mymobile.pk/products/google-pixel-6/", "MyMobile Pakistan Retail Catalog", "Verified direct HTTPS WebP cutout", "hero", "2026-12-07", 1200, 1400),
+    seedColor("seed-google-pixel-6-kinda-coral", "Kinda Coral", "https://cdnlive.mymobile.pk/uploads/images/358-6a7d92a5b7f19-google-pixel-6-2.webp", "authorized-distributor", "https://mymobile.pk/products/google-pixel-6/", "MyMobile Pakistan Retail Catalog", "Verified direct HTTPS WebP cutout", "color-variant", "2026-12-07", 1200, 1400),
+    seedColor("seed-google-pixel-6-sorta-seafoam", "Sorta Seafoam", "https://cdnlive.mymobile.pk/uploads/images/359-6a7d92aa3e934-google-pixel-6-1.webp", "authorized-distributor", "https://mymobile.pk/products/google-pixel-6/", "MyMobile Pakistan Retail Catalog", "Verified direct HTTPS WebP cutout", "color-variant", "2026-12-07", 1200, 1400),
+  ],
+  "google-pixel-6a": [
+    seedColor("seed-google-pixel-6a-charcoal", "Charcoal", "https://cdnlive.mymobile.pk/uploads/images/463-6a8592b576e6e-google-pixel-6a-4.webp", "authorized-distributor", "https://mymobile.pk/products/google-pixel-6a/", "MyMobile Pakistan Retail Catalog", "Verified direct HTTPS WebP cutout", "hero", "2026-12-07", 1200, 1400),
+    seedColor("seed-google-pixel-6a-chalk", "Chalk", "https://cdnlive.mymobile.pk/uploads/images/464-6a8592b83f873-google-pixel-6a-1.webp", "authorized-distributor", "https://mymobile.pk/products/google-pixel-6a/", "MyMobile Pakistan Retail Catalog", "Verified direct HTTPS WebP cutout", "color-variant", "2026-12-07", 1200, 1400),
+    seedColor("seed-google-pixel-6a-sage", "Sage", "https://cdnlive.mymobile.pk/uploads/images/465-6a8592bab61b0-google-pixel-6a.webp", "authorized-distributor", "https://mymobile.pk/products/google-pixel-6a/", "MyMobile Pakistan Retail Catalog", "Verified direct HTTPS WebP cutout", "color-variant", "2026-12-07", 1200, 1400),
+  ],
+  "google-pixel-10": [
+    seedColor("seed-google-pixel-10-obsidian", "Obsidian", "https://lh3.googleusercontent.com/uKS6tpepgnOv8cPyZiguZjy78QN3u4t8AYgtrLNJPbNUYwq1RXBC9R3q4xx-4gCSYkKJXzxAJvFfurgmkGLB28VcSMRAEMvHNQ=w800", "official-manufacturer", "https://store.google.com/us/product/pixel_10", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "hero", "2026-12-07", 800, 800),
+    seedColor("seed-google-pixel-10-frost", "Frost", "https://lh3.googleusercontent.com/kZe13KTBUHP0gilMpAsn_sNj4CNPsDN2sdaawTFpFHkXnsnKPsKzkak0rV8RETT8mMIXi2CqovidA5BAjdq8slaRhcLZO3eeXu4=w800", "official-manufacturer", "https://store.google.com/us/product/pixel_10", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "color-variant", "2026-12-07", 800, 800),
+    seedColor("seed-google-pixel-10-indigo", "Indigo", "https://lh3.googleusercontent.com/0udrEfNYmIpHmSaNU6fWHp3S0YJ4faYdDghUveqZxK4CfJB54EqAuQhJ9KLzY8q0xtRIBFLAQNKPnongqMjW5ry9p4KMpE6Ay7c=w800", "official-manufacturer", "https://store.google.com/us/product/pixel_10", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "color-variant", "2026-12-07", 800, 800),
+    seedColor("seed-google-pixel-10-lemongrass", "Lemongrass", "https://lh3.googleusercontent.com/INS1FNcKTpxGrrtrSv4L2Mde41meyin4qz9N-vghnFJWwhhOY-LF2KUoywzG5E1AIDg09qjemweZHHAAcFrrTKsP1qsvU-I-QpmB=w800", "official-manufacturer", "https://store.google.com/us/product/pixel_10", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN cutout", "color-variant", "2026-12-07", 800, 800),
+  ],
+  "google-pixel-10-pro": [
+    seedColor("seed-google-pixel-10-pro-obsidian", "Obsidian", "https://lh3.googleusercontent.com/7hikSWB2l-Ud3D5ViIpeHdgAb9CrI0TJDM7RLCh0Y2_NNlPCIWjk31UbRLEHLOy0X57rW_ylX5o_qMP5XcCTobrXEhryVXHW=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-10-pro", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset", "hero", "2026-12-07", 800, 598),
+    seedColor("seed-google-pixel-10-pro-porcelain", "Porcelain", "https://lh3.googleusercontent.com/bcUVbUQMLQN1ZNMtHeYu9jb_taQtU_wEX1UA7UHHL_watRVemdeXEXJRryHWT8f_iHQDTJrFxZ2sFrfsG9PMsSZA3QJNx3sPCifc=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-10-pro", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset", "color-variant", "2026-12-07", 800, 598),
+    seedColor("seed-google-pixel-10-pro-moonstone", "Moonstone", "https://lh3.googleusercontent.com/QCPwh7yJYZn98Z_BYGfl-uQ9Lr_mOkmcM3dT76qqKVX7zTK_SlRmBdQEGNE9fkRjDcj_-Y5JABqFVJebYL4iKc5DqFprhZ-0udya=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-10-pro", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset", "color-variant", "2026-12-07", 800, 598),
+    seedColor("seed-google-pixel-10-pro-jade", "Jade", "https://lh3.googleusercontent.com/GQbdGxh93Vb1YNo4IHpgAIPrD63ogoxy2yZPIGZDF0R3-EcAzXHYVA5BqsLZac0bMJS5zSeP_-ketDlzT8_kwEUQ2C38c5ofl7us=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-10-pro", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset", "color-variant", "2026-12-07", 800, 598),
+  ],
+  "google-pixel-10-pro-xl": [
+    seedColor("seed-google-pixel-10-pro-xl-obsidian", "Obsidian", "https://lh3.googleusercontent.com/QldY14IRFx9ouxph8vzQl5uDQ3RHD35RGVV5-ZUGNNrsW7zdcKmVBzOxJpRajy_N-Hamh0KoMaYNLkUJB6jG7MMq3zutxv0R6g=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-10-pro", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset", "hero", "2026-12-07", 800, 598),
+    seedColor("seed-google-pixel-10-pro-xl-porcelain", "Porcelain", "https://lh3.googleusercontent.com/QhZ-aIaCQ7wBXs4ECcq6DKJFj8uj8YhYU9q4eVGEz2M4z_yO3LEOteTBoPizW2BFYiJiTQaXiM4niFx_NdW-p4Gw2u-UCLqSzKhe=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-10-pro", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset", "color-variant", "2026-12-07", 800, 598),
+    seedColor("seed-google-pixel-10-pro-xl-moonstone", "Moonstone", "https://lh3.googleusercontent.com/5ZfBB1xdhyVEVqfF0LefrVH5J08uBFlRzi6AmVZKOQKWhPDw9h_sIRzBsmJy5We7hYJL64THHCo0T5_i9U9zFX_ck4SFJADJPSQ=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-10-pro", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset", "color-variant", "2026-12-07", 800, 598),
+    seedColor("seed-google-pixel-10-pro-xl-jade", "Jade", "https://lh3.googleusercontent.com/Xh481EpE6k8HC5Km05AoRoHH9VXnwAEmZipKsBDhcRMfHBsWJ4OokxnqCnsllv6XOAP2IEL4Nug-STfgQv--X_QEjpacTn7kLXg=w800", "official-manufacturer", "https://fi.google.com/about/phones/pixel-10-pro", "Google Store Official Product Asset", "Verified direct HTTPS Google CDN asset", "color-variant", "2026-12-07", 800, 598),
+  ],
+  "oneplus-12": [
+    seedColor("seed-oneplus-12-flowy-emerald", "Flowy Emerald", "https://oasis.opstatics.com/content/dam/oasis/page/2023/cn/12/12-green.png", "official-manufacturer", "https://www.oneplus.in/12/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "hero", "2026-12-07", 1080, 1080),
+    seedColor("seed-oneplus-12-silky-black", "Silky Black", "https://oasis.opstatics.com/content/dam/oasis/page/2023/cn/12/12-black.png", "official-manufacturer", "https://www.oneplus.in/12/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "color-variant", "2026-12-07", 1080, 1080),
+    seedColor("seed-oneplus-12-glacial-white", "Glacial White", "https://oasis.opstatics.com/content/dam/oasis/page/2023/cn/12/12-whtie.png", "official-manufacturer", "https://www.oneplus.in/12/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "color-variant", "2026-12-07", 1080, 1080),
+  ],
+  "oneplus-11r": [
+    seedColor("seed-oneplus-11r-sonic-black", "Sonic Black", "https://oasis.opstatics.com/content/dam/oasis/page/2023/in/oneplus-10t/specs/10r-black.png", "official-manufacturer", "https://www.oneplus.in/11r/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "hero", "2026-12-07", 1080, 1080),
+    seedColor("seed-oneplus-11r-galactic-silver", "Galactic Silver", "https://oasis.opstatics.com/content/dam/oasis/page/2023/in/oneplus-10t/specs/10r-blue.png", "official-manufacturer", "https://www.oneplus.in/11r/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "color-variant", "2026-12-07", 1080, 1080),
+    seedColor("seed-oneplus-11r-solar-red", "Solar Red", "https://oasis.opstatics.com/content/dam/oasis/page/2023/in/product/11r/11r-red.png", "official-manufacturer", "https://www.oneplus.in/11r/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "color-variant", "2026-12-07", 1080, 1080),
+  ],
+  "oneplus-10-pro": [
+    seedColor("seed-oneplus-10-pro-volcanic-black", "Volcanic Black", "https://oasis.opstatics.com/content/dam/oasis/page/2022/operation/mar/0317/EU-IN_Black.png", "official-manufacturer", "https://www.oneplus.in/10-pro/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "hero", "2026-12-07", 1080, 1080),
+    seedColor("seed-oneplus-10-pro-emerald-forest", "Emerald Forest", "https://oasis.opstatics.com/content/dam/oasis/page/2022/operation/mar/0317/EU-IN_Green.png", "official-manufacturer", "https://www.oneplus.in/10-pro/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "color-variant", "2026-12-07", 1080, 1080),
+  ],
+  "oneplus-9-pro": [
+    seedColor("seed-oneplus-9-pro-morning-mist", "Morning Mist", "https://oasis.opstatics.com/content/dam/oasis/page/2021/9-series/spec-image/9-pro/Morning%20mist-gallery.png", "official-manufacturer", "https://www.oneplus.in/9-pro/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "hero", "2026-12-07", 1040, 1040),
+    seedColor("seed-oneplus-9-pro-pine-green", "Pine Green", "https://oasis.opstatics.com/content/dam/oasis/page/2021/9-series/spec-image/9-pro/Pine%20green-gallery..png", "official-manufacturer", "https://www.oneplus.in/9-pro/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "color-variant", "2026-12-07", 1040, 1040),
+    seedColor("seed-oneplus-9-pro-stellar-black", "Stellar Black", "https://oasis.opstatics.com/content/dam/oasis/page/2021/9-series/spec-image/9-pro/Stellar%20Black-gallery..png", "official-manufacturer", "https://www.oneplus.in/9-pro/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "color-variant", "2026-12-07", 1040, 1040),
+  ],
+  "oneplus-9": [
+    seedColor("seed-oneplus-9-winter-mist", "Winter Mist", "https://oasis.opstatics.com/content/dam/oasis/page/2021/9-series/spec-image/9/Wintermist_9.png", "official-manufacturer", "https://www.oneplus.in/9/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "hero", "2026-12-07", 1040, 1040),
+    seedColor("seed-oneplus-9-arctic-sky", "Arctic Sky", "https://oasis.opstatics.com/content/dam/oasis/page/2021/9-series/spec-image/9/Arcticsky_9.png", "official-manufacturer", "https://www.oneplus.in/9/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "color-variant", "2026-12-07", 1040, 1040),
+    seedColor("seed-oneplus-9-astral-black", "Astral Black", "https://oasis.opstatics.com/content/dam/oasis/page/2021/9-series/spec-image/9/Astralblack_9-min.png", "official-manufacturer", "https://www.oneplus.in/9/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "color-variant", "2026-12-07", 1040, 1040),
+  ],
+  "oneplus-8-pro": [
+    po("seed-oneplus-8-pro-onyx-black", "Onyx Black", "https://images.priceoye.pk/one-plus-8-pro-pakistan-priceoye-u3z0o-500x500.webp", "https://priceoye.pk/mobiles/oneplus/one-plus-8-pro", "hero"),
+    po("seed-oneplus-8-pro-glacial-green", "Glacial Green", "https://images.priceoye.pk/one-plus-8-pro-pakistan-priceoye-8169c-500x500.webp", "https://priceoye.pk/mobiles/oneplus/one-plus-8-pro"),
+    po("seed-oneplus-8-pro-ultramarine-blue", "Ultramarine Blue", "https://images.priceoye.pk/one-plus-8-pro-pakistan-priceoye-q034g-500x500.webp", "https://priceoye.pk/mobiles/oneplus/one-plus-8-pro"),
+  ],
+  "oneplus-nord-4": [
+    seedColor("seed-oneplus-nord-4-mercurial-silver", "Mercurial Silver", "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/product/avalon/gray.png", "official-manufacturer", "https://www.oneplus.in/nord-4/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "hero", "2026-12-07", 1080, 1080),
+    seedColor("seed-oneplus-nord-4-oasis-green", "Oasis Green", "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/product/avalon/green.png", "official-manufacturer", "https://www.oneplus.in/nord-4/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "color-variant", "2026-12-07", 1080, 1080),
+    seedColor("seed-oneplus-nord-4-obsidian-midnight", "Obsidian Midnight", "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/product/avalon/black.png", "official-manufacturer", "https://www.oneplus.in/nord-4/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "color-variant", "2026-12-07", 1080, 1080),
+  ],
+  "oneplus-13s": [
+    seedColor("seed-oneplus-13s-black-velvet", "Black Velvet", "https://www.oneplus.in/content/dam/oneplus/2025/specs/13s/images/OnePlus13S-Black-Velvet-1080x1080.png", "official-manufacturer", "https://www.oneplus.in/13s/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "hero", "2026-12-07", 1080, 1080),
+    seedColor("seed-oneplus-13s-pink-satin", "Pink Satin", "https://www.oneplus.in/content/dam/oneplus/2025/specs/13s/images/OnePlus13S-Pink-Satin-1080x1080.png", "official-manufacturer", "https://www.oneplus.in/13s/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "color-variant", "2026-12-07", 1080, 1080),
+    seedColor("seed-oneplus-13s-green-silk", "Green Silk", "https://www.oneplus.in/content/dam/oneplus/2025/specs/13s/images/OnePlus13S-Green-Silk-1080x1080.png", "official-manufacturer", "https://www.oneplus.in/13s/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "color-variant", "2026-12-07", 1080, 1080),
+  ],
+  "oneplus-open": [
+    seedColor("seed-oneplus-open-emerald-dusk", "Emerald Dusk", "https://oasis.opstatics.com/content/dam/oasis/page/2023/global/product/hedwig/hedwig-specs-green.png", "official-manufacturer", "https://www.oneplus.in/open/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "hero", "2026-12-07", 1080, 1080),
+    seedColor("seed-oneplus-open-voyager-black", "Voyager Black", "https://oasis.opstatics.com/content/dam/oasis/page/2023/global/product/hedwig/hedwig-specs-black.png", "official-manufacturer", "https://www.oneplus.in/open/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "color-variant", "2026-12-07", 1080, 1080),
+  ],
+  "oneplus-10t-5g": [
+    seedColor("seed-oneplus-10t-5g-moonstone-black", "Moonstone Black", "https://oasis.opstatics.com/content/dam/oasis/page/2022/operation/july/ovaltine/10T-Black-L.png", "official-manufacturer", "https://www.oneplus.in/10t/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "hero", "2026-12-07", 1080, 1080),
+    seedColor("seed-oneplus-10t-5g-jade-green", "Jade Green", "https://oasis.opstatics.com/content/dam/oasis/page/2022/operation/july/ovaltine/10T-Green-L.png", "official-manufacturer", "https://www.oneplus.in/10t/specs", "OnePlus Official Product CDN", "Verified direct HTTPS OnePlus color variant asset", "color-variant", "2026-12-07", 1080, 1080),
+  ],
+  "oppo-reno-12-5g": [
+    po("seed-oppo-reno-12-5g-astro-silver", "Astro Silver", "https://images.priceoye.pk/oppo-reno-12-pakistan-priceoye-rxq46-500x500.webp", "https://priceoye.pk/mobiles/oppo/oppo-reno-12", "hero"),
+    po("seed-oppo-reno-12-5g-matte-brown", "Matte Brown", "https://images.priceoye.pk/oppo-reno-12-pakistan-priceoye-dpk0b-500x500.webp", "https://priceoye.pk/mobiles/oppo/oppo-reno-12"),
+  ],
+  "oppo-reno-11f-5g": [
+    po("seed-oppo-reno-11f-5g-palm-green", "Palm Green", "https://images.priceoye.pk/oppo-reno-11f-5g-pakistan-priceoye-pd9q9-500x500.webp", "https://priceoye.pk/mobiles/oppo/oppo-reno-11f-5g", "hero"),
+    po("seed-oppo-reno-11f-5g-ocean-blue", "Ocean Blue", "https://images.priceoye.pk/oppo-reno-11f-5g-pakistan-priceoye-5mde1-500x500.webp", "https://priceoye.pk/mobiles/oppo/oppo-reno-11f-5g"),
+  ],
+  "oppo-f27-pro-plus-5g": [
+    seedColor("seed-oppo-f27-pro-plus-5g-midnight-navy", "Midnight Navy", "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/f27-pro-plus-5g/listpage-new/427_600-blue-v2.png", "official-manufacturer", "https://www.oppo.com/in/smartphones/series-f/f27-pro-plus-5g/", "Oppo Official Product CDN", "Verified direct HTTPS Oppo color variant asset", "hero", "2026-12-07", 427, 600),
+    seedColor("seed-oppo-f27-pro-plus-5g-dusk-pink", "Dusk Pink", "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/f27-pro-plus-5g/listpage-new/427_600-pink-v2.png", "official-manufacturer", "https://www.oppo.com/in/smartphones/series-f/f27-pro-plus-5g/", "Oppo Official Product CDN", "Verified direct HTTPS Oppo color variant asset", "color-variant", "2026-12-07", 427, 600),
+  ],
+  "oppo-f25-pro-5g": [
+    seedColor("seed-oppo-f25-pro-5g-lava-red", "Lava Red", "https://rukminim2.flixcart.com/image/832/832/xif0q/mobile/e/q/j/-resized-original-imagybz8gbfsaevs.jpeg?q=80", "authorized-distributor", "https://www.flipkart.com/search?q=oppo+f25+pro+5g+lava+red", "Flipkart Authorized Retail", "Verified direct HTTPS retail product cutout", "hero", "2026-12-07", 624, 832),
+    seedColor("seed-oppo-f25-pro-5g-ocean-blue", "Ocean Blue", "https://rukminim2.flixcart.com/image/832/832/xif0q/mobile/z/r/x/-resized-original-imagybz8cxfampzh.jpeg?q=80", "authorized-distributor", "https://www.flipkart.com/search?q=oppo+f25+pro+5g+ocean+blue", "Flipkart Authorized Retail", "Verified direct HTTPS retail product cutout", "color-variant", "2026-12-07", 624, 832),
+  ],
+  "oppo-find-x8-pro": [
+    seedColor("seed-oppo-find-x8-pro-space-black", "Space Black", "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/find-x8-series-en/find-x8-pro/listpage/432-600-black.png", "official-manufacturer", "https://www.oppo.com/en/smartphones/", "Oppo Official Product CDN", "Verified direct HTTPS Oppo color variant asset", "hero", "2026-12-07", 433, 600),
+    seedColor("seed-oppo-find-x8-pro-pearl-white", "Pearl White", "https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/find-x8-series-en/find-x8-pro/listpage/432-600-white.png", "official-manufacturer", "https://www.oppo.com/en/smartphones/", "Oppo Official Product CDN", "Verified direct HTTPS Oppo color variant asset", "color-variant", "2026-12-07", 432, 600),
+  ],
+  "realme-13-pro-plus-5g": [
+    seedColor("seed-realme-13-pro-plus-5g-monet-gold", "Monet Gold", "https://rukminim2.flixcart.com/image/832/832/xif0q/mobile/r/u/k/-original-imah38dbzpraunnj.jpeg?q=80", "authorized-distributor", "https://www.flipkart.com/search?q=realme+13+pro+plus+5g", "Flipkart Authorized Retail", "Verified direct HTTPS retail product cutout", "hero", "2026-12-07", 688, 832),
+    seedColor("seed-realme-13-pro-plus-5g-emerald-green", "Emerald Green", "https://rukminim2.flixcart.com/image/832/832/xif0q/mobile/2/s/y/-original-imah38dbntayzhpk.jpeg?q=80", "authorized-distributor", "https://www.flipkart.com/search?q=realme+13+pro+plus+5g", "Flipkart Authorized Retail", "Verified direct HTTPS retail product cutout", "color-variant", "2026-12-07", 687, 832),
+  ],
+  "realme-12-4g": [
+    po("seed-realme-12-4g-skyline-silver", "Skyline Silver", "https://images.priceoye.pk/realme-12-pakistan-priceoye-vdabg-500x500.webp", "https://priceoye.pk/mobiles/realme/realme-12", "hero"),
+    po("seed-realme-12-4g-pioneer-green", "Pioneer Green", "https://images.priceoye.pk/realme-12-pakistan-priceoye-wp160-500x500.webp", "https://priceoye.pk/mobiles/realme/realme-12"),
+  ],
+  "realme-12-plus-5g": [
+    po("seed-realme-12-plus-5g-navigator-beige", "Navigator Beige", "https://images.priceoye.pk/realme-12-plus-pakistan-priceoye-2wkpg-500x500.webp", "https://priceoye.pk/mobiles/realme/realme-12-5g", "hero"),
+    po("seed-realme-12-plus-5g-pioneer-green", "Pioneer Green", "https://images.priceoye.pk/realme-12-plus-pakistan-priceoye-b5vbz-500x500.webp", "https://priceoye.pk/mobiles/realme/realme-12-5g"),
+  ],
+  "realme-c65": [
+    po("seed-realme-c65-starlight-black", "Starlight Black", "https://images.priceoye.pk/realme-c65-pakistan-priceoye-ggqvp-500x500.webp", "https://priceoye.pk/mobiles/realme/realme-c65", "hero"),
+    po("seed-realme-c65-starlight-purple", "Starlight Purple", "https://images.priceoye.pk/realme-c65-pakistan-priceoye-2l7tg-500x500.webp", "https://priceoye.pk/mobiles/realme/realme-c65"),
+  ],
+  "realme-c63": [
+    po("seed-realme-c63-leather-blue", "Leather Blue", "https://images.priceoye.pk/realme-c63-pakistan-priceoye-bsuip-500x500.webp", "https://priceoye.pk/mobiles/realme/realme-c63", "hero"),
+    po("seed-realme-c63-jade-green", "Jade Green", "https://images.priceoye.pk/realme-c63-pakistan-priceoye-fdmp9-500x500.webp", "https://priceoye.pk/mobiles/realme/realme-c63"),
+  ],
+  "nothing-phone-2a-plus": [
+    seedColor("seed-nothing-phone-2a-plus-grey", "Grey", "https://www.mobiledokan.com/media/nothing-phone-2a-plus-grey-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/nothing-phone-2a-plus/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "hero", "2026-12-07", 700, 700),
+    seedColor("seed-nothing-phone-2a-plus-black", "Black", "https://www.mobiledokan.com/media/nothing-phone-2a-plus-black-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/nothing-phone-2a-plus/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-07", 600, 600),
+  ],
+  "nothing-phone-2": [
+    seedColor("seed-nothing-phone-2-dark-grey", "Dark Grey", "https://cdn.shopify.com/s/files/1/0585/2479/5086/products/BA_ALAK_200.1001.png?v=1688652012&width=800&format=webp", "official-manufacturer", "https://intl.nothing.tech/products/phone-2?Colour=Dark+Grey", "Nothing Official Product CDN", "Verified direct HTTPS Nothing product asset (external reference link)", "hero", "2026-12-07", 800, 528),
+    seedColor("seed-nothing-phone-2-white", "White", "https://cdn.shopify.com/s/files/1/0585/2479/5086/products/BA_ALAK_190.1001.png?v=1688652012&width=800&format=webp", "official-manufacturer", "https://intl.nothing.tech/products/phone-2?Colour=White", "Nothing Official Product CDN", "Verified direct HTTPS Nothing product asset (external reference link)", "color-variant", "2026-12-07", 800, 528),
+  ],
+  "nothing-phone-1": [
+    seedColor("seed-nothing-phone-1-black", "Black", "https://cdn.shopify.com/s/files/1/0585/2479/5086/products/phone1black1600x2160.png?v=1658472677&width=600&format=webp", "official-manufacturer", "https://intl.nothing.tech/products/phone-1?colour=Black", "Nothing Official Product CDN", "Verified direct HTTPS Nothing product asset (external reference link)", "hero", "2026-12-07", 600, 810),
+    seedColor("seed-nothing-phone-1-white", "White", "https://cdn.shopify.com/s/files/1/0585/2479/5086/products/phone1white1600x2160.png?v=1658472677&width=600&format=webp", "official-manufacturer", "https://intl.nothing.tech/products/phone-1?colour=White", "Nothing Official Product CDN", "Verified direct HTTPS Nothing product asset (external reference link)", "color-variant", "2026-12-07", 600, 810),
+  ],
 };
 
 const VALID_ANGLES = new Set<ImageViewAngle>(['hero', 'front', 'rear', 'side', 'color-variant']);

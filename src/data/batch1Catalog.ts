@@ -733,6 +733,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     likeNewPricePkr: 76000,
     warranty: '1 Year Official Samsung Pakistan Warranty',
     popularityRank: 89,
+    imageUrl: 'https://images.priceoye.pk/samsung-galaxy-a54-5g-pakistan-priceoye-sem0b-500x500.webp',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Awesome Graphite', hex: '#2F3238' },
@@ -817,6 +818,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Samsung Pakistan Warranty',
     popularityRank: 90,
+    imageUrl: 'https://images.priceoye.pk/samsung-galaxy-a35-5g-pakistan-priceoye-ucxhj-500x500.webp',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Awesome Iceblue', hex: '#C6DCEB' },
@@ -989,6 +991,7 @@ export const BATCH_1_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Samsung Pakistan Warranty',
     popularityRank: 92,
+    imageUrl: 'https://images.priceoye.pk/samsung-galaxy-a05s-pakistan-priceoye-batq6-500x500.webp',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Black', hex: '#232428' },

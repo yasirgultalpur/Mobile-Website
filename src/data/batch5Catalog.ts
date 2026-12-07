@@ -21,6 +21,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: 'Importer Warranty / Official Regional Stock',
     popularityRank: 271,
+    imageUrl: 'https://images.samsung.com/uk/smartphones/galaxy-z-fold7/buy/05_Color_Selection/Q7_Color_Selection_BlueShadow_TAB.png?imbypass=true',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Blue Shadow', hex: '#3B567C' },
@@ -110,6 +111,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: 'Importer Warranty / Official Regional Stock',
     popularityRank: 272,
+    imageUrl: 'https://images.samsung.com/uk/smartphones/galaxy-z-flip7/buy/05_Color_Selection/B7_Color_Selection_BlueShadow_TAB.png?imbypass=true',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Blue Shadow', hex: '#3B567C' },
@@ -284,6 +286,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Samsung Retail / Distributor Stock',
     popularityRank: 274,
+    imageUrl: 'https://images.samsung.com/is/image/samsung/p6pim/in/sm-m556blgains/gallery/in-galaxy-m55-5g-sm-m556-sm-m556blgains-thumb-541574407?$684_547_PNG$',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Denim Black', hex: '#262B35' },
@@ -1433,6 +1436,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     usedPricePkr: 170000,
     warranty: 'Importer Warranty (US / Global Unlocked Stock)',
     popularityRank: 287,
+    imageUrl: 'https://lh3.googleusercontent.com/uKS6tpepgnOv8cPyZiguZjy78QN3u4t8AYgtrLNJPbNUYwq1RXBC9R3q4xx-4gCSYkKJXzxAJvFfurgmkGLB28VcSMRAEMvHNQ=w800',
     cameraStyle: 'pill-aura',
     colors: [
       { name: 'Obsidian', hex: '#232528' },
@@ -1524,6 +1528,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     usedPricePkr: 205000,
     warranty: 'Importer Warranty (US / Global Unlocked Stock)',
     popularityRank: 288,
+    imageUrl: 'https://lh3.googleusercontent.com/7hikSWB2l-Ud3D5ViIpeHdgAb9CrI0TJDM7RLCh0Y2_NNlPCIWjk31UbRLEHLOy0X57rW_ylX5o_qMP5XcCTobrXEhryVXHW=w800',
     cameraStyle: 'pill-aura',
     colors: [
       { name: 'Obsidian', hex: '#232528' },
@@ -1616,6 +1621,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     usedPricePkr: 260000,
     warranty: 'Importer Warranty (US / Global Unlocked Stock)',
     popularityRank: 289,
+    imageUrl: 'https://lh3.googleusercontent.com/QldY14IRFx9ouxph8vzQl5uDQ3RHD35RGVV5-ZUGNNrsW7zdcKmVBzOxJpRajy_N-Hamh0KoMaYNLkUJB6jG7MMq3zutxv0R6g=w800',
     cameraStyle: 'pill-aura',
     colors: [
       { name: 'Obsidian', hex: '#232528' },
@@ -1708,6 +1714,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     condition: 'imported-like-new',
     warranty: 'Importer Warranty Only (Global / Indian Regional Import)',
     popularityRank: 290,
+    imageUrl: 'https://www.oneplus.in/content/dam/oneplus/2025/specs/13s/images/OnePlus13S-Black-Velvet-1080x1080.png',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Black Velvet', hex: '#232428' },
@@ -1797,6 +1804,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     usedPricePkr: 255000,
     warranty: 'Importer / Pre-Owned Foldable Stock in Pakistan',
     popularityRank: 291,
+    imageUrl: 'https://oasis.opstatics.com/content/dam/oasis/page/2023/global/product/hedwig/hedwig-specs-green.png',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Emerald Dusk', hex: '#285249' },
@@ -1884,6 +1892,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     usedPricePkr: 64000,
     warranty: 'Pre-Owned Kit / Local Shop Check Warranty',
     popularityRank: 292,
+    imageUrl: 'https://oasis.opstatics.com/content/dam/oasis/page/2022/operation/july/ovaltine/10T-Black-L.png',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Moonstone Black', hex: '#282B30' },
@@ -2152,6 +2161,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     condition: 'imported-like-new',
     warranty: 'Importer Warranty / Official Regional Stock',
     popularityRank: 295,
+    imageUrl: 'https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/find-x8-series-en/find-x8-pro/listpage/432-600-black.png',
     cameraStyle: 'halo-circle',
     curvedDisplay: true,
     colors: [

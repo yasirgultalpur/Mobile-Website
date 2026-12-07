@@ -1298,6 +1298,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 95000,
     warranty: 'No Official Pakistan Warranty (Kit / Used Market)',
     popularityRank: 190,
+    imageUrl: 'https://lh3.googleusercontent.com/IJhf5ZCUbU31kma4RCM1XWEJ5bnmPRWVhjdl05h6MEOOwUCOF2VUm7kXc7UfbGElWSREDywALW_ZKkzgAee49KX4r3RKPM_YsC0=w800',
     cameraStyle: 'pill-aura',
     colors: [
       { name: 'Obsidian', hex: '#222428' },
@@ -1389,6 +1390,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 74000,
     warranty: 'No Official Pakistan Warranty (Kit / Used Market)',
     popularityRank: 191,
+    imageUrl: 'https://lh3.googleusercontent.com/IigjdpP92zuyA1JFiHUMCdnxq0Lo2HtHF5VmSeQDkxmLsHLE85holHTfuFXq21OsMrxxYCwmVmEelST9Xi86j-iGlZTiVHO0NLg=w800',
     cameraStyle: 'pill-aura',
     colors: [
       { name: 'Obsidian', hex: '#232529' },
@@ -1480,6 +1482,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 56000,
     warranty: 'No Official Pakistan Warranty (Kit / Water-Pack Market)',
     popularityRank: 192,
+    imageUrl: 'https://lh3.googleusercontent.com/nEPqkuCsXV-djpMJsKpmJ9RbiJIHUys0jhIL08vMmeXXM5VweRqRFVcrtiJLGs_W2sIwl8fNakAi1JqT-fZXpa4xUxszJoNZMbc=w800',
     cameraStyle: 'pill-aura',
     colors: [
       { name: 'Obsidian', hex: '#242629' },
@@ -1571,6 +1574,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 74000,
     warranty: 'Seller Water-Pack / Check Warranty Only',
     popularityRank: 193,
+    imageUrl: 'https://cdnlive.mymobile.pk/uploads/images/438-6a8305f969cfb-google-pixel-7-pro-3.webp',
     cameraStyle: 'pill-aura',
     curvedDisplay: true,
     colors: [
@@ -1662,6 +1666,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 58000,
     warranty: 'Seller Water-Pack Check Warranty',
     popularityRank: 194,
+    imageUrl: 'https://cdnlive.mymobile.pk/uploads/images/374-6a7f154f753b4-google-pixel-7.webp',
     cameraStyle: 'pill-aura',
     colors: [
       { name: 'Obsidian', hex: '#232426' },
@@ -1749,6 +1754,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 48000,
     warranty: 'Seller Water-Pack Check Warranty',
     popularityRank: 195,
+    imageUrl: 'https://lh3.googleusercontent.com/jR31PRNVGL5j75jo2nDrT4rvulxQrOBbcntDOoqIrjO9yaIDGO-5dK2FShQCkzml8vmixKQ4JG5VLJY9685xwmWxh3GbAk1_eks=w800',
     cameraStyle: 'pill-aura',
     colors: [
       { name: 'Charcoal', hex: '#282A2E' },
@@ -1836,6 +1842,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 53000,
     warranty: 'Seller Kit Check Warranty',
     popularityRank: 196,
+    imageUrl: 'https://images.priceoye.pk/google-pixel-6-pro-pakistan-priceoye-lan48-500x500.webp',
     cameraStyle: 'pill-aura',
     curvedDisplay: true,
     colors: [
@@ -1924,6 +1931,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 44000,
     warranty: 'Seller Kit Check Warranty',
     popularityRank: 197,
+    imageUrl: 'https://cdnlive.mymobile.pk/uploads/images/357-6a7d92a259cdb-google-pixel-6.webp',
     cameraStyle: 'pill-aura',
     colors: [
       { name: 'Stormy Black', hex: '#232528' },
@@ -2011,6 +2019,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 37500,
     warranty: 'Seller Kit Check Warranty',
     popularityRank: 198,
+    imageUrl: 'https://cdnlive.mymobile.pk/uploads/images/463-6a8592b576e6e-google-pixel-6a-4.webp',
     cameraStyle: 'pill-aura',
     colors: [
       { name: 'Charcoal', hex: '#282A2E' },
@@ -2098,6 +2107,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 175000,
     warranty: 'Importer Warranty Only (Verify PTA / Seal)',
     popularityRank: 199,
+    imageUrl: 'https://oasis.opstatics.com/content/dam/oasis/page/2023/cn/12/12-green.png',
     cameraStyle: 'halo-circle',
     curvedDisplay: true,
     colors: [
@@ -2367,6 +2377,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 68000,
     warranty: 'Seller / Import Kit Check Warranty',
     popularityRank: 202,
+    imageUrl: 'https://oasis.opstatics.com/content/dam/oasis/page/2023/in/oneplus-10t/specs/10r-black.png',
     cameraStyle: 'halo-circle',
     curvedDisplay: true,
     colors: [
@@ -2454,6 +2465,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 64000,
     warranty: 'Seller / Kit Market Check Warranty',
     popularityRank: 203,
+    imageUrl: 'https://oasis.opstatics.com/content/dam/oasis/page/2022/operation/mar/0317/EU-IN_Black.png',
     cameraStyle: 'square-matrix',
     curvedDisplay: true,
     colors: [
@@ -2542,6 +2554,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 46000,
     warranty: 'Seller Used Kit Warranty (Screen Check Recommended)',
     popularityRank: 204,
+    imageUrl: 'https://oasis.opstatics.com/content/dam/oasis/page/2021/9-series/spec-image/9-pro/Morning%20mist-gallery.png',
     cameraStyle: 'quad-vertical',
     curvedDisplay: true,
     colors: [
@@ -2630,6 +2643,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 36000,
     warranty: 'Seller Used Kit Warranty',
     popularityRank: 205,
+    imageUrl: 'https://oasis.opstatics.com/content/dam/oasis/page/2021/9-series/spec-image/9/Wintermist_9.png',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Winter Mist', hex: '#C2B8CC' },
@@ -2717,6 +2731,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 34000,
     warranty: 'Seller Legacy Used Check Warranty',
     popularityRank: 206,
+    imageUrl: 'https://images.priceoye.pk/one-plus-8-pro-pakistan-priceoye-u3z0o-500x500.webp',
     cameraStyle: 'quad-vertical',
     curvedDisplay: true,
     colors: [
@@ -2805,6 +2820,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 105000,
     warranty: 'Importer Warranty Only (Verify PTA / Seal)',
     popularityRank: 207,
+    imageUrl: 'https://oasis.opstatics.com/content/dam/oasis/page/2024/global/product/avalon/gray.png',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Mercurial Silver', hex: '#C6CBD0' },
@@ -4035,6 +4051,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: 'Authorized E-Commerce / Seller Warranty',
     popularityRank: 221,
+    imageUrl: 'https://www.mobiledokan.com/media/nothing-phone-2a-plus-grey-official-image.webp',
     cameraStyle: 'pill-aura',
     colors: [
       { name: 'Grey', hex: '#7D8288' },
@@ -4209,6 +4226,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 118000,
     warranty: 'Importer / Authorized Seller Warranty',
     popularityRank: 223,
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0585/2479/5086/products/BA_ALAK_200.1001.png?v=1688652012&width=800&format=webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Dark Grey', hex: '#43474D' },
@@ -4295,6 +4313,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 64000,
     warranty: 'Seller Used / Niche Stock Check Warranty',
     popularityRank: 224,
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0585/2479/5086/products/phone1black1600x2160.png?v=1658472677&width=600&format=webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Black', hex: '#232529' },

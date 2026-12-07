@@ -3035,6 +3035,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Oppo Pakistan Warranty',
     popularityRank: 156,
+    imageUrl: 'https://images.priceoye.pk/oppo-reno-12-pakistan-priceoye-rxq46-500x500.webp',
     cameraStyle: 'triple-vertical',
     curvedDisplay: true,
     colors: [
@@ -3206,6 +3207,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Oppo Pakistan Warranty',
     popularityRank: 158,
+    imageUrl: 'https://images.priceoye.pk/oppo-reno-11f-5g-pakistan-priceoye-pd9q9-500x500.webp',
     cameraStyle: 'pill-aura',
     colors: [
       { name: 'Palm Green', hex: '#4B7266' },
@@ -3291,6 +3293,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: 'Seller / Regional Warranty',
     popularityRank: 159,
+    imageUrl: 'https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/f27-pro-plus-5g/listpage-new/427_600-blue-v2.png',
     cameraStyle: 'halo-circle',
     curvedDisplay: true,
     colors: [
@@ -3374,6 +3377,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: 'Seller / Regional Warranty',
     popularityRank: 160,
+    imageUrl: 'https://rukminim2.flixcart.com/image/832/832/xif0q/mobile/e/q/j/-resized-original-imagybz8gbfsaevs.jpeg?q=80',
     cameraStyle: 'pill-aura',
     colors: [
       { name: 'Lava Red', hex: '#9E383D' },
@@ -4145,6 +4149,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Realme Pakistan Warranty',
     popularityRank: 169,
+    imageUrl: 'https://rukminim2.flixcart.com/image/832/832/xif0q/mobile/r/u/k/-original-imah38dbzpraunnj.jpeg?q=80',
     cameraStyle: 'halo-circle',
     curvedDisplay: true,
     colors: [
@@ -4230,6 +4235,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Realme Pakistan Warranty',
     popularityRank: 170,
+    imageUrl: 'https://images.priceoye.pk/realme-12-pakistan-priceoye-vdabg-500x500.webp',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Skyline Silver', hex: '#C6CBD1' },
@@ -4315,6 +4321,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Realme Pakistan Warranty',
     popularityRank: 171,
+    imageUrl: 'https://images.priceoye.pk/realme-12-plus-pakistan-priceoye-2wkpg-500x500.webp',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Navigator Beige', hex: '#D3C3A8' },
@@ -4483,6 +4490,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Realme Pakistan Warranty',
     popularityRank: 173,
+    imageUrl: 'https://images.priceoye.pk/realme-c65-pakistan-priceoye-ggqvp-500x500.webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Starlight Black', hex: '#23262A' },
@@ -4567,6 +4575,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Realme Pakistan Warranty',
     popularityRank: 174,
+    imageUrl: 'https://images.priceoye.pk/realme-c63-pakistan-priceoye-bsuip-500x500.webp',
     cameraStyle: 'pro-triangle',
     colors: [
       { name: 'Leather Blue', hex: '#4C749E' },
