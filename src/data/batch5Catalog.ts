@@ -1000,6 +1000,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: 'Market Import / Regional Stock in Pakistan',
     popularityRank: 282,
+    imageUrl: 'https://www.mobiledokan.com/media/1711429379ImSBb.webp',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Midnight Black', hex: '#23262C' },
@@ -1259,6 +1260,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Xiaomi / POCO Pakistan Retail Stock',
     popularityRank: 285,
+    imageUrl: 'https://www.mobiledokan.com/media/xiaomi-poco-x6-black-official-image.webp',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Black', hex: '#232428' },
@@ -1345,6 +1347,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Xiaomi / POCO Official Pakistan Warranty',
     popularityRank: 286,
+    imageUrl: 'https://www.mobiledokan.com/media/xiaomi-poco-m6-pro-black-official-image.webp',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Black', hex: '#232428' },
@@ -2336,6 +2339,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Carlcare Official / Regional Retail Stock',
     popularityRank: 297,
+    imageUrl: 'https://www.mobiledokan.com/media/infinix-note-40x-5g-starlit-black-official-image.webp',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Starlit Black', hex: '#23252A' },
@@ -2423,6 +2427,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Carlcare Official / Regional Retail Stock',
     popularityRank: 298,
+    imageUrl: 'https://www.mobiledokan.com/media/tecno-camon-30s-pro-interstellar-grey-official-image.webp',
     cameraStyle: 'halo-circle',
     curvedDisplay: true,
     colors: [
@@ -2512,6 +2517,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Regional / Importer Stock in Pakistan',
     popularityRank: 299,
+    imageUrl: 'https://www.mobiledokan.com/media/honor-400-pro-midnight-black-official-image-color-image.webp',
     cameraStyle: 'triple-vertical',
     curvedDisplay: true,
     colors: [

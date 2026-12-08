@@ -20,6 +20,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 121,
+    imageUrl: 'https://www.mobiledokan.com/media/infinix-gt-30-pro-dark-flare-official-color.webp',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Dark Flare', hex: '#23262D' },
@@ -107,6 +108,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 122,
+    imageUrl: 'https://images.priceoye.pk/infinix-gt-20-pro-pakistan-priceoye-1nnqg-500x500.webp',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Mecha Blue', hex: '#34587A' },
@@ -192,6 +194,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 123,
+    imageUrl: 'https://images.priceoye.pk/infinix-zero-40-5g-pakistan-priceoye-kovvu-500x500.webp',
     cameraStyle: 'halo-circle',
     curvedDisplay: true,
     colors: [
@@ -280,6 +283,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 124,
+    imageUrl: 'https://images.priceoye.pk/infinix-zero-40-4g-pakistan-priceoye-klaya-500x500.webp',
     cameraStyle: 'halo-circle',
     curvedDisplay: true,
     colors: [
@@ -366,6 +370,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 125,
+    imageUrl: 'https://www.mobiledokan.com/media/infinix-note-50-pro-plus-titanium-grey-official-image.webp',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Titanium Grey', hex: '#6A6E74' },
@@ -452,6 +457,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 126,
+    imageUrl: 'https://images.priceoye.pk/infinix-note-40-pakistan-priceoye-8cync-500x500.webp',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Titan Gold', hex: '#C6A979' },
@@ -538,6 +544,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 127,
+    imageUrl: 'https://images.priceoye.pk/infinix-hot-50-pro-pakistan-priceoye-rtqfq-500x500.webp',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Sleek Black', hex: '#202226' },
@@ -624,6 +631,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 128,
+    imageUrl: 'https://images.priceoye.pk/infinix-hot-50-pakistan-priceoye-rfh2y-500x500.webp',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Sleek Black', hex: '#202226' },
@@ -710,6 +718,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 129,
+    imageUrl: 'https://images.priceoye.pk/infinix-hot-40-pro-pakistan-priceoye-ql92l-500x500.webp',
     cameraStyle: 'pro-triangle',
     colors: [
       { name: 'Palm Blue', hex: '#4F779A' },
@@ -796,6 +805,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 130,
+    imageUrl: 'https://images.priceoye.pk/infinix-smart-9-pakistan-priceoye-4p4kk-500x500.webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Metallic Black', hex: '#26282E' },
@@ -883,6 +893,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 131,
+    imageUrl: 'https://images.priceoye.pk/infinix-smart-8-pro-pakistan-priceoye-m6h5c-500x500.webp',
     cameraStyle: 'pro-triangle',
     colors: [
       { name: 'Rainbow Blue', hex: '#639AC2' },
@@ -972,6 +983,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 132,
+    imageUrl: 'https://images.priceoye.pk/tecno-phantom-v-fold-2-5g-pakistan-priceoye-me94u-500x500.webp',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Karst Green', hex: '#4B5E54' },
@@ -1057,6 +1069,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 133,
+    imageUrl: 'https://images.priceoye.pk/tecno-phantom-v-flip-2-5g-pakistan-priceoye-3ob52-500x500.webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Travertine Green', hex: '#718A7C' },
@@ -1141,6 +1154,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 134,
+    imageUrl: 'https://images.priceoye.pk/tecno-camon-30-premier-5g-pakistan-priceoye-by08k-500x500.webp',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Hawaii Lava Black', hex: '#28292D' },
@@ -1225,6 +1239,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 135,
+    imageUrl: 'https://images.priceoye.pk/tecno-camon-v30s-pakistan-priceoye-2hope-500x500.webp',
     cameraStyle: 'halo-circle',
     curvedDisplay: true,
     colors: [
@@ -1311,6 +1326,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 136,
+    imageUrl: 'https://images.priceoye.pk/camon-30-pakistan-priceoye-ws0kt-500x500.webp',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Iceland Basaltic Dark', hex: '#282A2E' },
@@ -1397,6 +1413,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 137,
+    imageUrl: 'https://www.mobiledokan.com/media/tecno-pova-7-geek-black-official.webp',
     cameraStyle: 'pro-triangle',
     colors: [
       { name: 'Geek Black', hex: '#23252B' },
@@ -1483,6 +1500,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 138,
+    imageUrl: 'https://images.priceoye.pk/tecno-pova-6-pro-pakistan-priceoye-g5acb-500x500.webp',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Comet Green', hex: '#4B7D67' },
@@ -1567,6 +1585,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 139,
+    imageUrl: 'https://images.priceoye.pk/tecno-pova-6-pakistan-priceoye-2l0uc-500x500.webp',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Interstellar Blue', hex: '#3A5E84' },
@@ -1653,6 +1672,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 140,
+    imageUrl: 'https://images.priceoye.pk/tecno-spark-30-pakistan-priceoye-6hxpd-500x500.webp',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Orbit White', hex: '#ECEEF2' },
@@ -1738,6 +1758,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 141,
+    imageUrl: 'https://images.priceoye.pk/tecno-spark-20-pro-plus-pakistan-priceoye-vhy8v-500x500.webp',
     cameraStyle: 'halo-circle',
     curvedDisplay: true,
     colors: [
@@ -1824,6 +1845,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Carlcare Pakistan Warranty',
     popularityRank: 142,
+    imageUrl: 'https://images.priceoye.pk/tecno-spark-go-1-pakistan-priceoye-0nxsr-500x500.webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Startrail Black', hex: '#23262C' },
@@ -2171,6 +2193,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Vivo Pakistan Warranty',
     popularityRank: 146,
+    imageUrl: 'https://www.mobiledokan.com/media/vivo-v40-lite-titanium-silver-official-image_1.webp',
     cameraStyle: 'pill-aura',
     colors: [
       { name: 'Titanium Silver', hex: '#C6CBD1' },
@@ -2429,6 +2452,7 @@ export const BATCH_2_PHONES: Smartphone[] = [
     condition: 'official-new',
     warranty: '1 Year Official Vivo Pakistan Warranty',
     popularityRank: 149,
+    imageUrl: 'https://images.priceoye.pk/vivo-y200-4g-pakistan-priceoye-djzci-500x500.webp',
     cameraStyle: 'pill-aura',
     colors: [
       { name: 'Titanium Silver', hex: '#C6CBD1' },

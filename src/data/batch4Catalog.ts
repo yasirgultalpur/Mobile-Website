@@ -20,6 +20,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Carlcare Official Pakistan Warranty',
     popularityRank: 226,
+    imageUrl: 'https://www.mobiledokan.com/media/itel-super-26-ultra-silver-official-color-image.webp',
     cameraStyle: 'triple-vertical',
     curvedDisplay: true,
     colors: [
@@ -107,6 +108,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Carlcare Official Pakistan Warranty',
     popularityRank: 227,
+    imageUrl: 'https://images.priceoye.pk/itel-s25-pakistan-priceoye-bsp3w-500x500.webp',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Sahara Gleam', hex: '#D8C79B' },
@@ -190,6 +192,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Carlcare Official Pakistan Warranty',
     popularityRank: 228,
+    imageUrl: 'https://images.priceoye.pk/itel-s24-pakistan-priceoye-gdzkl-500x500.webp',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Dawn White', hex: '#ECEEF2' },
@@ -277,6 +280,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Carlcare Official Pakistan Warranty',
     popularityRank: 229,
+    imageUrl: 'https://www.mobiledokan.com/media/itel-rs4-silvery-white-official-image.webp',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Silvery White', hex: '#EAECEF' },
@@ -361,6 +365,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Carlcare Official Pakistan Warranty',
     popularityRank: 230,
+    imageUrl: 'https://images.priceoye.pk/itel-city-100-pakistan-priceoye-iq3ly-500x500.webp',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Navy Blue', hex: '#2B3E5F' },
@@ -445,6 +450,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Carlcare Official Pakistan Warranty',
     popularityRank: 231,
+    imageUrl: 'https://images.priceoye.pk/itel-p65-pakistan-priceoye-fppon-500x500.webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Cyber Black', hex: '#24272D' },
@@ -529,6 +535,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Carlcare Official Pakistan Warranty',
     popularityRank: 232,
+    imageUrl: 'https://www.mobiledokan.com/media/itel-power-70-black-official-image.webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Black', hex: '#23262B' },
@@ -613,6 +620,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Carlcare Official Pakistan Warranty',
     popularityRank: 233,
+    imageUrl: 'https://images.priceoye.pk/itel-a80-pakistan-priceoye-bhk4c-500x500.webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Sandstone Black', hex: '#23252A' },
@@ -700,6 +708,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     popularityRank: 234,
     cameraStyle: 'triple-vertical',
     curvedDisplay: true,
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Edge-20-Pro-Twilight-Black.jpg?v=1719561640&width=800',
     colors: [
       { name: 'Twilight Black', hex: '#23252A' },
       { name: 'Sparkling Blue', hex: '#4B799E' },
@@ -782,6 +791,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     popularityRank: 235,
     cameraStyle: 'triple-vertical',
     curvedDisplay: true,
+    imageUrl: 'https://images.priceoye.pk/sparx-edge-20-pakistan-priceoye-wnah4-500x500.webp',
     colors: [
       { name: 'Emerald Green', hex: '#3B6F5C' },
       { name: 'Majestic Golden', hex: '#C9B178' },
@@ -864,6 +874,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     warranty: '1 Year Deploy Group Pakistan Official Warranty',
     popularityRank: 236,
     cameraStyle: 'dual-ring',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Note12.jpg?v=1744199272&width=800',
     colors: [
       { name: 'Lime Green', hex: '#7DA868' },
       { name: 'Aqua Blue', hex: '#5A95AD' },
@@ -945,6 +956,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     warranty: '1 Year Deploy Group Pakistan Official Warranty',
     popularityRank: 237,
     cameraStyle: 'dual-ring',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Neo7-Ultra-Luxury-Gold_2.jpg?v=1710410479&width=800',
     colors: [
       { name: 'Luxury Gold', hex: '#D4BA7B' },
       { name: 'Arctic Pearl', hex: '#EAECF0' },
@@ -1028,6 +1040,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     warranty: '1 Year Deploy Group Pakistan Official Warranty',
     popularityRank: 238,
     cameraStyle: 'dual-ring',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Neo8-Plus-Mystique-Blue_2.jpg?v=1723208491&width=800',
     colors: [
       { name: 'Midnight Black', hex: '#23252A' },
       { name: 'Ice Blue', hex: '#7FA7C4' },
@@ -1109,6 +1122,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     warranty: '1 Year Deploy Group Pakistan Official Warranty',
     popularityRank: 239,
     cameraStyle: 'dual-ring',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Neo8-Plus-Mystique-Blue_2_5ebeea4e-54aa-471f-a245-5bc57366be0b.jpg?v=1721642368&width=800',
     colors: [
       { name: 'Charcoal Black', hex: '#282A2F' },
       { name: 'Sky Blue', hex: '#6D9DC2' },
@@ -1192,6 +1206,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     warranty: '1 Year VGO TEL Official Pakistan Warranty',
     popularityRank: 240,
     cameraStyle: 'triple-vertical',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0663/5064/5483/files/Note-23-1000x1000-dark-green.jpg?v=1755198077&width=800',
     colors: [
       { name: 'Dark Green', hex: '#2D4D42' },
       { name: 'Dark Blue', hex: '#263854' },
@@ -1276,6 +1291,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     warranty: '1 Year VGO TEL Official Pakistan Warranty',
     popularityRank: 241,
     cameraStyle: 'dual-ring',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0663/5064/5483/files/New-24-1000x1000-Black.jpg?v=1755198072&width=800',
     colors: [
       { name: 'Midnight Black', hex: '#23262C' },
       { name: 'Ocean Blue', hex: '#4B7294' },
@@ -1357,6 +1373,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     warranty: '1 Year VGO TEL Official Pakistan Warranty',
     popularityRank: 242,
     cameraStyle: 'triple-vertical',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0663/5064/5483/files/New-20-1000x1000-Black.jpg?v=1755198068&width=800',
     colors: [
       { name: 'Black', hex: '#23252A' },
       { name: 'Blue', hex: '#4F779B' },
@@ -1439,6 +1456,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     warranty: '1 Year VGO TEL Official Pakistan Warranty',
     popularityRank: 243,
     cameraStyle: 'dual-ring',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0663/5064/5483/files/Smart-8-1000x1000-Cyber-Blue.jpg?v=1755198027&width=800',
     colors: [
       { name: 'Cyber Blue', hex: '#4D7C9E' },
       { name: 'Obsidian Black', hex: '#23262C' },
@@ -1520,6 +1538,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     warranty: '1 Year VGO TEL Official Pakistan Warranty',
     popularityRank: 244,
     cameraStyle: 'dual-ring',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0663/5064/5483/files/new15-gold.jpg?v=1755198069&width=800',
     colors: [
       { name: 'Gold', hex: '#D4B97E' },
       { name: 'Black', hex: '#23252A' },
@@ -1602,6 +1621,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     warranty: '1 Year VGO TEL Official Pakistan Warranty',
     popularityRank: 245,
     cameraStyle: 'dual-ring',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0663/5064/5483/files/New-12-1000x1000-Gray.jpg?v=1755198074&width=800',
     colors: [
       { name: 'Black', hex: '#23252A' },
       { name: 'Blue', hex: '#4B6F94' },
@@ -2272,6 +2292,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     usedPricePkr: 148000,
     warranty: 'Importer Warranty Only (Verify PTA Status)',
     popularityRank: 253,
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0013/1235/8460/files/01.png?v=1722245370&width=800',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Sleet (Black)', hex: '#1F2126' },
@@ -2355,6 +2376,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Official ZTE Pakistan Warranty',
     popularityRank: 254,
+    imageUrl: 'https://images.priceoye.pk/zte-nubia-neo-3-pakistan-priceoye-cphc3-500x500.webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Cyber Silver', hex: '#B9BEC7' },
@@ -2440,6 +2462,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Official ZTE Pakistan Warranty',
     popularityRank: 255,
+    imageUrl: 'https://images.priceoye.pk/zte-nubia-focus-pro-pakistan-priceoye-yq3d8-500x500.webp',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Classic Black', hex: '#23252A' },
@@ -2521,6 +2544,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Official ZTE Pakistan Warranty',
     popularityRank: 256,
+    imageUrl: 'https://images.priceoye.pk/zte-nubia-neo2-pakistan-priceoye-zvxgs-500x500.webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Storm Gray', hex: '#4E535C' },
@@ -2603,6 +2627,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Official ZTE Pakistan Warranty',
     popularityRank: 257,
+    imageUrl: 'https://images.priceoye.pk/zte-blade-v50-design-pakistan-priceoye-bli16-500x500.webp',
     cameraStyle: 'pro-triangle',
     colors: [
       { name: 'Diamond Black', hex: '#24262B' },
@@ -2686,6 +2711,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Official ZTE Pakistan Warranty',
     popularityRank: 258,
+    imageUrl: 'https://images.priceoye.pk/zte-nubia-music-pakistan-priceoye-k0bca-500x500.webp',
     cameraStyle: 'halo-circle',
     colors: [
       { name: 'Pop Art', hex: '#D88248' },
@@ -2942,6 +2968,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Nokia / HMD Official Warranty',
     popularityRank: 261,
+    imageUrl: 'https://cdn.sanity.io/images/nsyec4mj/production/98383668705f1a3ae2c868be023afe7f4b173f79-3234x4000.png?w=600&fm=webp',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'So Purple', hex: '#7D6A96' },
@@ -3025,6 +3052,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Nokia / HMD Official Warranty',
     popularityRank: 262,
+    imageUrl: 'https://cdn.sanity.io/images/nsyec4mj/production/69b442eabcf1606bc5534dd66db763370dc6fa53-3254x4000.png?w=600&fm=webp',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Meteor Grey', hex: '#545860' },
@@ -3192,6 +3220,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Nokia / HMD Official Warranty',
     popularityRank: 264,
+    imageUrl: 'https://cdn.sanity.io/images/nsyec4mj/production/e66375cb08c0137a373f83c4b363848bc5197d20-3247x4000.png?w=600&fm=webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Charcoal', hex: '#2D3036' },
@@ -3655,6 +3684,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: 'Limited Distributor Stock · EMUI 14 (No Native Google Play)',
     popularityRank: 269,
+    imageUrl: 'https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/admin-image/phones/nova12-se/list/green.png',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Green', hex: '#4B7A68' },

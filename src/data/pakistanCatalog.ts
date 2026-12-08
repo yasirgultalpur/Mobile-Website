@@ -3301,6 +3301,7 @@ export const EXPANDED_PAKISTAN_PHONES: Smartphone[] = [
     warranty: '1 Year Deploy Group Pakistan Official Warranty',
     popularityRank: 54,
     cameraStyle: 'triple-vertical',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Note-20-Elegant-Black.jpg?v=1764165995&width=800',
     colors: [
       { name: 'Midnight Black', hex: '#222428' },
       { name: 'Emerald Green', hex: '#356E59' },
@@ -3385,6 +3386,7 @@ export const EXPANDED_PAKISTAN_PHONES: Smartphone[] = [
     warranty: '1 Year Deploy Group Pakistan Official Warranty',
     popularityRank: 55,
     cameraStyle: 'triple-vertical',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Productimages_06.webp?v=1794215889&width=800',
     colors: [
       { name: 'Ocean Blue', hex: '#4B7294' },
       { name: 'Graphite Black', hex: '#282A2F' },
@@ -3471,6 +3473,7 @@ export const EXPANDED_PAKISTAN_PHONES: Smartphone[] = [
     warranty: '1 Year VGO TEL Official Pakistan Warranty',
     popularityRank: 56,
     cameraStyle: 'triple-vertical',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0663/5064/5483/files/Note-24-1000x1000-glory-black.jpg?v=1755198035&width=800',
     colors: [
       { name: 'Midnight Black', hex: '#222428' },
       { name: 'Glacier Blue', hex: '#7DA2C2' },
@@ -3552,6 +3555,7 @@ export const EXPANDED_PAKISTAN_PHONES: Smartphone[] = [
     warranty: '1 Year VGO TEL Official Pakistan Warranty',
     popularityRank: 57,
     cameraStyle: 'dual-ring',
+    imageUrl: 'https://cdn.shopify.com/s/files/1/0663/5064/5483/files/New16-Pro-1000x1000-Black.jpg?v=1755498503&width=800',
     colors: [
       { name: 'Carbon Black', hex: '#23252A' },
       { name: 'Emerald Blue', hex: '#4B8296' },

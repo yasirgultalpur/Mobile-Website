@@ -209,6 +209,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 62000,
     warranty: 'Seller / Kit Check Warranty',
     popularityRank: 178,
+    imageUrl: 'https://motorolain.vtexassets.com/arquivos/ids/158547-500-auto/edge40_Black_new.png',
     cameraStyle: 'dual-ring',
     curvedDisplay: true,
     colors: [
@@ -301,6 +302,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 70000,
     warranty: 'Importer Warranty Only',
     popularityRank: 179,
+    imageUrl: 'https://motorolain.vtexassets.com/arquivos/ids/158521-500-auto/moto-edge-40-neo-pdp-ecom-render-16-color-2-v18wffz1.png',
     cameraStyle: 'dual-ring',
     curvedDisplay: true,
     colors: [
@@ -483,6 +485,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 132000,
     warranty: 'Seller Kit / Pre-Owned Check Warranty',
     popularityRank: 181,
+    imageUrl: 'https://motorolain.vtexassets.com/arquivos/ids/158264-500-auto/razr-40-ultra-ecom-render-1-phantom-black-e32u1b0f.png',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Infinite Black', hex: '#1F2024' },
@@ -666,6 +669,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 48000,
     warranty: 'Seller / Import Warranty',
     popularityRank: 183,
+    imageUrl: 'https://motorolain.vtexassets.com/arquivos/ids/158488-500-auto/motorola-g84-pdp-ecom-render-5-color-1-.png',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Marshmallow Blue', hex: '#7DA8C4' },
@@ -754,6 +758,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     usedPricePkr: 29500,
     warranty: 'Seller / Import Warranty',
     popularityRank: 184,
+    imageUrl: 'https://images.priceoye.pk/motorola-moto-g54-pakistan-priceoye-mxlga-500x500.webp',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Midnight Blue', hex: '#26344B' },

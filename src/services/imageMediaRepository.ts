@@ -965,6 +965,324 @@ const SEEDED_VERIFIED_MEDIA: Record<string, PhoneImageAsset[]> = {
     seedColor("seed-nothing-phone-1-black", "Black", "https://cdn.shopify.com/s/files/1/0585/2479/5086/products/phone1black1600x2160.png?v=1658472677&width=600&format=webp", "official-manufacturer", "https://intl.nothing.tech/products/phone-1?colour=Black", "Nothing Official Product CDN", "Verified direct HTTPS Nothing product asset (external reference link)", "hero", "2026-12-07", 600, 810),
     seedColor("seed-nothing-phone-1-white", "White", "https://cdn.shopify.com/s/files/1/0585/2479/5086/products/phone1white1600x2160.png?v=1658472677&width=600&format=webp", "official-manufacturer", "https://intl.nothing.tech/products/phone-1?colour=White", "Nothing Official Product CDN", "Verified direct HTTPS Nothing product asset (external reference link)", "color-variant", "2026-12-07", 600, 810),
   ],
+  "motorola-edge-40": [
+    seedColor("seed-motorola-edge-40-eclipse-black", "Eclipse Black", "https://motorolain.vtexassets.com/arquivos/ids/158547-500-auto/edge40_Black_new.png", "official-manufacturer", "https://www.motorola.in/smartphones-motorola-edge-40/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "hero", "2026-12-08", 500, 500),
+    seedColor("seed-motorola-edge-40-nebula-green", "Nebula Green", "https://motorolain.vtexassets.com/arquivos/ids/158549-500-auto/edge40_Reseda-green.png", "official-manufacturer", "https://www.motorola.in/smartphones-motorola-edge-40/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "color-variant", "2026-12-08", 500, 500),
+    seedColor("seed-motorola-edge-40-lunar-blue", "Lunar Blue", "https://motorolain.vtexassets.com/arquivos/ids/158548-500-auto/edge40_Blue.png", "official-manufacturer", "https://www.motorola.in/smartphones-motorola-edge-40/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "color-variant", "2026-12-08", 500, 500),
+    seedColor("seed-motorola-edge-40-viva-magenta", "Viva Magenta", "https://motorolain.vtexassets.com/arquivos/ids/158550-500-auto/egde40_Viva-Magenta.png", "official-manufacturer", "https://www.motorola.in/smartphones-motorola-edge-40/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "color-variant", "2026-12-08", 500, 500),
+  ],
+  "motorola-edge-40-neo": [
+    seedColor("seed-motorola-edge-40-neo-black-beauty", "Black Beauty", "https://motorolain.vtexassets.com/arquivos/ids/158521-500-auto/moto-edge-40-neo-pdp-ecom-render-16-color-2-v18wffz1.png", "official-manufacturer", "https://www.motorola.in/smartphones-motorola-edge-40-neo/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "hero", "2026-12-08", 500, 500),
+    seedColor("seed-motorola-edge-40-neo-soothing-sea", "Soothing Sea", "https://motorolain.vtexassets.com/arquivos/ids/158526-500-auto/moto-edge-40-neo-pdp-ecom-render-17-color-3-smqzdx76.png", "official-manufacturer", "https://www.motorola.in/smartphones-motorola-edge-40-neo/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "color-variant", "2026-12-08", 500, 500),
+    seedColor("seed-motorola-edge-40-neo-caneel-bay", "Caneel Bay", "https://motorolain.vtexassets.com/arquivos/ids/158516-500-auto/moto-edge-40-neo-pdp-ecom-render-5-color-1-9dvdsaf6.png", "official-manufacturer", "https://www.motorola.in/smartphones-motorola-edge-40-neo/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "color-variant", "2026-12-08", 500, 500),
+    seedColor("seed-motorola-edge-40-neo-peach-fuzz", "Peach Fuzz", "https://motorolain.vtexassets.com/arquivos/ids/158639-500-auto/edge401.png", "official-manufacturer", "https://www.motorola.in/smartphones-motorola-edge-40-neo/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "color-variant", "2026-12-08", 500, 500),
+  ],
+  "motorola-razr-40-ultra": [
+    seedColor("seed-motorola-razr-40-ultra-infinite-black", "Infinite Black", "https://motorolain.vtexassets.com/arquivos/ids/158264-500-auto/razr-40-ultra-ecom-render-1-phantom-black-e32u1b0f.png", "official-manufacturer", "https://www.motorola.in/smartphones-motorola-razr-40-ultra/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "hero", "2026-12-08", 500, 500),
+    seedColor("seed-motorola-razr-40-ultra-glacier-blue", "Glacier Blue", "https://motorolain.vtexassets.com/arquivos/ids/158628-500-auto/Glacier.png", "official-manufacturer", "https://www.motorola.in/smartphones-motorola-razr-40-ultra/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "color-variant", "2026-12-08", 500, 500),
+    seedColor("seed-motorola-razr-40-ultra-viva-magenta", "Viva Magenta", "https://motorolain.vtexassets.com/arquivos/ids/158269-500-auto/razr-40-ultra-ecom-render-11-viva-magenta-gj459i2v.png", "official-manufacturer", "https://www.motorola.in/smartphones-motorola-razr-40-ultra/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "color-variant", "2026-12-08", 500, 500),
+    seedColor("seed-motorola-razr-40-ultra-peach-fuzz", "Peach Fuzz", "https://motorolain.vtexassets.com/arquivos/ids/158633-500-auto/peach1.png", "official-manufacturer", "https://www.motorola.in/smartphones-motorola-razr-40-ultra/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "color-variant", "2026-12-08", 500, 500),
+  ],
+  "motorola-moto-g84": [
+    seedColor("seed-motorola-moto-g84-marshmallow-blue", "Marshmallow Blue", "https://motorolain.vtexassets.com/arquivos/ids/158488-500-auto/motorola-g84-pdp-ecom-render-5-color-1-.png", "official-manufacturer", "https://www.motorola.in/smartphones-moto-g84-5g/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "hero", "2026-12-08", 500, 500),
+    seedColor("seed-motorola-moto-g84-midnight-blue", "Midnight Blue", "https://motorolain.vtexassets.com/arquivos/ids/158493-500-auto/motorola-g84-pdp-ecom-render-16-color-2-.png", "official-manufacturer", "https://www.motorola.in/smartphones-moto-g84-5g/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "color-variant", "2026-12-08", 500, 500),
+    seedColor("seed-motorola-moto-g84-viva-magenta", "Viva Magenta", "https://motorolain.vtexassets.com/arquivos/ids/158498-500-auto/motorola-g84-pdp-ecom-render-17-color-3-.png", "official-manufacturer", "https://www.motorola.in/smartphones-moto-g84-5g/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "color-variant", "2026-12-08", 500, 500),
+  ],
+  "motorola-moto-g54": [
+    po("seed-motorola-moto-g54-midnight-blue", "Midnight Blue", "https://images.priceoye.pk/motorola-moto-g54-pakistan-priceoye-mxlga-500x500.webp", "https://priceoye.pk/mobiles/motorola/motorola-moto-g54", "hero"),
+    seedColor("seed-motorola-moto-g54-mint-green", "Mint Green", "https://motorolain.vtexassets.com/arquivos/ids/158554-500-auto/g54_Ambrosia.png", "official-manufacturer", "https://www.motorola.in/smartphones-moto-g54-5g/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "color-variant", "2026-12-08", 500, 500),
+    seedColor("seed-motorola-moto-g54-pearl-blue", "Pearl Blue", "https://motorolain.vtexassets.com/arquivos/ids/158556-500-auto/g54_little-Boy-Blue.png", "official-manufacturer", "https://www.motorola.in/smartphones-moto-g54-5g/p", "Motorola Official Product CDN", "Verified direct HTTPS Motorola color variant asset", "color-variant", "2026-12-08", 500, 500),
+  ],
+  "infinix-gt-30-pro": [
+    seedColor("seed-infinix-gt-30-pro-dark-flare", "Dark Flare", "https://www.mobiledokan.com/media/infinix-gt-30-pro-dark-flare-official-color.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/infinix-gt-30-pro/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "hero", "2026-12-08", 900, 900),
+    seedColor("seed-infinix-gt-30-pro-shadow-ash", "Shadow Ash", "https://www.mobiledokan.com/media/infinix-gt-30-pro-shadow-ash-official-color-side-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/infinix-gt-30-pro/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 500, 500),
+    seedColor("seed-infinix-gt-30-pro-blade-white", "Blade White", "https://www.mobiledokan.com/media/infinix-gt-30-pro-blade-white-official-color.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/infinix-gt-30-pro/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 900, 900),
+  ],
+  "infinix-gt-20-pro": [
+    po("seed-infinix-gt-20-pro-mecha-blue", "Mecha Blue", "https://images.priceoye.pk/infinix-gt-20-pro-pakistan-priceoye-1nnqg-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-gt-20-pro", "hero"),
+    po("seed-infinix-gt-20-pro-mecha-orange", "Mecha Orange", "https://images.priceoye.pk/infinix-gt-20-pro-pakistan-priceoye-0hew4-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-gt-20-pro"),
+    po("seed-infinix-gt-20-pro-mecha-silver", "Mecha Silver", "https://images.priceoye.pk/infinix-gt-20-pro-pakistan-priceoye-fzbct-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-gt-20-pro"),
+  ],
+  "infinix-zero-40-5g": [
+    po("seed-infinix-zero-40-5g-rock-black", "Rock Black", "https://images.priceoye.pk/infinix-zero-40-5g-pakistan-priceoye-kovvu-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-zero-40-5g", "hero"),
+    po("seed-infinix-zero-40-5g-violet-garden", "Violet Garden", "https://images.priceoye.pk/infinix-zero-40-5g-pakistan-priceoye-t3zks-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-zero-40-5g"),
+    po("seed-infinix-zero-40-5g-moving-titanium", "Moving Titanium", "https://images.priceoye.pk/infinix-zero-40-5g-pakistan-priceoye-942sd-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-zero-40-5g"),
+  ],
+  "infinix-zero-40-4g": [
+    po("seed-infinix-zero-40-4g-misty-aqua", "Misty Aqua", "https://images.priceoye.pk/infinix-zero-40-4g-pakistan-priceoye-klaya-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-zero-40", "hero"),
+    po("seed-infinix-zero-40-4g-rock-black", "Rock Black", "https://images.priceoye.pk/infinix-zero-40-4g-pakistan-priceoye-li5ro-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-zero-40"),
+    po("seed-infinix-zero-40-4g-blossom-glow", "Blossom Glow", "https://images.priceoye.pk/infinix-zero-40-4g-pakistan-priceoye-bbehf-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-zero-40"),
+  ],
+  "infinix-note-50-pro-plus-5g": [
+    seedColor("seed-infinix-note-50-pro-plus-5g-titanium-grey", "Titanium Grey", "https://www.mobiledokan.com/media/infinix-note-50-pro-plus-titanium-grey-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/infinix-note-50-pro-plus/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "hero", "2026-12-08", 600, 600),
+    seedColor("seed-infinix-note-50-pro-plus-5g-enchanted-purple", "Enchanted Purple", "https://www.mobiledokan.com/media/infinix-note-50-pro-plus-enchanted-purple-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/infinix-note-50-pro-plus/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 600, 600),
+    seedColor("seed-infinix-note-50-pro-plus-5g-racing-edition", "Racing Edition", "https://www.mobiledokan.com/media/infinix-note-50-pro-plus-racing-edition-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/infinix-note-50-pro-plus/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 600, 600),
+  ],
+  "infinix-note-40": [
+    po("seed-infinix-note-40-titan-gold", "Titan Gold", "https://images.priceoye.pk/infinix-note-40-pakistan-priceoye-8cync-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-note-40", "hero"),
+    po("seed-infinix-note-40-obsidian-black", "Obsidian Black", "https://images.priceoye.pk/infinix-note-40-pakistan-priceoye-v1crh-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-note-40"),
+    seedColor("seed-infinix-note-40-racing-edition", "Racing Edition", "https://www.mobiledokan.com/media/infinix-note-40-racing-edition-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/infinix-note-40/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 500, 500),
+  ],
+  "infinix-hot-50-pro": [
+    po("seed-infinix-hot-50-pro-sleek-black", "Sleek Black", "https://images.priceoye.pk/infinix-hot-50-pro-pakistan-priceoye-rtqfq-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-hot-50-pro", "hero"),
+    po("seed-infinix-hot-50-pro-titanium-grey", "Titanium Grey", "https://images.priceoye.pk/infinix-hot-50-pro-pakistan-priceoye-nx569-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-hot-50-pro"),
+    po("seed-infinix-hot-50-pro-glacier-blue", "Glacier Blue", "https://images.priceoye.pk/infinix-hot-50-pro-pakistan-priceoye-1upew-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-hot-50-pro"),
+  ],
+  "infinix-hot-50": [
+    po("seed-infinix-hot-50-sleek-black", "Sleek Black", "https://images.priceoye.pk/infinix-hot-50-pakistan-priceoye-rfh2y-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-hot-50", "hero"),
+    po("seed-infinix-hot-50-sage-green", "Sage Green", "https://images.priceoye.pk/infinix-hot-50-pakistan-priceoye-wroth-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-hot-50"),
+    po("seed-infinix-hot-50-titanium-grey", "Titanium Grey", "https://images.priceoye.pk/infinix-hot-50-pakistan-priceoye-qxotu-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-hot-50"),
+  ],
+  "infinix-hot-40-pro": [
+    po("seed-infinix-hot-40-pro-palm-blue", "Palm Blue", "https://images.priceoye.pk/infinix-hot-40-pro-pakistan-priceoye-ql92l-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-hot-40-pro", "hero"),
+    po("seed-infinix-hot-40-pro-horizon-gold", "Horizon Gold", "https://images.priceoye.pk/infinix-hot-40-pro-pakistan-priceoye-5zlis-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-hot-40-pro"),
+    po("seed-infinix-hot-40-pro-starlit-black", "Starlit Black", "https://images.priceoye.pk/infinix-hot-40-pro-pakistan-priceoye-rbk4j-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-hot-40-pro"),
+    po("seed-infinix-hot-40-pro-starfall-green", "Starfall Green", "https://images.priceoye.pk/infinix-hot-40-pro-pakistan-priceoye-vwat4-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-hot-40-pro"),
+  ],
+  "infinix-smart-9": [
+    po("seed-infinix-smart-9-metallic-black", "Metallic Black", "https://images.priceoye.pk/infinix-smart-9-pakistan-priceoye-4p4kk-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-smart-9", "hero"),
+    po("seed-infinix-smart-9-neo-titanium", "Neo Titanium", "https://images.priceoye.pk/infinix-smart-9-pakistan-priceoye-u1t33-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-smart-9"),
+    po("seed-infinix-smart-9-mint-green", "Mint Green", "https://images.priceoye.pk/infinix-smart-9-pakistan-priceoye-yvwoe-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-smart-9"),
+    po("seed-infinix-smart-9-sandstone-gold", "Sandstone Gold", "https://images.priceoye.pk/infinix-smart-9-pakistan-priceoye-ncns4-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-smart-9"),
+  ],
+  "infinix-smart-8-pro": [
+    po("seed-infinix-smart-8-pro-rainbow-blue", "Rainbow Blue", "https://images.priceoye.pk/infinix-smart-8-pro-pakistan-priceoye-m6h5c-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-smart-8-pro", "hero"),
+    po("seed-infinix-smart-8-pro-galaxy-white", "Galaxy White", "https://images.priceoye.pk/infinix-smart-8-pro-pakistan-priceoye-w3vsy-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-smart-8-pro"),
+    po("seed-infinix-smart-8-pro-shiny-gold", "Shiny Gold", "https://images.priceoye.pk/infinix-smart-8-pro-pakistan-priceoye-jdztv-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-smart-8-pro"),
+    po("seed-infinix-smart-8-pro-timber-black", "Timber Black", "https://images.priceoye.pk/infinix-smart-8-pro-pakistan-priceoye-1pgz0-500x500.webp", "https://priceoye.pk/mobiles/infinix/infinix-smart-8-pro"),
+  ],
+  "infinix-note-40x-5g": [
+    seedColor("seed-infinix-note-40x-5g-starlit-black", "Starlit Black", "https://www.mobiledokan.com/media/infinix-note-40x-5g-starlit-black-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/infinix-note-40x-5g/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "hero", "2026-12-08", 600, 600),
+    seedColor("seed-infinix-note-40x-5g-lime-green", "Lime Green", "https://www.mobiledokan.com/media/infinix-note-40x-5g-lime-green-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/infinix-note-40x-5g/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 600, 600),
+    seedColor("seed-infinix-note-40x-5g-palm-blue", "Palm Blue", "https://www.mobiledokan.com/media/infinix-note-40x-5g-palm-blue-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/infinix-note-40x-5g/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 600, 600),
+  ],
+  "tecno-phantom-v-fold2-5g": [
+    po("seed-tecno-phantom-v-fold2-5g-karst-green", "Karst Green", "https://images.priceoye.pk/tecno-phantom-v-fold-2-5g-pakistan-priceoye-me94u-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-phantom-v-fold-2-5g", "hero"),
+    po("seed-tecno-phantom-v-fold2-5g-rippling-blue", "Rippling Blue", "https://images.priceoye.pk/tecno-phantom-v-fold-2-5g-pakistan-priceoye-8bo1r-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-phantom-v-fold-2-5g"),
+  ],
+  "tecno-phantom-v-flip2-5g": [
+    po("seed-tecno-phantom-v-flip2-5g-travertine-green", "Travertine Green", "https://images.priceoye.pk/tecno-phantom-v-flip-2-5g-pakistan-priceoye-3ob52-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-phantom-v-flip-2-5g", "hero"),
+    po("seed-tecno-phantom-v-flip2-5g-moondust-grey", "Moondust Grey", "https://images.priceoye.pk/tecno-phantom-v-flip-2-5g-pakistan-priceoye-ucfme-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-phantom-v-flip-2-5g"),
+  ],
+  "tecno-camon-30-premier-5g": [
+    po("seed-tecno-camon-30-premier-5g-hawaii-lava-black", "Hawaii Lava Black", "https://images.priceoye.pk/tecno-camon-30-premier-5g-pakistan-priceoye-by08k-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-camon-30-premier-5g", "hero"),
+    po("seed-tecno-camon-30-premier-5g-alps-snowy-silver", "Alps Snowy Silver", "https://images.priceoye.pk/tecno-camon-30-premier-5g-pakistan-priceoye-ns94x-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-camon-30-premier-5g"),
+  ],
+  "tecno-camon-30s": [
+    po("seed-tecno-camon-30s-celestial-black", "Celestial Black", "https://images.priceoye.pk/tecno-camon-v30s-pakistan-priceoye-2hope-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-camon-30s", "hero"),
+    po("seed-tecno-camon-30s-dawn-gold", "Dawn Gold", "https://images.priceoye.pk/tecno-camon-v30s-pakistan-priceoye-nnxme-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-camon-30s"),
+    po("seed-tecno-camon-30s-nebula-violet", "Nebula Violet", "https://images.priceoye.pk/tecno-camon-v30s-pakistan-priceoye-4gstc-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-camon-30s"),
+  ],
+  "tecno-camon-30": [
+    po("seed-tecno-camon-30-iceland-basaltic-dark", "Iceland Basaltic Dark", "https://images.priceoye.pk/camon-30-pakistan-priceoye-ws0kt-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-camon-30", "hero"),
+    po("seed-tecno-camon-30-uyuni-salt-white", "Uyuni Salt White", "https://images.priceoye.pk/camon-30-pakistan-priceoye-zotl8-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-camon-30"),
+    po("seed-tecno-camon-30-sahara-sand-brown", "Sahara Sand Brown", "https://images.priceoye.pk/camon-30-pakistan-priceoye-xuqix-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-camon-30"),
+  ],
+  "tecno-pova-7": [
+    seedColor("seed-tecno-pova-7-geek-black", "Geek Black", "https://www.mobiledokan.com/media/tecno-pova-7-geek-black-official.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/tecno-pova-7/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "hero", "2026-12-08", 850, 850),
+    seedColor("seed-tecno-pova-7-magic-silver", "Magic Silver", "https://www.mobiledokan.com/media/tecno-pova-7-magic-silver-official.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/tecno-pova-7/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 850, 850),
+  ],
+  "tecno-pova-6-pro-5g": [
+    po("seed-tecno-pova-6-pro-5g-comet-green", "Comet Green", "https://images.priceoye.pk/tecno-pova-6-pro-pakistan-priceoye-g5acb-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-pova-6-pro", "hero"),
+    po("seed-tecno-pova-6-pro-5g-meteorite-grey", "Meteorite Grey", "https://images.priceoye.pk/tecno-pova-6-pro-pakistan-priceoye-89ubh-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-pova-6-pro"),
+  ],
+  "tecno-pova-6": [
+    po("seed-tecno-pova-6-interstellar-blue", "Interstellar Blue", "https://images.priceoye.pk/tecno-pova-6-pakistan-priceoye-2l0uc-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-pova-6", "hero"),
+    po("seed-tecno-pova-6-comet-green", "Comet Green", "https://images.priceoye.pk/tecno-pova-6-pakistan-priceoye-6lhg8-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-pova-6"),
+    po("seed-tecno-pova-6-meteorite-grey", "Meteorite Grey", "https://images.priceoye.pk/tecno-pova-6-pakistan-priceoye-7cg84-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-pova-6"),
+  ],
+  "tecno-spark-30": [
+    po("seed-tecno-spark-30-orbit-white", "Orbit White", "https://images.priceoye.pk/tecno-spark-30-pakistan-priceoye-6hxpd-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-spark-30", "hero"),
+    po("seed-tecno-spark-30-orbit-black", "Orbit Black", "https://images.priceoye.pk/tecno-spark-30-pakistan-priceoye-krkzv-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-spark-30"),
+    po("seed-tecno-spark-30-bumblebee-edition", "Bumblebee Edition", "https://images.priceoye.pk/tecno-spark-30-pakistan-priceoye-j7vm7-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-spark-30"),
+  ],
+  "tecno-spark-20-pro-plus": [
+    po("seed-tecno-spark-20-pro-plus-temporal-orbits", "Temporal Orbits", "https://images.priceoye.pk/tecno-spark-20-pro-plus-pakistan-priceoye-vhy8v-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-spark-20-pro-plus", "hero"),
+    po("seed-tecno-spark-20-pro-plus-lunar-frost", "Lunar Frost", "https://images.priceoye.pk/tecno-spark-20-pro-plus-pakistan-priceoye-51xm0-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-spark-20-pro-plus"),
+  ],
+  "tecno-spark-go-1": [
+    po("seed-tecno-spark-go-1-startrail-black", "Startrail Black", "https://images.priceoye.pk/tecno-spark-go-1-pakistan-priceoye-0nxsr-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-spark-go-1", "hero"),
+    po("seed-tecno-spark-go-1-glittery-white", "Glittery White", "https://images.priceoye.pk/tecno-spark-go-1-pakistan-priceoye-ljx8q-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-spark-go-1"),
+    po("seed-tecno-spark-go-1-lime-green", "Lime Green", "https://images.priceoye.pk/tecno-spark-go-1-pakistan-priceoye-g705k-500x500.webp", "https://priceoye.pk/mobiles/tecno/tecno-spark-go-1"),
+  ],
+  "tecno-camon-30s-pro": [
+    seedColor("seed-tecno-camon-30s-pro-interstellar-grey", "Interstellar Grey", "https://www.mobiledokan.com/media/tecno-camon-30s-pro-interstellar-grey-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/tecno-camon-30s-pro/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "hero", "2026-12-08", 500, 500),
+    seedColor("seed-tecno-camon-30s-pro-pearl-gold", "Pearl Gold", "https://www.mobiledokan.com/media/tecno-camon-30s-pro-pearl-gold-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/tecno-camon-30s-pro/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 500, 500),
+    seedColor("seed-tecno-camon-30s-pro-shim-silver-green", "Shim Silver Green", "https://www.mobiledokan.com/media/tecno-camon-30s-pro-shim-silver-green-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/tecno-camon-30s-pro/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 500, 500),
+  ],
+  "vivo-v40-lite": [
+    seedColor("seed-vivo-v40-lite-titanium-silver", "Titanium Silver", "https://www.mobiledokan.com/media/vivo-v40-lite-titanium-silver-official-image_1.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/vivo-v40-lite/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "hero", "2026-12-08", 1000, 1000),
+    seedColor("seed-vivo-v40-lite-carbon-black", "Carbon Black", "https://www.mobiledokan.com/media/vivo-v40-lite-5g-carbon-black-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/vivo-v40-lite-5g/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 600, 600),
+  ],
+  "vivo-y200-4g": [
+    po("seed-vivo-y200-4g-titanium-silver", "Titanium Silver", "https://images.priceoye.pk/vivo-y200-4g-pakistan-priceoye-djzci-500x500.webp", "https://priceoye.pk/mobiles/vivo/vivo-y200", "hero"),
+    po("seed-vivo-y200-4g-emerald-green", "Emerald Green", "https://images.priceoye.pk/vivo-y200-pakistan-priceoye-nwwja-500x500.webp", "https://priceoye.pk/mobiles/vivo/vivo-y200"),
+  ],
+  "redmi-note-13-pro-5g": [
+    seedColor("seed-redmi-note-13-pro-5g-midnight-black", "Midnight Black", "https://www.mobiledokan.com/media/1711429379ImSBb.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/xiaomi-redmi-note-13-pro-5g/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "hero", "2026-12-08", 500, 500),
+    seedColor("seed-redmi-note-13-pro-5g-aurora-purple", "Aurora Purple", "https://www.mobiledokan.com/media/xiaomi-redmi-note-13-pro-5g-aurora-purple-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/xiaomi-redmi-note-13-pro-5g/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 500, 500),
+    seedColor("seed-redmi-note-13-pro-5g-ocean-teal", "Ocean Teal", "https://www.mobiledokan.com/media/xiaomi-redmi-note-13-pro-5g-ocean-teal-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/xiaomi-redmi-note-13-pro-5g/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 500, 500),
+  ],
+  "poco-x6-5g": [
+    seedColor("seed-poco-x6-5g-black", "Black", "https://www.mobiledokan.com/media/xiaomi-poco-x6-black-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/xiaomi-poco-x6/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "hero", "2026-12-08", 500, 500),
+    seedColor("seed-poco-x6-5g-white", "White", "https://www.mobiledokan.com/media/xiaomi-poco-x6-white-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/xiaomi-poco-x6/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 500, 500),
+    seedColor("seed-poco-x6-5g-blue", "Blue", "https://www.mobiledokan.com/media/xiaomi-poco-x6-blue-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/xiaomi-poco-x6/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 500, 500),
+  ],
+  "poco-m6-pro": [
+    seedColor("seed-poco-m6-pro-black", "Black", "https://www.mobiledokan.com/media/xiaomi-poco-m6-pro-black-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/xiaomi-poco-m6-pro/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "hero", "2026-12-08", 500, 500),
+    seedColor("seed-poco-m6-pro-blue", "Blue", "https://www.mobiledokan.com/media/xiaomi-poco-m6-pro-blue-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/xiaomi-poco-m6-pro/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 500, 500),
+    seedColor("seed-poco-m6-pro-purple", "Purple", "https://www.mobiledokan.com/media/xiaomi-poco-m6-pro-purple-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/xiaomi-poco-m6-pro/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 500, 500),
+  ],
+  "honor-400-pro": [
+    seedColor("seed-honor-400-pro-midnight-black", "Midnight Black", "https://www.mobiledokan.com/media/honor-400-pro-midnight-black-official-image-color-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/honor-400-pro/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "hero", "2026-12-08", 600, 600),
+    seedColor("seed-honor-400-pro-lunar-grey", "Lunar Grey", "https://www.mobiledokan.com/media/honor-400-pro-lunar-grey-official-color-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/honor-400-pro/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 600, 600),
+    seedColor("seed-honor-400-pro-tidal-blue", "Tidal Blue", "https://www.mobiledokan.com/media/honor-400-pro-tidal-blue-official-image-color-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/honor-400-pro/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 600, 600),
+  ],
+  "huawei-nova-12-se": [
+    seedColor("seed-huawei-nova-12-se-green", "Green", "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/admin-image/phones/nova12-se/list/green.png", "official-manufacturer", "https://consumer.huawei.com/en/phones/nova12-se/", "Huawei Official Product Gallery", "Verified direct HTTPS Huawei CDN asset (external reference link)", "hero", "2026-12-08", 378, 480),
+    seedColor("seed-huawei-nova-12-se-white", "White", "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/admin-image/phones/nova12-se/list/white.png", "official-manufacturer", "https://consumer.huawei.com/en/phones/nova12-se/", "Huawei Official Product Gallery", "Verified direct HTTPS Huawei CDN asset (external reference link)", "color-variant", "2026-12-08", 378, 480),
+    seedColor("seed-huawei-nova-12-se-black", "Black", "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/admin-image/phones/nova12-se/list/black.png", "official-manufacturer", "https://consumer.huawei.com/en/phones/nova12-se/", "Huawei Official Product Gallery", "Verified direct HTTPS Huawei CDN asset (external reference link)", "color-variant", "2026-12-08", 378, 480),
+  ],
+  "nokia-g42-5g": [
+    seedColor("seed-nokia-g42-5g-so-purple", "So Purple", "https://cdn.sanity.io/images/nsyec4mj/production/98383668705f1a3ae2c868be023afe7f4b173f79-3234x4000.png?w=600&fm=webp", "official-manufacturer", "https://www.hmd.com/en_int/nokia-g-42", "HMD Global Official Product Gallery", "Verified direct HTTPS HMD CDN asset (external reference link)", "hero", "2026-12-08", 600, 742),
+    seedColor("seed-nokia-g42-5g-so-grey", "So Grey", "https://cdn.sanity.io/images/nsyec4mj/production/5a125810d07d9ebbb0b43cab3482e2405e1a869c-3234x4000.png?w=600&fm=webp", "official-manufacturer", "https://www.hmd.com/en_int/nokia-g-42", "HMD Global Official Product Gallery", "Verified direct HTTPS HMD CDN asset (external reference link)", "color-variant", "2026-12-08", 600, 742),
+    seedColor("seed-nokia-g42-5g-so-pink", "So Pink", "https://cdn.sanity.io/images/nsyec4mj/production/3524ad744c2a0d902562ad6950dd3d2951100200-3234x4000.png?w=600&fm=webp", "official-manufacturer", "https://www.hmd.com/en_int/nokia-g-42", "HMD Global Official Product Gallery", "Verified direct HTTPS HMD CDN asset (external reference link)", "color-variant", "2026-12-08", 600, 742),
+  ],
+  "nokia-g22": [
+    seedColor("seed-nokia-g22-meteor-grey", "Meteor Grey", "https://cdn.sanity.io/images/nsyec4mj/production/69b442eabcf1606bc5534dd66db763370dc6fa53-3254x4000.png?w=600&fm=webp", "official-manufacturer", "https://www.hmd.com/en_int/nokia-g-22", "HMD Global Official Product Gallery", "Verified direct HTTPS HMD CDN asset (external reference link)", "hero", "2026-12-08", 600, 738),
+    seedColor("seed-nokia-g22-lagoon-blue", "Lagoon Blue", "https://cdn.sanity.io/images/nsyec4mj/production/a1a7b76e2ac3e59433b103a11fe58830878bad04-1952x2400.webp?w=600&fm=webp", "official-manufacturer", "https://www.hmd.com/en_int/nokia-g-22", "HMD Global Official Product Gallery", "Verified direct HTTPS HMD CDN asset (external reference link)", "color-variant", "2026-12-08", 600, 738),
+    seedColor("seed-nokia-g22-so-peach", "So Peach", "https://cdn.sanity.io/images/nsyec4mj/production/8e202498553456c7937c049a5e62459a340cbf8e-3254x4000.png?w=600&fm=webp", "official-manufacturer", "https://www.hmd.com/en_au/nokia-g-22", "HMD Global Official Product Gallery", "Verified direct HTTPS HMD CDN asset (external reference link)", "color-variant", "2026-12-08", 600, 738),
+  ],
+  "nokia-c32": [
+    seedColor("seed-nokia-c32-charcoal", "Charcoal", "https://cdn.sanity.io/images/nsyec4mj/production/e66375cb08c0137a373f83c4b363848bc5197d20-3247x4000.png?w=600&fm=webp", "official-manufacturer", "https://www.hmd.com/en_int/nokia-c-32", "HMD Global Official Product Gallery", "Verified direct HTTPS HMD CDN asset (external reference link)", "hero", "2026-12-08", 600, 739),
+    seedColor("seed-nokia-c32-autumn-green", "Autumn Green", "https://cdn.sanity.io/images/nsyec4mj/production/803868f8759f28bfa1f1dc0bdead5a7551280750-3247x4000.png?w=600&fm=webp", "official-manufacturer", "https://www.hmd.com/en_int/nokia-c-32", "HMD Global Official Product Gallery", "Verified direct HTTPS HMD CDN asset (external reference link)", "color-variant", "2026-12-08", 600, 739),
+    seedColor("seed-nokia-c32-beach-pink", "Beach Pink", "https://cdn.sanity.io/images/nsyec4mj/production/0e3120e918f79f21061b9c4f434c5e50e624519a-3247x4000.png?w=600&fm=webp", "official-manufacturer", "https://www.hmd.com/en_int/nokia-c-32", "HMD Global Official Product Gallery", "Verified direct HTTPS HMD CDN asset (external reference link)", "color-variant", "2026-12-08", 600, 739),
+  ],
+  "itel-super-26-ultra": [
+    seedColor("seed-itel-super-26-ultra-titanium-silver", "Titanium Silver", "https://www.mobiledokan.com/media/itel-super-26-ultra-silver-official-color-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/itel-super-26-ultra/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "hero", "2026-12-08", 700, 700),
+  ],
+  "itel-s25": [
+    po("seed-itel-s25-sahara-gleam", "Sahara Gleam", "https://images.priceoye.pk/itel-s25-pakistan-priceoye-bsp3w-500x500.webp", "https://priceoye.pk/mobiles/itel/itel-s25", "hero"),
+    po("seed-itel-s25-mambo-mint", "Mambo Mint", "https://images.priceoye.pk/itel-s25-pakistan-priceoye-tjs7b-500x500.webp", "https://priceoye.pk/mobiles/itel/itel-s25"),
+    po("seed-itel-s25-bromo-black", "Bromo Black", "https://images.priceoye.pk/itel-s25-pakistan-priceoye-foilt-500x500.webp", "https://priceoye.pk/mobiles/itel/itel-s25"),
+  ],
+  "itel-s24": [
+    po("seed-itel-s24-dawn-white", "Dawn White", "https://images.priceoye.pk/itel-s24-pakistan-priceoye-gdzkl-500x500.webp", "https://priceoye.pk/mobiles/itel/itel-s24", "hero"),
+    po("seed-itel-s24-starry-black", "Starry Black", "https://images.priceoye.pk/itel-s24-pakistan-priceoye-yovcn-500x500.webp", "https://priceoye.pk/mobiles/itel/itel-s24"),
+    po("seed-itel-s24-coastline-blue", "Coastline Blue", "https://images.priceoye.pk/itel-s24-pakistan-priceoye-xj9vf-500x500.webp", "https://priceoye.pk/mobiles/itel/itel-s24"),
+  ],
+  "itel-rs4": [
+    seedColor("seed-itel-rs4-silvery-white", "Silvery White", "https://www.mobiledokan.com/media/itel-rs4-silvery-white-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/itel-rs4/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "hero", "2026-12-08", 600, 600),
+    seedColor("seed-itel-rs4-elegant-beige", "Elegant Beige", "https://www.mobiledokan.com/media/itel-rs4-elegant-beige-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/itel-rs4/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 600, 600),
+    seedColor("seed-itel-rs4-lurex-black", "Lurex Black", "https://www.mobiledokan.com/media/itel-rs4-lurex-black-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/itel-rs4/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 600, 600),
+  ],
+  "itel-city-100": [
+    po("seed-itel-city-100-navy-blue", "Navy Blue", "https://images.priceoye.pk/itel-city-100-pakistan-priceoye-iq3ly-500x500.webp", "https://priceoye.pk/mobiles/itel/itel-city-100", "hero"),
+    po("seed-itel-city-100-pure-titanium", "Pure Titanium", "https://images.priceoye.pk/itel-city-100-pakistan-priceoye-thda0-500x500.webp", "https://priceoye.pk/mobiles/itel/itel-city-100"),
+    po("seed-itel-city-100-fairy-purple", "Fairy Purple", "https://images.priceoye.pk/itel-city-100-pakistan-priceoye-zo7vy-500x500.webp", "https://priceoye.pk/mobiles/itel/itel-city-100"),
+  ],
+  "itel-p65": [
+    po("seed-itel-p65-cyber-black", "Cyber Black", "https://images.priceoye.pk/itel-p65-pakistan-priceoye-fppon-500x500.webp", "https://priceoye.pk/mobiles/itel/itel-p65", "hero"),
+    po("seed-itel-p65-cyber-blaze", "Cyber Blaze", "https://images.priceoye.pk/itel-p65-pakistan-priceoye-blv5p-500x500.webp", "https://priceoye.pk/mobiles/itel/itel-p65"),
+    po("seed-itel-p65-cyber-titanium", "Cyber Titanium", "https://images.priceoye.pk/itel-p65-pakistan-priceoye-flxc2-500x500.webp", "https://priceoye.pk/mobiles/itel/itel-p65"),
+  ],
+  "itel-power-70": [
+    seedColor("seed-itel-power-70-black", "Black", "https://www.mobiledokan.com/media/itel-power-70-black-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/itel-power-70/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "hero", "2026-12-08", 600, 600),
+    seedColor("seed-itel-power-70-silver", "Silver", "https://www.mobiledokan.com/media/itel-power-70-silver-official-image.webp", "authorized-distributor", "https://www.mobiledokan.com/mobile/itel-power-70/gallery", "MobileDokan Product Media Archive", "Verified direct HTTPS studio cutout", "color-variant", "2026-12-08", 600, 600),
+  ],
+  "itel-a80": [
+    po("seed-itel-a80-sandstone-black", "Sandstone Black", "https://images.priceoye.pk/itel-a80-pakistan-priceoye-bhk4c-500x500.webp", "https://priceoye.pk/mobiles/itel/itel-a80", "hero"),
+    po("seed-itel-a80-glacier-white", "Glacier White", "https://images.priceoye.pk/itel-a80-pakistan-priceoye-wagja-500x500.webp", "https://priceoye.pk/mobiles/itel/itel-a80"),
+    po("seed-itel-a80-wave-blue", "Wave Blue", "https://images.priceoye.pk/itel-a80-pakistan-priceoye-51tyi-500x500.webp", "https://priceoye.pk/mobiles/itel/itel-a80"),
+  ],
+  "zte-redmagic-9s-pro": [
+    seedColor("seed-zte-redmagic-9s-pro-sleet", "Sleet (Black)", "https://cdn.shopify.com/s/files/1/0013/1235/8460/files/01.png?v=1722245370&width=800", "official-manufacturer", "https://eu.redmagic.gg/products/redmagic-9s-pro", "REDMAGIC Official Product Storefront", "Verified direct HTTPS REDMAGIC product asset (external reference link)", "hero", "2026-12-08", 800, 800),
+    seedColor("seed-zte-redmagic-9s-pro-cyclone", "Cyclone (Transparent Black)", "https://cdn.shopify.com/s/files/1/0013/1235/8460/files/1-1389.png?v=1722245478&width=800", "official-manufacturer", "https://eu.redmagic.gg/products/redmagic-9s-pro", "REDMAGIC Official Product Storefront", "Verified direct HTTPS REDMAGIC product asset (external reference link)", "color-variant", "2026-12-08", 800, 800),
+    seedColor("seed-zte-redmagic-9s-pro-frost", "Frost (White)", "https://cdn.shopify.com/s/files/1/0013/1235/8460/files/1-1388.png?v=1726132975&width=800", "official-manufacturer", "https://eu.redmagic.gg/products/redmagic-9s-pro", "REDMAGIC Official Product Storefront", "Verified direct HTTPS REDMAGIC product asset (external reference link)", "color-variant", "2026-12-08", 800, 800),
+  ],
+  "zte-nubia-neo-3-5g": [
+    po("seed-zte-nubia-neo-3-5g-cyber-silver", "Cyber Silver", "https://images.priceoye.pk/zte-nubia-neo-3-pakistan-priceoye-cphc3-500x500.webp", "https://priceoye.pk/mobiles/zte/zte-nubia-neo-3-5g", "hero"),
+    po("seed-zte-nubia-neo-3-5g-shadow-black", "Shadow Black", "https://images.priceoye.pk/zte-nubia-neo-3-pakistan-priceoye-djqrs-500x500.webp", "https://priceoye.pk/mobiles/zte/zte-nubia-neo-3-5g"),
+    po("seed-zte-nubia-neo-3-5g-titanium-gold", "Titanium Gold", "https://images.priceoye.pk/zte-nubia-neo-3-pakistan-priceoye-ci3hh-500x500.webp", "https://priceoye.pk/mobiles/zte/zte-nubia-neo-3-5g"),
+  ],
+  "zte-nubia-focus-pro-5g": [
+    po("seed-zte-nubia-focus-pro-5g-classic-black", "Classic Black", "https://images.priceoye.pk/zte-nubia-focus-pro-pakistan-priceoye-yq3d8-500x500.webp", "https://priceoye.pk/mobiles/zte/zte-nubia-focus-pro-5g", "hero"),
+    po("seed-zte-nubia-focus-pro-5g-light-brown", "Light Brown (Vegan Leather)", "https://images.priceoye.pk/zte-nubia-focus-pro-pakistan-priceoye-1rzw3-500x500.webp", "https://priceoye.pk/mobiles/zte/zte-nubia-focus-pro-5g"),
+  ],
+  "zte-nubia-neo-2-5g": [
+    po("seed-zte-nubia-neo-2-5g-storm-gray", "Storm Gray", "https://images.priceoye.pk/zte-nubia-neo2-pakistan-priceoye-zvxgs-500x500.webp", "https://priceoye.pk/mobiles/zte/zte-nubia-neo-2-5g", "hero"),
+    po("seed-zte-nubia-neo-2-5g-sunfire-yellow", "Sunfire Yellow", "https://images.priceoye.pk/zte-nubia-neo2-pakistan-priceoye-9ql8c-500x500.webp", "https://priceoye.pk/mobiles/zte/zte-nubia-neo-2-5g"),
+    po("seed-zte-nubia-neo-2-5g-frost-silver", "Frost Silver", "https://images.priceoye.pk/zte-nubia-neo2-pakistan-priceoye-zgl2n-500x500.webp", "https://priceoye.pk/mobiles/zte/zte-nubia-neo-2-5g"),
+  ],
+  "zte-blade-v50-design": [
+    po("seed-zte-blade-v50-design-diamond-black", "Diamond Black", "https://images.priceoye.pk/zte-blade-v50-design-pakistan-priceoye-bli16-500x500.webp", "https://priceoye.pk/mobiles/zte/zte-blade-v50-design", "hero"),
+    po("seed-zte-blade-v50-design-sunrise-violet", "Sunrise Violet", "https://images.priceoye.pk/zte-blade-v50-design-pakistan-priceoye-tmswd-500x500.webp", "https://priceoye.pk/mobiles/zte/zte-blade-v50-design"),
+    po("seed-zte-blade-v50-design-beach-green", "Beach Green", "https://images.priceoye.pk/zte-blade-v50-design-pakistan-priceoye-1rw9d-500x500.webp", "https://priceoye.pk/mobiles/zte/zte-blade-v50-design"),
+  ],
+  "zte-nubia-music": [
+    po("seed-zte-nubia-music-pop-art", "Pop Art", "https://images.priceoye.pk/zte-nubia-music-pakistan-priceoye-k0bca-500x500.webp", "https://priceoye.pk/mobiles/zte/zte-nubia-music", "hero"),
+    po("seed-zte-nubia-music-zeal-orange", "Zeal Orange", "https://images.priceoye.pk/zte-nubia-music-pakistan-priceoye-pnoe2-500x500.webp", "https://priceoye.pk/mobiles/zte/zte-nubia-music"),
+  ],
+  "sparx-note-20": [
+    seedColor("seed-sparx-note-20-midnight-black", "Midnight Black", "https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Note-20-Elegant-Black.jpg?v=1764165995&width=800", "official-manufacturer", "https://sparx.pk/products/note-20", "Sparx Pakistan Official Storefront", "Verified direct HTTPS Sparx official product cutout (external reference link)", "hero", "2026-12-08", 800, 800),
+  ],
+  "sparx-neo-16-pro": [
+    seedColor("seed-sparx-neo-16-pro-ocean-blue", "Ocean Blue", "https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Productimages_06.webp?v=1794215889&width=800", "official-manufacturer", "https://sparx.pk/products/neo-16-pro", "Sparx Pakistan Official Storefront", "Verified direct HTTPS Sparx official product cutout (external reference link)", "hero", "2026-12-08", 800, 800),
+  ],
+  "sparx-edge-20-pro": [
+    seedColor("seed-sparx-edge-20-pro-twilight-black", "Twilight Black", "https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Edge-20-Pro-Twilight-Black.jpg?v=1719561640&width=800", "official-manufacturer", "https://sparx.pk/products/edge-20-pro", "Sparx Pakistan Official Storefront", "Verified direct HTTPS Sparx official product cutout (external reference link)", "hero", "2026-12-08", 800, 800),
+    seedColor("seed-sparx-edge-20-pro-sparkling-blue", "Sparkling Blue", "https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Edge-20-Pro-Sparkling-Blue.jpg?v=1721641402&width=800", "official-manufacturer", "https://sparx.pk/products/edge-20-pro", "Sparx Pakistan Official Storefront", "Verified direct HTTPS Sparx official product cutout (external reference link)", "color-variant", "2026-12-08", 800, 800),
+  ],
+  "sparx-edge-20": [
+    po("seed-sparx-edge-20-emerald-green", "Emerald Green", "https://images.priceoye.pk/sparx-edge-20-pakistan-priceoye-wnah4-500x500.webp", "https://priceoye.pk/mobiles/sparx/sparx-edge-20", "hero"),
+    seedColor("seed-sparx-edge-20-majestic-golden", "Majestic Golden", "https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Edge-20-Majestic-Golden.jpg?v=1757068946&width=800", "official-manufacturer", "https://sparx.pk/products/edge-20", "Sparx Pakistan Official Storefront", "Verified direct HTTPS Sparx official product cutout (external reference link)", "color-variant", "2026-12-08", 800, 800),
+    po("seed-sparx-edge-20-elegant-grey", "Elegant Grey", "https://images.priceoye.pk/sparx-edge-20-pakistan-priceoye-62mhs-500x500.webp", "https://priceoye.pk/mobiles/sparx/sparx-edge-20"),
+  ],
+  "sparx-note-12": [
+    seedColor("seed-sparx-note-12-lime-green", "Lime Green", "https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Note12.jpg?v=1744199272&width=800", "official-manufacturer", "https://sparx.pk/products/note-12", "Sparx Pakistan Official Storefront", "Verified direct HTTPS Sparx official product cutout (external reference link)", "hero", "2026-12-08", 800, 800),
+    seedColor("seed-sparx-note-12-aqua-blue", "Aqua Blue", "https://cdn.shopify.com/s/files/1/0799/9373/3435/files/SParxNote12AquaBlue.jpg?v=1744199272&width=800", "official-manufacturer", "https://sparx.pk/products/note-12", "Sparx Pakistan Official Storefront", "Verified direct HTTPS Sparx official product cutout (external reference link)", "color-variant", "2026-12-08", 800, 800),
+  ],
+  "sparx-neo-7-ultra": [
+    seedColor("seed-sparx-neo-7-ultra-luxury-gold", "Luxury Gold", "https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Neo7-Ultra-Luxury-Gold_2.jpg?v=1710410479&width=800", "official-manufacturer", "https://sparx.pk/products/neo-7-ultra", "Sparx Pakistan Official Storefront", "Verified direct HTTPS Sparx official product cutout (external reference link)", "hero", "2026-12-08", 800, 800),
+    seedColor("seed-sparx-neo-7-ultra-arctic-pearl", "Arctic Pearl", "https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Neo7ultraBlue_jpg_png.jpg?v=1710410479&width=800", "official-manufacturer", "https://sparx.pk/products/neo-7-ultra", "Sparx Pakistan Official Storefront", "Verified direct HTTPS Sparx official product cutout (external reference link)", "color-variant", "2026-12-08", 800, 800),
+    po("seed-sparx-neo-7-ultra-golden-haze", "Golden Haze", "https://images.priceoye.pk/sparx-neo-7-ultra-pakistan-priceoye-8fxyz-500x500.webp", "https://priceoye.pk/mobiles/sparx/sparx-neo-7-ultra"),
+  ],
+  "sparx-neo-8-plus": [
+    seedHero("seed-sparx-neo-8-plus-hero", "https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Neo8-Plus-Mystique-Blue_2.jpg?v=1723208491&width=800", "official-manufacturer", "https://sparx.pk/products/neo-8-plus", "Sparx Pakistan Official Storefront", "Verified direct HTTPS Sparx official product cutout (external reference link)", "2026-12-08", 800, 800),
+  ],
+  "sparx-neo-8-pro": [
+    seedHero("seed-sparx-neo-8-pro-hero", "https://cdn.shopify.com/s/files/1/0799/9373/3435/files/Neo8-Plus-Mystique-Blue_2_5ebeea4e-54aa-471f-a245-5bc57366be0b.jpg?v=1721642368&width=800", "official-manufacturer", "https://sparx.pk/products/neo-8-pro", "Sparx Pakistan Official Storefront", "Verified direct HTTPS Sparx official product cutout (external reference link)", "2026-12-08", 800, 800),
+  ],
+  "vgotel-note-24": [
+    seedColor("seed-vgotel-note-24-midnight-black", "Midnight Black", "https://cdn.shopify.com/s/files/1/0663/5064/5483/files/Note-24-1000x1000-glory-black.jpg?v=1755198035&width=800", "official-manufacturer", "https://www.vgotel.com/products/note-24", "VGO TEL Official Storefront", "Verified direct HTTPS VGO TEL official product cutout (external reference link)", "hero", "2026-12-08", 800, 800),
+  ],
+  "vgotel-new-16-pro": [
+    seedColor("seed-vgotel-new-16-pro-carbon-black", "Carbon Black", "https://cdn.shopify.com/s/files/1/0663/5064/5483/files/New16-Pro-1000x1000-Black.jpg?v=1755498503&width=800", "official-manufacturer", "https://www.vgotel.com/products/new-16-pro", "VGO TEL Official Storefront", "Verified direct HTTPS VGO TEL official product cutout (external reference link)", "hero", "2026-12-08", 800, 800),
+    seedColor("seed-vgotel-new-16-pro-emerald-blue", "Emerald Blue", "https://cdn.shopify.com/s/files/1/0663/5064/5483/files/New16-Pro-1000x1000-Blue.jpg?v=1755498503&width=800", "official-manufacturer", "https://www.vgotel.com/products/new-16-pro", "VGO TEL Official Storefront", "Verified direct HTTPS VGO TEL official product cutout (external reference link)", "color-variant", "2026-12-08", 800, 800),
+  ],
+  "vgotel-note-23": [
+    seedColor("seed-vgotel-note-23-dark-green", "Dark Green", "https://cdn.shopify.com/s/files/1/0663/5064/5483/files/Note-23-1000x1000-dark-green.jpg?v=1755198077&width=800", "official-manufacturer", "https://www.vgotel.com/products/note-23", "VGO TEL Official Storefront", "Verified direct HTTPS VGO TEL official product cutout (external reference link)", "hero", "2026-12-08", 800, 800),
+    seedColor("seed-vgotel-note-23-dark-blue", "Dark Blue", "https://cdn.shopify.com/s/files/1/0663/5064/5483/files/Note-23-1000x1000-dark-blue.jpg?v=1755198077&width=800", "official-manufacturer", "https://www.vgotel.com/products/note-23", "VGO TEL Official Storefront", "Verified direct HTTPS VGO TEL official product cutout (external reference link)", "color-variant", "2026-12-08", 800, 800),
+  ],
+  "vgotel-new-24": [
+    seedColor("seed-vgotel-new-24-midnight-black", "Midnight Black", "https://cdn.shopify.com/s/files/1/0663/5064/5483/files/New-24-1000x1000-Black.jpg?v=1755198072&width=800", "official-manufacturer", "https://www.vgotel.com/products/new-24", "VGO TEL Official Storefront", "Verified direct HTTPS VGO TEL official product cutout (external reference link)", "hero", "2026-12-08", 800, 800),
+    seedColor("seed-vgotel-new-24-ocean-blue", "Ocean Blue", "https://cdn.shopify.com/s/files/1/0663/5064/5483/files/New-24-1000x1000-Indigo.jpg?v=1755198072&width=800", "official-manufacturer", "https://www.vgotel.com/products/new-24", "VGO TEL Official Storefront", "Verified direct HTTPS VGO TEL official product cutout (external reference link)", "color-variant", "2026-12-08", 800, 800),
+  ],
+  "vgotel-new-20": [
+    seedColor("seed-vgotel-new-20-black", "Black", "https://cdn.shopify.com/s/files/1/0663/5064/5483/files/New-20-1000x1000-Black.jpg?v=1755198068&width=800", "official-manufacturer", "https://www.vgotel.com/products/new-20", "VGO TEL Official Storefront", "Verified direct HTTPS VGO TEL official product cutout (external reference link)", "hero", "2026-12-08", 800, 800),
+    seedColor("seed-vgotel-new-20-blue", "Blue", "https://cdn.shopify.com/s/files/1/0663/5064/5483/files/New-20-1000x1000-Blue.jpg?v=1755198068&width=800", "official-manufacturer", "https://www.vgotel.com/products/new-20", "VGO TEL Official Storefront", "Verified direct HTTPS VGO TEL official product cutout (external reference link)", "color-variant", "2026-12-08", 800, 800),
+  ],
+  "vgotel-smart-8": [
+    seedColor("seed-vgotel-smart-8-cyber-blue", "Cyber Blue", "https://cdn.shopify.com/s/files/1/0663/5064/5483/files/Smart-8-1000x1000-Cyber-Blue.jpg?v=1755198027&width=800", "official-manufacturer", "https://www.vgotel.com/products/smart-8", "VGO TEL Official Storefront", "Verified direct HTTPS VGO TEL official product cutout (external reference link)", "hero", "2026-12-08", 800, 800),
+  ],
+  "vgotel-new-15": [
+    seedColor("seed-vgotel-new-15-gold", "Gold", "https://cdn.shopify.com/s/files/1/0663/5064/5483/files/new15-gold.jpg?v=1755198069&width=800", "official-manufacturer", "https://www.vgotel.com/products/new-15", "VGO TEL Official Storefront", "Verified direct HTTPS VGO TEL official product cutout (external reference link)", "hero", "2026-12-08", 800, 800),
+    seedColor("seed-vgotel-new-15-black", "Black", "https://cdn.shopify.com/s/files/1/0663/5064/5483/files/new15-black.jpg?v=1755198069&width=800", "official-manufacturer", "https://www.vgotel.com/products/new-15", "VGO TEL Official Storefront", "Verified direct HTTPS VGO TEL official product cutout (external reference link)", "color-variant", "2026-12-08", 800, 800),
+  ],
+  "vgotel-new-12": [
+    seedHero("seed-vgotel-new-12-hero", "https://cdn.shopify.com/s/files/1/0663/5064/5483/files/New-12-1000x1000-Gray.jpg?v=1755198074&width=800", "official-manufacturer", "https://www.vgotel.com/products/new-12", "VGO TEL Official Storefront", "Verified direct HTTPS VGO TEL official product cutout (external reference link)", "2026-12-08", 800, 800),
+    seedColor("seed-vgotel-new-12-blue", "Blue", "https://cdn.shopify.com/s/files/1/0663/5064/5483/files/New-12-1000x1000-silver-blue.jpg?v=1755198074&width=800", "official-manufacturer", "https://www.vgotel.com/products/new-12", "VGO TEL Official Storefront", "Verified direct HTTPS VGO TEL official product cutout (external reference link)", "color-variant", "2026-12-08", 800, 800),
+  ],
 };
 
 const VALID_ANGLES = new Set<ImageViewAngle>(['hero', 'front', 'rear', 'side', 'color-variant']);
