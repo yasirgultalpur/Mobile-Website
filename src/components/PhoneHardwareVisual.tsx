@@ -6,6 +6,7 @@ interface PhoneHardwareVisualProps {
   phone: Smartphone;
   selectedHex?: string;
   forceVector?: boolean;
+  fitMode?: 'auto' | 'contain';
   className?: string;
 }
 
@@ -29,6 +30,7 @@ export function PhoneHardwareVisual({
   phone,
   selectedHex,
   forceVector = false,
+  fitMode = 'auto',
   className = '',
 }: PhoneHardwareVisualProps) {
   const [imgFailed, setImgFailed] = useState(false);
@@ -64,11 +66,12 @@ export function PhoneHardwareVisual({
 
   if (showImage && safeImageUrl) {
     const isLocalStudio = safeImageUrl.startsWith('/src/assets/images/');
+    const useContain = fitMode === 'contain' || !isLocalStudio;
     const srcSet = buildResponsiveWebpSrcSet(safeImageUrl);
     return (
       <div
         className={`relative w-full h-full overflow-hidden ${
-          isLocalStudio ? 'bg-[#F1F5F9]' : 'bg-white'
+          isLocalStudio && fitMode !== 'contain' ? 'bg-[#F1F5F9]' : 'bg-white'
         } ${className}`}
       >
         <img
@@ -83,7 +86,11 @@ export function PhoneHardwareVisual({
           decoding="async"
           onError={() => setImgFailed(true)}
           className={`w-full h-full transition-transform duration-300 ease-out group-hover:scale-[1.03] ${
-            isLocalStudio ? 'object-cover object-center' : 'object-contain object-center p-3'
+            useContain
+              ? fitMode === 'contain'
+                ? 'object-contain object-center p-1'
+                : 'object-contain object-center p-3'
+              : 'object-cover object-center'
           }`}
         />
       </div>
@@ -92,7 +99,9 @@ export function PhoneHardwareVisual({
 
   return (
     <div
-      className={`relative w-full h-full flex items-center justify-center bg-gradient-to-br from-[#F1F5F9] via-[#E8EDF3] to-[#E2E8F0] p-4 select-none ${className}`}
+      className={`relative w-full h-full flex items-center justify-center bg-gradient-to-br from-[#F1F5F9] via-[#E8EDF3] to-[#E2E8F0] ${
+        fitMode === 'contain' ? 'p-1.5' : 'p-4'
+      } select-none ${className}`}
       aria-label={`${phone.brand} ${phone.model} hardware render`}
     >
       <svg

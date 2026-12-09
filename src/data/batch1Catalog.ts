@@ -2,7 +2,7 @@ import { Smartphone } from '../types/smartphone';
 
 /**
  * Batch 1 Catalogue Expansion (+40 unique models across Samsung, Apple, Xiaomi, Redmi, and POCO).
- * Expands bundled Specora catalogue from 80 to 120 unique models with verified manufacturer specs
+ * Expands bundled DialSpecs catalogue from 80 to 120 unique models with verified manufacturer specs
  * and Pakistan market (PKR / PTA / Non-PTA) pricing provenance.
  */
 export const BATCH_1_PHONES: Smartphone[] = [

@@ -6,10 +6,21 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   const featuredFooterBrands = BRANDS.slice(0, 12);
+  const featuredGuides = [
+    { label: 'Best Battery Phones', href: '/best-battery-phones' },
+    { label: 'Best Camera Phones', href: '/best-camera-phones' },
+    { label: 'Best Gaming Phones', href: '/best-gaming-phones' },
+    { label: 'Phones Under Rs. 50,000', href: '/phones-under-50000' },
+    { label: 'Phones Under Rs. 100,000', href: '/phones-under-100000' },
+    { label: 'Best PTA Approved Phones', href: '/best-pta-approved-phones' },
+    { label: 'Best Non-PTA Phones', href: '/best-non-pta-phones' },
+    { label: 'PTA vs Non-PTA Guide', href: '/pta-vs-non-pta' },
+  ];
+
   return (
     <footer className="bg-white border-t border-[#E2E8F0] mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
           <div>
             <a
               href="/"
@@ -19,13 +30,13 @@ export function Footer({ onNavigate }: FooterProps) {
               }}
               className="font-display text-lg font-bold text-[#0F172A] inline-flex items-center min-h-[44px]"
             >
-              Specora
+              DialSpecs
             </a>
             <p className="mt-1 text-xs font-semibold text-[#047857]">
               Explore Technology.
             </p>
             <p className="mt-2.5 text-sm text-[#475569] leading-relaxed">
-              Independent smartphone specification index and verified regional pricing reference, starting with Pakistan (PKR) and built for international markets.
+              Independent smartphone specification index and Pakistani market pricing reference (PKR) across leading mobile brands.
             </p>
           </div>
 
@@ -55,7 +66,39 @@ export function Footer({ onNavigate }: FooterProps) {
                   }}
                   className="inline-flex items-center min-h-[44px] py-1 text-xs font-medium text-[#047857] hover:text-[#065F46]"
                 >
-                  Browse all {BRANDS.length} Pakistani market brands →
+                  Browse all Pakistani market brands →
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-display text-sm font-semibold text-[#0F172A] mb-3">Buying Guides</h4>
+            <ul className="space-y-0.5 text-sm text-[#475569]">
+              {featuredGuides.map((guide) => (
+                <li key={guide.href}>
+                  <a
+                    href={guide.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(guide.href);
+                    }}
+                    className="inline-flex items-center min-h-[40px] py-0.5 hover:text-[#047857] transition-colors"
+                  >
+                    {guide.label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href="/#guides"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/', { hash: 'guides' });
+                  }}
+                  className="inline-flex items-center min-h-[40px] py-0.5 text-xs font-medium text-[#047857] hover:text-[#065F46]"
+                >
+                  View all buying guides →
                 </a>
               </li>
             </ul>
@@ -139,7 +182,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   }}
                   className="inline-flex items-center min-h-[44px] py-1 hover:text-[#047857] transition-colors"
                 >
-                  Catalog Admin (Firebase Ready)
+                  Catalog Manager
                 </a>
               </li>
             </ul>
@@ -147,8 +190,8 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <div className="mt-10 pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#475569]">
-          <p>© {new Date().getFullYear()} Specora — Explore Technology. Prices in Pakistani Rupees (PKR) reflect verified regional benchmarks.</p>
-          <p>Structured for international markets, Firebase Firestore &amp; Admin synchronization</p>
+          <p>© {new Date().getFullYear()} DialSpecs — Explore Technology. Smartphone specifications and market prices in Pakistani Rupees (PKR).</p>
+          <p>Detailed phone specs, buying guides &amp; side-by-side comparisons</p>
         </div>
       </div>
     </footer>

@@ -88,7 +88,7 @@ async function getAdminIdToken(): Promise<string> {
   }
   if (user.uid !== AUTHORIZED_ADMIN_UID) {
     throw new AdminApiError(
-      'Forbidden: Only the authorized Specora administrator UID may modify catalog records.',
+      'Forbidden: Only the authorized DialSpecs administrator UID may modify catalog records.',
       403,
       'FORBIDDEN_ADMIN'
     );

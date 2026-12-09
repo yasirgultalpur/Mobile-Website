@@ -2,7 +2,7 @@ import { Smartphone } from '../types/smartphone';
 
 /**
  * Batch 2 Catalogue Expansion (+55 unique models across Infinix, Tecno, Vivo, Oppo, and Realme).
- * Expands bundled Specora catalogue from 120 to 175 unique models with verified manufacturer specs
+ * Expands bundled DialSpecs catalogue from 120 to 175 unique models with verified manufacturer specs
  * and Pakistan market (PKR / PTA) pricing provenance.
  */
 export const BATCH_2_PHONES: Smartphone[] = [

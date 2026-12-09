@@ -2,7 +2,7 @@
   "entities": {
     "Smartphone": {
       "title": "Smartphone",
-      "description": "Smartphone specification, regional PKR pricing, variants, and hardware details stored in Specora catalog.",
+      "description": "Smartphone specification, regional PKR pricing, variants, and hardware details stored in DialSpecs catalog.",
       "type": "object",
       "properties": {
         "id": {

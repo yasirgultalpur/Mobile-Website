@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BRANDS } from '../data/phones';
+import { SEO_GUIDE_SLUGS, SeoGuideSlug } from '../data/seoGuides';
 import { BrandSlug } from '../types/smartphone';
 
 const VALID_BRAND_SLUGS = new Set<string>(BRANDS.map((b) => b.slug));
@@ -19,6 +20,7 @@ export type AppRoute =
   | ({ page: 'home' } & CatalogFilterParams)
   | ({ page: 'catalog'; brand?: BrandSlug | 'all' } & CatalogFilterParams)
   | ({ page: 'brand'; brandSlug: BrandSlug } & CatalogFilterParams)
+  | { page: 'guide'; slug: SeoGuideSlug }
   | { page: 'phone'; slug: string }
   | { page: 'compare'; slugs?: string[] }
   | { page: 'admin' }
@@ -103,6 +105,11 @@ function parseLocation(): AppRoute {
     }
     const slugs = raw.split('-vs-').filter(Boolean);
     return { page: 'compare', slugs };
+  }
+
+  const guideSlug = pathname.startsWith('/') ? pathname.slice(1).toLowerCase() : '';
+  if (guideSlug && !guideSlug.includes('/') && SEO_GUIDE_SLUGS.has(guideSlug)) {
+    return { page: 'guide', slug: guideSlug as SeoGuideSlug };
   }
 
   if (pathname === '/admin') {

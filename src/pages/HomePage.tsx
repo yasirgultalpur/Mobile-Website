@@ -2,6 +2,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } f
 import { FormEvent, KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { PhoneCard } from '../components/PhoneCard';
 import { BRANDS } from '../data/brands';
+import { SEO_GUIDES, SeoGuideCategory } from '../data/seoGuides';
 import { BrandSlug, Smartphone } from '../types/smartphone';
 import {
   computeCameraGamingScore,
@@ -9,6 +10,7 @@ import {
   selectCuratedHomepageCategories,
 } from '../utils/curatedHome';
 import { PRICE_RANGES, PriceRangeKey, getPositivePrice, getPrimaryVariant } from '../utils/formatters';
+import { isPtaEligibleBrand } from '../utils/ptaPolicy';
 
 export type NetworkFilter = 'all' | '5G' | '4G LTE';
 export type PtaFilter = 'all' | 'pta-ready' | 'official-pta' | 'non-pta-available';
@@ -172,16 +174,6 @@ export function HomePage({
     () => BRANDS.find((b) => b.slug === selectedBrand),
     [selectedBrand]
   );
-  const isBrandListingPage = selectedBrand !== 'all';
-
-  const brandCounts = useMemo(() => {
-    const map = new Map<BrandSlug, number>();
-    for (const b of BRANDS) map.set(b.slug, 0);
-    for (const p of phones) {
-      map.set(p.brandSlug, (map.get(p.brandSlug) ?? 0) + 1);
-    }
-    return map;
-  }, [phones]);
 
   const curatedCategories = useMemo(
     () => (isCatalogView ? [] : selectCuratedHomepageCategories(phones)),
@@ -311,9 +303,6 @@ export function HomePage({
     const start = (safePage - 1) * PAGE_SIZE;
     return filteredPhones.slice(start, start + PAGE_SIZE);
   }, [filteredPhones, safePage]);
-
-  const startItem = filteredPhones.length === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1;
-  const endItem = Math.min(safePage * PAGE_SIZE, filteredPhones.length);
 
   const syncUrlParams = (
     overrides: Partial<{
@@ -463,13 +452,13 @@ export function HomePage({
               {/* Left Copy & Search Anchor */}
               <div className="lg:col-span-6 flex flex-col justify-center">
                 <p className="text-xs font-semibold text-[#047857] tracking-wide mb-3">
-                  Specora · Explore Technology.
+                  DialSpecs · Explore Technology.
                 </p>
                 <h1 className="font-display text-[clamp(2.25rem,3.8vw,3.35rem)] font-bold tracking-tight text-[#0F172A] leading-[1.1] text-balance">
                   Verified mobile specs and PKR rates, side by side.
                 </h1>
                 <p className="mt-4 text-base text-[#475569] leading-relaxed max-w-xl">
-                  Compare PTA-approved prices, AMOLED displays, camera sensors, chipsets, and battery charging across {BRANDS.length} active smartphone brands in Pakistan including Samsung, Apple, Xiaomi, Redmi, POCO, Vivo, Oppo, Infinix, Tecno, Realme, HONOR, OnePlus, Motorola, Nothing, and local manufacturers.
+                  Compare PTA-approved prices, AMOLED displays, camera sensors, chipsets, and battery charging across leading smartphone brands in Pakistan including Samsung, Apple, Xiaomi, Redmi, POCO, Vivo, Oppo, Infinix, Tecno, Realme, HONOR, OnePlus, Motorola, Nothing, and local manufacturers.
                 </p>
 
                 {/* Primary Hero Search (navigates to full /phones catalog) */}
@@ -555,7 +544,7 @@ export function HomePage({
             <div className="mt-10 pt-8 border-t border-[#E2E8F0] grid grid-cols-2 lg:grid-cols-4 gap-6">
               <div>
                 <div className="font-mono tabular-nums text-2xl font-semibold text-[#0F172A]">
-                  {phones.length} Models
+                  Full Specs
                 </div>
                 <p className="text-xs text-[#475569] mt-1">
                   Detailed chipset, camera &amp; display specs
@@ -563,7 +552,7 @@ export function HomePage({
               </div>
               <div>
                 <div className="font-mono tabular-nums text-2xl font-semibold text-[#0F172A]">
-                  {BRANDS.length} Brands
+                  Top Brands
                 </div>
                 <p className="text-xs text-[#475569] mt-1">
                   Official local assembly, authorized distributors &amp; import channels
@@ -571,10 +560,10 @@ export function HomePage({
               </div>
               <div>
                 <div className="font-mono tabular-nums text-2xl font-semibold text-[#0F172A]">
-                  PKR Verified
+                  PKR Prices
                 </div>
                 <p className="text-xs text-[#475569] mt-1">
-                  Official PTA-approved &amp; Non-PTA benchmarks
+                  PTA-approved &amp; Non-PTA market rates
                 </p>
               </div>
               <div>
@@ -615,9 +604,9 @@ export function HomePage({
             <p className="mt-1.5 text-sm text-[#475569] max-w-3xl">
               {activeBrandMeta
                 ? `${activeBrandMeta.tagline} · ${activeBrandMeta.availabilityLabel} · ${activeBrandMeta.distributor}`
-                : `Filter across ${BRANDS.length} active smartphone brands in Pakistan by PKR budget, hardware specifications, PTA status, or model name.`}
+                : 'Filter across active smartphone brands in Pakistan by PKR budget, hardware specifications, PTA status, or model name.'}
             </p>
-            {activeBrandMeta && (
+            {activeBrandMeta && isPtaEligibleBrand(activeBrandMeta.slug) && (
               <p className="mt-1.5 text-xs text-[#475569]">
                 <strong className="font-medium text-[#0F172A]">PTA &amp; Market Status:</strong>{' '}
                 {activeBrandMeta.ptaSummary}
@@ -638,7 +627,7 @@ export function HomePage({
                   Browse by Brand
                 </h2>
                 <p className="text-sm text-[#475569] mt-0.5">
-                  Jump straight into any of {BRANDS.length} smartphone brands or open the full searchable catalog.
+                  Jump straight into any smartphone brand or open the full searchable catalog.
                 </p>
               </div>
               <a
@@ -649,31 +638,25 @@ export function HomePage({
                 }}
                 className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 bg-[#047857] hover:bg-[#065F46] text-white text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0"
               >
-                <span>View All Phones ({phones.length})</span>
+                <span>View All Phones</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {BRANDS.map((brand) => {
-                const count = brandCounts.get(brand.slug) ?? 0;
-                return (
-                  <a
-                    key={brand.slug}
-                    href={`/brand/${brand.slug}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate(`/brand/${brand.slug}`);
-                    }}
-                    className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 bg-white border border-[#E2E8F0] hover:border-[#047857] hover:text-[#047857] rounded-lg text-sm font-medium text-[#0F172A] transition-colors"
-                  >
-                    <span>{brand.name}</span>
-                    <span className="font-mono text-xs tabular-nums text-[#64748B]">
-                      ({count})
-                    </span>
-                  </a>
-                );
-              })}
+              {BRANDS.map((brand) => (
+                <a
+                  key={brand.slug}
+                  href={`/brand/${brand.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/brand/${brand.slug}`);
+                  }}
+                  className="inline-flex items-center min-h-[44px] px-3.5 bg-white border border-[#E2E8F0] hover:border-[#047857] hover:text-[#047857] rounded-lg text-sm font-medium text-[#0F172A] transition-colors"
+                >
+                  <span>{brand.name}</span>
+                </a>
+              ))}
             </div>
           </section>
 
@@ -755,18 +738,10 @@ export function HomePage({
           <section className="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
             <div>
               <h2 className="font-display text-xl font-bold text-[#0F172A]">
-                Explore the Complete Specora Catalog
+                Explore the Complete DialSpecs Catalog
               </h2>
               <p className="text-sm text-[#475569] mt-1">
-                Browse all{' '}
-                <span className="font-mono tabular-nums font-semibold text-[#0F172A]">
-                  {phones.length}
-                </span>{' '}
-                smartphones across{' '}
-                <span className="font-mono tabular-nums font-semibold text-[#0F172A]">
-                  {BRANDS.length}
-                </span>{' '}
-                brands with RAM, PTA status, chipset, and PKR budget filters.
+                Browse smartphones across leading brands with RAM, chipset, camera, and PKR budget filters.
               </p>
             </div>
             <a
@@ -781,6 +756,72 @@ export function HomePage({
               <ArrowRight className="w-4 h-4" />
             </a>
           </section>
+
+          {/* Guides & Best Phones Directory (#guides) */}
+          <section
+            id="guides"
+            aria-labelledby="guides-heading"
+            className="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-8"
+          >
+            <div className="max-w-2xl mb-7">
+              <h2 id="guides-heading" className="font-display text-2xl font-bold text-[#0F172A]">
+                Guides &amp; Best Phones
+              </h2>
+              <p className="text-sm text-[#475569] mt-1.5 leading-relaxed">
+                Explore curated buying guides by hardware strength, PKR budget tier, and imported approval category across Pakistan.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {(
+                [
+                  {
+                    category: 'Best Smartphone Guides' as SeoGuideCategory,
+                    label: '01. Best by Feature',
+                  },
+                  {
+                    category: 'Budget-Based Guides' as SeoGuideCategory,
+                    label: '02. By Budget in PKR',
+                  },
+                  {
+                    category: 'PTA & Imported Guides' as SeoGuideCategory,
+                    label: '03. PTA & Imported Guides',
+                  },
+                ] as const
+              ).map((group) => {
+                const items = SEO_GUIDES.filter((g) => g.category === group.category);
+                return (
+                  <div key={group.category}>
+                    <h3 className="font-display text-sm font-semibold text-[#0F172A] pb-2 mb-3 border-b border-[#E2E8F0]">
+                      {group.label}
+                    </h3>
+                    <ul className="space-y-1">
+                      {items.map((guide) => (
+                        <li key={guide.slug}>
+                          <a
+                            href={`/${guide.slug}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              onNavigate(`/${guide.slug}`);
+                            }}
+                            className="inline-flex items-center justify-between w-full min-h-[40px] py-1.5 text-sm text-[#334155] hover:text-[#047857] transition-colors group"
+                          >
+                            <span>{guide.shortTitle}</span>
+                            <ArrowRight className="w-3.5 h-3.5 text-[#94A3B8] group-hover:text-[#047857] shrink-0" />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    {group.category === 'PTA & Imported Guides' && (
+                      <p className="mt-3 text-xs text-[#64748B] leading-relaxed">
+                        PTA approval guides apply strictly to Samsung, Apple, Google Pixel, Motorola, and OnePlus devices.
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
         </div>
       ) : (
         <section id="catalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -791,18 +832,11 @@ export function HomePage({
                   Browse Smartphones
                 </h2>
                 <p className="text-sm text-[#475569] mt-0.5">
-                  Showing{' '}
-                  <span className="font-mono tabular-nums font-semibold text-[#0F172A]">
-                    {filteredPhones.length === 0 ? 0 : `${startItem}–${endItem}`}
-                  </span>{' '}
-                  of{' '}
-                  <span className="font-mono tabular-nums font-semibold text-[#0F172A]">
-                    {filteredPhones.length}
-                  </span>{' '}
-                  {filteredPhones.length === 1 ? 'device' : 'devices'}
-                  {selectedBrand !== 'all' && activeBrandMeta
-                    ? ` from ${activeBrandMeta.name}`
-                    : ' across all brands'}
+                  {filteredPhones.length === 0
+                    ? 'No matching devices found'
+                    : selectedBrand !== 'all' && activeBrandMeta
+                    ? `Showing smartphones from ${activeBrandMeta.name}`
+                    : 'Showing smartphones across all brands'}
                 </p>
               </div>
 
@@ -830,7 +864,6 @@ export function HomePage({
                   slug === 'all'
                     ? 'All Brands'
                     : BRANDS.find((b) => b.slug === slug)?.name ?? slug;
-                const count = slug === 'all' ? phones.length : brandCounts.get(slug) ?? 0;
                 return (
                   <button
                     key={slug}
@@ -845,16 +878,13 @@ export function HomePage({
                     tabIndex={active ? 0 : -1}
                     onClick={() => handleBrandTab(slug)}
                     onKeyDown={(e) => handleTabKeyDown(e, index)}
-                    className={`px-3.5 min-h-[44px] inline-flex items-center gap-1.5 text-sm font-medium rounded-t-lg border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`px-3.5 min-h-[44px] inline-flex items-center text-sm font-medium rounded-t-lg border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
                         ? 'border-[#047857] text-[#047857] bg-[#047857]/5'
                         : 'border-transparent text-[#475569] hover:text-[#0F172A]'
                     }`}
                   >
                     <span>{brandName}</span>
-                    <span className="font-mono text-xs tabular-nums text-[#64748B]">
-                      ({count})
-                    </span>
                   </button>
                 );
               })}
@@ -1043,14 +1073,10 @@ export function HomePage({
           >
             {isLoadingCatalog && phones.length === 0 ? (
               <div
-                className={
-                  isBrandListingPage
-                    ? 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-5'
-                    : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'
-                }
+                className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-5"
                 aria-label="Loading smartphones"
               >
-                {Array.from({ length: isBrandListingPage ? 8 : 6 }).map((_, idx) => (
+                {Array.from({ length: 8 }).map((_, idx) => (
                   <div
                     key={idx}
                     className="bg-white border border-[#E2E8F0] rounded-xl p-3 sm:p-5 animate-pulse space-y-4"
@@ -1064,13 +1090,7 @@ export function HomePage({
               </div>
             ) : paginatedPhones.length > 0 ? (
               <>
-                <div
-                  className={
-                    isBrandListingPage
-                      ? 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-5'
-                      : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'
-                  }
-                >
+                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
                   {paginatedPhones.map((phone) => (
                     <PhoneCard
                       key={phone.id}
@@ -1179,8 +1199,19 @@ export function HomePage({
                 01. PTA Approved vs Non-PTA Rates
               </h3>
               <p className="text-sm text-[#475569] leading-relaxed">
-                Locally assembled brands (Samsung, Xiaomi/Redmi, Vivo, Oppo, Infinix, Tecno, Realme, itel, Sparx, VGO TEL, Dcode) ship factory PTA-approved. Imported models like Apple, OnePlus, and Google Pixel list Non-PTA or Mercantile PTA rates where verified.
+                Local and official Pakistan market phones ship ready for local networks, while imported and flagship devices from Samsung, Apple, Google Pixel, Motorola, and OnePlus maintain separate Official PTA, PTA Approved, Server/CPID, Non-PTA, and JV market ranges.
               </p>
+              <a
+                href="/pta-vs-non-pta"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/pta-vs-non-pta');
+                }}
+                className="inline-flex items-center gap-1 mt-2 text-xs font-medium text-[#047857] hover:text-[#065F46] underline underline-offset-4"
+              >
+                <span>Read full PTA vs Non-PTA guide</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
             </div>
             <div>
               <h3 className="font-display text-base font-semibold text-[#0F172A] mb-2">

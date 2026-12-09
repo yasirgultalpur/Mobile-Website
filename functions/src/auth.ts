@@ -69,7 +69,7 @@ export function handleCorsAndMethod(
   if (origin) {
     if (!isAllowedOrigin(origin)) {
       res.status(403).json({
-        error: 'Origin not allowed by Specora admin API policy.',
+        error: 'Origin not allowed by DialSpecs admin API policy.',
         code: 'FORBIDDEN_ORIGIN',
       });
       return false;
@@ -129,7 +129,7 @@ export async function verifyAdminRequest(req: Request): Promise<AdminAuthResult>
         ok: false,
         status: 403,
         code: 'FORBIDDEN_ADMIN',
-        error: 'Forbidden: Only the authorized Specora administrator UID may modify catalog records.',
+        error: 'Forbidden: Only the authorized DialSpecs administrator UID may modify catalog records.',
       };
     }
 

@@ -737,7 +737,7 @@ export function buildPhoneRecordFromForm(
     },
     summary:
       form.summary.trim() ||
-      `${form.brand} ${form.model.trim()} listed via Specora Catalog Admin with ${form.chipset}, ${primaryVariant.ramGb}GB RAM, and ${parsedBattery}mAh battery.`,
+      `${form.brand} ${form.model.trim()} listed via DialSpecs Catalog Admin with ${form.chipset}, ${primaryVariant.ramGb}GB RAM, and ${parsedBattery}mAh battery.`,
     updatedAt: new Date().toISOString().slice(0, 10),
   };
 }

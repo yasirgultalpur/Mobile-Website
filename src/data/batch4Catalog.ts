@@ -3,7 +3,7 @@ import { Smartphone } from '../types/smartphone';
 /**
  * Batch 4 Catalogue Expansion (+45 unique models across itel, Sparx, VGO TEL, Dcode,
  * ZTE / Nubia, Nokia / HMD, and Huawei).
- * Expands bundled Specora catalogue from 225 to 270 unique models with verified physical RAM
+ * Expands bundled DialSpecs catalogue from 225 to 270 unique models with verified physical RAM
  * configurations, official/distributor specifications, and Pakistan PKR pricing provenance.
  */
 export const BATCH_4_PHONES: Smartphone[] = [
@@ -1705,6 +1705,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     warranty: '1 Year Premier Code Pakistan Warranty',
     popularityRank: 246,
     cameraStyle: 'dual-ring',
+    imageUrl: 'https://images.priceoye.pk/decode-bold-4-pakistan-priceoye-b0vxc-500x500.webp',
     colors: [
       { name: 'Arctic White', hex: '#EFEFEF' },
       { name: 'Obsidian Black', hex: '#23252A' },
@@ -1786,6 +1787,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     warranty: '1 Year Premier Code Pakistan Warranty',
     popularityRank: 247,
     cameraStyle: 'triple-vertical',
+    imageUrl: 'https://images.priceoye.pk/dcode-bold-3-pakistan-priceoye-g42xf-500x500.webp',
     colors: [
       { name: 'Berry Purple', hex: '#7A5480' },
       { name: 'Mint Green', hex: '#78B49B' },
@@ -1869,6 +1871,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     warranty: '1 Year Premier Code Pakistan Warranty',
     popularityRank: 248,
     cameraStyle: 'dual-ring',
+    imageUrl: 'https://images.priceoye.pk/dcode-cygnal-4-pro-pakistan-priceoye-suboj-500x500.webp',
     colors: [
       { name: 'Midnight Black', hex: '#23252A' },
       { name: 'Sapphire Blue', hex: '#3B6496' },
@@ -1950,6 +1953,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     warranty: '1 Year Premier Code Pakistan Warranty',
     popularityRank: 249,
     cameraStyle: 'triple-vertical',
+    imageUrl: 'https://images.priceoye.pk/dcode-cygnal-4-pakistan-priceoye-refh7-500x500.webp',
     colors: [
       { name: 'Sunset Orange', hex: '#D97B48' },
       { name: 'Iris Purple', hex: '#8A78A8' },
@@ -2033,6 +2037,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     warranty: '1 Year Premier Code Pakistan Warranty',
     popularityRank: 250,
     cameraStyle: 'triple-vertical',
+    imageUrl: 'https://images.priceoye.pk/dcode-cygnal-3-pakistan-priceoye-50x0c-500x500.webp',
     colors: [
       { name: 'Midnight Black', hex: '#23252A' },
       { name: 'Mint Green', hex: '#7AB49A' },
@@ -2115,6 +2120,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     warranty: '1 Year Premier Code Pakistan Warranty',
     popularityRank: 251,
     cameraStyle: 'triple-vertical',
+    imageUrl: 'https://images.priceoye.pk/dcode-cygnal-3-lite-pakistan-priceoye-xaoac-500x500.webp',
     colors: [
       { name: 'Mint Green', hex: '#7DB69B' },
       { name: 'Berry Purple', hex: '#7C5A85' },

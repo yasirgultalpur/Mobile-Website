@@ -1,15 +1,29 @@
 import { ArrowLeft, ArrowLeftRight, Check, ExternalLink, Info, Share2, ShieldCheck } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { PhoneCard } from '../components/PhoneCard';
 import { PhoneGallery } from '../components/PhoneGallery';
 import { getBrandMeta } from '../data/brands';
+import {
+  MARKET_PRICES_UPDATED_EVENT,
+  filterMarketRangesForVariant,
+  getMarketPriceRangesForPhone,
+} from '../services/marketPriceRepository';
 import { Smartphone } from '../types/smartphone';
 import {
   formatConditionLabel,
   formatPkr,
+  formatPriceRangePkr,
   getPositivePrice,
   getPrimaryVariantIndex,
 } from '../utils/formatters';
+import {
+  buildPhoneFaqs,
+  getPhoneDisplayName,
+  getPublicPhoneSummary,
+  getPublicPhoneWarranty,
+  groupMarketRangesByCategory,
+  isPtaEligibleBrand,
+} from '../utils/ptaPolicy';
 
 interface PhoneDetailPageProps {
   phone: Smartphone;
@@ -31,18 +45,29 @@ export function PhoneDetailPage({
   );
   const [selectedColorIdx, setSelectedColorIdx] = useState(0);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [marketPriceNonce, setMarketPriceNonce] = useState(0);
+  const [showAllMarketVariants, setShowAllMarketVariants] = useState(false);
 
   useEffect(() => {
     setSelectedVariantIdx(getPrimaryVariantIndex(phone));
     setSelectedColorIdx(0);
     setCopiedLink(false);
+    setShowAllMarketVariants(false);
   }, [phone]);
 
+  useEffect(() => {
+    const handleMarketPriceUpdate = () => setMarketPriceNonce((n) => n + 1);
+    window.addEventListener(MARKET_PRICES_UPDATED_EVENT, handleMarketPriceUpdate);
+    return () => window.removeEventListener(MARKET_PRICES_UPDATED_EVENT, handleMarketPriceUpdate);
+  }, []);
+
+  const ptaEligible = isPtaEligibleBrand(phone.brandSlug);
+  const displayName = getPhoneDisplayName(phone);
   const activeVariant = phone.variants[selectedVariantIdx] ?? phone.variants[0];
   const activePrice = activeVariant?.pricePkr ?? phone.pricePkr;
-  const activeNonPta = getPositivePrice(
-    activeVariant?.nonPtaPricePkr ?? phone.nonPtaPricePkr
-  );
+  const activeNonPta = ptaEligible
+    ? getPositivePrice(activeVariant?.nonPtaPricePkr ?? phone.nonPtaPricePkr)
+    : undefined;
   const likeNewMarketPrice = getPositivePrice(phone.likeNewPricePkr);
   const usedMarketPrice = getPositivePrice(phone.usedPricePkr);
   const ptaPriceDifference =
@@ -52,9 +77,27 @@ export function PhoneDetailPage({
 
   const isCompared = compareIds.includes(phone.id);
   const brandMeta = getBrandMeta(phone.brand);
-  const safeSources = (phone.verification?.sources ?? []).filter((src) =>
-    /^https?:\/\//i.test(src.url)
+  const allMarketRanges = useMemo(() => {
+    void marketPriceNonce;
+    if (!ptaEligible) return [];
+    return getMarketPriceRangesForPhone(phone.id);
+  }, [phone.id, marketPriceNonce, ptaEligible]);
+  const groupedMarketRanges = useMemo(
+    () => groupMarketRangesByCategory(allMarketRanges),
+    [allMarketRanges]
   );
+  const phoneFaqs = useMemo(
+    () => buildPhoneFaqs(phone, allMarketRanges),
+    [phone, allMarketRanges]
+  );
+  const { variantMatches: activeMarketRanges, otherVariantEntries: otherMarketRanges } = useMemo(
+    () => filterMarketRangesForVariant(allMarketRanges, activeVariant),
+    [allMarketRanges, activeVariant]
+  );
+  const safeSources =
+    allMarketRanges.length > 0
+      ? []
+      : (phone.verification?.sources ?? []).filter((src) => /^https?:\/\//i.test(src.url));
 
   const rivalPhone =
     allPhones.find(
@@ -203,8 +246,8 @@ export function PhoneDetailPage({
         ...(phone.condition
           ? [{ label: 'Device Condition', value: formatConditionLabel(phone.condition) }]
           : []),
-        { label: 'PTA Compliance', value: phone.ptaStatus },
-        { label: 'Official Warranty', value: phone.warranty },
+        ...(ptaEligible ? [{ label: 'PTA Compliance', value: phone.ptaStatus }] : []),
+        { label: 'Official Warranty', value: getPublicPhoneWarranty(phone) },
       ],
     },
   ];
@@ -276,8 +319,12 @@ export function PhoneDetailPage({
               <span>Released {phone.releaseDate}</span>
               <span aria-hidden="true">·</span>
               <span>{phone.specs.connectivity.network}</span>
-              <span aria-hidden="true">·</span>
-              <span>{phone.ptaStatus}</span>
+              {ptaEligible && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{phone.ptaStatus}</span>
+                </>
+              )}
               {phone.condition && (
                 <>
                   <span aria-hidden="true">·</span>
@@ -287,19 +334,21 @@ export function PhoneDetailPage({
             </div>
 
             <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0F172A] tracking-tight text-balance">
-              {phone.brand} {phone.model}
+              {displayName}
             </h1>
 
             <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
-              {phone.summary}
+              {getPublicPhoneSummary(phone)}
             </p>
 
-            {/* Pakistani Pricing & PTA Breakdown */}
+            {/* Pakistani Pricing Breakdown */}
             <div className="mt-6 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] p-4 sm:p-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <span className="block text-xs font-medium text-[#475569]">
-                    {phone.ptaStatus === 'Non-PTA (Factory Unlocked)'
+                    {!ptaEligible
+                      ? 'Official Pakistan Price (PKR)'
+                      : phone.ptaStatus === 'Non-PTA (Factory Unlocked)'
                       ? 'Market Price (Pakistan)'
                       : `Official Pakistan Price (${phone.ptaStatus})`}
                   </span>
@@ -311,7 +360,7 @@ export function PhoneDetailPage({
                   </p>
                 </div>
 
-                {activeNonPta !== undefined ? (
+                {ptaEligible && activeNonPta !== undefined ? (
                   <div className="sm:border-l sm:border-[#E2E8F0] sm:pl-5">
                     <span className="block text-xs font-medium text-[#475569]">
                       Non-PTA (Factory Unlocked)
@@ -325,7 +374,7 @@ export function PhoneDetailPage({
                       </p>
                     )}
                   </div>
-                ) : (
+                ) : ptaEligible ? (
                   <div className="sm:border-l sm:border-[#E2E8F0] sm:pl-5 flex flex-col justify-center">
                     <span className="block text-xs font-medium text-[#475569]">
                       SIM &amp; PTA Registration
@@ -334,6 +383,15 @@ export function PhoneDetailPage({
                       {phone.ptaStatus === 'Non-PTA (Factory Unlocked)'
                         ? 'Requires PTA tax payment after 60-day SIM grace period'
                         : 'Ready for all Pakistani mobile networks (Jazz, Zong, Telenor, Ufone)'}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="sm:border-l sm:border-[#E2E8F0] sm:pl-5 flex flex-col justify-center">
+                    <span className="block text-xs font-medium text-[#475569]">
+                      Network &amp; SIM Support
+                    </span>
+                    <p className="mt-1 text-xs text-[#0F172A] font-medium">
+                      {phone.specs.connectivity.network} · {phone.specs.connectivity.sim}
                     </p>
                   </div>
                 )}
@@ -364,10 +422,93 @@ export function PhoneDetailPage({
                 </div>
               )}
 
+              {ptaEligible && groupedMarketRanges.length > 0 && (
+                <div className="mt-4 pt-3.5 border-t border-[#E2E8F0] space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span className="block text-xs font-semibold text-[#0F172A]">
+                        Pakistan Market Price Ranges by Approval Category
+                      </span>
+                      <span className="block text-[11px] text-[#475569]">
+                        Verified PKR asking-price ranges separated by approval tier, RAM/storage variant, and condition.
+                      </span>
+                    </div>
+                    {otherMarketRanges.length > 0 && activeMarketRanges.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setShowAllMarketVariants((prev) => !prev)}
+                        className="text-xs font-medium text-[#047857] hover:text-[#065F46] min-h-[36px] px-2 rounded-md hover:bg-[#047857]/10 transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        {showAllMarketVariants
+                          ? `Highlight ${activeVariant?.label ?? 'Selected'}`
+                          : 'View All Categories & Variants'}
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="space-y-3">
+                    {groupedMarketRanges.map((group) => (
+                      <div
+                        key={group.category}
+                        className="rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2.5"
+                      >
+                        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#F1F5F9]">
+                          <h2 className="font-display text-xs sm:text-sm font-semibold text-[#0F172A]">
+                            {displayName} {group.shortLabel}
+                          </h2>
+                          <span className="text-[11px] font-medium text-[#047857]">
+                            {group.category}
+                          </span>
+                        </div>
+                        <div className="divide-y divide-[#F1F5F9]">
+                          {group.entries.map((entry) => {
+                            const matchesVariant =
+                              activeVariant &&
+                              (entry.storageGb === null ||
+                                entry.storageGb === activeVariant.storageGb) &&
+                              (entry.ramGb === null || entry.ramGb === activeVariant.ramGb);
+                            return (
+                              <div
+                                key={entry.id}
+                                className={`py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 ${
+                                  !showAllMarketVariants &&
+                                  activeMarketRanges.length > 0 &&
+                                  matchesVariant
+                                    ? 'bg-[#047857]/[0.04] -mx-2 px-2 rounded'
+                                    : ''
+                                }`}
+                              >
+                                <div className="min-w-0">
+                                  <div className="text-[11px] text-[#334155]">
+                                    <span className="font-mono tabular-nums font-medium text-[#0F172A]">
+                                      {entry.variantLabel}
+                                    </span>
+                                    <span aria-hidden="true"> · </span>
+                                    <span>{entry.condition}</span>
+                                    <span aria-hidden="true"> · </span>
+                                    <span>{entry.simStatus}</span>
+                                  </div>
+                                  {entry.notes && (
+                                    <p className="text-[11px] text-[#64748B] mt-0.5">{entry.notes}</p>
+                                  )}
+                                </div>
+                                <div className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[#0F172A] shrink-0">
+                                  {formatPriceRangePkr(entry.minPricePkr, entry.maxPricePkr)}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <div className="mt-3.5 pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
                 <span className="inline-flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-[#047857] shrink-0" />
-                  <span>{phone.warranty}</span>
+                  <span>{getPublicPhoneWarranty(phone)}</span>
                 </span>
                 <span className="font-mono tabular-nums text-[#64748B]">
                   Updated {phone.updatedAt}
@@ -631,6 +772,100 @@ export function PhoneDetailPage({
               </dl>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Visible Crawlable FAQ Section */}
+      {phoneFaqs.length > 0 && (
+        <section className="mt-10" aria-labelledby="phone-faq-heading">
+          <h2 id="phone-faq-heading" className="font-display text-2xl font-bold text-[#0F172A] mb-4">
+            Frequently Asked Questions
+          </h2>
+          <div className="bg-white border border-[#E2E8F0] rounded-xl divide-y divide-[#E2E8F0]">
+            {phoneFaqs.map((faq) => (
+              <div key={faq.question} className="p-5">
+                <h3 className="font-display text-sm sm:text-base font-semibold text-[#0F172A]">
+                  {faq.question}
+                </h3>
+                <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Contextual Buying Guides & Internal Links */}
+      <section className="mt-10 bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-6">
+        <h2 className="font-display text-base font-semibold text-[#0F172A]">
+          Explore Related Smartphone Guides
+        </h2>
+        <div className="mt-3 flex flex-wrap gap-2 text-xs">
+          <a
+            href={`/brand/${phone.brandSlug}`}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(`/brand/${phone.brandSlug}`);
+            }}
+            className="min-h-[40px] px-3.5 inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] hover:border-[#047857] hover:text-[#047857] font-medium text-[#0F172A] transition-colors"
+          >
+            All {phone.brand} Smartphones
+          </a>
+          <a
+            href={activePrice <= 50000 ? '/phones-under-50000' : activePrice <= 100000 ? '/phones-under-100000' : '/phones-under-200000'}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(
+                activePrice <= 50000
+                  ? '/phones-under-50000'
+                  : activePrice <= 100000
+                  ? '/phones-under-100000'
+                  : '/phones-under-200000'
+              );
+            }}
+            className="min-h-[40px] px-3.5 inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] hover:border-[#047857] hover:text-[#047857] font-medium text-[#0F172A] transition-colors"
+          >
+            {activePrice <= 50000
+              ? 'Phones Under Rs. 50,000'
+              : activePrice <= 100000
+              ? 'Phones Under Rs. 100,000'
+              : 'Phones Under Rs. 200,000'}
+          </a>
+          {phone.specs.connectivity.network === '5G' && (
+            <a
+              href="/best-5g-phones"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/best-5g-phones');
+              }}
+              className="min-h-[40px] px-3.5 inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] hover:border-[#047857] hover:text-[#047857] font-medium text-[#0F172A] transition-colors"
+            >
+              Best 5G Phones
+            </a>
+          )}
+          {ptaEligible && (
+            <>
+              <a
+                href="/pta-vs-non-pta"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/pta-vs-non-pta');
+                }}
+                className="min-h-[40px] px-3.5 inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] hover:border-[#047857] hover:text-[#047857] font-medium text-[#0F172A] transition-colors"
+              >
+                PTA vs Non-PTA Guide
+              </a>
+              <a
+                href="/best-pta-approved-phones"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/best-pta-approved-phones');
+                }}
+                className="min-h-[40px] px-3.5 inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] hover:border-[#047857] hover:text-[#047857] font-medium text-[#0F172A] transition-colors"
+              >
+                Best PTA Approved Phones
+              </a>
+            </>
+          )}
         </div>
       </section>
 

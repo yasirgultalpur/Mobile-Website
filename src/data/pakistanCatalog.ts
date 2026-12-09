@@ -3639,6 +3639,7 @@ export const EXPANDED_PAKISTAN_PHONES: Smartphone[] = [
     warranty: '1 Year Premier Code Pakistan Warranty',
     popularityRank: 58,
     cameraStyle: 'triple-vertical',
+    imageUrl: 'https://images.priceoye.pk/dcode-bold-3-pro-pakistan-priceoye-ev9rv-500x500.webp',
     colors: [
       { name: 'Midnight Black', hex: '#23252A' },
       { name: 'Emerald Green', hex: '#3B6F5C' },

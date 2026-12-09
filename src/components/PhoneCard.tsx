@@ -1,6 +1,7 @@
 import { ArrowLeftRight, Check, ChevronRight } from 'lucide-react';
 import { Smartphone } from '../types/smartphone';
 import { formatPkr, getPositivePrice, getPrimaryVariant } from '../utils/formatters';
+import { getPhoneDisplayName, isPtaEligibleBrand } from '../utils/ptaPolicy';
 import { PhoneHardwareVisual } from './PhoneHardwareVisual';
 
 interface PhoneCardProps {
@@ -17,10 +18,12 @@ export function PhoneCard({
   onToggleCompare,
 }: PhoneCardProps) {
   const primaryVariant = getPrimaryVariant(phone);
+  const ptaEligible = isPtaEligibleBrand(phone.brandSlug);
+  const displayName = getPhoneDisplayName(phone);
   const displayPrice = getPositivePrice(primaryVariant?.pricePkr ?? phone.pricePkr);
-  const displayNonPtaPrice = getPositivePrice(
-    primaryVariant?.nonPtaPricePkr ?? phone.nonPtaPricePkr
-  );
+  const displayNonPtaPrice = ptaEligible
+    ? getPositivePrice(primaryVariant?.nonPtaPricePkr ?? phone.nonPtaPricePkr)
+    : undefined;
   const hasAnyPrice = displayPrice !== undefined || displayNonPtaPrice !== undefined;
 
   const shortChipset = phone.specs.performance.chipset
@@ -55,7 +58,7 @@ export function PhoneCard({
           <span aria-hidden="true" className="shrink-0">·</span>
           <span className="shrink-0">{phone.specs.connectivity.network}</span>
           <span aria-hidden="true" className="shrink-0">·</span>
-          <span className="truncate">{phone.ptaStatus}</span>
+          <span className="truncate">{ptaEligible ? phone.ptaStatus : phone.releaseDate}</span>
         </div>
 
         {/* Phone Model Name (2-line clamp with matched height for row alignment) */}
@@ -152,7 +155,7 @@ export function PhoneCard({
                 e.preventDefault();
                 onSelectPhone(phone.slug);
               }}
-              aria-label={`View full specifications for ${phone.brand} ${phone.model}`}
+              aria-label={`View full specifications for ${displayName}`}
               className="inline-flex items-center justify-center w-10 @xs:w-11 h-11 rounded-lg bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0] transition-colors shrink-0"
             >
               <ChevronRight className="w-4 h-4" />

@@ -110,7 +110,7 @@ export function PhoneDiscoveryPanel({
 
       if (normalized.length === 0) {
         setDiscoveryError(
-          'Discovery returned data that could not be normalized into the Specora smartphone schema.'
+          'Discovery returned data that could not be normalized into the DialSpecs smartphone schema.'
         );
         return;
       }
@@ -171,7 +171,7 @@ export function PhoneDiscoveryPanel({
             <h2 id="discovery-panel-heading">AI-Assisted Smartphone Discovery &amp; Review Queue</h2>
           </div>
           <p className="text-xs text-[#475569] leading-relaxed max-w-3xl">
-            Research new models using live Google Search grounding, normalize specs into the Specora
+            Research new models using live Google Search grounding, normalize specs into the DialSpecs
             schema, check for catalog duplicates, and verify missing fields. Drafts always require
             explicit admin review before publishing.
           </p>

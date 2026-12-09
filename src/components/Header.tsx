@@ -46,6 +46,7 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
 
   const isPhonesActive = currentPage === 'catalog' || currentPage === 'phone';
   const isBrandsActive = currentPage === 'brand';
+  const isGuidesActive = currentPage === 'guide';
   const isCompareActive = currentPage === 'compare';
 
   return (
@@ -63,11 +64,11 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
           }}
           className="font-display text-xl font-bold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] rounded-sm"
         >
-          Specora
+          DialSpecs
         </a>
 
-        {/* Zone 2: 4 concise single-line text navigation links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 text-sm font-medium text-[#475569]">
+        {/* Zone 2: Concise single-line text navigation links */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-sm font-medium text-[#475569]">
           <a
             href="/phones"
             aria-current={isPhonesActive ? 'page' : undefined}
@@ -99,6 +100,21 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
             Brands
           </a>
           <a
+            href="/#guides"
+            aria-current={isGuidesActive ? 'page' : undefined}
+            onClick={(e) => {
+              e.preventDefault();
+              handleLink('/', 'guides');
+            }}
+            className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 ${
+              isGuidesActive
+                ? 'border-[#047857] text-[#0F172A]'
+                : 'border-transparent hover:text-[#0F172A]'
+            }`}
+          >
+            Guides
+          </a>
+          <a
             href="/compare"
             aria-current={isCompareActive ? 'page' : undefined}
             onClick={(e) => {
@@ -114,10 +130,10 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
             Compare
           </a>
           <a
-            href="/#market-guide"
+            href="/pta-vs-non-pta"
             onClick={(e) => {
               e.preventDefault();
-              handleLink('/', 'market-guide');
+              handleLink('/pta-vs-non-pta');
             }}
             className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:text-[#0F172A] transition-colors duration-150"
           >
@@ -187,6 +203,21 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
             Brands
           </a>
           <a
+            href="/#guides"
+            aria-current={isGuidesActive ? 'page' : undefined}
+            onClick={(e) => {
+              e.preventDefault();
+              handleLink('/', 'guides');
+            }}
+            className={`flex items-center min-h-[44px] px-3 text-base font-medium rounded-lg transition-colors ${
+              isGuidesActive
+                ? 'bg-[#047857]/10 text-[#047857] font-semibold'
+                : 'text-[#0F172A] hover:bg-[#F1F5F9]'
+            }`}
+          >
+            Guides &amp; Best Phones
+          </a>
+          <a
             href="/compare"
             aria-current={isCompareActive ? 'page' : undefined}
             onClick={(e) => {
@@ -202,14 +233,14 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
             Compare {compareCount > 0 ? `(${compareCount})` : ''}
           </a>
           <a
-            href="/#market-guide"
+            href="/pta-vs-non-pta"
             onClick={(e) => {
               e.preventDefault();
-              handleLink('/', 'market-guide');
+              handleLink('/pta-vs-non-pta');
             }}
             className="flex items-center min-h-[44px] px-3 text-base font-medium text-[#0F172A] rounded-lg hover:bg-[#F1F5F9] transition-colors"
           >
-            PTA Guide
+            PTA vs Non-PTA Guide
           </a>
         </nav>
       )}

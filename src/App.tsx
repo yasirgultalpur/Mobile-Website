@@ -4,10 +4,12 @@ import { CompareTray } from './components/CompareTray';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { BRANDS } from './data/brands';
+import { getSeoGuideBySlug } from './data/seoGuides';
 import { useFirebaseAuth } from './hooks/useFirebaseAuth';
 import { useRouter } from './hooks/useRouter';
 import { AdminPage } from './pages/AdminPage';
 import { ComparePage } from './pages/ComparePage';
+import { GuidePage } from './pages/GuidePage';
 import {
   FeatureFilter,
   HomePage,
@@ -19,12 +21,12 @@ import {
 import { PhoneDetailPage } from './pages/PhoneDetailPage';
 import { trackPublicPageView } from './services/analytics';
 import {
-  getFriendlyFirebaseError,
   isFirebaseConfigured,
   isFirestorePermissionError,
   testFirestoreConnection,
 } from './services/firebase';
 import { imageMediaRepository } from './services/imageMediaRepository';
+import { getMarketPriceRangesForPhone, listMarketPriceRanges } from './services/marketPriceRepository';
 import {
   MigrationProgress,
   MigrationResult,
@@ -32,18 +34,21 @@ import {
   localPhoneRepository,
   phoneRepository,
 } from './services/phoneRepository';
+import { MarketPriceRangeEntry } from './types/marketPrice';
 import { Smartphone } from './types/smartphone';
 import { PriceRangeKey } from './utils/formatters';
 import {
   applySeo,
   buildCollectionSchema,
   buildCompareSeo,
+  buildGuideSchema,
+  buildHomeSchema,
   buildPhoneProductSchema,
   buildPhoneSeoDescription,
   buildPhoneSeoTitle,
 } from './utils/seo';
 
-const FIRESTORE_ACTIVE_FLAG = 'specora_firestore_active_v1';
+const FIRESTORE_ACTIVE_FLAG = 'dialspecs_firestore_active_v1';
 
 function readFirestoreActiveFlag(): boolean {
   if (typeof window === 'undefined') return false;
@@ -151,10 +156,7 @@ export default function App() {
           window.clearTimeout(fallbackTimer);
           setCatalogErrorIsPermission(isFirestorePermissionError(error));
           setCatalogError(
-            getFriendlyFirebaseError(
-              error,
-              'Live cloud catalog is temporarily unavailable. Displaying backup data.'
-            )
+            'Showing saved smartphone directory while live price updates refresh.'
           );
           setCatalogLoading(false);
           setFallbackPhones(localPhoneRepository.readStore());
@@ -199,10 +201,7 @@ export default function App() {
         window.clearTimeout(fallbackTimer);
         setCatalogErrorIsPermission(isFirestorePermissionError(error));
         setCatalogError(
-          getFriendlyFirebaseError(
-            error,
-            'Live cloud catalog is temporarily unavailable. Displaying backup data.'
-          )
+          'Showing saved smartphone directory while live price updates refresh.'
         );
         setCatalogLoading(false);
         setFallbackPhones(localPhoneRepository.readStore());
@@ -321,22 +320,28 @@ export default function App() {
     return resolved.length > 0 ? resolved.slice(0, 3) : phones.slice(0, 2);
   }, [route.page, compareIds, phones]);
 
+  const activeGuide = useMemo(() => {
+    if (route.page !== 'guide') return undefined;
+    return getSeoGuideBySlug(route.slug);
+  }, [route]);
+
   // Dynamic SEO title, description, robots, canonical URL, OpenGraph, JSON-LD, and GA4 SPA page views
   useEffect(() => {
     const cleanPathname = window.location.pathname || '/';
 
     if (route.page === 'phone' && activePhone) {
-      const title = buildPhoneSeoTitle(activePhone);
+      const marketRanges = getMarketPriceRangesForPhone(activePhone.id);
+      const title = buildPhoneSeoTitle(activePhone, marketRanges);
       const path = `/phones/${activePhone.slug}`;
       applySeo({
         title,
-        description: buildPhoneSeoDescription(activePhone),
+        description: buildPhoneSeoDescription(activePhone, marketRanges),
         path,
         robots: 'index, follow',
         ogType: 'product',
         image:
           imageMediaRepository.getPrimaryProductImageUrl(activePhone) ?? activePhone.imageUrl,
-        structuredData: buildPhoneProductSchema(activePhone),
+        structuredData: buildPhoneProductSchema(activePhone, marketRanges),
       });
       trackPublicPageView({ route, title, path });
       return;
@@ -345,17 +350,17 @@ export default function App() {
     if (route.page === 'phone' && !activePhone) {
       if (catalogLoading) {
         applySeo({
-          title: 'Loading Smartphone Specifications – Specora',
-          description: 'Loading verified smartphone specifications and PKR pricing from Specora.',
+          title: 'Loading Smartphone Specifications – DialSpecs',
+          description: 'Loading verified smartphone specifications and PKR pricing from DialSpecs.',
           path: cleanPathname,
           robots: 'index, follow',
         });
         return;
       }
-      const title = 'Smartphone Not Found (404) – Specora';
+      const title = 'Smartphone Not Found (404) – DialSpecs';
       applySeo({
         title,
-        description: 'The requested smartphone specification page could not be found in the Specora catalog.',
+        description: 'The requested smartphone specification page could not be found in the DialSpecs catalog.',
         path: cleanPathname,
         robots: 'noindex, nofollow',
       });
@@ -363,14 +368,44 @@ export default function App() {
       return;
     }
 
+    if (route.page === 'guide' && activeGuide) {
+      const rangesByPhoneId = new Map<string, MarketPriceRangeEntry[]>();
+      for (const entry of listMarketPriceRanges()) {
+        if (!entry.phoneId) continue;
+        const bucket = rangesByPhoneId.get(entry.phoneId) ?? [];
+        bucket.push(entry);
+        rangesByPhoneId.set(entry.phoneId, bucket);
+      }
+      const guideMatches = activeGuide.selectPhones(phones, rangesByPhoneId);
+      const guidePath = `/${activeGuide.slug}`;
+      applySeo({
+        title: activeGuide.seoTitle,
+        description: activeGuide.metaDescription,
+        path: guidePath,
+        robots: 'index, follow',
+        structuredData: buildGuideSchema({
+          title: activeGuide.h1,
+          description: activeGuide.metaDescription,
+          path: guidePath,
+          breadcrumbName: activeGuide.shortTitle,
+          phones: guideMatches.map((m) => m.phone),
+          faqs: activeGuide.faqs,
+        }),
+      });
+      if (!catalogLoading) {
+        trackPublicPageView({ route, title: activeGuide.seoTitle, path: guidePath });
+      }
+      return;
+    }
+
     if (route.page === 'not-found') {
       const title =
         route.reason === 'brand'
-          ? 'Brand Not Found (404) – Specora'
-          : 'Page Not Found (404) – Specora';
+          ? 'Brand Not Found (404) – DialSpecs'
+          : 'Page Not Found (404) – DialSpecs';
       applySeo({
         title,
-        description: 'The requested page or smartphone brand does not exist on Specora.',
+        description: 'The requested page or smartphone brand does not exist on DialSpecs.',
         path: route.path,
         robots: 'noindex, nofollow',
       });
@@ -381,8 +416,8 @@ export default function App() {
     if (route.page === 'brand') {
       const brand = BRANDS.find((b) => b.slug === route.brandSlug);
       const name = brand?.name ?? 'Smartphones';
-      const title = `${name} Mobile Prices in Pakistan & Specs – Specora`;
-      const description = `Explore Technology with Specora. Browse official ${name} smartphone specifications, PTA-approved PKR prices, cameras, and processors.`;
+      const title = `${name} Mobile Prices in Pakistan 2026 & Specs – DialSpecs`;
+      const description = `Explore Technology with DialSpecs. Browse ${name} smartphone specifications, 2026 PKR prices, cameras, displays, and processors in Pakistan.`;
       const canonicalBrandPath = `/brand/${route.brandSlug}`;
       applySeo({
         title,
@@ -411,10 +446,10 @@ export default function App() {
     }
 
     if (route.page === 'admin') {
-      const title = 'Catalog Admin – Specora';
+      const title = 'Catalog Admin – DialSpecs';
       applySeo({
         title,
-        description: 'Manage smartphone listings and regional market pricing in the Specora catalog.',
+        description: 'Manage smartphone listings and regional market pricing in the DialSpecs catalog.',
         path: '/admin',
         robots: 'noindex, nofollow',
       });
@@ -423,9 +458,9 @@ export default function App() {
     }
 
     if (route.page === 'catalog') {
-      const title = 'All Smartphone Specifications & PKR Prices – Specora';
+      const title = 'All Smartphone Specifications & PKR Prices 2026 – DialSpecs';
       const description =
-        'Specora – Explore Technology. Filter and compare smartphone specifications, verified PKR prices, cameras, and battery life across leading global mobile brands.';
+        'DialSpecs – Explore Technology. Filter and compare smartphone specifications, 2026 PKR market prices, cameras, and battery life across leading mobile brands.';
       applySeo({
         title,
         description,
@@ -437,24 +472,17 @@ export default function App() {
       return;
     }
 
-    const homeTitle = 'Specora – Explore Technology. | Smartphone Specs & Prices';
+    const homeTitle = 'DialSpecs – Explore Technology. | Smartphone Specs & Prices in Pakistan';
     applySeo({
       title: homeTitle,
       description:
-        'Specora – Explore Technology. Compare smartphone specifications, verified PKR prices, cameras, processors, and battery life across leading global mobile brands.',
+        'DialSpecs – Explore Technology. Compare 2026 smartphone specifications, Pakistani market prices (PKR), cameras, processors, and battery life across leading brands.',
       path: '/',
       robots: 'index, follow',
-      structuredData: {
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: 'Specora',
-        url: `${window.location.origin}/`,
-        description:
-          'Explore Technology. Smartphone specifications and regional pricing directory built for global markets.',
-      },
+      structuredData: buildHomeSchema(),
     });
     trackPublicPageView({ route, title: homeTitle, path: '/' });
-  }, [route, activePhone, catalogLoading, comparedPhonesForSeo]);
+  }, [route, activePhone, activeGuide, phones, catalogLoading, comparedPhonesForSeo]);
 
   const handleToggleCompare = (id: string) => {
     setCompareIds((prev) => {
@@ -669,7 +697,7 @@ export default function App() {
               Loading smartphone specifications...
             </p>
             <p className="text-sm text-[#475569] mt-1">
-              Syncing latest pricing and hardware details from Specora catalog.
+              Loading latest smartphone specifications and PKR pricing.
             </p>
           </div>
         )}
@@ -701,7 +729,50 @@ export default function App() {
                 Back to Homepage
               </button>
             </div>
+            <div className="mt-8 pt-6 border-t border-[#E2E8F0] flex flex-wrap justify-center gap-2 text-xs">
+              <a
+                href="/phones-under-50000"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/phones-under-50000');
+                }}
+                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white hover:border-[#047857] text-[#0F172A]"
+              >
+                Phones Under Rs. 50,000
+              </a>
+              <a
+                href="/best-camera-phones"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/best-camera-phones');
+                }}
+                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white hover:border-[#047857] text-[#0F172A]"
+              >
+                Best Camera Phones
+              </a>
+              <a
+                href="/pta-vs-non-pta"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/pta-vs-non-pta');
+                }}
+                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white hover:border-[#047857] text-[#0F172A]"
+              >
+                PTA vs Non-PTA Guide
+              </a>
+            </div>
           </div>
+        )}
+
+        {route.page === 'guide' && activeGuide && (
+          <GuidePage
+            guide={activeGuide}
+            phones={phones}
+            compareIds={compareIds}
+            onSelectPhone={(slug) => navigate(`/phones/${slug}`)}
+            onToggleCompare={handleToggleCompare}
+            onNavigate={navigate}
+          />
         )}
 
         {route.page === 'not-found' && (
@@ -716,7 +787,7 @@ export default function App() {
             </h1>
             <p className="text-sm text-[#475569] mt-2">
               {route.reason === 'brand'
-                ? `The brand "${route.brandSlug ?? ''}" is not in Specora's supported directory yet. Browse all ${BRANDS.length} Pakistani market smartphone brands in our catalog.`
+                ? `The brand "${route.brandSlug ?? ''}" is not in DialSpecs's supported directory yet. Browse all Pakistani market smartphone brands in our catalog.`
                 : `We could not find a page matching "${route.path}".`}
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -734,6 +805,38 @@ export default function App() {
               >
                 Back to Homepage
               </button>
+            </div>
+            <div className="mt-8 pt-6 border-t border-[#E2E8F0] flex flex-wrap justify-center gap-2 text-xs">
+              <a
+                href="/phones-under-50000"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/phones-under-50000');
+                }}
+                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white hover:border-[#047857] text-[#0F172A]"
+              >
+                Phones Under Rs. 50,000
+              </a>
+              <a
+                href="/best-camera-phones"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/best-camera-phones');
+                }}
+                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white hover:border-[#047857] text-[#0F172A]"
+              >
+                Best Camera Phones
+              </a>
+              <a
+                href="/pta-vs-non-pta"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/pta-vs-non-pta');
+                }}
+                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white hover:border-[#047857] text-[#0F172A]"
+              >
+                PTA vs Non-PTA Guide
+              </a>
             </div>
           </div>
         )}

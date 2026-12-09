@@ -1,5 +1,5 @@
 {
-  "name": "specora-functions",
+  "name": "dialspecs-functions",
   "private": true,
   "engines": {
     "node": "20"

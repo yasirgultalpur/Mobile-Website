@@ -639,7 +639,7 @@ export function ImageManagementPanel({
                             Official Photo Unavailable
                           </span>
                           <span className="text-[11px] text-[#64748B] mt-1">
-                            Public cards currently display Specora&apos;s hardware spec render.
+                            Public cards currently display DialSpecs&apos;s hardware spec render.
                           </span>
                         </div>
                       )}

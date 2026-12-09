@@ -108,6 +108,59 @@ async function startServer() {
     res.status(result.status).json(result.body);
   });
 
+  const resolveRequestOrigin = (req: Request): string => {
+    const forwardedProto = req.headers['x-forwarded-proto'];
+    const proto =
+      typeof forwardedProto === 'string' && forwardedProto.trim()
+        ? forwardedProto.split(',')[0].trim()
+        : req.protocol || 'https';
+    const host = req.get('host');
+    if (host) {
+      return `${proto}://${host}`;
+    }
+    return process.env.APP_URL || 'https://dialspecs.pk';
+  };
+
+  const readSeoAsset = (fileName: 'robots.txt' | 'sitemap.xml', origin: string): string | null => {
+    const distPath = path.resolve(process.cwd(), 'dist', fileName);
+    const publicPath = path.resolve(process.cwd(), 'public', fileName);
+    const targetPath = fs.existsSync(distPath) ? distPath : fs.existsSync(publicPath) ? publicPath : null;
+    if (!targetPath) return null;
+    const raw = fs.readFileSync(targetPath, 'utf8');
+    return raw.replaceAll('https://dialspecs.pk', origin.replace(/\/+$/, ''));
+  };
+
+  app.get('/robots.txt', (req: Request, res: Response) => {
+    const origin = resolveRequestOrigin(req);
+    const body =
+      readSeoAsset('robots.txt', origin) ??
+      [
+        'User-agent: *',
+        'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /admin/',
+        'Disallow: /api/',
+        '',
+        `Sitemap: ${origin.replace(/\/+$/, '')}/sitemap.xml`,
+        '',
+      ].join('\n');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.status(200).send(body);
+  });
+
+  app.get('/sitemap.xml', (req: Request, res: Response) => {
+    const origin = resolveRequestOrigin(req);
+    const body = readSeoAsset('sitemap.xml', origin);
+    if (!body) {
+      res.status(404).type('text/plain').send('Sitemap not generated.');
+      return;
+    }
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.status(200).send(body);
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -129,11 +182,11 @@ async function startServer() {
   }
 
   app.listen(PORT, HOST, () => {
-    console.log(`Specora server listening on http://${HOST}:${PORT}`);
+    console.log(`DialSpecs server listening on http://${HOST}:${PORT}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start Specora server:', err);
+  console.error('Failed to start DialSpecs server:', err);
   process.exit(1);
 });

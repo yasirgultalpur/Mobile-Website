@@ -434,10 +434,10 @@ export function PhoneGallery({
         ) : (
           <span>
             {workingAssets.length === 0
-              ? 'Official product photography pending verification — showing calibrated hardware spec render'
+              ? 'Product illustration — specifications and pricing below'
               : !activeColorHasPhoto && activeColor
-                ? `Official photo unavailable for ${activeColor.name} — showing calibrated hardware spec render`
-                : `Finish render · ${activeColor?.name ?? 'Standard'}`}
+                ? `Preview illustration for ${activeColor.name}`
+                : `Finish preview · ${activeColor?.name ?? 'Standard'}`}
           </span>
         )}
         {showingPhoto && activeAsset?.sourcePageUrl && (
@@ -513,7 +513,7 @@ export function PhoneGallery({
                   {activeAsset.colorName ? ` (${activeAsset.colorName})` : ''}
                 </span>
                 <span className="text-[11px] text-[#475569] block truncate">
-                  Source: {activeAsset.attribution} · {activeAsset.permissionNote}
+                  Source: {activeAsset.attribution}
                 </span>
               </div>
               <button

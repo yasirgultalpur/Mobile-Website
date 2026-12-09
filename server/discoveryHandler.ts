@@ -261,7 +261,7 @@ export async function verifyFirebaseAdminRequest(
       ok: false,
       status: 403,
       code: 'FORBIDDEN_ADMIN',
-      error: 'Forbidden: Only the authorized Specora administrator UID may run AI discovery.',
+      error: 'Forbidden: Only the authorized DialSpecs administrator UID may run AI discovery.',
     };
   }
 
@@ -321,10 +321,10 @@ function buildDiscoveryPrompt(query: string, brandHint?: string): string {
       : 'Infer the exact brand from the allowed brand list.';
 
   return [
-    'You are a smartphone specification and Pakistan mobile market researcher for Specora.',
+    'You are a smartphone specification and Pakistan mobile market researcher for DialSpecs.',
     `Research the smartphone query: "${query}".`,
     brandInstruction,
-    `Allowed Specora brand values (exact match required): ${VALID_BRAND_NAMES.join(', ')}.`,
+    `Allowed DialSpecs brand values (exact match required): ${VALID_BRAND_NAMES.join(', ')}.`,
     'Use Google Search grounding to check official manufacturer specifications (display, chipset, CPU, GPU, OS, RAM/storage, cameras, battery/charging, network/connectivity, dimensions/weight/build) AND current Pakistan market availability / PKR pricing / PTA status (Official PTA, PTA Approved, or Non-PTA Factory Unlocked).',
     '',
     'CRITICAL ACCURACY RULES:',
@@ -337,7 +337,7 @@ function buildDiscoveryPrompt(query: string, brandHint?: string): string {
     '{',
     '  "candidates": [',
     '    {',
-    '      "brand": "one of the allowed Specora brand strings",',
+    '      "brand": "one of the allowed DialSpecs brand strings",',
     '      "model": "Model name without repeating brand, e.g. Galaxy A56 5G",',
     '      "releaseDate": "Month YYYY",',
     '      "pricePkr": 137999,',

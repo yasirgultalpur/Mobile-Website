@@ -1,8 +1,8 @@
 import { ImageSourceType, ImageViewAngle, PhoneImageAsset, Smartphone } from '../types/smartphone';
 import { sanitizeImageUrl } from '../utils/formatters';
 
-const MEDIA_STORAGE_KEY = 'specora_phone_media_v1';
-export const MEDIA_UPDATED_EVENT = 'specora-media-updated';
+const MEDIA_STORAGE_KEY = 'dialspecs_phone_media_v1';
+export const MEDIA_UPDATED_EVENT = 'dialspecs-media-updated';
 
 function seedHero(
   assetId: string,
@@ -1283,6 +1283,37 @@ const SEEDED_VERIFIED_MEDIA: Record<string, PhoneImageAsset[]> = {
     seedHero("seed-vgotel-new-12-hero", "https://cdn.shopify.com/s/files/1/0663/5064/5483/files/New-12-1000x1000-Gray.jpg?v=1755198074&width=800", "official-manufacturer", "https://www.vgotel.com/products/new-12", "VGO TEL Official Storefront", "Verified direct HTTPS VGO TEL official product cutout (external reference link)", "2026-12-08", 800, 800),
     seedColor("seed-vgotel-new-12-blue", "Blue", "https://cdn.shopify.com/s/files/1/0663/5064/5483/files/New-12-1000x1000-silver-blue.jpg?v=1755198074&width=800", "official-manufacturer", "https://www.vgotel.com/products/new-12", "VGO TEL Official Storefront", "Verified direct HTTPS VGO TEL official product cutout (external reference link)", "color-variant", "2026-12-08", 800, 800),
   ],
+  "dcode-bold-3-pro": [
+    seedHero("seed-dcode-bold-3-pro-hero", "https://images.priceoye.pk/dcode-bold-3-pro-pakistan-priceoye-ev9rv-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/dcode/dcode-bold-3-pro", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "2026-12-09", 500, 500),
+    po("seed-dcode-bold-3-pro-emerald-green", "Emerald Green", "https://images.priceoye.pk/dcode-bold-3-pro-pakistan-priceoye-41dh5-500x500.webp", "https://priceoye.pk/mobiles/dcode/dcode-bold-3-pro"),
+  ],
+  "dcode-bold-4": [
+    po("seed-dcode-bold-4-arctic-white", "Arctic White", "https://images.priceoye.pk/decode-bold-4-pakistan-priceoye-b0vxc-500x500.webp", "https://priceoye.pk/mobiles/dcode/decode-bold-4", "hero"),
+  ],
+  "dcode-bold-3": [
+    po("seed-dcode-bold-3-berry-purple", "Berry Purple", "https://images.priceoye.pk/dcode-bold-3-pakistan-priceoye-g42xf-500x500.webp", "https://priceoye.pk/mobiles/dcode/dcode-bold-3", "hero"),
+    po("seed-dcode-bold-3-mint-green", "Mint Green", "https://images.priceoye.pk/dcode-bold-3-pakistan-priceoye-xzyga-500x500.webp", "https://priceoye.pk/mobiles/dcode/dcode-bold-3"),
+  ],
+  "dcode-cygnal-4-pro": [
+    seedHero("seed-dcode-cygnal-4-pro-hero", "https://images.priceoye.pk/dcode-cygnal-4-pro-pakistan-priceoye-suboj-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/dcode/dcode-cygnal-4-pro", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "2026-12-09", 500, 500),
+    po("seed-dcode-cygnal-4-pro-sapphire-blue", "Sapphire Blue", "https://images.priceoye.pk/dcode-cygnal-4-pro-pakistan-priceoye-mes50-500x500.webp", "https://priceoye.pk/mobiles/dcode/dcode-cygnal-4-pro"),
+  ],
+  "dcode-cygnal-4": [
+    po("seed-dcode-cygnal-4-sunset-orange", "Sunset Orange", "https://images.priceoye.pk/dcode-cygnal-4-pakistan-priceoye-refh7-500x500.webp", "https://priceoye.pk/mobiles/dcode/dcode-cygnal-4", "hero"),
+    po("seed-dcode-cygnal-4-iris-purple", "Iris Purple", "https://images.priceoye.pk/dcode-cygnal-4-pakistan-priceoye-1qr3l-500x500.webp", "https://priceoye.pk/mobiles/dcode/dcode-cygnal-4"),
+    po("seed-dcode-cygnal-4-sapphire-blue", "Sapphire Blue", "https://images.priceoye.pk/dcode-cygnal-4-pakistan-priceoye-3xovd-500x500.webp", "https://priceoye.pk/mobiles/dcode/dcode-cygnal-4"),
+    po("seed-dcode-cygnal-4-arctic-white", "Arctic White", "https://images.priceoye.pk/dcode-cygnal-4-pakistan-priceoye-2vcno-500x500.webp", "https://priceoye.pk/mobiles/dcode/dcode-cygnal-4"),
+  ],
+  "dcode-cygnal-3": [
+    seedHero("seed-dcode-cygnal-3-hero", "https://images.priceoye.pk/dcode-cygnal-3-pakistan-priceoye-50x0c-500x500.webp", "authorized-distributor", "https://priceoye.pk/mobiles/dcode/dcode-cygnal-3", "PriceOye Pakistan Authorized Retail", "Verified direct HTTPS product studio cutout", "2026-12-09", 500, 500),
+    po("seed-dcode-cygnal-3-mint-green", "Mint Green", "https://images.priceoye.pk/dcode-cygnal-3-pakistan-priceoye-bt3c6-500x500.webp", "https://priceoye.pk/mobiles/dcode/dcode-cygnal-3"),
+  ],
+  "dcode-cygnal-3-lite": [
+    po("seed-dcode-cygnal-3-lite-mint-green", "Mint Green", "https://images.priceoye.pk/dcode-cygnal-3-lite-pakistan-priceoye-xaoac-500x500.webp", "https://priceoye.pk/mobiles/dcode/dcode-cygnal-3-lite", "hero"),
+    po("seed-dcode-cygnal-3-lite-berry-purple", "Berry Purple", "https://images.priceoye.pk/dcode-cygnal-3-lite-pakistan-priceoye-gpvh6-500x500.webp", "https://priceoye.pk/mobiles/dcode/dcode-cygnal-3-lite"),
+    po("seed-dcode-cygnal-3-lite-morning-blue", "Morning Blue", "https://images.priceoye.pk/dcode-cygnal-3-lite-pakistan-priceoye-cfpsj-500x500.webp", "https://priceoye.pk/mobiles/dcode/dcode-cygnal-3-lite"),
+    po("seed-dcode-cygnal-3-lite-gunmetal-gray", "Gunmetal Gray", "https://images.priceoye.pk/dcode-cygnal-3-lite-pakistan-priceoye-o0kjh-500x500.webp", "https://priceoye.pk/mobiles/dcode/dcode-cygnal-3-lite"),
+  ],
 };
 
 const VALID_ANGLES = new Set<ImageViewAngle>(['hero', 'front', 'rear', 'side', 'color-variant']);
@@ -1431,7 +1462,7 @@ export class ProductMediaRepository {
           : {}),
         sourceType: isLocal ? 'local-verified' : 'official-manufacturer',
         attribution: isLocal
-          ? 'Specora Local Studio Asset'
+          ? 'DialSpecs Local Studio Asset'
           : `${phone.brand} Official External Image`,
         permissionNote: isLocal
           ? 'Bundled WebP studio image'

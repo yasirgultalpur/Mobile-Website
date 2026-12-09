@@ -2,7 +2,7 @@ import { Smartphone } from '../types/smartphone';
 
 /**
  * Batch 5 Final Catalogue Expansion (+30 unique models across 15 priority brands).
- * Expands bundled Specora catalogue from 270 to 300 unique models while keeping the
+ * Expands bundled DialSpecs catalogue from 270 to 300 unique models while keeping the
  * homepage curated 24-phone showcase unchanged.
  */
 export const BATCH_5_PHONES: Smartphone[] = [

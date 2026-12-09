@@ -20,6 +20,7 @@ import {
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { AdminCatalogOverview } from '../components/admin/AdminCatalogOverview';
 import { ImageManagementPanel } from '../components/admin/ImageManagementPanel';
+import { MarketPriceRangesPanel } from '../components/admin/MarketPriceRangesPanel';
 import { PhoneDiscoveryPanel } from '../components/admin/PhoneDiscoveryPanel';
 import { SmartphoneForm } from '../components/admin/SmartphoneForm';
 import {
@@ -499,7 +500,7 @@ export function AdminPage({
               <Lock className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs font-medium text-[#047857]">Specora · Protected Area</p>
+              <p className="text-xs font-medium text-[#047857]">DialSpecs · Protected Area</p>
               <h1 className="font-display text-xl font-bold text-[#0F172A]">
                 Administrator Sign In
               </h1>
@@ -507,7 +508,7 @@ export function AdminPage({
           </div>
 
           <p className="text-sm text-[#475569] mb-6 leading-relaxed">
-            Sign in with your authorized Specora Firebase administrator credentials to manage the
+            Sign in with your authorized DialSpecs Firebase administrator credentials to manage the
             cloud smartphone catalog.
           </p>
 
@@ -538,7 +539,7 @@ export function AdminPage({
                   setLoginEmail(e.target.value);
                   if (auth.authError) auth.onClearAuthError();
                 }}
-                placeholder="admin@specora.pk"
+                placeholder="admin@dialspecs.pk"
                 className="w-full h-11 px-3.5 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-sm text-[#0F172A] focus:bg-white focus:border-[#047857]"
               />
             </div>
@@ -609,7 +610,7 @@ export function AdminPage({
             <span className="font-medium text-[#0F172A]">
               {auth.user.email ?? 'Authenticated User'}
             </span>
-            , which is not authorized to administer Specora&apos;s catalog.
+            , which is not authorized to administer DialSpecs&apos;s catalog.
           </p>
           <p className="text-xs text-[#64748B] mt-2">
             Both client access control and server-side Firebase Admin SDK verification restrict
@@ -868,6 +869,17 @@ export function AdminPage({
         phones={phones}
         isBusy={isBusy || isMigrating}
         onSavePhone={onSavePhone}
+        onStatusMessage={(msg) => {
+          setActionError(null);
+          setStatusMessage(msg);
+        }}
+        onErrorMessage={(msg) => setActionError(msg)}
+      />
+
+      {/* Researched Pakistan Market Price Ranges */}
+      <MarketPriceRangesPanel
+        phones={phones}
+        onNavigate={onNavigate}
         onStatusMessage={(msg) => {
           setActionError(null);
           setStatusMessage(msg);

@@ -50,10 +50,10 @@ import {
   isFirebaseConfigured,
 } from './firebase';
 
-const STORAGE_KEY = 'specora_catalog_v1';
-const LEGACY_STORAGE_KEY = 'pakspecs_catalog_v1';
-const EXPANSION_MERGE_KEY = 'specora_catalog_expansion_v1';
-const DELETED_LOCAL_IDS_KEY = 'specora_deleted_local_ids_v1';
+const STORAGE_KEY = 'dialspecs_catalog_v1';
+const LEGACY_STORAGE_KEY = 'dialspecs_legacy_catalog_v1';
+const EXPANSION_MERGE_KEY = 'dialspecs_catalog_expansion_v1';
+const DELETED_LOCAL_IDS_KEY = 'dialspecs_deleted_local_ids_v1';
 export const PHONES_COLLECTION = 'phones';
 
 export const INITIAL_SEED_ID_SET = new Set<string>(INITIAL_PHONES.map((p) => p.id));

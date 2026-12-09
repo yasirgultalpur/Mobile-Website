@@ -2,7 +2,7 @@ import { Smartphone } from '../types/smartphone';
 
 /**
  * Batch 3 Catalogue Expansion (+50 unique models across Motorola, Google Pixel, OnePlus, HONOR, and Nothing).
- * Expands bundled Specora catalogue from 175 to 225 unique models with verified manufacturer specs
+ * Expands bundled DialSpecs catalogue from 175 to 225 unique models with verified manufacturer specs
  * and Pakistan official / imported / kit / used (PTA & Non-PTA) market pricing provenance.
  */
 export const BATCH_3_PHONES: Smartphone[] = [

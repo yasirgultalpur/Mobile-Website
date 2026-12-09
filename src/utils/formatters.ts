@@ -4,6 +4,16 @@ export function formatPkr(amount: number): string {
   return `Rs. ${new Intl.NumberFormat('en-PK').format(Math.round(amount))}`;
 }
 
+export function formatPriceRangePkr(minAmount: number, maxAmount: number): string {
+  const minRounded = Math.round(minAmount);
+  const maxRounded = Math.round(maxAmount);
+  const fmt = new Intl.NumberFormat('en-PK');
+  if (minRounded >= maxRounded) {
+    return `Rs. ${fmt.format(minRounded)}`;
+  }
+  return `Rs. ${fmt.format(minRounded)} – Rs. ${fmt.format(maxRounded)}`;
+}
+
 export function slugify(value: string): string {
   return value
     .toLowerCase()

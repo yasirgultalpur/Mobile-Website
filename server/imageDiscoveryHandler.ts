@@ -242,7 +242,7 @@ function buildImageDiscoveryPrompt(params: {
       : `Known finishes for this model: ${params.colors.join(', ') || 'Standard'}.`;
 
   return [
-    'You are an official smartphone product media verifier for Specora (Pakistan smartphone catalog).',
+    'You are an official smartphone product media verifier for DialSpecs (Pakistan smartphone catalog).',
     `Find verified official product photography for: ${params.brand} ${params.model}.`,
     colorListText,
     domainHints.length > 0

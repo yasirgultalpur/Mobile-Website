@@ -8,6 +8,7 @@ import {
   getPrimaryVariant,
   getPrimaryVariantIndex,
 } from '../utils/formatters';
+import { getPublicPhoneWarranty, isPtaEligibleBrand } from '../utils/ptaPolicy';
 
 interface ComparePageProps {
   allPhones: Smartphone[];
@@ -56,24 +57,33 @@ const COMPARE_ROWS: SpecRowDef[] = [
     section: 'Market & Pricing',
     label: 'Non-PTA Price (PKR)',
     getValue: (p, v) => {
+      if (!isPtaEligibleBrand(p.brandSlug)) return '—';
       const nonPta = getPositivePrice(v?.nonPtaPricePkr ?? p.nonPtaPricePkr);
       return nonPta !== undefined ? formatPkr(nonPta) : '—';
     },
-    getNumeric: (p, v) => getPositivePrice(v?.nonPtaPricePkr ?? p.nonPtaPricePkr),
+    getNumeric: (p, v) =>
+      isPtaEligibleBrand(p.brandSlug)
+        ? getPositivePrice(v?.nonPtaPricePkr ?? p.nonPtaPricePkr)
+        : undefined,
     higherIsBetter: false,
     leaderText: 'Lowest Non-PTA',
     onlyWhenAnyPresent: (phones, getV) =>
-      phones.some((p) => getPositivePrice(getV(p)?.nonPtaPricePkr ?? p.nonPtaPricePkr) !== undefined),
+      phones.some(
+        (p) =>
+          isPtaEligibleBrand(p.brandSlug) &&
+          getPositivePrice(getV(p)?.nonPtaPricePkr ?? p.nonPtaPricePkr) !== undefined
+      ),
   },
   {
     section: 'Market & Pricing',
     label: 'PTA Compliance Status',
-    getValue: (p) => p.ptaStatus,
+    getValue: (p) => (isPtaEligibleBrand(p.brandSlug) ? p.ptaStatus : 'Standard Retail'),
+    onlyWhenAnyPresent: (phones) => phones.some((p) => isPtaEligibleBrand(p.brandSlug)),
   },
   {
     section: 'Market & Pricing',
     label: 'Official Warranty',
-    getValue: (p) => p.warranty,
+    getValue: (p) => getPublicPhoneWarranty(p),
   },
   {
     section: 'Market & Pricing',
@@ -462,7 +472,7 @@ export function ComparePage({
             No smartphones available to compare
           </h2>
           <p className="text-sm text-[#475569] mt-1">
-            Browse the smartphone catalog or add smartphones in Catalog Admin to run side-by-side comparisons.
+            Browse the smartphone catalog and select up to three devices to run side-by-side comparisons.
           </p>
           <button
             type="button"
@@ -508,18 +518,29 @@ export function ComparePage({
           {/* Mobile Experience (< md): Native Stacked Phone Pickers + Side-by-Side Comparison Cards */}
           <div className="md:hidden mt-5 space-y-5">
             {/* Mobile Device Slots */}
-            <div className={`grid gap-3 ${comparedPhones.length === 2 ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-3'}`}>
+            <div
+              className={`grid ${
+                comparedPhones.length === 3
+                  ? 'grid-cols-3 gap-2'
+                  : comparedPhones.length === 2
+                    ? 'grid-cols-2 gap-3'
+                    : 'grid-cols-1 gap-3'
+              }`}
+            >
               {comparedPhones.map((phone, idx) => {
                 const activeVariant = getActiveVariantForPhone(phone);
                 const selectedVariantIdx =
                   slotVariantMap[phone.id] ?? getPrimaryVariantIndex(phone);
+                const isThreeUp = comparedPhones.length === 3;
                 return (
                   <div
                     key={phone.id}
-                    className="bg-white border border-[#E2E8F0] rounded-xl p-3 flex flex-col gap-2.5"
+                    className={`min-w-0 bg-white border border-[#E2E8F0] rounded-xl flex flex-col ${
+                      isThreeUp ? 'p-2 gap-1.5' : 'p-3 gap-2'
+                    }`}
                   >
-                    <div className="flex items-center justify-between gap-1.5">
-                      <span className="text-[11px] font-mono text-[#64748B]">
+                    <div className="flex items-center justify-between gap-1 min-h-[28px]">
+                      <span className="text-[10px] font-mono text-[#64748B] truncate">
                         Phone {idx + 1}
                       </span>
                       {comparedPhones.length > 2 && (
@@ -527,9 +548,9 @@ export function ComparePage({
                           type="button"
                           onClick={() => handleRemoveSlot(phone.id)}
                           aria-label={`Remove ${phone.model}`}
-                          className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#475569] hover:text-red-700 hover:bg-red-50 cursor-pointer"
+                          className="w-7 h-7 inline-flex items-center justify-center rounded-md text-[#475569] hover:text-red-700 hover:bg-red-50 cursor-pointer shrink-0"
                         >
-                          <X className="w-4 h-4" />
+                          <X className="w-3.5 h-3.5" />
                         </button>
                       )}
                     </div>
@@ -538,7 +559,9 @@ export function ComparePage({
                       aria-label={`Select phone for slot ${idx + 1}`}
                       value={phone.id}
                       onChange={(e) => handleReplaceSlot(idx, e.target.value)}
-                      className="w-full h-11 px-2 text-xs font-medium bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-[#0F172A]"
+                      className={`w-full min-w-0 px-1.5 font-medium bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-[#0F172A] truncate ${
+                        isThreeUp ? 'h-9 text-[11px]' : 'h-10 text-xs'
+                      }`}
                     >
                       {allPhones.map((candidate) => (
                         <option key={candidate.id} value={candidate.id}>
@@ -557,7 +580,9 @@ export function ComparePage({
                             [phone.id]: Number(e.target.value),
                           }))
                         }
-                        className="w-full h-10 px-2 text-[11px] font-mono bg-white border border-[#CBD5E1] rounded-lg text-[#334155]"
+                        className={`w-full min-w-0 px-1.5 font-mono bg-white border border-[#CBD5E1] rounded-lg text-[#334155] truncate ${
+                          isThreeUp ? 'h-8 text-[10px]' : 'h-9 text-[11px]'
+                        }`}
                       >
                         {phone.variants.map((v, vIdx) => (
                           <option key={v.label} value={vIdx}>
@@ -567,30 +592,40 @@ export function ComparePage({
                       </select>
                     )}
 
-                    <a
-                      href={`/phones/${phone.slug}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onNavigate(`/phones/${phone.slug}`);
-                      }}
-                      className="block aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#F1F5F9]"
-                    >
-                      <PhoneHardwareVisual phone={phone} />
-                    </a>
-
-                    <div>
+                    <div className="mt-auto pt-1 flex flex-col gap-1.5">
                       <a
                         href={`/phones/${phone.slug}`}
                         onClick={(e) => {
                           e.preventDefault();
                           onNavigate(`/phones/${phone.slug}`);
                         }}
-                        className="font-display text-sm font-bold text-[#0F172A] hover:text-[#047857] block leading-snug"
+                        className={`flex items-center justify-center w-full rounded-lg overflow-hidden bg-white border border-[#F1F5F9] ${
+                          isThreeUp ? 'h-20' : 'h-24'
+                        }`}
                       >
-                        {phone.brand} {phone.model}
+                        <PhoneHardwareVisual phone={phone} fitMode="contain" />
                       </a>
-                      <div className="font-mono tabular-nums text-xs font-semibold text-[#047857] mt-0.5">
-                        {formatPkr(activeVariant?.pricePkr ?? phone.pricePkr)}
+
+                      <div className="min-w-0">
+                        <a
+                          href={`/phones/${phone.slug}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onNavigate(`/phones/${phone.slug}`);
+                          }}
+                          className={`font-display font-bold text-[#0F172A] hover:text-[#047857] block leading-tight line-clamp-2 ${
+                            isThreeUp ? 'text-[11px] min-h-[1.75rem]' : 'text-xs min-h-[2rem]'
+                          }`}
+                        >
+                          {phone.brand} {phone.model}
+                        </a>
+                        <div
+                          className={`font-mono tabular-nums font-semibold text-[#047857] mt-0.5 truncate ${
+                            isThreeUp ? 'text-[11px]' : 'text-xs'
+                          }`}
+                        >
+                          {formatPkr(activeVariant?.pricePkr ?? phone.pricePkr)}
+                        </div>
                       </div>
                     </div>
                   </div>
