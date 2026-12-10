@@ -445,16 +445,16 @@ export function AdminPage({
   if (!auth.isFirebaseConfigured) {
     return (
       <div className="max-w-lg mx-auto px-4 py-16">
-        <div className="bg-white border border-[#E2E8F0] rounded-2xl p-8 text-center">
+        <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-2xl p-8 text-center shadow-xs">
           <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 mx-auto flex items-center justify-center mb-4">
             <AlertTriangle className="w-6 h-6" />
           </div>
-          <h1 className="font-display text-xl font-bold text-[#0F172A]">
+          <h1 className="font-display text-xl font-bold text-[var(--ds-text)]">
             Firebase Configuration Required
           </h1>
-          <p className="text-sm text-[#475569] mt-2 leading-relaxed">
+          <p className="text-sm text-[var(--ds-text-muted)] mt-2 leading-relaxed">
             Administrator authentication requires{' '}
-            <code className="font-mono text-xs bg-[#F1F5F9] px-1.5 py-0.5 rounded">
+            <code className="font-mono text-xs bg-[var(--ds-surface-subtle)] px-1.5 py-0.5 rounded">
               VITE_FIREBASE_*
             </code>{' '}
             environment variables to be configured.
@@ -462,7 +462,7 @@ export function AdminPage({
           <button
             type="button"
             onClick={() => onNavigate('/phones')}
-            className="mt-6 px-5 min-h-[44px] text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg cursor-pointer whitespace-nowrap"
+            className="mt-6 px-5 min-h-[44px] text-sm font-medium text-white [background:var(--ds-cta-gradient)] hover:[background:var(--ds-cta-gradient-hover)] rounded-lg cursor-pointer whitespace-nowrap shadow-xs transition-all"
           >
             Browse Smartphone Catalog
           </button>
@@ -477,13 +477,13 @@ export function AdminPage({
         <div
           role="status"
           aria-live="polite"
-          className="bg-white border border-[#E2E8F0] rounded-2xl p-10 min-h-[240px] flex flex-col items-center justify-center text-center"
+          className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-2xl p-10 min-h-[240px] flex flex-col items-center justify-center text-center shadow-xs"
         >
-          <Loader2 className="w-7 h-7 text-[#047857] animate-spin mb-3" />
-          <h1 className="font-display text-lg font-semibold text-[#0F172A]">
+          <Loader2 className="w-7 h-7 text-[var(--ds-accent)] animate-spin mb-3" />
+          <h1 className="font-display text-lg font-semibold text-[var(--ds-text)]">
             Verifying Administrator Session
           </h1>
-          <p className="text-sm text-[#475569] mt-1">
+          <p className="text-sm text-[var(--ds-text-muted)] mt-1">
             Checking Firebase Authentication credentials...
           </p>
         </div>
@@ -494,20 +494,20 @@ export function AdminPage({
   if (!auth.user) {
     return (
       <div className="max-w-md mx-auto px-4 py-14">
-        <div className="bg-white border border-[#E2E8F0] rounded-2xl p-7 sm:p-8 shadow-sm">
+        <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-2xl p-7 sm:p-8 shadow-sm">
           <div className="flex items-center gap-3 mb-5">
-            <div className="w-11 h-11 rounded-xl bg-[#047857]/10 text-[#047857] flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-[var(--ds-accent-soft)] text-[var(--ds-accent)] flex items-center justify-center shrink-0">
               <Lock className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs font-medium text-[#047857]">DialSpecs · Protected Area</p>
-              <h1 className="font-display text-xl font-bold text-[#0F172A]">
+              <p className="text-xs font-medium text-[var(--ds-accent-text)]">DialSpecs · Protected Area</p>
+              <h1 className="font-display text-xl font-bold text-[var(--ds-text)]">
                 Administrator Sign In
               </h1>
             </div>
           </div>
 
-          <p className="text-sm text-[#475569] mb-6 leading-relaxed">
+          <p className="text-sm text-[var(--ds-text-muted)] mb-6 leading-relaxed">
             Sign in with your authorized DialSpecs Firebase administrator credentials to manage the
             cloud smartphone catalog.
           </p>
@@ -525,7 +525,7 @@ export function AdminPage({
             <div>
               <label
                 htmlFor="admin-login-email"
-                className="block text-xs font-medium text-[#334155] mb-1.5"
+                className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1.5"
               >
                 Administrator Email
               </label>
@@ -540,14 +540,14 @@ export function AdminPage({
                   if (auth.authError) auth.onClearAuthError();
                 }}
                 placeholder="admin@dialspecs.pk"
-                className="w-full h-11 px-3.5 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-sm text-[#0F172A] focus:bg-white focus:border-[#047857]"
+                className="w-full h-11 px-3.5 bg-[var(--ds-surface-subtle)] border border-[var(--ds-border-strong)] rounded-lg text-sm text-[var(--ds-text)] focus:bg-[var(--ds-surface)] focus:border-[var(--ds-accent)]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="admin-login-password"
-                className="block text-xs font-medium text-[#334155] mb-1.5"
+                className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1.5"
               >
                 Password
               </label>
@@ -562,14 +562,14 @@ export function AdminPage({
                   if (auth.authError) auth.onClearAuthError();
                 }}
                 placeholder="Enter administrator password"
-                className="w-full h-11 px-3.5 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-sm text-[#0F172A] focus:bg-white focus:border-[#047857]"
+                className="w-full h-11 px-3.5 bg-[var(--ds-surface-subtle)] border border-[var(--ds-border-strong)] rounded-lg text-sm text-[var(--ds-text)] focus:bg-[var(--ds-surface)] focus:border-[var(--ds-accent)]"
               />
             </div>
 
             <button
               type="submit"
               disabled={auth.isSubmittingAuth}
-              className="w-full min-h-[44px] px-4 bg-[#047857] hover:bg-[#065F46] disabled:opacity-60 text-white text-sm font-medium rounded-lg inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+              className="w-full min-h-[44px] px-4 [background:var(--ds-cta-gradient)] hover:[background:var(--ds-cta-gradient-hover)] disabled:opacity-60 text-white text-sm font-medium rounded-lg inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shadow-xs transition-all"
             >
               {auth.isSubmittingAuth ? (
                 <>
@@ -582,12 +582,12 @@ export function AdminPage({
             </button>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-[#E2E8F0] flex items-center justify-between text-xs text-[#475569]">
+          <div className="mt-6 pt-5 border-t border-[var(--ds-border)] flex items-center justify-between text-xs text-[var(--ds-text-muted)]">
             <span>Public sign-ups disabled</span>
             <button
               type="button"
               onClick={() => onNavigate('/phones')}
-              className="min-h-[44px] px-2 font-medium text-[#047857] hover:text-[#065F46] cursor-pointer whitespace-nowrap"
+              className="min-h-[44px] px-2 font-medium text-[var(--ds-accent-text)] hover:text-[var(--ds-accent-hover)] cursor-pointer whitespace-nowrap"
             >
               Return to Catalog
             </button>
@@ -600,19 +600,19 @@ export function AdminPage({
   if (!auth.isAuthorizedAdmin) {
     return (
       <div className="max-w-lg mx-auto px-4 py-16">
-        <div className="bg-white border border-red-200 rounded-2xl p-8 text-center shadow-sm">
+        <div className="bg-[var(--ds-surface)] border border-red-200 rounded-2xl p-8 text-center shadow-sm">
           <div className="w-12 h-12 rounded-xl bg-red-50 text-red-700 mx-auto flex items-center justify-center mb-4">
             <ShieldAlert className="w-6 h-6" />
           </div>
-          <h1 className="font-display text-xl font-bold text-[#0F172A]">Unauthorized Account</h1>
-          <p className="text-sm text-[#475569] mt-2 leading-relaxed">
+          <h1 className="font-display text-xl font-bold text-[var(--ds-text)]">Unauthorized Account</h1>
+          <p className="text-sm text-[var(--ds-text-muted)] mt-2 leading-relaxed">
             Signed in as{' '}
-            <span className="font-medium text-[#0F172A]">
+            <span className="font-medium text-[var(--ds-text)]">
               {auth.user.email ?? 'Authenticated User'}
             </span>
             , which is not authorized to administer DialSpecs&apos;s catalog.
           </p>
-          <p className="text-xs text-[#64748B] mt-2">
+          <p className="text-xs text-[var(--ds-text-subtle)] mt-2">
             Both client access control and server-side Firebase Admin SDK verification restrict
             catalog writes strictly to the designated administrator UID, while Firestore rules block
             all direct browser writes.
@@ -629,7 +629,7 @@ export function AdminPage({
             <button
               type="button"
               onClick={() => onNavigate('/phones')}
-              className="px-4 min-h-[44px] text-xs font-medium text-[#0F172A] bg-white border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg cursor-pointer whitespace-nowrap"
+              className="px-4 min-h-[44px] text-xs font-medium text-[var(--ds-text)] bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)] rounded-lg cursor-pointer whitespace-nowrap transition-colors"
             >
               Return to Catalog
             </button>
@@ -644,33 +644,33 @@ export function AdminPage({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       {/* Header */}
-      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
+      <header className="[background:var(--ds-hero-bg)] border border-[var(--ds-hero-border)] rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4 shadow-[0_14px_34px_-16px_rgba(37,99,235,0.28)]">
         <div>
-          <nav aria-label="Breadcrumb" className="text-xs text-[#475569] mb-1.5 flex items-center gap-2">
+          <nav aria-label="Breadcrumb" className="text-xs text-[var(--ds-hero-muted)] mb-1.5 flex items-center gap-2">
             <a
               href="/"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');
               }}
-              className="hover:text-[#0F172A] inline-flex items-center min-h-[44px] px-1"
+              className="hover:text-[var(--ds-hero-text)] inline-flex items-center min-h-[44px] px-1 transition-colors"
             >
               Home
             </a>
             <span aria-hidden="true">/</span>
-            <span className="text-[#0F172A] font-medium">Catalog Admin</span>
+            <span className="text-[var(--ds-hero-text)] font-medium">Catalog Admin</span>
           </nav>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] text-balance">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ds-hero-text)] text-balance">
             Catalog Admin &amp; Cloud Firestore Console
           </h1>
-          <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#475569]">
+          <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[var(--ds-hero-muted)]">
             <span>
-              Signed in as <strong className="font-medium text-[#0F172A]">{auth.user.email}</strong>
+              Signed in as <strong className="font-medium text-[var(--ds-hero-text)]">{auth.user.email}</strong>
             </span>
             <span aria-hidden="true">·</span>
             <span
               className={`inline-flex items-center gap-1.5 font-medium ${
-                catalogSource === 'firestore' ? 'text-[#065F46]' : 'text-amber-800'
+                catalogSource === 'firestore' ? 'text-[var(--ds-cyan-bright)]' : 'text-amber-300'
               }`}
             >
               <Cloud className="w-3.5 h-3.5 shrink-0" />
@@ -685,7 +685,7 @@ export function AdminPage({
           <button
             type="button"
             onClick={() => auth.onLogout()}
-            className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium text-[#334155] bg-white border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium text-[var(--ds-hero-text)] bg-white/10 border border-white/20 hover:bg-white/15 hover:border-white/35 rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
             Sign Out
@@ -695,7 +695,7 @@ export function AdminPage({
             type="button"
             disabled={isBusy || isMigrating}
             onClick={() => setConfirmAction({ type: 'reset' })}
-            className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-[#334155] bg-white border border-[#CBD5E1] hover:border-[#0F172A] disabled:opacity-50 rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-[var(--ds-hero-text)] bg-white/10 border border-white/20 hover:bg-white/15 hover:border-white/35 disabled:opacity-50 rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset Seed Data
@@ -706,7 +706,7 @@ export function AdminPage({
             type="button"
             disabled={isBusy || isMigrating}
             onClick={() => (formOpen && !editingPhone ? closeForm() : openCreateForm())}
-            className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-white bg-[#047857] hover:bg-[#065F46] disabled:opacity-50 rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-white [background:var(--ds-cta-gradient)] hover:[background:var(--ds-cta-gradient-hover)] disabled:opacity-50 rounded-lg cursor-pointer whitespace-nowrap shrink-0 shadow-sm transition-all"
           >
             <Plus className="w-3.5 h-3.5" />
             {formOpen && !editingPhone ? 'Close Form' : 'Add Smartphone'}
@@ -753,17 +753,17 @@ export function AdminPage({
       {statusMessage && (
         <div
           role="status"
-          className="mt-4 px-4 py-1.5 bg-[#047857]/10 border border-[#047857]/25 rounded-lg flex items-center justify-between gap-3 text-xs font-medium text-[#065F46]"
+          className="mt-4 px-4 py-1.5 bg-[var(--ds-accent-soft)] border border-[var(--ds-accent-soft-border)] rounded-lg flex items-center justify-between gap-3 text-xs font-medium text-[var(--ds-accent-text)]"
         >
           <div className="flex items-center gap-2 py-2">
-            <CheckCircle2 className="w-4 h-4 text-[#047857] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[var(--ds-accent)] shrink-0" />
             <span>{statusMessage}</span>
           </div>
           <button
             type="button"
             onClick={() => setStatusMessage(null)}
             aria-label="Dismiss notification"
-            className="inline-flex items-center justify-center w-11 h-11 rounded-md hover:bg-[#047857]/15 cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-md hover:bg-[var(--ds-accent)]/15 cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -781,27 +781,27 @@ export function AdminPage({
       />
 
       {/* Firestore Migration & Sync Control Panel */}
-      <div className="mt-6 bg-white border border-[#E2E8F0] rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="mt-6 bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
-            <Cloud className="w-4 h-4 text-[#047857]" />
+          <div className="flex items-center gap-2 text-sm font-semibold text-[var(--ds-text)]">
+            <Cloud className="w-4 h-4 text-[var(--ds-accent)]" />
             <span>Server-Side Firestore Catalog Migration (All {DEFAULT_FULL_CATALOG.length} Models)</span>
           </div>
-          <p className="text-xs text-[#475569] leading-relaxed max-w-2xl">
+          <p className="text-xs text-[var(--ds-text-muted)] leading-relaxed max-w-2xl">
             Safely seeds missing models across all 22 brands in resumable batches of 20 via{' '}
-            <code className="font-mono bg-[#F1F5F9] px-1 rounded">
+            <code className="font-mono bg-[var(--ds-surface-subtle)] px-1 rounded">
               {getAdminWriteTransportLabel()}
             </code>
             . Existing Firestore records are skipped automatically, and localStorage backup remains
             intact.
           </p>
-          <div className="pt-1 flex flex-wrap items-center gap-3 text-xs font-mono tabular-nums text-[#334155]">
+          <div className="pt-1 flex flex-wrap items-center gap-3 text-xs font-mono tabular-nums text-[var(--ds-text-secondary)]">
             <span>
               Firestore collection:{' '}
               <strong>{catalogLoading ? '...' : `${firestoreCount} docs`}</strong>
             </span>
             {isMigrating && migrationProgress && (
-              <span className="text-[#047857]">
+              <span className="text-[var(--ds-accent-text)]">
                 Batch {migrationProgress.completedBatches}/{migrationProgress.totalBatches} (
                 {migrationProgress.processedPhones}/{migrationProgress.totalPhones} phones)
               </span>
@@ -809,7 +809,7 @@ export function AdminPage({
             {lastMigrationResult && (
               <span
                 className={`inline-flex items-center gap-1 ${
-                  lastMigrationResult.failed > 0 ? 'text-amber-700' : 'text-[#047857]'
+                  lastMigrationResult.failed > 0 ? 'text-amber-700' : 'text-[var(--ds-accent-text)]'
                 }`}
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -827,7 +827,7 @@ export function AdminPage({
             type="button"
             disabled={isMigrating || isBusy}
             onClick={handleMigrateClick}
-            className="inline-flex items-center gap-2 px-4 min-h-[44px] text-xs font-medium text-white bg-[#0F172A] hover:bg-[#1E293B] disabled:opacity-50 rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 min-h-[44px] text-xs font-medium text-white bg-[var(--ds-cta-dark)] hover:bg-[var(--ds-cta-dark-hover)] disabled:opacity-50 rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors"
           >
             {isMigrating ? (
               <>
@@ -907,14 +907,14 @@ export function AdminPage({
       {/* Admin Search & Brand Filter Bar */}
       <div className="mt-6 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
         <div className="sm:col-span-6 relative">
-          <Search className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[var(--ds-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={adminQuery}
             onChange={(e) => setAdminQuery(e.target.value)}
             placeholder="Search catalog by brand, model, slug, or processor..."
             aria-label="Search smartphones in admin catalog"
-            className="w-full h-11 pl-10 pr-4 bg-white border border-[#CBD5E1] rounded-lg text-sm text-[#0F172A] placeholder:text-[#475569]"
+            className="w-full h-11 pl-10 pr-4 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-sm text-[var(--ds-text)] placeholder:text-[var(--ds-text-muted)] focus:border-[var(--ds-accent)]"
           />
         </div>
 
@@ -923,7 +923,7 @@ export function AdminPage({
             value={adminBrandFilter}
             onChange={(e) => setAdminBrandFilter(e.target.value as BrandSlug | 'all')}
             aria-label="Filter admin table by brand"
-            className="w-full h-11 px-3 bg-white border border-[#CBD5E1] rounded-lg text-sm text-[#0F172A]"
+            className="w-full h-11 px-3 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-sm text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
           >
             <option value="all">All Brands ({phones.length})</option>
             {BRANDS.map((b) => (
@@ -934,7 +934,7 @@ export function AdminPage({
           </select>
         </div>
 
-        <div className="sm:col-span-3 flex items-center justify-between sm:justify-end gap-3 text-xs text-[#475569]">
+        <div className="sm:col-span-3 flex items-center justify-between sm:justify-end gap-3 text-xs text-[var(--ds-text-muted)]">
           <span className="font-mono tabular-nums">
             {filteredPhones.length} / {phones.length} models
           </span>
@@ -945,7 +945,7 @@ export function AdminPage({
                 setAdminQuery('');
                 setAdminBrandFilter('all');
               }}
-              className="min-h-[36px] px-2.5 text-xs font-medium text-[#047857] hover:bg-[#047857]/10 rounded-md cursor-pointer whitespace-nowrap shrink-0"
+              className="min-h-[36px] px-2.5 text-xs font-medium text-[var(--ds-accent-text)] hover:bg-[var(--ds-accent-soft)] rounded-md cursor-pointer whitespace-nowrap shrink-0 transition-colors"
             >
               Clear Filters
             </button>
@@ -959,25 +959,25 @@ export function AdminPage({
           role="status"
           aria-live="polite"
           aria-label="Loading smartphone catalog"
-          className="mt-4 bg-white border border-[#E2E8F0] rounded-xl divide-y divide-[#E2E8F0]"
+          className="mt-4 bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl divide-y divide-[var(--ds-border)]"
         >
           {[0, 1, 2, 3, 4].map((row) => (
             <div key={row} className="p-4 flex items-center justify-between gap-4 animate-pulse">
               <div className="space-y-2 flex-1">
-                <div className="h-4 w-48 bg-[#E2E8F0] rounded" />
-                <div className="h-3 w-64 bg-[#F1F5F9] rounded" />
+                <div className="h-4 w-48 bg-[var(--ds-border)] rounded" />
+                <div className="h-3 w-64 bg-[var(--ds-surface-subtle)] rounded" />
               </div>
-              <div className="h-4 w-24 bg-[#E2E8F0] rounded" />
+              <div className="h-4 w-24 bg-[var(--ds-border)] rounded" />
             </div>
           ))}
         </div>
       ) : (
         <>
           {/* Desktop Table */}
-          <div className="hidden md:block mt-4 bg-white border border-[#E2E8F0] rounded-xl overflow-x-auto">
+          <div className="hidden md:block mt-4 bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl overflow-x-auto shadow-xs">
             <table className="w-full min-w-[760px] text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#E2E8F0] bg-[#F8F9FA] text-xs font-semibold text-[#475569]">
+                <tr className="border-b border-[var(--ds-border)] bg-[var(--ds-surface-subtle)] text-xs font-semibold text-[var(--ds-text-muted)]">
                   <th className="py-3.5 px-4">Smartphone</th>
                   <th className="py-3.5 px-4">PTA &amp; Network</th>
                   <th className="py-3.5 px-4">Current PKR Rate</th>
@@ -985,11 +985,11 @@ export function AdminPage({
                   <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0] text-sm">
+              <tbody className="divide-y divide-[var(--ds-border)] text-sm">
                 {filteredPhones.map((phone) => {
                   const primaryVariant = getPrimaryVariant(phone);
                   return (
-                    <tr key={phone.id} className="hover:bg-[#F8F9FA]">
+                    <tr key={phone.id} className="hover:bg-[var(--ds-surface-subtle)]/60">
                       <td className="py-3 px-4">
                         <a
                           href={`/phones/${phone.slug}`}
@@ -997,11 +997,11 @@ export function AdminPage({
                             e.preventDefault();
                             onNavigate(`/phones/${phone.slug}`);
                           }}
-                          className="font-medium text-[#0F172A] hover:text-[#047857]"
+                          className="font-medium text-[var(--ds-text)] hover:text-[var(--ds-accent-text)] transition-colors"
                         >
                           {phone.brand} {phone.model}
                         </a>
-                        <div className="text-xs text-[#475569] font-mono tabular-nums mt-0.5">
+                        <div className="text-xs text-[var(--ds-text-muted)] font-mono tabular-nums mt-0.5">
                           /{phone.slug} · {primaryVariant?.label}
                           {phone.variants.length > 1
                             ? ` (+${phone.variants.length - 1} variants)`
@@ -1009,10 +1009,10 @@ export function AdminPage({
                           {phone.colors.length > 1 ? ` · ${phone.colors.length} colors` : ''}
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-xs text-[#475569]">
+                      <td className="py-3 px-4 text-xs text-[var(--ds-text-muted)]">
                         {phone.ptaStatus} · {phone.specs.connectivity.network}
                       </td>
-                      <td className="py-3 px-4 font-mono tabular-nums font-semibold text-[#0F172A]">
+                      <td className="py-3 px-4 font-mono tabular-nums font-semibold text-[var(--ds-text)]">
                         {formatPkr(primaryVariant?.pricePkr ?? phone.pricePkr)}
                       </td>
                       <td className="py-3 px-4">
@@ -1022,7 +1022,7 @@ export function AdminPage({
                             disabled={isBusy || isMigrating}
                             onClick={() => handleQuickPriceUpdate(phone, -5000)}
                             aria-label={`Decrease ${phone.model} price by 5000 PKR`}
-                            className="min-w-[44px] min-h-[44px] px-2.5 text-xs font-mono tabular-nums bg-[#F1F5F9] hover:bg-[#E2E8F0] disabled:opacity-50 rounded-lg text-[#0F172A] cursor-pointer whitespace-nowrap"
+                            className="min-w-[44px] min-h-[44px] px-2.5 text-xs font-mono tabular-nums bg-[var(--ds-surface-subtle)] hover:bg-[var(--ds-surface-hover)] disabled:opacity-50 rounded-lg text-[var(--ds-text)] cursor-pointer whitespace-nowrap transition-colors"
                           >
                             -5k
                           </button>
@@ -1031,7 +1031,7 @@ export function AdminPage({
                             disabled={isBusy || isMigrating}
                             onClick={() => handleQuickPriceUpdate(phone, 5000)}
                             aria-label={`Increase ${phone.model} price by 5000 PKR`}
-                            className="min-w-[44px] min-h-[44px] px-2.5 text-xs font-mono tabular-nums bg-[#F1F5F9] hover:bg-[#E2E8F0] disabled:opacity-50 rounded-lg text-[#0F172A] cursor-pointer whitespace-nowrap"
+                            className="min-w-[44px] min-h-[44px] px-2.5 text-xs font-mono tabular-nums bg-[var(--ds-surface-subtle)] hover:bg-[var(--ds-surface-hover)] disabled:opacity-50 rounded-lg text-[var(--ds-text)] cursor-pointer whitespace-nowrap transition-colors"
                           >
                             +5k
                           </button>
@@ -1043,7 +1043,7 @@ export function AdminPage({
                             type="button"
                             onClick={() => openEditForm(phone)}
                             aria-label={`Edit ${phone.brand} ${phone.model}`}
-                            className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#475569] hover:text-[#047857] hover:bg-[#047857]/10 cursor-pointer"
+                            className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[var(--ds-text-muted)] hover:text-[var(--ds-accent-text)] hover:bg-[var(--ds-accent-soft)] cursor-pointer transition-colors"
                           >
                             <Pencil className="w-4 h-4" />
                           </button>
@@ -1051,7 +1051,7 @@ export function AdminPage({
                             type="button"
                             onClick={() => setConfirmAction({ type: 'delete', phone })}
                             aria-label={`Delete ${phone.brand} ${phone.model}`}
-                            className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#475569] hover:text-red-700 hover:bg-red-50 cursor-pointer"
+                            className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[var(--ds-text-muted)] hover:text-red-700 hover:bg-red-50 cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -1062,7 +1062,7 @@ export function AdminPage({
                 })}
                 {filteredPhones.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="py-10 px-4 text-center text-sm text-[#475569]">
+                    <td colSpan={5} className="py-10 px-4 text-center text-sm text-[var(--ds-text-muted)]">
                       <p>
                         {phones.length === 0
                           ? 'The catalog is currently empty. Add a smartphone above or click Reset Seed Data.'
@@ -1072,7 +1072,7 @@ export function AdminPage({
                         <button
                           type="button"
                           onClick={openCreateForm}
-                          className="mt-3 inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg cursor-pointer"
+                          className="mt-3 inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg cursor-pointer transition-colors"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           Add First Smartphone
@@ -1084,7 +1084,7 @@ export function AdminPage({
                             setAdminQuery('');
                             setAdminBrandFilter('all');
                           }}
-                          className="mt-3 inline-flex items-center px-4 min-h-[44px] text-xs font-medium text-[#047857] bg-[#047857]/10 hover:bg-[#047857]/15 rounded-lg cursor-pointer"
+                          className="mt-3 inline-flex items-center px-4 min-h-[44px] text-xs font-medium text-[var(--ds-accent-text)] bg-[var(--ds-accent-soft)] hover:bg-[var(--ds-accent)]/15 rounded-lg cursor-pointer transition-colors"
                         >
                           Clear Filters
                         </button>
@@ -1103,7 +1103,7 @@ export function AdminPage({
               return (
                 <article
                   key={phone.id}
-                  className="bg-white border border-[#E2E8F0] rounded-xl p-4 space-y-3"
+                  className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-4 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -1113,35 +1113,35 @@ export function AdminPage({
                           e.preventDefault();
                           onNavigate(`/phones/${phone.slug}`);
                         }}
-                        className="font-display text-base font-semibold text-[#0F172A] hover:text-[#047857] block"
+                        className="font-display text-base font-semibold text-[var(--ds-text)] hover:text-[var(--ds-accent-text)] block"
                       >
                         {phone.brand} {phone.model}
                       </a>
-                      <p className="text-xs text-[#475569] mt-0.5">
+                      <p className="text-xs text-[var(--ds-text-muted)] mt-0.5">
                         {phone.ptaStatus} · {phone.specs.connectivity.network}
                       </p>
                     </div>
                     <div className="text-right shrink-0">
-                      <div className="font-mono text-sm font-semibold text-[#0F172A] tabular-nums">
+                      <div className="font-mono text-sm font-semibold text-[var(--ds-text)] tabular-nums">
                         {formatPkr(primaryVariant?.pricePkr ?? phone.pricePkr)}
                       </div>
-                      <div className="text-[11px] font-mono text-[#64748B] tabular-nums">
+                      <div className="text-[11px] font-mono text-[var(--ds-text-subtle)] tabular-nums">
                         {primaryVariant?.label}
                       </div>
                     </div>
                   </div>
 
-                  <div className="text-xs text-[#64748B] font-mono truncate">
+                  <div className="text-xs text-[var(--ds-text-subtle)] font-mono truncate">
                     /{phone.slug} · {phone.variants.length} variants · {phone.colors.length} colors
                   </div>
 
-                  <div className="grid grid-cols-4 gap-2 pt-2 border-t border-[#E2E8F0]">
+                  <div className="grid grid-cols-4 gap-2 pt-2 border-t border-[var(--ds-border)]">
                     <button
                       type="button"
                       disabled={isBusy || isMigrating}
                       onClick={() => handleQuickPriceUpdate(phone, -5000)}
                       aria-label={`Decrease ${phone.model} price by 5000 PKR`}
-                      className="min-h-[44px] px-2 text-xs font-mono tabular-nums bg-[#F1F5F9] hover:bg-[#E2E8F0] disabled:opacity-50 rounded-lg text-[#0F172A] cursor-pointer whitespace-nowrap"
+                      className="min-h-[44px] px-2 text-xs font-mono tabular-nums bg-[var(--ds-surface-subtle)] hover:bg-[var(--ds-surface-hover)] disabled:opacity-50 rounded-lg text-[var(--ds-text)] cursor-pointer whitespace-nowrap transition-colors"
                     >
                       -5k
                     </button>
@@ -1150,14 +1150,14 @@ export function AdminPage({
                       disabled={isBusy || isMigrating}
                       onClick={() => handleQuickPriceUpdate(phone, 5000)}
                       aria-label={`Increase ${phone.model} price by 5000 PKR`}
-                      className="min-h-[44px] px-2 text-xs font-mono tabular-nums bg-[#F1F5F9] hover:bg-[#E2E8F0] disabled:opacity-50 rounded-lg text-[#0F172A] cursor-pointer whitespace-nowrap"
+                      className="min-h-[44px] px-2 text-xs font-mono tabular-nums bg-[var(--ds-surface-subtle)] hover:bg-[var(--ds-surface-hover)] disabled:opacity-50 rounded-lg text-[var(--ds-text)] cursor-pointer whitespace-nowrap transition-colors"
                     >
                       +5k
                     </button>
                     <button
                       type="button"
                       onClick={() => openEditForm(phone)}
-                      className="min-h-[44px] px-2 inline-flex items-center justify-center gap-1.5 text-xs font-medium text-[#047857] bg-[#047857]/10 hover:bg-[#047857]/15 rounded-lg cursor-pointer whitespace-nowrap"
+                      className="min-h-[44px] px-2 inline-flex items-center justify-center gap-1.5 text-xs font-medium text-[var(--ds-accent-text)] bg-[var(--ds-accent-soft)] hover:bg-[var(--ds-accent)]/15 rounded-lg cursor-pointer whitespace-nowrap transition-colors"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                       Edit
@@ -1176,7 +1176,7 @@ export function AdminPage({
             })}
 
             {filteredPhones.length === 0 && (
-              <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 text-center text-sm text-[#475569]">
+              <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-8 text-center text-sm text-[var(--ds-text-muted)]">
                 <p>
                   {phones.length === 0
                     ? 'The catalog is currently empty. Add a smartphone above or click Reset Seed Data.'
@@ -1186,7 +1186,7 @@ export function AdminPage({
                   <button
                     type="button"
                     onClick={openCreateForm}
-                    className="mt-3 inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg cursor-pointer"
+                    className="mt-3 inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg cursor-pointer transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Add First Smartphone
@@ -1198,7 +1198,7 @@ export function AdminPage({
                       setAdminQuery('');
                       setAdminBrandFilter('all');
                     }}
-                    className="mt-3 inline-flex items-center px-4 min-h-[44px] text-xs font-medium text-[#047857] bg-[#047857]/10 hover:bg-[#047857]/15 rounded-lg cursor-pointer"
+                    className="mt-3 inline-flex items-center px-4 min-h-[44px] text-xs font-medium text-[var(--ds-accent-text)] bg-[var(--ds-accent-soft)] hover:bg-[var(--ds-accent)]/15 rounded-lg cursor-pointer transition-colors"
                   >
                     Clear Filters
                   </button>
@@ -1210,30 +1210,30 @@ export function AdminPage({
       )}
 
       {/* Firebase Integration Architecture Blueprint */}
-      <details className="mt-8 bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-6 group">
-        <summary className="flex items-center justify-between gap-3 text-sm font-semibold text-[#0F172A] cursor-pointer list-none min-h-[36px]">
+      <details className="mt-8 bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-5 sm:p-6 group shadow-xs">
+        <summary className="flex items-center justify-between gap-3 text-sm font-semibold text-[var(--ds-text)] cursor-pointer list-none min-h-[36px]">
           <span className="inline-flex items-center gap-2">
-            <Database className="w-4 h-4 text-[#047857] shrink-0" />
+            <Database className="w-4 h-4 text-[var(--ds-accent)] shrink-0" />
             Firebase Firestore &amp; Auth Integration Structure
           </span>
-          <ChevronDown className="w-4 h-4 text-[#475569] transition-transform group-open:rotate-180 shrink-0" />
+          <ChevronDown className="w-4 h-4 text-[var(--ds-text-muted)] transition-transform group-open:rotate-180 shrink-0" />
         </summary>
-        <div className="mt-4 pt-4 border-t border-[#E2E8F0]">
-          <p className="text-xs text-[#475569] mb-4 leading-relaxed">
+        <div className="mt-4 pt-4 border-t border-[var(--ds-border)]">
+          <p className="text-xs text-[var(--ds-text-muted)] mb-4 leading-relaxed">
             Public catalog reads run through{' '}
-            <code className="font-mono bg-[#F1F5F9] px-1 rounded">FirestorePhoneRepository</code>{' '}
+            <code className="font-mono bg-[var(--ds-surface-subtle)] px-1 rounded">FirestorePhoneRepository</code>{' '}
             in{' '}
-            <code className="font-mono bg-[#F1F5F9] px-1 rounded">
+            <code className="font-mono bg-[var(--ds-surface-subtle)] px-1 rounded">
               src/services/phoneRepository.ts
             </code>
             . Direct browser writes are denied in{' '}
-            <code className="font-mono bg-[#F1F5F9] px-1 rounded">firestore.rules</code>; all admin
+            <code className="font-mono bg-[var(--ds-surface-subtle)] px-1 rounded">firestore.rules</code>; all admin
             creates, updates, deletes, and bulk migrations route through Firebase ID-token
             authenticated server endpoints using the Firebase Admin SDK, with{' '}
-            <code className="font-mono bg-[#F1F5F9] px-1 rounded">LocalPhoneRepository</code>{' '}
+            <code className="font-mono bg-[var(--ds-surface-subtle)] px-1 rounded">LocalPhoneRepository</code>{' '}
             preserved as fallback.
           </p>
-          <pre className="bg-[#0F172A] text-[#E2E8F0] p-4 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed">
+          <pre className="bg-[#070B19] text-[#E2E8F0] p-4 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed">
             {JSON.stringify(FIRESTORE_SCHEMA_BLUEPRINT, null, 2)}
           </pre>
         </div>
@@ -1246,21 +1246,21 @@ export function AdminPage({
           aria-modal="true"
           aria-labelledby="confirm-dialog-title"
           aria-describedby="confirm-dialog-desc"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#070B19]/60 backdrop-blur-[2px] p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget && !isBusy) setConfirmAction(null);
           }}
         >
           <div
             ref={dialogRef}
-            className="bg-white border border-[#E2E8F0] rounded-xl max-w-md w-full p-6 shadow-xl"
+            className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl max-w-md w-full p-6 shadow-xl"
           >
-            <h3 id="confirm-dialog-title" className="font-display text-lg font-bold text-[#0F172A]">
+            <h3 id="confirm-dialog-title" className="font-display text-lg font-bold text-[var(--ds-text)]">
               {confirmAction.type === 'delete'
                 ? `Delete ${confirmAction.phone.brand} ${confirmAction.phone.model}?`
                 : 'Reset Catalog to Seed Data?'}
             </h3>
-            <p id="confirm-dialog-desc" className="mt-2 text-sm text-[#475569] leading-relaxed">
+            <p id="confirm-dialog-desc" className="mt-2 text-sm text-[var(--ds-text-muted)] leading-relaxed">
               {confirmAction.type === 'delete'
                 ? 'This will remove the smartphone from the active catalog. You can restore catalog items later with Migrate All 80 Phones.'
                 : 'All 80 default catalog smartphones will be written to the active catalog, skipping any remote records with newer or more complete metadata.'}
@@ -1271,7 +1271,7 @@ export function AdminPage({
                 type="button"
                 disabled={isBusy}
                 onClick={() => setConfirmAction(null)}
-                className="px-4 min-h-[44px] text-xs font-medium text-[#334155] bg-[#F1F5F9] hover:bg-[#E2E8F0] disabled:opacity-50 rounded-lg cursor-pointer whitespace-nowrap"
+                className="px-4 min-h-[44px] text-xs font-medium text-[var(--ds-text-secondary)] bg-[var(--ds-surface-subtle)] hover:bg-[var(--ds-surface-hover)] disabled:opacity-50 rounded-lg cursor-pointer whitespace-nowrap"
               >
                 Cancel
               </button>

@@ -52,7 +52,7 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
   return (
     <header
       ref={headerRef}
-      className="md:sticky md:top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0]"
+      className="md:sticky md:top-0 z-40 bg-[var(--ds-header-bg)] backdrop-blur-md border-b border-[var(--ds-header-border)] transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single text element wordmark */}
@@ -62,13 +62,13 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
             e.preventDefault();
             handleLink('/');
           }}
-          className="font-display text-xl font-bold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] rounded-sm"
+          className="font-display text-xl font-bold tracking-tight text-[var(--ds-header-text)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-header-active)] rounded-sm"
         >
           DialSpecs
         </a>
 
         {/* Zone 2: Concise single-line text navigation links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-sm font-medium text-[#475569]">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-sm font-medium text-[var(--ds-header-muted)]">
           <a
             href="/phones"
             aria-current={isPhonesActive ? 'page' : undefined}
@@ -78,8 +78,8 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
             }}
             className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 ${
               isPhonesActive
-                ? 'border-[#047857] text-[#0F172A]'
-                : 'border-transparent hover:text-[#0F172A]'
+                ? 'border-[var(--ds-header-active)] text-[var(--ds-header-text)]'
+                : 'border-transparent hover:text-[var(--ds-header-text)]'
             }`}
           >
             Phones
@@ -93,8 +93,8 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
             }}
             className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 ${
               isBrandsActive
-                ? 'border-[#047857] text-[#0F172A]'
-                : 'border-transparent hover:text-[#0F172A]'
+                ? 'border-[var(--ds-header-active)] text-[var(--ds-header-text)]'
+                : 'border-transparent hover:text-[var(--ds-header-text)]'
             }`}
           >
             Brands
@@ -108,8 +108,8 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
             }}
             className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 ${
               isGuidesActive
-                ? 'border-[#047857] text-[#0F172A]'
-                : 'border-transparent hover:text-[#0F172A]'
+                ? 'border-[var(--ds-header-active)] text-[var(--ds-header-text)]'
+                : 'border-transparent hover:text-[var(--ds-header-text)]'
             }`}
           >
             Guides
@@ -123,8 +123,8 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
             }}
             className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 ${
               isCompareActive
-                ? 'border-[#047857] text-[#0F172A]'
-                : 'border-transparent hover:text-[#0F172A]'
+                ? 'border-[var(--ds-header-active)] text-[var(--ds-header-text)]'
+                : 'border-transparent hover:text-[var(--ds-header-text)]'
             }`}
           >
             Compare
@@ -135,7 +135,7 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
               e.preventDefault();
               handleLink('/pta-vs-non-pta');
             }}
-            className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:text-[#0F172A] transition-colors duration-150"
+            className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:text-[var(--ds-header-text)] transition-colors duration-150"
           >
             PTA Guide
           </a>
@@ -146,7 +146,7 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
           <button
             type="button"
             onClick={() => handleLink('/compare')}
-            className="inline-flex items-center justify-center px-3 sm:px-4 min-h-[44px] text-xs sm:text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#047857]"
+            className="inline-flex items-center justify-center px-3 sm:px-4 min-h-[44px] text-xs sm:text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--ds-accent)]"
           >
             {compareCount > 0 ? `Compare (${compareCount})` : 'Compare'}
           </button>
@@ -158,7 +158,7 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#0F172A] hover:bg-[#F1F5F9] transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[var(--ds-header-text)] hover:bg-white/10 transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -170,7 +170,7 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-[#E2E8F0] bg-white px-4 py-3 space-y-1 shadow-md"
+          className="md:hidden border-t border-[var(--ds-header-border)] bg-[var(--ds-mobile-drawer-bg)] px-4 py-3 space-y-1 shadow-md"
         >
           <a
             href="/phones"
@@ -181,8 +181,8 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
             }}
             className={`flex items-center min-h-[44px] px-3 text-base font-medium rounded-lg transition-colors ${
               isPhonesActive
-                ? 'bg-[#047857]/10 text-[#047857] font-semibold'
-                : 'text-[#0F172A] hover:bg-[#F1F5F9]'
+                ? 'bg-[var(--ds-accent)]/15 text-[var(--ds-header-active)] font-semibold'
+                : 'text-[var(--ds-header-text)] hover:bg-white/10'
             }`}
           >
             Phones
@@ -196,8 +196,8 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
             }}
             className={`flex items-center min-h-[44px] px-3 text-base font-medium rounded-lg transition-colors ${
               isBrandsActive
-                ? 'bg-[#047857]/10 text-[#047857] font-semibold'
-                : 'text-[#0F172A] hover:bg-[#F1F5F9]'
+                ? 'bg-[var(--ds-accent)]/15 text-[var(--ds-header-active)] font-semibold'
+                : 'text-[var(--ds-header-text)] hover:bg-white/10'
             }`}
           >
             Brands
@@ -211,8 +211,8 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
             }}
             className={`flex items-center min-h-[44px] px-3 text-base font-medium rounded-lg transition-colors ${
               isGuidesActive
-                ? 'bg-[#047857]/10 text-[#047857] font-semibold'
-                : 'text-[#0F172A] hover:bg-[#F1F5F9]'
+                ? 'bg-[var(--ds-accent)]/15 text-[var(--ds-header-active)] font-semibold'
+                : 'text-[var(--ds-header-text)] hover:bg-white/10'
             }`}
           >
             Guides &amp; Best Phones
@@ -226,8 +226,8 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
             }}
             className={`flex items-center min-h-[44px] px-3 text-base font-medium rounded-lg transition-colors ${
               isCompareActive
-                ? 'bg-[#047857]/10 text-[#047857] font-semibold'
-                : 'text-[#0F172A] hover:bg-[#F1F5F9]'
+                ? 'bg-[var(--ds-accent)]/15 text-[var(--ds-header-active)] font-semibold'
+                : 'text-[var(--ds-header-text)] hover:bg-white/10'
             }`}
           >
             Compare {compareCount > 0 ? `(${compareCount})` : ''}
@@ -238,7 +238,7 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
               e.preventDefault();
               handleLink('/pta-vs-non-pta');
             }}
-            className="flex items-center min-h-[44px] px-3 text-base font-medium text-[#0F172A] rounded-lg hover:bg-[#F1F5F9] transition-colors"
+            className="flex items-center min-h-[44px] px-3 text-base font-medium text-[var(--ds-header-text)] rounded-lg hover:bg-white/10 transition-colors"
           >
             PTA vs Non-PTA Guide
           </a>

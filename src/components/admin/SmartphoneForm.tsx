@@ -47,7 +47,7 @@ const FORM_SECTIONS = [
 function inputBorderClass(hasError: boolean): string {
   return hasError
     ? 'border-red-500 bg-red-50/40 focus:border-red-600'
-    : 'border-[#CBD5E1] bg-white focus:border-[#047857]';
+    : 'border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-[var(--ds-text)] focus:border-[var(--ds-accent)]';
 }
 
 function FieldErrorText({ error }: { error?: string }) {
@@ -322,20 +322,20 @@ export function SmartphoneForm({
       ref={formRef}
       onSubmit={onSubmit}
       noValidate
-      className="mt-6 bg-white border border-[#E2E8F0] rounded-xl p-4 sm:p-6 space-y-6"
+      className="mt-6 bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-4 sm:p-6 space-y-6 shadow-xs"
     >
       {/* Form Header */}
-      <div className="flex items-start justify-between gap-4 border-b border-[#E2E8F0] pb-4">
+      <div className="flex items-start justify-between gap-4 border-b border-[var(--ds-border)] pb-4">
         <div className="min-w-0">
-          <h2 className="font-display text-lg sm:text-xl font-semibold text-[#0F172A]">
+          <h2 className="font-display text-lg sm:text-xl font-semibold text-[var(--ds-text)]">
             {editingPhone
               ? `Edit ${editingPhone.brand} ${editingPhone.model}`
               : 'Add New Smartphone Listing'}
           </h2>
-          <p className="mt-1 text-xs text-[#475569] flex flex-wrap items-center gap-2">
+          <p className="mt-1 text-xs text-[var(--ds-text-muted)] flex flex-wrap items-center gap-2">
             <span>
               Catalog slug:{' '}
-              <code className="font-mono text-[#0F172A] bg-[#F1F5F9] px-1.5 py-0.5 rounded">
+              <code className="font-mono text-[var(--ds-text)] bg-[var(--ds-surface-subtle)] px-1.5 py-0.5 rounded">
                 /{slugPreview}
               </code>
             </span>
@@ -352,7 +352,7 @@ export function SmartphoneForm({
           type="button"
           onClick={onClose}
           aria-label="Close form"
-          className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[var(--ds-text-muted)] hover:text-[var(--ds-text)] hover:bg-[var(--ds-surface-subtle)] cursor-pointer shrink-0"
         >
           <X className="w-4 h-4" />
         </button>
@@ -371,7 +371,7 @@ export function SmartphoneForm({
                 className={`min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1.5 ${
                   hasErr
                     ? 'bg-red-50 border-red-300 text-red-800 hover:bg-red-100/70'
-                    : 'bg-[#F8F9FA] border-[#E2E8F0] text-[#334155] hover:border-[#047857] hover:text-[#047857]'
+                    : 'bg-[var(--ds-surface-subtle)] border-[var(--ds-border)] text-[var(--ds-text-secondary)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)]'
                 }`}
               >
                 {hasErr && <AlertCircle className="w-3.5 h-3.5 text-red-600 shrink-0" />}
@@ -396,17 +396,17 @@ export function SmartphoneForm({
       {/* 1. Basic Information */}
       <fieldset id="form-sec-1" className="space-y-4 scroll-mt-4">
         <div>
-          <legend className="font-display text-sm font-semibold text-[#0F172A]">
+          <legend className="font-display text-sm font-semibold text-[var(--ds-text)]">
             1. Basic Information
           </legend>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-[var(--ds-text-subtle)] mt-0.5">
             Brand classification, model title, release window, warranty, and catalog priority.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label htmlFor="admin-brand" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-brand" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Brand
             </label>
             <select
@@ -414,7 +414,7 @@ export function SmartphoneForm({
               data-field-key="brand"
               value={form.brand}
               onChange={(e) => handleBrandChange(e.target.value as BrandName)}
-              className="w-full h-11 px-3 border border-[#CBD5E1] rounded-lg text-sm bg-white focus:border-[#047857]"
+              className="w-full h-11 px-3 border border-[var(--ds-border-strong)] rounded-lg text-sm bg-[var(--ds-surface)] text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
             >
               {BRANDS.map((b) => (
                 <option key={b.slug} value={b.name}>
@@ -425,7 +425,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-model" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-model" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Model Name *
             </label>
             <input
@@ -445,7 +445,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-release" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-release" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Release Date *
             </label>
             <input
@@ -464,7 +464,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-rank" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-rank" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Popularity Rank *
             </label>
             <input
@@ -484,7 +484,7 @@ export function SmartphoneForm({
           </div>
 
           <div className="sm:col-span-2 lg:col-span-2">
-            <label htmlFor="admin-warranty" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-warranty" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Warranty Details *
             </label>
             <input
@@ -502,7 +502,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-release-iso" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-release-iso" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Release ISO (YYYY-MM)
             </label>
             <input
@@ -521,12 +521,12 @@ export function SmartphoneForm({
           </div>
 
           <div className="flex items-end">
-            <label className="inline-flex items-center gap-2.5 min-h-[44px] px-3 w-full rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] text-xs font-medium text-[#0F172A] cursor-pointer">
+            <label className="inline-flex items-center gap-2.5 min-h-[44px] px-3 w-full rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface-subtle)] text-xs font-medium text-[var(--ds-text)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={form.featured}
                 onChange={(e) => updateField('featured', e.target.checked)}
-                className="w-4 h-4 accent-[#047857]"
+                className="w-4 h-4 accent-[var(--ds-accent)]"
               />
               Featured Flagship Listing
             </label>
@@ -534,10 +534,10 @@ export function SmartphoneForm({
 
           <div className="sm:col-span-2 lg:col-span-4">
             <div className="flex items-center justify-between gap-2 mb-1">
-              <label htmlFor="admin-summary" className="block text-xs font-medium text-[#334155]">
+              <label htmlFor="admin-summary" className="block text-xs font-medium text-[var(--ds-text-secondary)]">
                 Editorial Summary
               </label>
-              <span className="text-[11px] font-mono tabular-nums text-[#64748B]">
+              <span className="text-[11px] font-mono tabular-nums text-[var(--ds-text-subtle)]">
                 {form.summary.length} / 600
               </span>
             </div>
@@ -559,19 +559,19 @@ export function SmartphoneForm({
       </fieldset>
 
       {/* 2. Pakistani Prices & PTA Status */}
-      <fieldset id="form-sec-2" className="space-y-4 pt-5 border-t border-[#E2E8F0] scroll-mt-4">
+      <fieldset id="form-sec-2" className="space-y-4 pt-5 border-t border-[var(--ds-border)] scroll-mt-4">
         <div>
-          <legend className="font-display text-sm font-semibold text-[#0F172A]">
+          <legend className="font-display text-sm font-semibold text-[var(--ds-text)]">
             2. Pakistani Prices &amp; PTA Status
           </legend>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-[var(--ds-text-subtle)] mt-0.5">
             Select Pakistan regulatory status. Catalog headline PKR prices sync automatically from the primary variant in Section 3.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
           <div>
-            <label htmlFor="admin-pta" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-pta" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               PTA Compliance Status
             </label>
             <select
@@ -579,7 +579,7 @@ export function SmartphoneForm({
               data-field-key="ptaStatus"
               value={form.ptaStatus}
               onChange={(e) => updateField('ptaStatus', e.target.value as PTAStatus)}
-              className="w-full h-11 px-3 border border-[#CBD5E1] rounded-lg text-sm bg-white focus:border-[#047857]"
+              className="w-full h-11 px-3 border border-[var(--ds-border-strong)] rounded-lg text-sm bg-[var(--ds-surface)] text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
             >
               <option value="PTA Approved">PTA Approved</option>
               <option value="Official PTA">Official PTA</option>
@@ -587,18 +587,18 @@ export function SmartphoneForm({
             </select>
           </div>
 
-          <div className="px-4 py-3 rounded-lg bg-[#F8F9FA] border border-[#E2E8F0] flex flex-col justify-center">
-            <span className="text-xs text-[#475569]">Primary Official Price (PKR)</span>
-            <span className="mt-0.5 font-mono text-base font-semibold text-[#0F172A] tabular-nums">
+          <div className="px-4 py-3 rounded-lg bg-[var(--ds-surface-subtle)] border border-[var(--ds-border)] flex flex-col justify-center">
+            <span className="text-xs text-[var(--ds-text-muted)]">Primary Official Price (PKR)</span>
+            <span className="mt-0.5 font-mono text-base font-semibold text-[var(--ds-text)] tabular-nums">
               {Number.isFinite(primaryPriceNumeric) && primaryPriceNumeric >= 1000
                 ? formatPkr(primaryPriceNumeric)
                 : 'Enter in Section 3'}
             </span>
           </div>
 
-          <div className="px-4 py-3 rounded-lg bg-[#F8F9FA] border border-[#E2E8F0] flex flex-col justify-center">
-            <span className="text-xs text-[#475569]">Primary Non-PTA Price (Optional)</span>
-            <span className="mt-0.5 font-mono text-base font-semibold text-[#0F172A] tabular-nums">
+          <div className="px-4 py-3 rounded-lg bg-[var(--ds-surface-subtle)] border border-[var(--ds-border)] flex flex-col justify-center">
+            <span className="text-xs text-[var(--ds-text-muted)]">Primary Non-PTA Price (Optional)</span>
+            <span className="mt-0.5 font-mono text-base font-semibold text-[var(--ds-text)] tabular-nums">
               {primaryVariantDraft?.nonPtaPricePkr.trim() &&
               Number.isFinite(primaryNonPtaNumeric) &&
               primaryNonPtaNumeric >= 1000
@@ -610,7 +610,7 @@ export function SmartphoneForm({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start pt-1">
           <div>
-            <label htmlFor="admin-condition" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-condition" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Device Condition (Optional)
             </label>
             <select
@@ -618,7 +618,7 @@ export function SmartphoneForm({
               data-field-key="condition"
               value={form.condition}
               onChange={(e) => updateField('condition', e.target.value as '' | DeviceCondition)}
-              className="w-full h-11 px-3 border border-[#CBD5E1] rounded-lg text-sm bg-white focus:border-[#047857]"
+              className="w-full h-11 px-3 border border-[var(--ds-border-strong)] rounded-lg text-sm bg-[var(--ds-surface)] text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
             >
               <option value="">Not Specified (Standard Official Listing)</option>
               <option value="official-new">Official Box / Brand New</option>
@@ -628,7 +628,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-like-new-price" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-like-new-price" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Imported / Like-New PKR (Optional)
             </label>
             <input
@@ -649,7 +649,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-used-price" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-used-price" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Used Market PKR (Optional)
             </label>
             <input
@@ -672,13 +672,13 @@ export function SmartphoneForm({
       </fieldset>
 
       {/* 3. RAM & Storage Variants */}
-      <fieldset id="form-sec-3" className="space-y-4 pt-5 border-t border-[#E2E8F0] scroll-mt-4">
+      <fieldset id="form-sec-3" className="space-y-4 pt-5 border-t border-[var(--ds-border)] scroll-mt-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <legend className="font-display text-sm font-semibold text-[#0F172A]">
+            <legend className="font-display text-sm font-semibold text-[var(--ds-text)]">
               3. RAM &amp; Storage Variants
             </legend>
-            <p className="text-xs text-[#64748B] mt-0.5 tabular-nums">
+            <p className="text-xs text-[var(--ds-text-subtle)] mt-0.5 tabular-nums">
               {form.variants.length} / {MAX_VARIANTS} variants configured · Auto-synced RAM options:{' '}
               {computedRamOptions.length > 0
                 ? computedRamOptions.map((r) => `${r}GB`).join(', ')
@@ -694,7 +694,7 @@ export function SmartphoneForm({
             type="button"
             disabled={form.variants.length >= MAX_VARIANTS}
             onClick={addVariantRow}
-            className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium text-[#047857] bg-[#047857]/10 hover:bg-[#047857]/15 disabled:opacity-45 disabled:cursor-not-allowed rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium text-[var(--ds-accent-text)] bg-[var(--ds-accent-soft)] border border-[var(--ds-accent-soft-border)] hover:bg-[var(--ds-accent)]/15 disabled:opacity-45 disabled:cursor-not-allowed rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Variant
@@ -707,16 +707,16 @@ export function SmartphoneForm({
           {form.variants.map((variant, idx) => (
             <div
               key={idx}
-              className="grid grid-cols-2 sm:grid-cols-12 gap-3 items-start p-3 sm:p-3.5 bg-[#F8F9FA] border border-[#E2E8F0] rounded-lg"
+              className="grid grid-cols-2 sm:grid-cols-12 gap-3 items-start p-3 sm:p-3.5 bg-[var(--ds-surface-subtle)] border border-[var(--ds-border)] rounded-lg"
             >
               <div className="col-span-2 sm:col-span-2 flex items-center sm:pt-5">
-                <label className="inline-flex items-center gap-2 min-h-[44px] text-xs font-medium text-[#0F172A] cursor-pointer">
+                <label className="inline-flex items-center gap-2 min-h-[44px] text-xs font-medium text-[var(--ds-text)] cursor-pointer">
                   <input
                     type="radio"
                     name="primary-variant"
                     checked={form.primaryVariantIndex === idx}
                     onChange={() => updateField('primaryVariantIndex', idx)}
-                    className="w-4 h-4 accent-[#047857]"
+                    className="w-4 h-4 accent-[var(--ds-accent)]"
                   />
                   Primary
                 </label>
@@ -725,7 +725,7 @@ export function SmartphoneForm({
               <div className="sm:col-span-2">
                 <label
                   htmlFor={`variant-ram-${idx}`}
-                  className="block text-xs font-medium text-[#475569] mb-1"
+                  className="block text-xs font-medium text-[var(--ds-text-muted)] mb-1"
                 >
                   RAM (GB) *
                 </label>
@@ -749,7 +749,7 @@ export function SmartphoneForm({
               <div className="sm:col-span-2">
                 <label
                   htmlFor={`variant-storage-${idx}`}
-                  className="block text-xs font-medium text-[#475569] mb-1"
+                  className="block text-xs font-medium text-[var(--ds-text-muted)] mb-1"
                 >
                   Storage (GB) *
                 </label>
@@ -773,7 +773,7 @@ export function SmartphoneForm({
               <div className="col-span-2 sm:col-span-3">
                 <label
                   htmlFor={`variant-price-${idx}`}
-                  className="block text-xs font-medium text-[#475569] mb-1"
+                  className="block text-xs font-medium text-[var(--ds-text-muted)] mb-1"
                 >
                   Official Price (PKR) *
                 </label>
@@ -797,7 +797,7 @@ export function SmartphoneForm({
               <div className="col-span-1 sm:col-span-2">
                 <label
                   htmlFor={`variant-nonpta-${idx}`}
-                  className="block text-xs font-medium text-[#475569] mb-1"
+                  className="block text-xs font-medium text-[var(--ds-text-muted)] mb-1"
                 >
                   Non-PTA PKR
                 </label>
@@ -824,7 +824,7 @@ export function SmartphoneForm({
                   disabled={form.variants.length <= 1}
                   onClick={() => removeVariantRow(idx)}
                   aria-label={`Remove variant ${idx + 1}`}
-                  className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#475569] hover:text-red-700 hover:bg-red-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[var(--ds-text-muted)] hover:text-red-700 hover:bg-red-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -835,7 +835,7 @@ export function SmartphoneForm({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
           <div>
-            <label htmlFor="admin-storage-type" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-storage-type" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Storage Standard *
             </label>
             <input
@@ -854,7 +854,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-cardslot" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-cardslot" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Memory Card Slot *
             </label>
             <input
@@ -875,13 +875,13 @@ export function SmartphoneForm({
       </fieldset>
 
       {/* 4. Colors & Images */}
-      <fieldset id="form-sec-4" className="space-y-4 pt-5 border-t border-[#E2E8F0] scroll-mt-4">
+      <fieldset id="form-sec-4" className="space-y-4 pt-5 border-t border-[var(--ds-border)] scroll-mt-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <legend className="font-display text-sm font-semibold text-[#0F172A]">
+            <legend className="font-display text-sm font-semibold text-[var(--ds-text)]">
               4. Colors &amp; Images
             </legend>
-            <p className="text-xs text-[#64748B] mt-0.5 tabular-nums">
+            <p className="text-xs text-[var(--ds-text-subtle)] mt-0.5 tabular-nums">
               {form.colors.length} / {MAX_COLORS} official color finishes · CSS HEX (#RGB, #RGBA, #RRGGBB, or #RRGGBBAA)
             </p>
           </div>
@@ -890,7 +890,7 @@ export function SmartphoneForm({
             type="button"
             disabled={form.colors.length >= MAX_COLORS}
             onClick={addColorRow}
-            className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium text-[#047857] bg-[#047857]/10 hover:bg-[#047857]/15 disabled:opacity-45 disabled:cursor-not-allowed rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium text-[var(--ds-accent-text)] bg-[var(--ds-accent-soft)] border border-[var(--ds-accent-soft-border)] hover:bg-[var(--ds-accent)]/15 disabled:opacity-45 disabled:cursor-not-allowed rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Color Finish
@@ -903,7 +903,7 @@ export function SmartphoneForm({
           {form.colors.map((color, idx) => (
             <div
               key={idx}
-              className="p-3 bg-[#F8F9FA] border border-[#E2E8F0] rounded-lg space-y-2"
+              className="p-3 bg-[var(--ds-surface-subtle)] border border-[var(--ds-border)] rounded-lg space-y-2"
             >
               <div className="flex items-start gap-2.5">
                 <div className="pt-6 shrink-0">
@@ -912,14 +912,14 @@ export function SmartphoneForm({
                     aria-label={`Color picker for finish ${idx + 1}`}
                     value={toColorPickerHex(color.hex)}
                     onChange={(e) => updateColorField(idx, 'hex', e.target.value.toUpperCase())}
-                    className="w-11 h-11 p-1 bg-white border border-[#CBD5E1] rounded-lg cursor-pointer"
+                    className="w-11 h-11 p-1 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg cursor-pointer"
                   />
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <label
                     htmlFor={`color-name-${idx}`}
-                    className="block text-xs font-medium text-[#475569] mb-1"
+                    className="block text-xs font-medium text-[var(--ds-text-muted)] mb-1"
                   >
                     Finish Name *
                   </label>
@@ -941,7 +941,7 @@ export function SmartphoneForm({
                 <div className="w-28 shrink-0">
                   <label
                     htmlFor={`color-hex-${idx}`}
-                    className="block text-xs font-medium text-[#475569] mb-1"
+                    className="block text-xs font-medium text-[var(--ds-text-muted)] mb-1"
                   >
                     HEX *
                   </label>
@@ -966,7 +966,7 @@ export function SmartphoneForm({
                     disabled={form.colors.length <= 1}
                     onClick={() => removeColorRow(idx)}
                     aria-label={`Remove color ${idx + 1}`}
-                    className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#475569] hover:text-red-700 hover:bg-red-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[var(--ds-text-muted)] hover:text-red-700 hover:bg-red-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -978,14 +978,14 @@ export function SmartphoneForm({
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start pt-1">
           <div className="md:col-span-4">
-            <label htmlFor="admin-camera-style" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-camera-style" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Vector Camera Island Style
             </label>
             <select
               id="admin-camera-style"
               value={form.cameraStyle}
               onChange={(e) => updateField('cameraStyle', e.target.value as CameraIslandStyle)}
-              className="w-full h-11 px-3 border border-[#CBD5E1] rounded-lg text-sm bg-white focus:border-[#047857]"
+              className="w-full h-11 px-3 border border-[var(--ds-border-strong)] rounded-lg text-sm bg-[var(--ds-surface)] text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
             >
               {CAMERA_STYLES.map((cs) => (
                 <option key={cs.value} value={cs.value}>
@@ -996,7 +996,7 @@ export function SmartphoneForm({
           </div>
 
           <div className="md:col-span-6">
-            <label htmlFor="admin-image" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-image" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Device Image URL (HTTPS or /src/assets/images/)
             </label>
             <input
@@ -1015,7 +1015,7 @@ export function SmartphoneForm({
           </div>
 
           <div className="md:col-span-2 flex items-center md:justify-end">
-            <div className="w-20 h-20 rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] flex items-center justify-center overflow-hidden shrink-0">
+            <div className="w-20 h-20 rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface-subtle)] flex items-center justify-center overflow-hidden shrink-0">
               {canPreviewImage && !previewFailed ? (
                 <img
                   src={trimmedImageUrl}
@@ -1025,7 +1025,7 @@ export function SmartphoneForm({
                   className="w-full h-full object-contain p-1.5"
                 />
               ) : (
-                <div className="flex flex-col items-center justify-center text-center px-1 text-[#64748B]">
+                <div className="flex flex-col items-center justify-center text-center px-1 text-[var(--ds-text-subtle)]">
                   <ImageIcon className="w-5 h-5 mb-1" />
                   <span className="text-[10px] leading-tight">
                     {trimmedImageUrl ? 'No preview' : 'Vector'}
@@ -1038,19 +1038,19 @@ export function SmartphoneForm({
       </fieldset>
 
       {/* 5. Display & Performance */}
-      <fieldset id="form-sec-5" className="space-y-4 pt-5 border-t border-[#E2E8F0] scroll-mt-4">
+      <fieldset id="form-sec-5" className="space-y-4 pt-5 border-t border-[var(--ds-border)] scroll-mt-4">
         <div>
-          <legend className="font-display text-sm font-semibold text-[#0F172A]">
+          <legend className="font-display text-sm font-semibold text-[var(--ds-text)]">
             5. Display &amp; Performance
           </legend>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-[var(--ds-text-subtle)] mt-0.5">
             Screen panel geometry, brightness, glass protection, processor, and OS.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label htmlFor="admin-display-type" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-display-type" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Display Panel Type *
             </label>
             <input
@@ -1068,7 +1068,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-resolution" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-resolution" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Display Resolution *
             </label>
             <input
@@ -1086,7 +1086,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-screen-inches" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-screen-inches" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Size (&quot;) · Refresh (Hz) · Nits *
             </label>
             <div className="grid grid-cols-3 gap-1.5">
@@ -1142,7 +1142,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-protection" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-protection" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Glass Protection *
             </label>
             <input
@@ -1160,7 +1160,7 @@ export function SmartphoneForm({
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="admin-chipset" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-chipset" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Processor / Chipset *
             </label>
             <input
@@ -1178,7 +1178,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-cpu" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-cpu" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               CPU Architecture *
             </label>
             <input
@@ -1196,7 +1196,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-gpu" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-gpu" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               GPU *
             </label>
             <input
@@ -1214,7 +1214,7 @@ export function SmartphoneForm({
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="admin-os" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-os" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Operating System *
             </label>
             <input
@@ -1232,7 +1232,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-antutu" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-antutu" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               AnTuTu v10 (Optional)
             </label>
             <input
@@ -1253,12 +1253,12 @@ export function SmartphoneForm({
           </div>
 
           <div className="flex items-end">
-            <label className="inline-flex items-center gap-2.5 min-h-[44px] px-3 w-full rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] text-xs font-medium text-[#0F172A] cursor-pointer">
+            <label className="inline-flex items-center gap-2.5 min-h-[44px] px-3 w-full rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface-subtle)] text-xs font-medium text-[var(--ds-text)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={form.curvedDisplay}
                 onChange={(e) => updateField('curvedDisplay', e.target.checked)}
-                className="w-4 h-4 accent-[#047857]"
+                className="w-4 h-4 accent-[var(--ds-accent)]"
               />
               Curved Edge Display
             </label>
@@ -1267,19 +1267,19 @@ export function SmartphoneForm({
       </fieldset>
 
       {/* 6. Camera & Battery */}
-      <fieldset id="form-sec-6" className="space-y-4 pt-5 border-t border-[#E2E8F0] scroll-mt-4">
+      <fieldset id="form-sec-6" className="space-y-4 pt-5 border-t border-[var(--ds-border)] scroll-mt-4">
         <div>
-          <legend className="font-display text-sm font-semibold text-[#0F172A]">
+          <legend className="font-display text-sm font-semibold text-[var(--ds-text)]">
             6. Camera &amp; Battery
           </legend>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-[var(--ds-text-subtle)] mt-0.5">
             Rear and front camera specifications, video modes, battery capacity, and charging wattage.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label htmlFor="admin-main-mp" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-main-mp" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Main (MP) · Front (MP) *
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -1315,7 +1315,7 @@ export function SmartphoneForm({
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="admin-rear-setup" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-rear-setup" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Rear Camera Setup *
             </label>
             <input
@@ -1333,7 +1333,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-front-details" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-front-details" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Front Camera Details *
             </label>
             <input
@@ -1351,7 +1351,7 @@ export function SmartphoneForm({
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="admin-rear-features" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-rear-features" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Camera Features *
             </label>
             <input
@@ -1369,7 +1369,7 @@ export function SmartphoneForm({
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="admin-video" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-video" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Rear Video Recording *
             </label>
             <input
@@ -1387,7 +1387,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-battery-mah" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-battery-mah" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Battery (mAh) · Wired (W) · Wireless (W)
             </label>
             <div className="grid grid-cols-3 gap-1.5">
@@ -1443,7 +1443,7 @@ export function SmartphoneForm({
           </div>
 
           <div className="sm:col-span-2 lg:col-span-3">
-            <label htmlFor="admin-charging-note" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-charging-note" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Charging Benchmark Note *
             </label>
             <input
@@ -1463,26 +1463,26 @@ export function SmartphoneForm({
       </fieldset>
 
       {/* 7. Connectivity & Build */}
-      <fieldset id="form-sec-7" className="space-y-4 pt-5 border-t border-[#E2E8F0] scroll-mt-4">
+      <fieldset id="form-sec-7" className="space-y-4 pt-5 border-t border-[var(--ds-border)] scroll-mt-4">
         <div>
-          <legend className="font-display text-sm font-semibold text-[#0F172A]">
+          <legend className="font-display text-sm font-semibold text-[var(--ds-text)]">
             7. Connectivity &amp; Build
           </legend>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-[var(--ds-text-subtle)] mt-0.5">
             5G/4G radio, SIM trays, wireless standards, chassis dimensions, IP protection, and biometrics.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label htmlFor="admin-network" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-network" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Network Support
             </label>
             <select
               id="admin-network"
               value={form.network}
               onChange={(e) => updateField('network', e.target.value as '5G' | '4G LTE')}
-              className="w-full h-11 px-3 border border-[#CBD5E1] rounded-lg text-sm bg-white focus:border-[#047857]"
+              className="w-full h-11 px-3 border border-[var(--ds-border-strong)] rounded-lg text-sm bg-[var(--ds-surface)] text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
             >
               <option value="5G">5G</option>
               <option value="4G LTE">4G LTE</option>
@@ -1490,7 +1490,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-sim" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-sim" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               SIM Configuration *
             </label>
             <input
@@ -1508,7 +1508,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-wifi" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-wifi" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Wi-Fi · Bluetooth *
             </label>
             <div className="grid grid-cols-2 gap-1.5">
@@ -1540,7 +1540,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-usb" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-usb" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               USB Port *
             </label>
             <input
@@ -1558,7 +1558,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-dimensions" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-dimensions" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Dimensions (mm) · Weight (g) *
             </label>
             <div className="grid grid-cols-3 gap-1.5">
@@ -1592,7 +1592,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-materials" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-materials" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Build Materials *
             </label>
             <input
@@ -1610,7 +1610,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-ip" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-ip" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               IP Rating *
             </label>
             <input
@@ -1628,7 +1628,7 @@ export function SmartphoneForm({
           </div>
 
           <div>
-            <label htmlFor="admin-biometrics" className="block text-xs font-medium text-[#334155] mb-1">
+            <label htmlFor="admin-biometrics" className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1">
               Biometrics *
             </label>
             <input
@@ -1646,12 +1646,12 @@ export function SmartphoneForm({
           </div>
 
           <div className="sm:col-span-2 lg:col-span-4">
-            <label className="inline-flex items-center gap-2.5 min-h-[44px] px-3 rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] text-xs font-medium text-[#0F172A] cursor-pointer">
+            <label className="inline-flex items-center gap-2.5 min-h-[44px] px-3 rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface-subtle)] text-xs font-medium text-[var(--ds-text)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={form.nfc}
                 onChange={(e) => updateField('nfc', e.target.checked)}
-                className="w-4 h-4 accent-[#047857]"
+                className="w-4 h-4 accent-[var(--ds-accent)]"
               />
               NFC Enabled
             </label>
@@ -1660,8 +1660,8 @@ export function SmartphoneForm({
       </fieldset>
 
       {/* Form Actions Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#E2E8F0]">
-        <p className="text-xs text-[#64748B] tabular-nums">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--ds-border)]">
+        <p className="text-xs text-[var(--ds-text-subtle)] tabular-nums">
           {form.variants.length} variants · {form.colors.length} finishes ready to publish
         </p>
         <div className="flex items-center gap-2.5 ml-auto">
@@ -1669,14 +1669,14 @@ export function SmartphoneForm({
             type="button"
             disabled={isBusy}
             onClick={onClose}
-            className="px-4 min-h-[44px] text-xs font-medium text-[#334155] bg-[#F8F9FA] border border-[#CBD5E1] hover:border-[#0F172A] disabled:opacity-50 cursor-pointer rounded-lg whitespace-nowrap shrink-0"
+            className="px-4 min-h-[44px] text-xs font-medium text-[var(--ds-text-secondary)] bg-[var(--ds-surface-subtle)] border border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] disabled:opacity-50 cursor-pointer rounded-lg whitespace-nowrap shrink-0 transition-colors"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={isBusy}
-            className="px-5 min-h-[44px] text-xs font-medium text-white bg-[#047857] hover:bg-[#065F46] disabled:opacity-50 rounded-lg inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+            className="px-5 min-h-[44px] text-xs font-medium text-white [background:var(--ds-cta-gradient)] hover:[background:var(--ds-cta-gradient-hover)] shadow-sm disabled:opacity-50 rounded-lg inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 transition-all"
           >
             {isBusy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
             {editingPhone ? 'Save Changes' : 'Save Smartphone'}

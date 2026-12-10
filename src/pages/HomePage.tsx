@@ -446,18 +446,18 @@ export function HomePage({
     <div>
       {/* Hero / Page Header */}
       {!isCatalogView ? (
-        <section className="bg-white border-b border-[#E2E8F0]">
+        <section className="[background:var(--ds-hero-bg)] border-b border-[var(--ds-hero-border)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
               {/* Left Copy & Search Anchor */}
               <div className="lg:col-span-6 flex flex-col justify-center">
-                <p className="text-xs font-semibold text-[#047857] tracking-wide mb-3">
+                <p className="text-xs font-semibold text-[var(--ds-hero-kicker)] tracking-wide mb-3">
                   DialSpecs · Explore Technology.
                 </p>
-                <h1 className="font-display text-[clamp(2.25rem,3.8vw,3.35rem)] font-bold tracking-tight text-[#0F172A] leading-[1.1] text-balance">
+                <h1 className="font-display text-[clamp(2.25rem,3.8vw,3.35rem)] font-bold tracking-tight text-[var(--ds-hero-text)] leading-[1.1] text-balance">
                   Verified mobile specs and PKR rates, side by side.
                 </h1>
-                <p className="mt-4 text-base text-[#475569] leading-relaxed max-w-xl">
+                <p className="mt-4 text-base text-[var(--ds-hero-muted)] leading-relaxed max-w-xl">
                   Compare PTA-approved prices, AMOLED displays, camera sensors, chipsets, and battery charging across leading smartphone brands in Pakistan including Samsung, Apple, Xiaomi, Redmi, POCO, Vivo, Oppo, Infinix, Tecno, Realme, HONOR, OnePlus, Motorola, Nothing, and local manufacturers.
                 </p>
 
@@ -474,12 +474,12 @@ export function HomePage({
                       onChange={(e) => setHeroSearch(e.target.value)}
                       placeholder="Search Galaxy S24 Ultra, iPhone 16, Snapdragon, 5G..."
                       aria-label="Search smartphones by model or processor"
-                      className="w-full h-11 pl-10 pr-4 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-sm text-[#0F172A] placeholder:text-[#475569] focus:border-[#047857] focus-visible:ring-2 focus-visible:ring-[#047857]/25"
+                      className="w-full h-11 pl-10 pr-4 bg-white border border-[var(--ds-border-strong)] rounded-lg text-sm text-[#0B1120] placeholder:text-[#475569] focus:border-[var(--ds-accent)] focus-visible:ring-2 focus-visible:ring-[var(--ds-accent)]/25 shadow-sm"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="h-11 px-5 bg-[#047857] hover:bg-[#065F46] text-white text-sm font-medium rounded-lg transition-colors duration-150 inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="h-11 px-5 [background:var(--ds-cta-gradient)] hover:[background:var(--ds-cta-gradient-hover)] text-white text-sm font-medium rounded-lg transition-all duration-150 inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
                   >
                     Find Specs
                     <ArrowRight className="w-4 h-4" />
@@ -487,19 +487,19 @@ export function HomePage({
                 </form>
 
                 {/* Quick Budget Shortcuts & Direct Full Catalog Link */}
-                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#475569]">
-                  <span className="font-medium text-[#0F172A] py-2">Popular tiers:</span>
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--ds-hero-muted)]">
+                  <span className="font-medium text-[var(--ds-hero-text)] py-2">Popular tiers:</span>
                   <button
                     type="button"
                     onClick={() => onNavigate('/phones?budget=under-50k')}
-                    className="min-h-[44px] inline-flex items-center hover:text-[#047857] underline underline-offset-4 decoration-[#CBD5E1] hover:decoration-[#047857] cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center hover:text-[var(--ds-hero-kicker)] underline underline-offset-4 decoration-[var(--ds-hero-border)] hover:decoration-[var(--ds-hero-kicker)] cursor-pointer transition-colors"
                   >
                     Under Rs. 50,000
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigate('/phones?budget=50k-100k')}
-                    className="min-h-[44px] inline-flex items-center hover:text-[#047857] underline underline-offset-4 decoration-[#CBD5E1] hover:decoration-[#047857] cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center hover:text-[var(--ds-hero-kicker)] underline underline-offset-4 decoration-[var(--ds-hero-border)] hover:decoration-[var(--ds-hero-kicker)] cursor-pointer transition-colors"
                   >
                     Rs. 50k – 100k
                   </button>
@@ -508,7 +508,7 @@ export function HomePage({
                     onClick={() => {
                       onNavigate('/compare/samsung-galaxy-s24-ultra-vs-apple-iphone-16-pro-max');
                     }}
-                    className="min-h-[44px] inline-flex items-center hover:text-[#047857] underline underline-offset-4 decoration-[#CBD5E1] hover:decoration-[#047857] cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center hover:text-[var(--ds-hero-kicker)] underline underline-offset-4 decoration-[var(--ds-hero-border)] hover:decoration-[var(--ds-hero-kicker)] cursor-pointer transition-colors"
                   >
                     S24 Ultra vs iPhone 16 Pro Max
                   </button>
@@ -517,7 +517,7 @@ export function HomePage({
 
               {/* Right Studio Hardware Photography (Optimized WebP + explicit dimensions + fetchPriority=high) */}
               <div className="lg:col-span-6">
-                <div className="relative h-full min-h-[260px] lg:min-h-[380px] rounded-xl overflow-hidden bg-[#F1F5F9] border border-[#E2E8F0]">
+                <div className="relative h-full min-h-[260px] lg:min-h-[380px] rounded-xl overflow-hidden bg-[var(--ds-hero-card-bg)] border border-[var(--ds-hero-border)] shadow-[0_20px_48px_-14px_rgba(37,99,235,0.28)]">
                   <img
                     src="/src/assets/images/hero_smartphones_pakistan_1796114072853.webp"
                     srcSet="/src/assets/images/hero_smartphones_pakistan_1796114072853-800w.webp 800w, /src/assets/images/hero_smartphones_pakistan_1796114072853.webp 1376w"
@@ -530,7 +530,7 @@ export function HomePage({
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-center lg:h-full"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-5 text-white">
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#070B19]/85 via-[#070B19]/45 to-transparent p-5 text-white">
                     <p className="text-xs text-white/90">Featured Flagship Showcase</p>
                     <p className="font-display text-base font-semibold">
                       2024–2026 PTA-Approved Flagships &amp; Mid-Range Leaders
@@ -541,36 +541,36 @@ export function HomePage({
             </div>
 
             {/* Full-Width 4-Column Market Strip */}
-            <div className="mt-10 pt-8 border-t border-[#E2E8F0] grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="mt-10 pt-8 border-t border-[var(--ds-hero-border)] grid grid-cols-2 lg:grid-cols-4 gap-6">
               <div>
-                <div className="font-mono tabular-nums text-2xl font-semibold text-[#0F172A]">
+                <div className="font-mono tabular-nums text-2xl font-semibold text-[var(--ds-hero-text)]">
                   Full Specs
                 </div>
-                <p className="text-xs text-[#475569] mt-1">
+                <p className="text-xs text-[var(--ds-hero-muted)] mt-1">
                   Detailed chipset, camera &amp; display specs
                 </p>
               </div>
               <div>
-                <div className="font-mono tabular-nums text-2xl font-semibold text-[#0F172A]">
+                <div className="font-mono tabular-nums text-2xl font-semibold text-[var(--ds-hero-text)]">
                   Top Brands
                 </div>
-                <p className="text-xs text-[#475569] mt-1">
+                <p className="text-xs text-[var(--ds-hero-muted)] mt-1">
                   Official local assembly, authorized distributors &amp; import channels
                 </p>
               </div>
               <div>
-                <div className="font-mono tabular-nums text-2xl font-semibold text-[#0F172A]">
+                <div className="font-mono tabular-nums text-2xl font-semibold text-[var(--ds-hero-text)]">
                   PKR Prices
                 </div>
-                <p className="text-xs text-[#475569] mt-1">
+                <p className="text-xs text-[var(--ds-hero-muted)] mt-1">
                   PTA-approved &amp; Non-PTA market rates
                 </p>
               </div>
               <div>
-                <div className="font-mono tabular-nums text-2xl font-semibold text-[#0F172A]">
+                <div className="font-mono tabular-nums text-2xl font-semibold text-[var(--ds-hero-text)]">
                   3-Way Matrix
                 </div>
-                <p className="text-xs text-[#475569] mt-1">
+                <p className="text-xs text-[var(--ds-hero-muted)] mt-1">
                   Instant side-by-side specification differences
                 </p>
               </div>
@@ -578,37 +578,37 @@ export function HomePage({
           </div>
         </section>
       ) : (
-        <section className="bg-white border-b border-[#E2E8F0]">
+        <section className="[background:var(--ds-hero-bg)] border-b border-[var(--ds-hero-border)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <nav aria-label="Breadcrumb" className="text-xs text-[#475569] mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <nav aria-label="Breadcrumb" className="text-xs text-[var(--ds-hero-muted)] flex flex-wrap items-center gap-x-2 gap-y-1 mb-2">
               <a
                 href="/"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/');
                 }}
-                className="hover:text-[#0F172A] inline-flex items-center min-h-[44px] px-1"
+                className="hover:text-[var(--ds-hero-text)] inline-flex items-center min-h-[44px] px-1 transition-colors"
               >
                 Home
               </a>
               <span aria-hidden="true">/</span>
-              <span className="text-[#0F172A] font-medium">
+              <span className="text-[var(--ds-hero-text)] font-medium">
                 {activeBrandMeta ? `${activeBrandMeta.name} Smartphones` : 'All Smartphones'}
               </span>
             </nav>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A]">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ds-hero-text)]">
               {activeBrandMeta
                 ? `${activeBrandMeta.name} Mobile Prices & Specs in Pakistan`
                 : 'All Smartphone Specifications & PKR Prices'}
             </h1>
-            <p className="mt-1.5 text-sm text-[#475569] max-w-3xl">
+            <p className="mt-1.5 text-sm text-[var(--ds-hero-muted)] max-w-3xl">
               {activeBrandMeta
                 ? `${activeBrandMeta.tagline} · ${activeBrandMeta.availabilityLabel} · ${activeBrandMeta.distributor}`
                 : 'Filter across active smartphone brands in Pakistan by PKR budget, hardware specifications, PTA status, or model name.'}
             </p>
             {activeBrandMeta && isPtaEligibleBrand(activeBrandMeta.slug) && (
-              <p className="mt-1.5 text-xs text-[#475569]">
-                <strong className="font-medium text-[#0F172A]">PTA &amp; Market Status:</strong>{' '}
+              <p className="mt-1.5 text-xs text-[var(--ds-hero-muted)]">
+                <strong className="font-medium text-[var(--ds-hero-text)]">PTA &amp; Market Status:</strong>{' '}
                 {activeBrandMeta.ptaSummary}
               </p>
             )}
@@ -620,13 +620,13 @@ export function HomePage({
       {!isCatalogView ? (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
           {/* Compact Brand Directory Strip (#brands anchor target) */}
-          <section id="brands" aria-labelledby="homepage-brands-heading" className="pb-8 border-b border-[#E2E8F0]">
+          <section id="brands" aria-labelledby="homepage-brands-heading" className="pb-8 border-b border-[var(--ds-border)]">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
               <div>
-                <h2 id="homepage-brands-heading" className="font-display text-xl sm:text-2xl font-bold text-[#0F172A]">
+                <h2 id="homepage-brands-heading" className="font-display text-xl sm:text-2xl font-bold text-[var(--ds-text)]">
                   Browse by Brand
                 </h2>
-                <p className="text-sm text-[#475569] mt-0.5">
+                <p className="text-sm text-[var(--ds-text-muted)] mt-0.5">
                   Jump straight into any smartphone brand or open the full searchable catalog.
                 </p>
               </div>
@@ -636,7 +636,7 @@ export function HomePage({
                   e.preventDefault();
                   onNavigate('/phones');
                 }}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 bg-[#047857] hover:bg-[#065F46] text-white text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 [background:var(--ds-cta-gradient)] hover:[background:var(--ds-cta-gradient-hover)] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shrink-0 shadow-sm"
               >
                 <span>View All Phones</span>
                 <ArrowRight className="w-4 h-4" />
@@ -652,7 +652,7 @@ export function HomePage({
                     e.preventDefault();
                     onNavigate(`/brand/${brand.slug}`);
                   }}
-                  className="inline-flex items-center min-h-[44px] px-3.5 bg-white border border-[#E2E8F0] hover:border-[#047857] hover:text-[#047857] rounded-lg text-sm font-medium text-[#0F172A] transition-colors"
+                  className="inline-flex items-center min-h-[44px] px-3.5 bg-[var(--ds-surface)] border border-[var(--ds-border)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] hover:bg-[var(--ds-accent-soft)] rounded-lg text-sm font-medium text-[var(--ds-text)] transition-colors"
                 >
                   <span>{brand.name}</span>
                 </a>
@@ -665,17 +665,17 @@ export function HomePage({
             <div className="space-y-10" aria-label="Loading curated smartphone categories">
               {[0, 1].map((row) => (
                 <div key={row} className="space-y-4">
-                  <div className="h-6 w-56 bg-[#E2E8F0] rounded animate-pulse" />
+                  <div className="h-6 w-56 bg-[var(--ds-border)] rounded animate-pulse" />
                   <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 lg:gap-6">
                     {Array.from({ length: 6 }).map((_, idx) => (
                       <div
                         key={idx}
-                        className="bg-white border border-[#E2E8F0] rounded-xl p-5 animate-pulse space-y-4"
+                        className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-5 animate-pulse space-y-4"
                       >
-                        <div className="h-44 bg-[#F1F5F9] rounded-lg" />
-                        <div className="h-4 w-2/3 bg-[#E2E8F0] rounded" />
-                        <div className="h-3 w-1/2 bg-[#F1F5F9] rounded" />
-                        <div className="h-8 w-full bg-[#F1F5F9] rounded-lg" />
+                        <div className="h-44 [background:var(--ds-card-stage)] rounded-lg" />
+                        <div className="h-4 w-2/3 bg-[var(--ds-border)] rounded" />
+                        <div className="h-3 w-1/2 bg-[var(--ds-surface-subtle)] rounded" />
+                        <div className="h-8 w-full bg-[var(--ds-surface-subtle)] rounded-lg" />
                       </div>
                     ))}
                   </div>
@@ -684,24 +684,30 @@ export function HomePage({
             </div>
           ) : (
             <div className="space-y-14">
-              {curatedCategories.map((category) => (
+              {curatedCategories.map((category, idx) => (
                 <section
                   key={category.id}
                   aria-labelledby={`category-heading-${category.id}`}
                   className="pt-2"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-6 border-b border-[#E2E8F0]">
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-6 border-b border-[var(--ds-border)]">
                     <div>
                       <h2
                         id={`category-heading-${category.id}`}
-                        className="font-display text-2xl font-bold text-[#0F172A]"
+                        className="font-display text-2xl font-bold text-[var(--ds-text)]"
                       >
-                        <span className="font-mono text-lg text-[#047857] mr-2">
+                        <span
+                          className={`font-mono text-lg mr-2 ${
+                            idx % 2 === 0
+                              ? 'text-[var(--ds-accent-text)]'
+                              : 'text-[var(--ds-secondary-violet)]'
+                          }`}
+                        >
                           {category.numberLabel}
                         </span>
                         {category.title}
                       </h2>
-                      <p className="text-sm text-[#475569] mt-1">
+                      <p className="text-sm text-[var(--ds-text-muted)] mt-1">
                         {category.subtitle}
                       </p>
                     </div>
@@ -711,7 +717,7 @@ export function HomePage({
                         e.preventDefault();
                         onNavigate(category.viewAllHref);
                       }}
-                      className="self-start sm:self-auto inline-flex items-center gap-1.5 min-h-[44px] px-3 text-sm font-medium text-[#047857] hover:text-[#065F46] whitespace-nowrap shrink-0 underline underline-offset-4 decoration-[#047857]/35 hover:decoration-[#065F46]"
+                      className="self-start sm:self-auto inline-flex items-center gap-1.5 min-h-[44px] px-3 text-sm font-medium text-[var(--ds-accent-text)] hover:text-[var(--ds-accent-hover)] whitespace-nowrap shrink-0 underline underline-offset-4 decoration-[var(--ds-accent-soft-border)] hover:decoration-[var(--ds-accent-hover)]"
                     >
                       <span>{category.viewAllLabel}</span>
                       <ArrowRight className="w-4 h-4" />
@@ -735,12 +741,12 @@ export function HomePage({
           )}
 
           {/* Bottom Full Catalog CTA Banner */}
-          <section className="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <section className="[background:var(--ds-banner-bg)] border border-[var(--ds-hero-border)] rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
             <div>
-              <h2 className="font-display text-xl font-bold text-[#0F172A]">
+              <h2 className="font-display text-xl font-bold text-[var(--ds-banner-text)]">
                 Explore the Complete DialSpecs Catalog
               </h2>
-              <p className="text-sm text-[#475569] mt-1">
+              <p className="text-sm text-[var(--ds-banner-muted)] mt-1">
                 Browse smartphones across leading brands with RAM, chipset, camera, and PKR budget filters.
               </p>
             </div>
@@ -750,7 +756,7 @@ export function HomePage({
                 e.preventDefault();
                 onNavigate('/phones');
               }}
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 bg-[#0F172A] hover:bg-[#1E293B] text-white text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 [background:var(--ds-cta-gradient)] hover:[background:var(--ds-cta-gradient-hover)] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shrink-0 shadow-sm"
             >
               <span>View All Phones</span>
               <ArrowRight className="w-4 h-4" />
@@ -761,13 +767,13 @@ export function HomePage({
           <section
             id="guides"
             aria-labelledby="guides-heading"
-            className="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-8"
+            className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-6 sm:p-8"
           >
             <div className="max-w-2xl mb-7">
-              <h2 id="guides-heading" className="font-display text-2xl font-bold text-[#0F172A]">
+              <h2 id="guides-heading" className="font-display text-2xl font-bold text-[var(--ds-text)]">
                 Guides &amp; Best Phones
               </h2>
-              <p className="text-sm text-[#475569] mt-1.5 leading-relaxed">
+              <p className="text-sm text-[var(--ds-text-muted)] mt-1.5 leading-relaxed">
                 Explore curated buying guides by hardware strength, PKR budget tier, and imported approval category across Pakistan.
               </p>
             </div>
@@ -778,21 +784,24 @@ export function HomePage({
                   {
                     category: 'Best Smartphone Guides' as SeoGuideCategory,
                     label: '01. Best by Feature',
+                    accentClass: 'text-[var(--ds-accent-text)]',
                   },
                   {
                     category: 'Budget-Based Guides' as SeoGuideCategory,
                     label: '02. By Budget in PKR',
+                    accentClass: 'text-[var(--ds-secondary-violet)]',
                   },
                   {
                     category: 'PTA & Imported Guides' as SeoGuideCategory,
                     label: '03. PTA & Imported Guides',
+                    accentClass: 'text-[var(--ds-secondary-cyan)]',
                   },
                 ] as const
               ).map((group) => {
                 const items = SEO_GUIDES.filter((g) => g.category === group.category);
                 return (
                   <div key={group.category}>
-                    <h3 className="font-display text-sm font-semibold text-[#0F172A] pb-2 mb-3 border-b border-[#E2E8F0]">
+                    <h3 className={`font-display text-sm font-semibold pb-2 mb-3 border-b border-[var(--ds-border)] ${group.accentClass}`}>
                       {group.label}
                     </h3>
                     <ul className="space-y-1">
@@ -804,16 +813,16 @@ export function HomePage({
                               e.preventDefault();
                               onNavigate(`/${guide.slug}`);
                             }}
-                            className="inline-flex items-center justify-between w-full min-h-[40px] py-1.5 text-sm text-[#334155] hover:text-[#047857] transition-colors group"
+                            className="inline-flex items-center justify-between w-full min-h-[40px] py-1.5 text-sm text-[var(--ds-text-secondary)] hover:text-[var(--ds-accent-text)] transition-colors group"
                           >
                             <span>{guide.shortTitle}</span>
-                            <ArrowRight className="w-3.5 h-3.5 text-[#94A3B8] group-hover:text-[#047857] shrink-0" />
+                            <ArrowRight className="w-3.5 h-3.5 text-[var(--ds-text-subtle)] group-hover:text-[var(--ds-accent-text)] shrink-0" />
                           </a>
                         </li>
                       ))}
                     </ul>
                     {group.category === 'PTA & Imported Guides' && (
-                      <p className="mt-3 text-xs text-[#64748B] leading-relaxed">
+                      <p className="mt-3 text-xs text-[var(--ds-text-subtle)] leading-relaxed">
                         PTA approval guides apply strictly to Samsung, Apple, Google Pixel, Motorola, and OnePlus devices.
                       </p>
                     )}
@@ -828,10 +837,10 @@ export function HomePage({
           <div id="brands" className="flex flex-col gap-4 mb-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
-                <h2 className="font-display text-2xl font-bold text-[#0F172A]">
+                <h2 className="font-display text-2xl font-bold text-[var(--ds-text)]">
                   Browse Smartphones
                 </h2>
-                <p className="text-sm text-[#475569] mt-0.5">
+                <p className="text-sm text-[var(--ds-text-muted)] mt-0.5">
                   {filteredPhones.length === 0
                     ? 'No matching devices found'
                     : selectedBrand !== 'all' && activeBrandMeta
@@ -844,7 +853,7 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="self-start sm:self-auto inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-xs font-medium text-[#047857] hover:text-[#065F46] cursor-pointer rounded-md whitespace-nowrap"
+                  className="self-start sm:self-auto inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-xs font-medium text-[var(--ds-accent-text)] hover:text-[var(--ds-accent-hover)] cursor-pointer rounded-md whitespace-nowrap"
                 >
                   <X className="w-3.5 h-3.5" />
                   Reset all filters
@@ -856,7 +865,7 @@ export function HomePage({
             <div
               role="tablist"
               aria-label="Filter smartphones by brand"
-              className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-[#E2E8F0]"
+              className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-[var(--ds-border)]"
             >
               {TAB_KEYS.map((slug, index) => {
                 const active = selectedBrand === slug;
@@ -880,8 +889,8 @@ export function HomePage({
                     onKeyDown={(e) => handleTabKeyDown(e, index)}
                     className={`px-3.5 min-h-[44px] inline-flex items-center text-sm font-medium rounded-t-lg border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
-                        ? 'border-[#047857] text-[#047857] bg-[#047857]/5'
-                        : 'border-transparent text-[#475569] hover:text-[#0F172A]'
+                        ? 'border-[var(--ds-accent)] text-[var(--ds-accent-text)] bg-[var(--ds-accent-soft)]'
+                        : 'border-transparent text-[var(--ds-text-muted)] hover:text-[var(--ds-text)]'
                     }`}
                   >
                     <span>{brandName}</span>
@@ -893,21 +902,21 @@ export function HomePage({
             {/* Primary Search, Budget, Sort & Spec Filters Toggle */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
               <div className="md:col-span-5 relative">
-                <Search className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[var(--ds-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="search"
                   value={searchInput}
                   onChange={(e) => handleSearchChange(e.target.value)}
                   placeholder="Search model, chipset, RAM, camera, or PTA status..."
                   aria-label="Filter phones by name or specifications"
-                  className="w-full h-11 pl-10 pr-10 bg-white border border-[#CBD5E1] rounded-lg text-sm text-[#0F172A] placeholder:text-[#475569] focus:border-[#047857] focus-visible:ring-2 focus-visible:ring-[#047857]/25"
+                  className="w-full h-11 pl-10 pr-10 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-sm text-[var(--ds-text)] placeholder:text-[var(--ds-text-muted)] focus:border-[var(--ds-accent)] focus-visible:ring-2 focus-visible:ring-[var(--ds-accent)]/25"
                 />
                 {searchInput.trim().length > 0 && (
                   <button
                     type="button"
                     onClick={() => handleSearchChange('')}
                     aria-label="Clear search query"
-                    className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 inline-flex items-center justify-center rounded-md text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 inline-flex items-center justify-center rounded-md text-[var(--ds-text-muted)] hover:text-[var(--ds-text)] hover:bg-[var(--ds-surface-subtle)] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -919,7 +928,7 @@ export function HomePage({
                   value={budget}
                   onChange={(e) => handleBudgetChange(e.target.value as PriceRangeKey)}
                   aria-label="Filter by PKR budget"
-                  className="w-full h-11 px-3 bg-white border border-[#CBD5E1] rounded-lg text-sm text-[#0F172A] focus:border-[#047857]"
+                  className="w-full h-11 px-3 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-sm text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
                 >
                   {PRICE_RANGES.map((range) => (
                     <option key={range.key} value={range.key}>
@@ -939,7 +948,7 @@ export function HomePage({
                     syncUrlParams({ sort: next, pageNumber: 1 });
                   }}
                   aria-label="Sort smartphones"
-                  className="w-full h-11 px-3 bg-white border border-[#CBD5E1] rounded-lg text-sm text-[#0F172A] focus:border-[#047857]"
+                  className="w-full h-11 px-3 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-sm text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
                 >
                   <option value="popular">Sort: Popular</option>
                   <option value="latest">Sort: Latest Releases</option>
@@ -958,8 +967,8 @@ export function HomePage({
                   onClick={() => setSpecFiltersOpen((prev) => !prev)}
                   className={`w-full h-11 px-3 inline-flex items-center justify-center gap-2 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
                     specFiltersOpen || activeSpecFilterCount > 0
-                      ? 'bg-[#047857]/10 border-[#047857] text-[#065F46]'
-                      : 'bg-white border-[#CBD5E1] text-[#334155] hover:border-[#0F172A]'
+                      ? 'bg-[var(--ds-accent-soft)] border-[var(--ds-accent)] text-[var(--ds-accent-text)]'
+                      : 'bg-[var(--ds-surface)] border-[var(--ds-border-strong)] text-[var(--ds-text-secondary)] hover:border-[var(--ds-accent)]'
                   }`}
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
@@ -972,9 +981,9 @@ export function HomePage({
 
             {/* Expandable Specification Filters (Network, PTA Status, RAM, Key Hardware) */}
             {specFiltersOpen && (
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 p-3.5 bg-white border border-[#E2E8F0] rounded-xl">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 p-3.5 bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl">
                 <div>
-                  <label htmlFor="filter-network" className="block text-[11px] font-medium text-[#475569] mb-1">
+                  <label htmlFor="filter-network" className="block text-[11px] font-medium text-[var(--ds-text-muted)] mb-1">
                     Network
                   </label>
                   <select
@@ -986,7 +995,7 @@ export function HomePage({
                       setCurrentPage(1);
                       syncUrlParams({ network: next, pageNumber: 1 });
                     }}
-                    className="w-full h-11 px-2.5 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A]"
+                    className="w-full h-11 px-2.5 bg-[var(--ds-surface-subtle)] border border-[var(--ds-border-strong)] rounded-lg text-xs text-[var(--ds-text)]"
                   >
                     <option value="all">All Networks (5G &amp; 4G)</option>
                     <option value="5G">5G Capable Only</option>
@@ -995,7 +1004,7 @@ export function HomePage({
                 </div>
 
                 <div>
-                  <label htmlFor="filter-pta" className="block text-[11px] font-medium text-[#475569] mb-1">
+                  <label htmlFor="filter-pta" className="block text-[11px] font-medium text-[var(--ds-text-muted)] mb-1">
                     PTA Compliance
                   </label>
                   <select
@@ -1007,7 +1016,7 @@ export function HomePage({
                       setCurrentPage(1);
                       syncUrlParams({ pta: next, pageNumber: 1 });
                     }}
-                    className="w-full h-11 px-2.5 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A]"
+                    className="w-full h-11 px-2.5 bg-[var(--ds-surface-subtle)] border border-[var(--ds-border-strong)] rounded-lg text-xs text-[var(--ds-text)]"
                   >
                     <option value="all">All PTA Statuses</option>
                     <option value="pta-ready">PTA Approved &amp; Official</option>
@@ -1017,7 +1026,7 @@ export function HomePage({
                 </div>
 
                 <div>
-                  <label htmlFor="filter-ram" className="block text-[11px] font-medium text-[#475569] mb-1">
+                  <label htmlFor="filter-ram" className="block text-[11px] font-medium text-[var(--ds-text-muted)] mb-1">
                     Minimum RAM
                   </label>
                   <select
@@ -1029,7 +1038,7 @@ export function HomePage({
                       setCurrentPage(1);
                       syncUrlParams({ ram: next, pageNumber: 1 });
                     }}
-                    className="w-full h-11 px-2.5 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A]"
+                    className="w-full h-11 px-2.5 bg-[var(--ds-surface-subtle)] border border-[var(--ds-border-strong)] rounded-lg text-xs text-[var(--ds-text)]"
                   >
                     <option value="all">Any RAM Capacity</option>
                     <option value="6">6 GB RAM or higher</option>
@@ -1039,7 +1048,7 @@ export function HomePage({
                 </div>
 
                 <div>
-                  <label htmlFor="filter-feature" className="block text-[11px] font-medium text-[#475569] mb-1">
+                  <label htmlFor="filter-feature" className="block text-[11px] font-medium text-[var(--ds-text-muted)] mb-1">
                     Hardware Feature
                   </label>
                   <select
@@ -1051,7 +1060,7 @@ export function HomePage({
                       setCurrentPage(1);
                       syncUrlParams({ feature: next, pageNumber: 1 });
                     }}
-                    className="w-full h-11 px-2.5 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A]"
+                    className="w-full h-11 px-2.5 bg-[var(--ds-surface-subtle)] border border-[var(--ds-border-strong)] rounded-lg text-xs text-[var(--ds-text)]"
                   >
                     <option value="all">All Hardware Features</option>
                     <option value="battery-5000">5,000 mAh+ Battery</option>
@@ -1079,12 +1088,12 @@ export function HomePage({
                 {Array.from({ length: 8 }).map((_, idx) => (
                   <div
                     key={idx}
-                    className="bg-white border border-[#E2E8F0] rounded-xl p-3 sm:p-5 animate-pulse space-y-4"
+                    className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-3 sm:p-5 animate-pulse space-y-4"
                   >
-                    <div className="h-36 sm:h-44 bg-[#F1F5F9] rounded-lg" />
-                    <div className="h-4 w-2/3 bg-[#E2E8F0] rounded" />
-                    <div className="h-3 w-1/2 bg-[#F1F5F9] rounded" />
-                    <div className="h-8 w-full bg-[#F1F5F9] rounded-lg" />
+                    <div className="h-36 sm:h-44 [background:var(--ds-card-stage)] rounded-lg" />
+                    <div className="h-4 w-2/3 bg-[var(--ds-border)] rounded" />
+                    <div className="h-3 w-1/2 bg-[var(--ds-surface-subtle)] rounded" />
+                    <div className="h-8 w-full bg-[var(--ds-surface-subtle)] rounded-lg" />
                   </div>
                 ))}
               </div>
@@ -1105,9 +1114,9 @@ export function HomePage({
                 {totalPages > 1 && (
                   <nav
                     aria-label="Catalog pagination"
-                    className="mt-10 pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4"
+                    className="mt-10 pt-6 border-t border-[var(--ds-border)] flex flex-col sm:flex-row items-center justify-between gap-4"
                   >
-                    <p className="text-xs text-[#475569] font-mono tabular-nums">
+                    <p className="text-xs text-[var(--ds-text-muted)] font-mono tabular-nums">
                       Page {safePage} of {totalPages}
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-1.5">
@@ -1115,7 +1124,7 @@ export function HomePage({
                         type="button"
                         disabled={safePage <= 1}
                         onClick={() => handlePageChange(safePage - 1)}
-                        className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white text-sm font-medium text-[#0F172A] hover:border-[#047857] hover:text-[#047857] disabled:opacity-45 disabled:pointer-events-none cursor-pointer"
+                        className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-sm font-medium text-[var(--ds-text)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] disabled:opacity-45 disabled:pointer-events-none cursor-pointer transition-colors"
                       >
                         <ChevronLeft className="w-4 h-4" />
                         <span>Previous</span>
@@ -1126,7 +1135,7 @@ export function HomePage({
                           <span
                             key={`ellipsis-${idx}`}
                             aria-hidden="true"
-                            className="min-h-[44px] px-2 inline-flex items-center text-sm text-[#64748B]"
+                            className="min-h-[44px] px-2 inline-flex items-center text-sm text-[var(--ds-text-subtle)]"
                           >
                             …
                           </span>
@@ -1138,8 +1147,8 @@ export function HomePage({
                             onClick={() => handlePageChange(token)}
                             className={`min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center rounded-lg border text-sm font-mono tabular-nums font-medium transition-colors cursor-pointer ${
                               token === safePage
-                                ? 'bg-[#047857] border-[#047857] text-white'
-                                : 'bg-white border-[#CBD5E1] text-[#0F172A] hover:border-[#047857] hover:text-[#047857]'
+                                ? 'bg-[var(--ds-accent)] border-[var(--ds-accent)] text-white'
+                                : 'bg-[var(--ds-surface)] border-[var(--ds-border-strong)] text-[var(--ds-text)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)]'
                             }`}
                           >
                             {token}
@@ -1151,7 +1160,7 @@ export function HomePage({
                         type="button"
                         disabled={safePage >= totalPages}
                         onClick={() => handlePageChange(safePage + 1)}
-                        className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white text-sm font-medium text-[#0F172A] hover:border-[#047857] hover:text-[#047857] disabled:opacity-45 disabled:pointer-events-none cursor-pointer"
+                        className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-sm font-medium text-[var(--ds-text)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] disabled:opacity-45 disabled:pointer-events-none cursor-pointer transition-colors"
                       >
                         <span>Next</span>
                         <ChevronRight className="w-4 h-4" />
@@ -1161,17 +1170,17 @@ export function HomePage({
                 )}
               </>
             ) : (
-              <div className="bg-white border border-[#E2E8F0] rounded-xl p-12 text-center">
-                <h3 className="font-display text-lg font-semibold text-[#0F172A]">
+              <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-12 text-center">
+                <h3 className="font-display text-lg font-semibold text-[var(--ds-text)]">
                   No smartphones match these filters
                 </h3>
-                <p className="text-sm text-[#475569] mt-1">
+                <p className="text-sm text-[var(--ds-text-muted)] mt-1">
                   Try clearing your search term or relaxing one of the specification or budget filters.
                 </p>
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-4 px-5 min-h-[44px] text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg transition-colors cursor-pointer"
+                  className="mt-4 px-5 min-h-[44px] text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg transition-colors cursor-pointer"
                 >
                   Show All Smartphones
                 </button>
@@ -1182,23 +1191,23 @@ export function HomePage({
       )}
 
       {/* Pakistani Market & PTA Pricing Guide Section */}
-      <section id="market-guide" className="bg-white border-y border-[#E2E8F0]">
+      <section id="market-guide" className="bg-[var(--ds-surface)] border-y border-[var(--ds-border)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="max-w-2xl mb-8">
-            <h2 className="font-display text-2xl font-bold text-[#0F172A]">
+            <h2 className="font-display text-2xl font-bold text-[var(--ds-text)]">
               Pakistan Mobile Market &amp; PTA Buying Guide
             </h2>
-            <p className="text-sm text-[#475569] mt-1.5 leading-relaxed">
+            <p className="text-sm text-[var(--ds-text-muted)] mt-1.5 leading-relaxed">
               Essential checks before buying a smartphone in Karachi, Lahore, Islamabad, or online across Pakistan.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
-              <h3 className="font-display text-base font-semibold text-[#0F172A] mb-2">
+              <h3 className="font-display text-base font-semibold text-[var(--ds-text)] mb-2">
                 01. PTA Approved vs Non-PTA Rates
               </h3>
-              <p className="text-sm text-[#475569] leading-relaxed">
+              <p className="text-sm text-[var(--ds-text-muted)] leading-relaxed">
                 Local and official Pakistan market phones ship ready for local networks, while imported and flagship devices from Samsung, Apple, Google Pixel, Motorola, and OnePlus maintain separate Official PTA, PTA Approved, Server/CPID, Non-PTA, and JV market ranges.
               </p>
               <a
@@ -1207,25 +1216,25 @@ export function HomePage({
                   e.preventDefault();
                   onNavigate('/pta-vs-non-pta');
                 }}
-                className="inline-flex items-center gap-1 mt-2 text-xs font-medium text-[#047857] hover:text-[#065F46] underline underline-offset-4"
+                className="inline-flex items-center gap-1 mt-2 text-xs font-medium text-[var(--ds-accent-text)] hover:text-[var(--ds-accent-hover)] underline underline-offset-4"
               >
                 <span>Read full PTA vs Non-PTA guide</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
             <div>
-              <h3 className="font-display text-base font-semibold text-[#0F172A] mb-2">
+              <h3 className="font-display text-base font-semibold text-[var(--ds-text)] mb-2">
                 02. Official Warranty Networks
               </h3>
-              <p className="text-sm text-[#475569] leading-relaxed">
+              <p className="text-sm text-[var(--ds-text-muted)] leading-relaxed">
                 Verify the distributor seal before unsealing: Mercantile for Apple, Airlink and M&amp;P for Samsung, SmartLink for Xiaomi, and Carlcare service centers for Infinix and Tecno handsets nationwide.
               </p>
             </div>
             <div>
-              <h3 className="font-display text-base font-semibold text-[#0F172A] mb-2">
+              <h3 className="font-display text-base font-semibold text-[var(--ds-text)] mb-2">
                 03. Value Sweet Spots in PKR
               </h3>
-              <p className="text-sm text-[#475569] leading-relaxed">
+              <p className="text-sm text-[var(--ds-text-muted)] leading-relaxed">
                 Under Rs. 60,000 delivers 120Hz AMOLED displays and 5000mAh batteries, while Rs. 90,000–150,000 unlocks 5G Dimensity/Snapdragon chipsets, OIS Sony sensors, and IP68 water resistance.
               </p>
             </div>

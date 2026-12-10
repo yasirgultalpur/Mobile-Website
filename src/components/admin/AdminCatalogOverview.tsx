@@ -66,73 +66,73 @@ export function AdminCatalogOverview({
   return (
     <section
       aria-label="Smartphone Catalog Overview"
-      className="mt-6 bg-white border border-[#E2E8F0] rounded-xl overflow-hidden"
+      className="mt-6 bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl overflow-hidden shadow-xs"
     >
       {/* Top KPI Summary Row */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E8F0]">
+      <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--ds-border)]">
         <div className="p-4 sm:p-5">
-          <p className="text-xs font-medium text-[#475569]">Total Smartphones</p>
+          <p className="text-xs font-medium text-[var(--ds-text-muted)]">Total Smartphones</p>
           <div className="mt-1.5 flex items-baseline gap-2">
-            <span className="font-display text-2xl font-bold text-[#0F172A] tabular-nums">
+            <span className="font-display text-2xl font-bold text-[var(--ds-text)] tabular-nums">
               {catalogLoading && phones.length === 0 ? '—' : stats.totalPhones}
             </span>
-            <span className="text-xs text-[#475569] font-mono tabular-nums">
+            <span className="text-xs text-[var(--ds-text-muted)] font-mono tabular-nums">
               {catalogSource === 'firestore'
                 ? `${firestoreCount} in Firestore`
                 : 'Local backup'}
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#64748B] tabular-nums">
+          <p className="mt-1 text-xs text-[var(--ds-text-subtle)] tabular-nums">
             {stats.activeBrandsCount} of {BRANDS.length} brands active
           </p>
         </div>
 
-        <div className="p-4 sm:p-5 border-l border-[#E2E8F0] lg:border-l-0">
-          <p className="text-xs font-medium text-[#475569]">PTA Approved / Official</p>
+        <div className="p-4 sm:p-5 border-l border-[var(--ds-border)] lg:border-l-0">
+          <p className="text-xs font-medium text-[var(--ds-text-muted)]">PTA Approved / Official</p>
           <div className="mt-1.5 flex items-baseline gap-2">
-            <span className="font-display text-2xl font-bold text-[#0F172A] tabular-nums">
+            <span className="font-display text-2xl font-bold text-[var(--ds-text)] tabular-nums">
               {catalogLoading && phones.length === 0 ? '—' : stats.ptaReadyCount}
             </span>
-            <span className="text-xs text-[#475569] font-mono tabular-nums">
+            <span className="text-xs text-[var(--ds-text-muted)] font-mono tabular-nums">
               / {stats.totalPhones}
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#64748B] tabular-nums">
+          <p className="mt-1 text-xs text-[var(--ds-text-subtle)] tabular-nums">
             {stats.totalPhones - stats.ptaReadyCount} factory unlocked
           </p>
         </div>
 
         <div className="p-4 sm:p-5">
-          <p className="text-xs font-medium text-[#475569]">5G &amp; Flagships</p>
+          <p className="text-xs font-medium text-[var(--ds-text-muted)]">5G &amp; Flagships</p>
           <div className="mt-1.5 flex items-baseline gap-2">
-            <span className="font-display text-2xl font-bold text-[#0F172A] tabular-nums">
+            <span className="font-display text-2xl font-bold text-[var(--ds-text)] tabular-nums">
               {catalogLoading && phones.length === 0 ? '—' : stats.fiveGCount}
             </span>
-            <span className="text-xs text-[#475569]">5G models</span>
+            <span className="text-xs text-[var(--ds-text-muted)]">5G models</span>
           </div>
-          <p className="mt-1 text-xs text-[#64748B] tabular-nums">
+          <p className="mt-1 text-xs text-[var(--ds-text-subtle)] tabular-nums">
             {stats.featuredCount} featured flagships
           </p>
         </div>
 
-        <div className="p-4 sm:p-5 border-l border-[#E2E8F0] lg:border-l-0">
-          <p className="text-xs font-medium text-[#475569]">Catalog PKR Range</p>
-          <div className="mt-1.5 font-mono text-sm sm:text-base font-semibold text-[#0F172A] tabular-nums">
+        <div className="p-4 sm:p-5 border-l border-[var(--ds-border)] lg:border-l-0">
+          <p className="text-xs font-medium text-[var(--ds-text-muted)]">Catalog PKR Range</p>
+          <div className="mt-1.5 font-mono text-sm sm:text-base font-semibold text-[var(--ds-text)] tabular-nums">
             {stats.minPrice !== null && stats.maxPrice !== null
               ? `${formatPkr(stats.minPrice)}`
               : '—'}
           </div>
-          <p className="mt-1 text-xs text-[#64748B] font-mono tabular-nums">
+          <p className="mt-1 text-xs text-[var(--ds-text-subtle)] font-mono tabular-nums">
             {stats.maxPrice !== null ? `Up to ${formatPkr(stats.maxPrice)}` : 'No active listings'}
           </p>
         </div>
       </div>
 
       {/* Brand-wise Distribution */}
-      <div className="border-t border-[#E2E8F0] bg-[#F8F9FA]/70 px-4 py-4 sm:px-5">
+      <div className="border-t border-[var(--ds-border)] bg-[var(--ds-surface-subtle)]/70 px-4 py-4 sm:px-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div className="flex items-center gap-2 text-xs text-[#475569]">
-            <h2 className="font-display text-sm font-semibold text-[#0F172A]">
+          <div className="flex items-center gap-2 text-xs text-[var(--ds-text-muted)]">
+            <h2 className="font-display text-sm font-semibold text-[var(--ds-text)]">
               Brand-Wise Catalog Breakdown
             </h2>
             <span aria-hidden="true">·</span>
@@ -143,7 +143,7 @@ export function AdminCatalogOverview({
             <button
               type="button"
               onClick={() => onSelectBrand('all')}
-              className="inline-flex items-center px-3 min-h-[36px] text-xs font-medium text-[#047857] hover:text-[#065F46] hover:bg-[#047857]/10 rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center px-3 min-h-[36px] text-xs font-medium text-[var(--ds-accent-text)] hover:text-[var(--ds-accent-hover)] hover:bg-[var(--ds-accent-soft)] rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors"
             >
               Show All Brands ({stats.totalPhones})
             </button>
@@ -163,18 +163,18 @@ export function AdminCatalogOverview({
                 onClick={() => onSelectBrand(isSelected ? 'all' : brand.slug)}
                 className={`min-h-[44px] px-3 py-2 rounded-lg border text-left transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                   isSelected
-                    ? 'bg-[#047857]/10 border-[#047857] text-[#065F46]'
-                    : 'bg-white border-[#E2E8F0] text-[#0F172A] hover:border-[#94A3B8]'
+                    ? 'bg-[var(--ds-accent-soft)] border-[var(--ds-accent)] text-[var(--ds-accent-text)]'
+                    : 'bg-[var(--ds-surface)] border-[var(--ds-border)] text-[var(--ds-text)] hover:border-[var(--ds-border-strong)]'
                 }`}
               >
                 <span className="text-xs font-medium truncate">{brand.name}</span>
                 <span
                   className={`font-mono text-xs font-semibold tabular-nums shrink-0 ${
                     isSelected
-                      ? 'text-[#065F46]'
+                      ? 'text-[var(--ds-accent-text)]'
                       : count > 0
-                      ? 'text-[#0F172A]'
-                      : 'text-[#94A3B8]'
+                      ? 'text-[var(--ds-text)]'
+                      : 'text-[var(--ds-text-subtle)]'
                   }`}
                 >
                   {count}

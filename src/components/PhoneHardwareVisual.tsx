@@ -71,7 +71,11 @@ export function PhoneHardwareVisual({
     return (
       <div
         className={`relative w-full h-full overflow-hidden ${
-          isLocalStudio && fitMode !== 'contain' ? 'bg-[#F1F5F9]' : 'bg-white'
+          isLocalStudio && fitMode !== 'contain'
+            ? '[background:var(--ds-card-stage)]'
+            : fitMode === 'contain'
+              ? 'bg-white'
+              : '[background:var(--ds-card-stage)] p-1.5'
         } ${className}`}
       >
         <img
@@ -89,7 +93,7 @@ export function PhoneHardwareVisual({
             useContain
               ? fitMode === 'contain'
                 ? 'object-contain object-center p-1'
-                : 'object-contain object-center p-3'
+                : 'object-contain object-center p-3 rounded-lg bg-white'
               : 'object-cover object-center'
           }`}
         />
@@ -99,7 +103,7 @@ export function PhoneHardwareVisual({
 
   return (
     <div
-      className={`relative w-full h-full flex items-center justify-center bg-gradient-to-br from-[#F1F5F9] via-[#E8EDF3] to-[#E2E8F0] ${
+      className={`relative w-full h-full flex items-center justify-center [background:var(--ds-card-stage)] ${
         fitMode === 'contain' ? 'p-1.5' : 'p-4'
       } select-none ${className}`}
       aria-label={`${phone.brand} ${phone.model} hardware render`}
@@ -112,9 +116,9 @@ export function PhoneHardwareVisual({
       >
         <defs>
           <linearGradient id={screenGradId} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#0F172A" />
-            <stop offset="55%" stopColor="#1E293B" />
-            <stop offset="100%" stopColor="#047857" stopOpacity="0.45" />
+            <stop offset="0%" stopColor="#070C1C" />
+            <stop offset="52%" stopColor="#16234D" />
+            <stop offset="100%" stopColor="var(--ds-accent)" stopOpacity="0.65" />
           </linearGradient>
           <linearGradient id={shineGradId} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.28" />
@@ -163,8 +167,8 @@ export function PhoneHardwareVisual({
           )}
           <path
             d="M4 128 C 28 96, 56 112, 82 74 L 82 172 L 4 172 Z"
-            fill="#047857"
-            fillOpacity="0.22"
+            fill="var(--ds-accent)"
+            fillOpacity="0.28"
           />
           <text
             x="43"

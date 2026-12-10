@@ -167,19 +167,19 @@ export function MarketPriceRangesPanel({
   return (
     <section
       aria-label="Researched Pakistan Market Price Ranges"
-      className="mt-6 bg-white border border-[#E2E8F0] rounded-xl overflow-hidden"
+      className="mt-6 bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl overflow-hidden shadow-xs"
     >
       <div className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="font-display text-base font-semibold text-[#0F172A]">
+          <h2 className="font-display text-base font-semibold text-[var(--ds-text)]">
             Pakistan Market Price Ranges (5 Target Brands)
           </h2>
-          <p className="text-xs text-[#475569] leading-relaxed max-w-3xl">
+          <p className="text-xs text-[var(--ds-text-muted)] leading-relaxed max-w-3xl">
             Clean multi-source market PKR ranges for Samsung Flagships, Apple iPhone, Google Pixel,
             Motorola, and OnePlus across all 7 PTA/approval categories. Existing phone specs, images,
             and catalog IDs remain untouched.
           </p>
-          <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono tabular-nums text-[#334155]">
+          <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono tabular-nums text-[var(--ds-text-secondary)]">
             <span>
               <strong>{summary.totalRanges}</strong> market ranges
             </span>
@@ -198,7 +198,7 @@ export function MarketPriceRangesPanel({
           <button
             type="button"
             onClick={handleResetOverrides}
-            className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium text-[#334155] bg-white border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium text-[var(--ds-text-secondary)] bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)] rounded-lg cursor-pointer whitespace-nowrap transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset Ranges
@@ -207,7 +207,7 @@ export function MarketPriceRangesPanel({
             type="button"
             aria-expanded={expanded}
             onClick={() => setExpanded((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-white [background:var(--ds-cta-gradient)] hover:[background:var(--ds-cta-gradient-hover)] rounded-lg cursor-pointer whitespace-nowrap shadow-xs transition-all"
           >
             {expanded ? (
               <>
@@ -225,7 +225,7 @@ export function MarketPriceRangesPanel({
       </div>
 
       {expanded && (
-        <div className="border-t border-[#E2E8F0] p-5 bg-[#F8F9FA]/50 space-y-4">
+        <div className="border-t border-[var(--ds-border)] p-5 bg-[var(--ds-surface-subtle)]/50 space-y-4">
           {/* 7-Category Coverage Breakdown */}
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
             {MARKET_APPROVAL_CATEGORIES.map((category) => {
@@ -242,8 +242,8 @@ export function MarketPriceRangesPanel({
                   }}
                   className={`p-2.5 rounded-lg border text-left transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#047857]/10 border-[#047857] text-[#065F46]'
-                      : 'bg-white border-[#E2E8F0] text-[#0F172A] hover:border-[#94A3B8]'
+                      ? 'bg-[var(--ds-accent-soft)] border-[var(--ds-accent)] text-[var(--ds-accent-text)]'
+                      : 'bg-[var(--ds-surface)] border-[var(--ds-border)] text-[var(--ds-text)] hover:border-[var(--ds-border-strong)]'
                   }`}
                 >
                   <div className="font-mono tabular-nums text-sm font-bold">{count}</div>
@@ -256,7 +256,7 @@ export function MarketPriceRangesPanel({
           {/* Filters */}
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
             <div className="sm:col-span-4 relative">
-              <Search className="w-4 h-4 text-[#475569] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[var(--ds-text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={query}
@@ -266,7 +266,7 @@ export function MarketPriceRangesPanel({
                 }}
                 placeholder="Filter model, variant, or approval..."
                 aria-label="Filter market price ranges"
-                className="w-full h-11 pl-9 pr-3 bg-white border border-[#CBD5E1] rounded-lg text-sm text-[#0F172A]"
+                className="w-full h-11 pl-9 pr-3 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-sm text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
               />
             </div>
 
@@ -278,7 +278,7 @@ export function MarketPriceRangesPanel({
                   setVisibleLimit(INITIAL_VISIBLE_ROWS);
                 }}
                 aria-label="Filter by target brand"
-                className="w-full h-11 px-3 bg-white border border-[#CBD5E1] rounded-lg text-sm text-[#0F172A]"
+                className="w-full h-11 px-3 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-sm text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
               >
                 <option value="all">All 5 Target Brands</option>
                 {TARGET_PRICE_BRANDS.map((b) => (
@@ -297,7 +297,7 @@ export function MarketPriceRangesPanel({
                   setVisibleLimit(INITIAL_VISIBLE_ROWS);
                 }}
                 aria-label="Filter by catalog match status"
-                className="w-full h-11 px-3 bg-white border border-[#CBD5E1] rounded-lg text-sm text-[#0F172A]"
+                className="w-full h-11 px-3 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-sm text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
               >
                 <option value="all">All Catalog States</option>
                 <option value="matched">Catalogued Models</option>
@@ -306,16 +306,16 @@ export function MarketPriceRangesPanel({
               </select>
             </div>
 
-            <div className="sm:col-span-2 text-xs font-mono tabular-nums text-[#475569] sm:text-right">
+            <div className="sm:col-span-2 text-xs font-mono tabular-nums text-[var(--ds-text-muted)] sm:text-right">
               {filteredEntries.length} / {allEntries.length} rows
             </div>
           </div>
 
           {/* Ranges Table */}
-          <div className="bg-white border border-[#E2E8F0] rounded-xl overflow-x-auto">
+          <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl overflow-x-auto">
             <table className="w-full min-w-[760px] text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#E2E8F0] bg-[#F8F9FA] text-xs font-semibold text-[#475569]">
+                <tr className="border-b border-[var(--ds-border)] bg-[var(--ds-surface-subtle)] text-xs font-semibold text-[var(--ds-text-muted)]">
                   <th className="py-3 px-4">Model &amp; Variant</th>
                   <th className="py-3 px-4">Approval Category</th>
                   <th className="py-3 px-4">Condition &amp; SIM</th>
@@ -323,14 +323,14 @@ export function MarketPriceRangesPanel({
                   <th className="py-3 px-4 text-right">Edit</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0] text-sm">
+              <tbody className="divide-y divide-[var(--ds-border)] text-sm">
                 {visibleEntries.map((entry) => {
                   const isEditing = editingId === entry.id;
                   const matchedSlug = entry.phoneId ? phoneSlugById.get(entry.phoneId) : undefined;
                   return (
-                    <tr key={entry.id} className="hover:bg-[#F8F9FA]">
+                    <tr key={entry.id} className="hover:bg-[var(--ds-surface-subtle)]/60">
                       <td className="py-3 px-4">
-                        <div className="font-medium text-[#0F172A]">
+                        <div className="font-medium text-[var(--ds-text)]">
                           {matchedSlug ? (
                             <a
                               href={`/phones/${matchedSlug}`}
@@ -338,7 +338,7 @@ export function MarketPriceRangesPanel({
                                 e.preventDefault();
                                 onNavigate(`/phones/${matchedSlug}`);
                               }}
-                              className="hover:text-[#047857]"
+                              className="hover:text-[var(--ds-accent-text)] transition-colors"
                             >
                               {entry.brand} {entry.modelName}
                             </a>
@@ -348,7 +348,7 @@ export function MarketPriceRangesPanel({
                             </span>
                           )}
                         </div>
-                        <div className="text-xs text-[#475569] mt-0.5">
+                        <div className="text-xs text-[var(--ds-text-muted)] mt-0.5">
                           <span className="font-mono tabular-nums">{entry.variantLabel}</span>
                           {entry.catalogStatus !== 'matched' && (
                             <>
@@ -363,11 +363,11 @@ export function MarketPriceRangesPanel({
                         </div>
                       </td>
 
-                      <td className="py-3 px-4 text-xs font-medium text-[#0F172A]">
+                      <td className="py-3 px-4 text-xs font-medium text-[var(--ds-text)]">
                         {entry.approvalCategory}
                       </td>
 
-                      <td className="py-3 px-4 text-xs text-[#475569]">
+                      <td className="py-3 px-4 text-xs text-[var(--ds-text-muted)]">
                         {isEditing ? (
                           <div className="flex flex-col gap-1.5">
                             <select
@@ -376,7 +376,7 @@ export function MarketPriceRangesPanel({
                                 setDraftCondition(e.target.value as MarketDeviceCondition)
                               }
                               aria-label="Edit device condition"
-                              className="h-9 px-2 bg-white border border-[#CBD5E1] rounded-md text-xs text-[#0F172A]"
+                              className="h-9 px-2 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-md text-xs text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
                             >
                               {CONDITIONS.map((c) => (
                                 <option key={c} value={c}>
@@ -388,7 +388,7 @@ export function MarketPriceRangesPanel({
                               value={draftSim}
                               onChange={(e) => setDraftSim(e.target.value as MarketSimStatus)}
                               aria-label="Edit SIM status"
-                              className="h-9 px-2 bg-white border border-[#CBD5E1] rounded-md text-xs text-[#0F172A]"
+                              className="h-9 px-2 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-md text-xs text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
                             >
                               {SIM_STATUSES.map((s) => (
                                 <option key={s} value={s}>
@@ -404,7 +404,7 @@ export function MarketPriceRangesPanel({
                         )}
                       </td>
 
-                      <td className="py-3 px-4 font-mono tabular-nums text-xs sm:text-sm font-semibold text-[#0F172A]">
+                      <td className="py-3 px-4 font-mono tabular-nums text-xs sm:text-sm font-semibold text-[var(--ds-text)]">
                         {isEditing ? (
                           <div className="flex items-center gap-1.5">
                             <input
@@ -413,16 +413,16 @@ export function MarketPriceRangesPanel({
                               value={draftMin}
                               onChange={(e) => setDraftMin(e.target.value)}
                               aria-label="Minimum PKR"
-                              className="w-24 h-9 px-2 bg-white border border-[#CBD5E1] rounded-md text-xs font-mono tabular-nums"
+                              className="w-24 h-9 px-2 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-md text-xs font-mono tabular-nums focus:border-[var(--ds-accent)]"
                             />
-                            <span className="text-[#64748B]">–</span>
+                            <span className="text-[var(--ds-text-subtle)]">–</span>
                             <input
                               type="number"
                               min={1000}
                               value={draftMax}
                               onChange={(e) => setDraftMax(e.target.value)}
                               aria-label="Maximum PKR"
-                              className="w-24 h-9 px-2 bg-white border border-[#CBD5E1] rounded-md text-xs font-mono tabular-nums"
+                              className="w-24 h-9 px-2 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-md text-xs font-mono tabular-nums focus:border-[var(--ds-accent)]"
                             />
                           </div>
                         ) : (
@@ -437,7 +437,7 @@ export function MarketPriceRangesPanel({
                               type="button"
                               onClick={() => commitEdit(entry)}
                               aria-label="Save price range"
-                              className="inline-flex items-center justify-center w-10 h-10 rounded-lg text-[#047857] hover:bg-[#047857]/10 cursor-pointer"
+                              className="inline-flex items-center justify-center w-10 h-10 rounded-lg text-[var(--ds-accent-text)] hover:bg-[var(--ds-accent-soft)] cursor-pointer"
                             >
                               <Check className="w-4 h-4" />
                             </button>
@@ -445,7 +445,7 @@ export function MarketPriceRangesPanel({
                               type="button"
                               onClick={cancelEdit}
                               aria-label="Cancel edit"
-                              className="inline-flex items-center justify-center w-10 h-10 rounded-lg text-[#475569] hover:bg-[#F1F5F9] cursor-pointer"
+                              className="inline-flex items-center justify-center w-10 h-10 rounded-lg text-[var(--ds-text-muted)] hover:bg-[var(--ds-surface-subtle)] cursor-pointer"
                             >
                               <X className="w-4 h-4" />
                             </button>
@@ -455,7 +455,7 @@ export function MarketPriceRangesPanel({
                             type="button"
                             onClick={() => startEdit(entry)}
                             aria-label={`Edit price range for ${entry.modelName}`}
-                            className="inline-flex items-center justify-center w-10 h-10 rounded-lg text-[#475569] hover:text-[#047857] hover:bg-[#047857]/10 cursor-pointer"
+                            className="inline-flex items-center justify-center w-10 h-10 rounded-lg text-[var(--ds-text-muted)] hover:text-[var(--ds-accent-text)] hover:bg-[var(--ds-accent-soft)] cursor-pointer transition-colors"
                           >
                             <Pencil className="w-4 h-4" />
                           </button>
@@ -467,7 +467,7 @@ export function MarketPriceRangesPanel({
 
                 {visibleEntries.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="py-8 px-4 text-center text-sm text-[#475569]">
+                    <td colSpan={5} className="py-8 px-4 text-center text-sm text-[var(--ds-text-muted)]">
                       No market price ranges match the active filters.
                     </td>
                   </tr>
@@ -481,7 +481,7 @@ export function MarketPriceRangesPanel({
               <button
                 type="button"
                 onClick={() => setVisibleLimit((prev) => prev + 40)}
-                className="px-4 min-h-[40px] text-xs font-medium text-[#047857] bg-white border border-[#CBD5E1] hover:border-[#047857] rounded-lg cursor-pointer"
+                className="px-4 min-h-[40px] text-xs font-medium text-[var(--ds-accent-text)] bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)] rounded-lg cursor-pointer transition-colors"
               >
                 Show More ({filteredEntries.length - visibleLimit} remaining)
               </button>

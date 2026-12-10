@@ -101,14 +101,14 @@ export function GuidePage({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
       {/* Breadcrumb + Top Nav */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <nav aria-label="Breadcrumb" className="text-xs text-[#475569] flex flex-wrap items-center gap-2">
+        <nav aria-label="Breadcrumb" className="text-xs text-[var(--ds-text-muted)] flex flex-wrap items-center gap-2">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/');
             }}
-            className="hover:text-[#0F172A] inline-flex items-center min-h-[44px] px-1"
+            className="hover:text-[var(--ds-accent-text)] inline-flex items-center min-h-[44px] px-1"
           >
             Home
           </a>
@@ -119,18 +119,18 @@ export function GuidePage({
               e.preventDefault();
               onNavigate('/', { hash: 'guides' });
             }}
-            className="hover:text-[#0F172A] inline-flex items-center min-h-[44px] px-1"
+            className="hover:text-[var(--ds-accent-text)] inline-flex items-center min-h-[44px] px-1"
           >
             Guides &amp; Best Phones
           </a>
           <span aria-hidden="true">/</span>
-          <span className="text-[#0F172A] font-medium">{guide.shortTitle}</span>
+          <span className="text-[var(--ds-text)] font-medium">{guide.shortTitle}</span>
         </nav>
 
         <button
           type="button"
           onClick={() => onNavigate('/phones')}
-          className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-xs font-medium text-[#475569] hover:text-[#0F172A] cursor-pointer rounded-md whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-xs font-medium text-[var(--ds-text-muted)] hover:text-[var(--ds-accent-text)] cursor-pointer rounded-md whitespace-nowrap shrink-0"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Browse All Smartphones
@@ -138,42 +138,42 @@ export function GuidePage({
       </div>
 
       {/* Hero Editorial Header */}
-      <header className="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-8">
-        <p className="text-xs font-semibold text-[#047857] tracking-wide uppercase mb-2">
+      <header className="[background:var(--ds-hero-bg)] border border-[var(--ds-hero-border)] rounded-2xl p-6 sm:p-8 shadow-sm">
+        <p className="text-xs font-semibold text-[var(--ds-hero-kicker)] tracking-wide mb-2">
           DialSpecs · {guide.category}
         </p>
-        <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] tracking-tight leading-tight text-balance">
+        <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--ds-hero-text)] tracking-tight leading-tight text-balance">
           {guide.h1}
         </h1>
-        <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed max-w-3xl">
+        <p className="mt-3 text-sm sm:text-base text-[var(--ds-hero-muted)] leading-relaxed max-w-3xl">
           {guide.intro}
         </p>
 
-        <div className="mt-5 rounded-lg bg-[#F8F9FA] border border-[#E2E8F0] p-3.5 flex items-start gap-2.5 text-xs text-[#334155] leading-relaxed">
-          <Info className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" />
+        <div className="mt-5 rounded-xl bg-[var(--ds-hero-card-bg)] border border-[var(--ds-hero-border)] p-3.5 flex items-start gap-2.5 text-xs text-[var(--ds-hero-muted)] leading-relaxed">
+          <Info className="w-4 h-4 text-[var(--ds-hero-kicker)] shrink-0 mt-0.5" />
           <span>{guide.eligibilityNote}</span>
         </div>
       </header>
 
       {/* Special 7-Category Comparison Table for /pta-vs-non-pta */}
       {guide.isComparisonGuide && (
-        <section aria-labelledby="approval-categories-heading" className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden">
-          <div className="px-6 py-4 bg-[#F8F9FA] border-b border-[#E2E8F0]">
-            <h2 id="approval-categories-heading" className="font-display text-lg font-bold text-[#0F172A]">
+        <section aria-labelledby="approval-categories-heading" className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl overflow-hidden">
+          <div className="px-6 py-4 bg-[var(--ds-surface-subtle)] border-b border-[var(--ds-border)]">
+            <h2 id="approval-categories-heading" className="font-display text-lg font-bold text-[var(--ds-text)]">
               Pakistan Imported Phone Approval Categories Explained
             </h2>
-            <p className="text-xs text-[#475569] mt-0.5">
+            <p className="text-xs text-[var(--ds-text-muted)] mt-0.5">
               Applies strictly to Samsung, Apple iPhone, Google Pixel, Motorola, and OnePlus market references.
             </p>
           </div>
-          <div className="divide-y divide-[#E2E8F0]">
+          <div className="divide-y divide-[var(--ds-border)]">
             {PTA_CATEGORY_DEFINITIONS.map((cat) => (
               <div key={cat.name} className="p-5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-start">
                 <div className="md:col-span-4">
-                  <h3 className="font-display text-sm font-semibold text-[#0F172A]">{cat.name}</h3>
-                  <p className="text-xs font-medium text-[#047857] mt-0.5">{cat.simUse}</p>
+                  <h3 className="font-display text-sm font-semibold text-[var(--ds-text)]">{cat.name}</h3>
+                  <p className="text-xs font-medium text-[var(--ds-accent-text)] mt-0.5">{cat.simUse}</p>
                 </div>
-                <p className="md:col-span-8 text-xs sm:text-sm text-[#475569] leading-relaxed">
+                <p className="md:col-span-8 text-xs sm:text-sm text-[var(--ds-text-muted)] leading-relaxed">
                   {cat.summary}
                 </p>
               </div>
@@ -186,12 +186,12 @@ export function GuidePage({
       <section aria-labelledby="guide-phones-heading">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
           <div>
-            <h2 id="guide-phones-heading" className="font-display text-xl sm:text-2xl font-bold text-[#0F172A]">
+            <h2 id="guide-phones-heading" className="font-display text-xl sm:text-2xl font-bold text-[var(--ds-text)]">
               {guide.isComparisonGuide
                 ? 'Live Market Price Comparison Examples'
                 : 'Recommended Smartphones'}
             </h2>
-            <p className="text-sm text-[#475569] mt-0.5">
+            <p className="text-sm text-[var(--ds-text-muted)] mt-0.5">
               Verified specifications, RAM/storage options, and 2026 Pakistani PKR market pricing.
             </p>
           </div>
@@ -201,7 +201,7 @@ export function GuidePage({
               e.preventDefault();
               onNavigate('/compare');
             }}
-            className="inline-flex items-center gap-1.5 min-h-[44px] px-4 text-xs font-medium text-[#047857] bg-white border border-[#CBD5E1] hover:border-[#047857] rounded-lg whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-4 text-xs font-medium text-[var(--ds-accent-text)] bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)] rounded-lg whitespace-nowrap shrink-0 transition-colors"
           >
             <ArrowLeftRight className="w-3.5 h-3.5" />
             Open Comparison Matrix
@@ -209,14 +209,14 @@ export function GuidePage({
         </div>
 
         {matchedPhones.length === 0 ? (
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 text-center">
-            <p className="text-sm text-[#475569]">
+          <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-8 text-center">
+            <p className="text-sm text-[var(--ds-text-muted)]">
               No verified devices currently meet every condition for this filter. Browse all smartphones to explore available models.
             </p>
             <button
               type="button"
               onClick={() => onNavigate('/phones')}
-              className="mt-4 px-5 min-h-[44px] text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg cursor-pointer"
+              className="mt-4 px-5 min-h-[44px] text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg cursor-pointer"
             >
               View All Smartphones
             </button>
@@ -232,7 +232,7 @@ export function GuidePage({
               return (
                 <article
                   key={phone.id}
-                  className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-8px_rgba(15,23,42,0.08)] min-w-0"
+                  className="group bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ds-accent-soft-border)] hover:[box-shadow:var(--ds-card-hover-shadow)] min-w-0"
                 >
                   <a
                     href={`/phones/${phone.slug}`}
@@ -240,52 +240,52 @@ export function GuidePage({
                       e.preventDefault();
                       onSelectPhone(phone.slug);
                     }}
-                    className="block aspect-[4/3] w-full bg-[#F1F5F9] overflow-hidden"
+                    className="block aspect-[4/3] w-full [background:var(--ds-card-stage)] overflow-hidden"
                   >
                     <PhoneHardwareVisual phone={phone} />
                   </a>
 
                   <div className="p-4 sm:p-5 flex-1 flex flex-col min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#475569] mb-1">
-                      <span className="font-semibold text-[#047857]">{phone.brand}</span>
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--ds-text-muted)] mb-1">
+                      <span className="font-semibold text-[var(--ds-accent-text)]">{phone.brand}</span>
                       <span aria-hidden="true">·</span>
                       <span>{phone.specs.connectivity.network}</span>
                       {item.conditionLabel && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="font-medium text-[#0F172A]">{item.conditionLabel}</span>
+                          <span className="font-medium text-[var(--ds-text)]">{item.conditionLabel}</span>
                         </>
                       )}
                     </div>
 
-                    <h3 className="font-display text-base sm:text-lg font-bold text-[#0F172A] leading-snug">
+                    <h3 className="font-display text-base sm:text-lg font-bold text-[var(--ds-text)] leading-snug">
                       <a
                         href={`/phones/${phone.slug}`}
                         onClick={(e) => {
                           e.preventDefault();
                           onSelectPhone(phone.slug);
                         }}
-                        className="hover:text-[#047857] transition-colors"
+                        className="hover:text-[var(--ds-accent-text)] transition-colors"
                       >
                         {displayName}
                       </a>
                     </h3>
 
-                    <div className="mt-2 rounded-lg bg-[#F8F9FA] border border-[#E2E8F0] px-3 py-2">
-                      <div className="text-[11px] font-medium text-[#475569]">
+                    <div className="mt-2 rounded-lg bg-[var(--ds-surface-subtle)] border border-[var(--ds-border)] px-3 py-2">
+                      <div className="text-[11px] font-medium text-[var(--ds-text-muted)]">
                         {ptaEligible || item.conditionLabel ? item.eligibilityLabel : `Variant: ${item.eligibilityLabel}`}
                       </div>
-                      <div className="font-mono tabular-nums text-sm font-bold text-[#0F172A] mt-0.5">
+                      <div className="font-mono tabular-nums text-sm font-bold text-[var(--ds-text)] mt-0.5">
                         {item.priceHeadline}
                       </div>
                       {item.secondaryPriceNote && (
-                        <div className="text-[11px] font-mono tabular-nums text-[#64748B] mt-0.5">
+                        <div className="text-[11px] font-mono tabular-nums text-[var(--ds-secondary-cyan)] mt-0.5">
                           {item.secondaryPriceNote}
                         </div>
                       )}
                     </div>
 
-                    <ul className="mt-3 space-y-1 text-xs text-[#334155] border-t border-[#F1F5F9] pt-3 mb-4">
+                    <ul className="mt-3 space-y-1 text-xs text-[var(--ds-text-secondary)] border-t border-[var(--ds-divider)] pt-3 mb-4">
                       {item.highlightSpecs.map((specLine) => (
                         <li key={specLine} className="truncate" title={specLine}>
                           • {specLine}
@@ -293,15 +293,15 @@ export function GuidePage({
                       ))}
                     </ul>
 
-                    <div className="mt-auto pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-2">
+                    <div className="mt-auto pt-3 border-t border-[var(--ds-border)] flex items-center justify-between gap-2">
                       <button
                         type="button"
                         onClick={() => onToggleCompare(phone.id)}
                         aria-pressed={isCompared}
                         className={`flex-1 justify-center inline-flex items-center gap-1.5 px-3 min-h-[44px] text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
                           isCompared
-                            ? 'bg-[#047857] border-[#047857] text-white'
-                            : 'bg-white border-[#CBD5E1] text-[#334155] hover:border-[#0F172A]'
+                            ? 'bg-[var(--ds-accent)] border-[var(--ds-accent)] text-white'
+                            : 'bg-[var(--ds-surface)] border-[var(--ds-border-strong)] text-[var(--ds-text-secondary)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)]'
                         }`}
                       >
                         {isCompared ? (
@@ -324,7 +324,7 @@ export function GuidePage({
                           onSelectPhone(phone.slug);
                         }}
                         aria-label={`View full specifications and price for ${displayName}`}
-                        className="inline-flex items-center justify-center gap-1 px-3.5 min-h-[44px] text-xs font-medium text-[#0F172A] bg-[#F1F5F9] hover:bg-[#E2E8F0] rounded-lg whitespace-nowrap shrink-0"
+                        className="inline-flex items-center justify-center gap-1 px-3.5 min-h-[44px] text-xs font-medium text-[var(--ds-text)] bg-[var(--ds-surface-subtle)] hover:bg-[var(--ds-accent)] hover:text-white rounded-lg transition-colors whitespace-nowrap shrink-0"
                       >
                         <span>Full Specs</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -340,33 +340,33 @@ export function GuidePage({
 
       {/* Buying Advice, Pros & Considerations */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-6">
-          <h2 className="font-display text-lg font-bold text-[#0F172A] mb-3">
+        <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-6">
+          <h2 className="font-display text-lg font-bold text-[var(--ds-text)] mb-3">
             Smart Buying Advice
           </h2>
-          <ul className="space-y-2.5 text-sm text-[#475569] leading-relaxed">
+          <ul className="space-y-2.5 text-sm text-[var(--ds-text-muted)] leading-relaxed">
             {guide.buyingAdvice.map((tip) => (
               <li key={tip}>• {tip}</li>
             ))}
           </ul>
         </div>
 
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-6">
-          <h2 className="font-display text-lg font-bold text-[#0F172A] mb-3">
+        <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-6">
+          <h2 className="font-display text-lg font-bold text-[var(--ds-text)] mb-3">
             Key Strengths
           </h2>
-          <ul className="space-y-2.5 text-sm text-[#475569] leading-relaxed">
+          <ul className="space-y-2.5 text-sm text-[var(--ds-text-muted)] leading-relaxed">
             {guide.pros.map((pro) => (
               <li key={pro}>• {pro}</li>
             ))}
           </ul>
         </div>
 
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-6">
-          <h2 className="font-display text-lg font-bold text-[#0F172A] mb-3">
+        <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-6">
+          <h2 className="font-display text-lg font-bold text-[var(--ds-text)] mb-3">
             Important Considerations
           </h2>
-          <ul className="space-y-2.5 text-sm text-[#475569] leading-relaxed">
+          <ul className="space-y-2.5 text-sm text-[var(--ds-text-muted)] leading-relaxed">
             {guide.considerations.map((item) => (
               <li key={item}>• {item}</li>
             ))}
@@ -377,16 +377,16 @@ export function GuidePage({
       {/* Visible Crawlable FAQ Section */}
       {guide.faqs.length > 0 && (
         <section aria-labelledby="guide-faq-heading">
-          <h2 id="guide-faq-heading" className="font-display text-2xl font-bold text-[#0F172A] mb-4">
+          <h2 id="guide-faq-heading" className="font-display text-2xl font-bold text-[var(--ds-text)] mb-4">
             Frequently Asked Questions
           </h2>
-          <div className="bg-white border border-[#E2E8F0] rounded-xl divide-y divide-[#E2E8F0]">
+          <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl divide-y divide-[var(--ds-border)]">
             {guide.faqs.map((faq) => (
               <div key={faq.question} className="p-5">
-                <h3 className="font-display text-sm sm:text-base font-semibold text-[#0F172A]">
+                <h3 className="font-display text-sm sm:text-base font-semibold text-[var(--ds-text)]">
                   {faq.question}
                 </h3>
-                <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">{faq.answer}</p>
+                <p className="mt-1.5 text-sm text-[var(--ds-text-muted)] leading-relaxed">{faq.answer}</p>
               </div>
             ))}
           </div>
@@ -395,8 +395,8 @@ export function GuidePage({
 
       {/* Related Guides */}
       {relatedGuides.length > 0 && (
-        <section className="bg-white border border-[#E2E8F0] rounded-xl p-6">
-          <h2 className="font-display text-lg font-bold text-[#0F172A] mb-3">
+        <section className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-6">
+          <h2 className="font-display text-lg font-bold text-[var(--ds-text)] mb-3">
             Explore Related Buying Guides
           </h2>
           <div className="flex flex-wrap gap-2.5">
@@ -408,7 +408,7 @@ export function GuidePage({
                   e.preventDefault();
                   onNavigate(`/${rel.slug}`);
                 }}
-                className="min-h-[44px] px-4 inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] hover:border-[#047857] hover:text-[#047857] text-xs sm:text-sm font-medium text-[#0F172A] transition-colors"
+                className="min-h-[44px] px-4 inline-flex items-center rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface-subtle)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] text-xs sm:text-sm font-medium text-[var(--ds-text)] transition-colors"
               >
                 {rel.shortTitle}
               </a>

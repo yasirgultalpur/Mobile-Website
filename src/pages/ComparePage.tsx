@@ -1,5 +1,6 @@
-import { ArrowLeftRight, Check, Plus, Share2, X } from 'lucide-react';
+import { ArrowLeftRight, Check, Share2, X } from 'lucide-react';
 import { Fragment, useMemo, useState } from 'react';
+import { ComparePhoneSelector } from '../components/ComparePhoneSelector';
 import { PhoneHardwareVisual } from '../components/PhoneHardwareVisual';
 import { Smartphone, StorageVariant } from '../types/smartphone';
 import {
@@ -304,6 +305,9 @@ export function ComparePage({
   };
 
   const handleReplaceSlot = (slotIndex: number, newId: string) => {
+    if (comparedPhones.some((p, idx) => idx !== slotIndex && p.id === newId)) {
+      return;
+    }
     const nextIds = comparedPhones.map((p) => p.id);
     if (slotIndex < nextIds.length) {
       nextIds[slotIndex] = newId;
@@ -321,13 +325,12 @@ export function ComparePage({
     syncCompareUrl(nextIds);
   };
 
-  const handleAddThird = () => {
-    const nextCandidate = allPhones.find((p) => !comparedPhones.some((c) => c.id === p.id));
-    if (nextCandidate && comparedPhones.length < 3) {
-      const nextIds = [...comparedPhones.map((p) => p.id), nextCandidate.id];
-      onSetCompareIds(nextIds);
-      syncCompareUrl(nextIds);
-    }
+  const handleAddSlotPhone = (newId: string) => {
+    if (comparedPhones.length >= 3) return;
+    if (comparedPhones.some((p) => p.id === newId)) return;
+    const nextIds = [...comparedPhones.map((p) => p.id), newId].slice(0, 3);
+    onSetCompareIds(nextIds);
+    syncCompareUrl(nextIds);
   };
 
   const handleSwapTwo = () => {
@@ -387,37 +390,37 @@ export function ComparePage({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
+      <div className="[background:var(--ds-hero-bg)] border border-[var(--ds-hero-border)] rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <nav aria-label="Breadcrumb" className="text-xs text-[#475569] mb-1.5 flex items-center gap-2">
+          <nav aria-label="Breadcrumb" className="text-xs text-[var(--ds-hero-muted)] mb-1.5 flex items-center gap-2">
             <a
               href="/"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');
               }}
-              className="hover:text-[#0F172A] inline-flex items-center min-h-[44px] px-1"
+              className="hover:text-[var(--ds-hero-text)] inline-flex items-center min-h-[44px] px-1 transition-colors"
             >
               Home
             </a>
             <span aria-hidden="true">/</span>
-            <span className="text-[#0F172A] font-medium">Compare Phones</span>
+            <span className="text-[var(--ds-hero-text)] font-medium">Compare Phones</span>
           </nav>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] text-balance">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ds-hero-text)] text-balance">
             Side-by-Side Specification Comparison
           </h1>
-          <p className="text-sm text-[#475569] mt-1">
+          <p className="text-sm text-[var(--ds-hero-muted)] mt-1">
             Compare up to 3 smartphones across Pakistani PTA/Non-PTA pricing, RAM variants, cameras, and battery endurance.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <label className="inline-flex items-center gap-2 min-h-[44px] px-3 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium text-[#0F172A] cursor-pointer select-none whitespace-nowrap">
+          <label className="inline-flex items-center gap-2 min-h-[44px] px-3 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-xs font-medium text-[var(--ds-text)] cursor-pointer select-none whitespace-nowrap">
             <input
               type="checkbox"
               checked={onlyDifferences}
               onChange={(e) => setOnlyDifferences(e.target.checked)}
-              className="w-4 h-4 accent-[#047857] rounded"
+              className="w-4 h-4 accent-[var(--ds-accent)] rounded"
             />
             Differences only
           </label>
@@ -426,7 +429,7 @@ export function ComparePage({
             <button
               type="button"
               onClick={handleSwapTwo}
-              className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium text-[#334155] bg-white border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium text-[var(--ds-text-secondary)] bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ArrowLeftRight className="w-3.5 h-3.5" />
               Swap
@@ -437,11 +440,11 @@ export function ComparePage({
             <button
               type="button"
               onClick={handleCopyShareLink}
-              className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium text-[#334155] bg-white border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium text-[var(--ds-text-secondary)] bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {copiedShare ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-[#047857]" />
+                  <Check className="w-3.5 h-3.5 text-[var(--ds-accent-text)]" />
                   Link Copied
                 </>
               ) : (
@@ -454,30 +457,40 @@ export function ComparePage({
           )}
 
           {allPhones.length > comparedPhones.length && comparedPhones.length < 3 && (
-            <button
-              type="button"
-              onClick={handleAddThird}
-              className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              Add 3rd Phone
-            </button>
+            <div className="w-full sm:w-64 shrink-0">
+              <ComparePhoneSelector
+                slotIndex={comparedPhones.length}
+                slotLabel={`Phone ${comparedPhones.length + 1}`}
+                allPhones={allPhones}
+                otherSelectedPhones={comparedPhones.map((p, idx) => ({
+                  id: p.id,
+                  slotNumber: idx + 1,
+                }))}
+                onSelectPhone={handleAddSlotPhone}
+                variant="toolbar-add"
+                placeholder={
+                  comparedPhones.length === 1
+                    ? 'Add 2nd phone (search)...'
+                    : 'Add 3rd phone (search)...'
+                }
+              />
+            </div>
           )}
         </div>
       </div>
 
       {comparedPhones.length === 0 ? (
-        <div className="mt-6 bg-white border border-[#E2E8F0] rounded-xl p-12 text-center">
-          <h2 className="font-display text-lg font-semibold text-[#0F172A]">
+        <div className="mt-6 bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-12 text-center">
+          <h2 className="font-display text-lg font-semibold text-[var(--ds-text)]">
             No smartphones available to compare
           </h2>
-          <p className="text-sm text-[#475569] mt-1">
+          <p className="text-sm text-[var(--ds-text-muted)] mt-1">
             Browse the smartphone catalog and select up to three devices to run side-by-side comparisons.
           </p>
           <button
             type="button"
             onClick={() => onNavigate('/phones')}
-            className="mt-4 px-5 min-h-[44px] text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg transition-colors cursor-pointer"
+            className="mt-4 px-5 min-h-[44px] text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg transition-colors cursor-pointer"
           >
             Browse Smartphones
           </button>
@@ -492,8 +505,8 @@ export function ComparePage({
               onClick={() => setActiveCategory('all')}
               className={`min-h-[40px] px-3.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeCategory === 'all'
-                  ? 'bg-[#0F172A] border-[#0F172A] text-white'
-                  : 'bg-white border-[#E2E8F0] text-[#334155] hover:border-[#0F172A]'
+                  ? 'bg-[var(--ds-cta-dark)] border-[var(--ds-accent)] text-white'
+                  : 'bg-[var(--ds-surface)] border-[var(--ds-border)] text-[var(--ds-text-secondary)] hover:border-[var(--ds-accent)]'
               }`}
             >
               All Specifications
@@ -506,8 +519,8 @@ export function ComparePage({
                 onClick={() => setActiveCategory(sec)}
                 className={`min-h-[40px] px-3.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   activeCategory === sec
-                    ? 'bg-[#0F172A] border-[#0F172A] text-white'
-                    : 'bg-white border-[#E2E8F0] text-[#334155] hover:border-[#0F172A]'
+                    ? 'bg-[var(--ds-cta-dark)] border-[var(--ds-accent)] text-white'
+                    : 'bg-[var(--ds-surface)] border-[var(--ds-border)] text-[var(--ds-text-secondary)] hover:border-[var(--ds-accent)]'
                 }`}
               >
                 {sec}
@@ -535,12 +548,12 @@ export function ComparePage({
                 return (
                   <div
                     key={phone.id}
-                    className={`min-w-0 bg-white border border-[#E2E8F0] rounded-xl flex flex-col ${
+                    className={`min-w-0 bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl flex flex-col ${
                       isThreeUp ? 'p-2 gap-1.5' : 'p-3 gap-2'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1 min-h-[28px]">
-                      <span className="text-[10px] font-mono text-[#64748B] truncate">
+                      <span className="text-[10px] font-mono text-[var(--ds-text-subtle)] truncate">
                         Phone {idx + 1}
                       </span>
                       {comparedPhones.length > 2 && (
@@ -548,29 +561,26 @@ export function ComparePage({
                           type="button"
                           onClick={() => handleRemoveSlot(phone.id)}
                           aria-label={`Remove ${phone.model}`}
-                          className="w-7 h-7 inline-flex items-center justify-center rounded-md text-[#475569] hover:text-red-700 hover:bg-red-50 cursor-pointer shrink-0"
+                          className="w-7 h-7 inline-flex items-center justify-center rounded-md text-[var(--ds-text-muted)] hover:text-red-700 hover:bg-red-50 cursor-pointer shrink-0"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
                       )}
                     </div>
 
-                    <select
-                      aria-label={`Select phone for slot ${idx + 1}`}
-                      value={phone.id}
-                      onChange={(e) => handleReplaceSlot(idx, e.target.value)}
-                      className={`w-full min-w-0 px-1.5 font-medium bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-[#0F172A] truncate ${
-                        isThreeUp ? 'h-9 text-[11px]' : 'h-10 text-xs'
-                      }`}
-                    >
-                      {allPhones.map((candidate) => (
-                        <option key={candidate.id} value={candidate.id}>
-                          {candidate.brand} {candidate.model}
-                        </option>
-                      ))}
-                    </select>
+                    <ComparePhoneSelector
+                      slotIndex={idx}
+                      slotLabel={`Phone ${idx + 1}`}
+                      selectedPhone={phone}
+                      allPhones={allPhones}
+                      otherSelectedPhones={comparedPhones
+                        .map((p, otherIdx) => ({ id: p.id, slotNumber: otherIdx + 1 }))
+                        .filter((_, otherIdx) => otherIdx !== idx)}
+                      onSelectPhone={(newId) => handleReplaceSlot(idx, newId)}
+                      variant={isThreeUp ? 'mobile-three' : 'mobile-two'}
+                    />
 
-                    {phone.variants.length > 1 && (
+                    {phone.variants.length > 1 ? (
                       <select
                         aria-label={`Select RAM and storage variant for ${phone.model}`}
                         value={selectedVariantIdx}
@@ -580,7 +590,7 @@ export function ComparePage({
                             [phone.id]: Number(e.target.value),
                           }))
                         }
-                        className={`w-full min-w-0 px-1.5 font-mono bg-white border border-[#CBD5E1] rounded-lg text-[#334155] truncate ${
+                        className={`w-full min-w-0 px-1.5 font-mono bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-[var(--ds-text-secondary)] truncate ${
                           isThreeUp ? 'h-8 text-[10px]' : 'h-9 text-[11px]'
                         }`}
                       >
@@ -590,7 +600,15 @@ export function ComparePage({
                           </option>
                         ))}
                       </select>
-                    )}
+                    ) : activeVariant ? (
+                      <div
+                        className={`w-full min-w-0 px-1.5 font-mono bg-[var(--ds-surface-subtle)] border border-[var(--ds-border)] rounded-lg text-[var(--ds-text-muted)] truncate flex items-center ${
+                          isThreeUp ? 'h-8 text-[10px]' : 'h-9 text-[11px]'
+                        }`}
+                      >
+                        {activeVariant.label}
+                      </div>
+                    ) : null}
 
                     <div className="mt-auto pt-1 flex flex-col gap-1.5">
                       <a
@@ -599,7 +617,7 @@ export function ComparePage({
                           e.preventDefault();
                           onNavigate(`/phones/${phone.slug}`);
                         }}
-                        className={`flex items-center justify-center w-full rounded-lg overflow-hidden bg-white border border-[#F1F5F9] ${
+                        className={`flex items-center justify-center w-full rounded-lg overflow-hidden [background:var(--ds-card-stage)] border border-[var(--ds-divider)] ${
                           isThreeUp ? 'h-20' : 'h-24'
                         }`}
                       >
@@ -613,14 +631,14 @@ export function ComparePage({
                             e.preventDefault();
                             onNavigate(`/phones/${phone.slug}`);
                           }}
-                          className={`font-display font-bold text-[#0F172A] hover:text-[#047857] block leading-tight line-clamp-2 ${
+                          className={`font-display font-bold text-[var(--ds-text)] hover:text-[var(--ds-accent-text)] block leading-tight line-clamp-2 ${
                             isThreeUp ? 'text-[11px] min-h-[1.75rem]' : 'text-xs min-h-[2rem]'
                           }`}
                         >
                           {phone.brand} {phone.model}
                         </a>
                         <div
-                          className={`font-mono tabular-nums font-semibold text-[#047857] mt-0.5 truncate ${
+                          className={`font-mono tabular-nums font-semibold text-[var(--ds-accent-text)] mt-0.5 truncate ${
                             isThreeUp ? 'text-[11px]' : 'text-xs'
                           }`}
                         >
@@ -635,27 +653,27 @@ export function ComparePage({
 
             {/* Mobile Side-by-Side Spec Groups */}
             {groupedVisibleRows.length === 0 ? (
-              <div className="bg-white border border-[#E2E8F0] rounded-xl p-6 text-center text-sm text-[#475569]">
+              <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-6 text-center text-sm text-[var(--ds-text-muted)]">
                 All compared specifications in this view are identical. Uncheck{' '}
-                <strong className="font-medium text-[#0F172A]">Differences only</strong> to view full specs.
+                <strong className="font-medium text-[var(--ds-text)]">Differences only</strong> to view full specs.
               </div>
             ) : (
               groupedVisibleRows.map((group) => (
                 <section
                   key={group.section}
-                  className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden"
+                  className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl overflow-hidden"
                 >
-                  <div className="bg-[#F8F9FA] px-4 py-3 border-b border-[#E2E8F0]">
-                    <h2 className="font-display text-sm font-semibold text-[#0F172A]">
+                  <div className="bg-[var(--ds-surface-subtle)] px-4 py-3 border-b border-[var(--ds-border)]">
+                    <h2 className="font-display text-sm font-semibold text-[var(--ds-text)]">
                       {group.section}
                     </h2>
                   </div>
-                  <div className="divide-y divide-[#E2E8F0]">
+                  <div className="divide-y divide-[var(--ds-border)]">
                     {group.rows.map((row) => {
                       const bestValue = computeBestValue(row);
                       return (
                         <div key={row.label} className="p-3.5 space-y-2">
-                          <div className="text-xs font-medium text-[#475569]">{row.label}</div>
+                          <div className="text-xs font-medium text-[var(--ds-text-muted)]">{row.label}</div>
                           <div
                             className={`grid gap-2 ${
                               comparedPhones.length === 3 ? 'grid-cols-3' : 'grid-cols-2'
@@ -670,18 +688,18 @@ export function ComparePage({
                                   key={`${phone.id}-${row.label}`}
                                   className={`p-2.5 rounded-lg border text-xs tabular-nums ${
                                     isLeader
-                                      ? 'bg-[#047857]/[0.06] border-[#047857]/35 text-[#0F172A]'
-                                      : 'bg-[#F8F9FA] border-[#E2E8F0] text-[#334155]'
+                                      ? 'bg-[var(--ds-accent-soft)] border-[var(--ds-accent-soft-border)] text-[var(--ds-text)]'
+                                      : 'bg-[var(--ds-surface-subtle)] border-[var(--ds-border)] text-[var(--ds-text-secondary)]'
                                   }`}
                                 >
-                                  <div className="text-[11px] font-medium text-[#64748B] truncate mb-0.5">
+                                  <div className="text-[11px] font-medium text-[var(--ds-text-subtle)] truncate mb-0.5">
                                     {phone.model}
                                   </div>
-                                  <div className={isLeader ? 'font-semibold text-[#0F172A]' : 'font-medium'}>
+                                  <div className={isLeader ? 'font-semibold text-[var(--ds-text)]' : 'font-medium'}>
                                     {row.getValue(phone, variant)}
                                   </div>
                                   {isLeader && (
-                                    <div className="text-[10px] font-semibold text-[#047857] mt-0.5">
+                                    <div className="text-[10px] font-semibold text-[var(--ds-accent-text)] mt-0.5">
                                       {row.leaderText ?? (row.higherIsBetter ? 'Leader' : 'Best')}
                                     </div>
                                   )}
@@ -699,13 +717,23 @@ export function ComparePage({
           </div>
 
           {/* Desktop Comparison Matrix (md and above) */}
-          <div className="hidden md:block mt-5 bg-white border border-[#E2E8F0] rounded-xl overflow-x-auto">
-            <table className="w-full min-w-[720px] border-collapse text-left">
+          <div className="hidden md:block mt-5 bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl overflow-x-auto">
+            <table
+              className={`w-full table-fixed border-collapse text-left ${
+                comparedPhones.length === 3 ? 'min-w-[820px]' : 'min-w-[680px]'
+              }`}
+            >
+              <colgroup>
+                <col className="w-56" />
+                {comparedPhones.map((phone) => (
+                  <col key={`col-${phone.id}`} />
+                ))}
+              </colgroup>
               <thead>
-                <tr className="border-b border-[#E2E8F0]">
-                  <th className="sticky left-0 z-20 w-56 p-5 align-top bg-[#F8F9FA] border-r border-[#E2E8F0] shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)]">
-                    <span className="text-xs font-semibold text-[#475569]">Models Compared</span>
-                    <p className="mt-1 text-xs font-normal text-[#64748B] leading-relaxed">
+                <tr className="border-b border-[var(--ds-border)]">
+                  <th className="sticky left-0 z-20 w-56 p-5 align-top bg-[var(--ds-surface-subtle)] border-r border-[var(--ds-border)] shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)]">
+                    <span className="text-xs font-semibold text-[var(--ds-text-muted)]">Models Compared</span>
+                    <p className="mt-1 text-xs font-normal text-[var(--ds-text-subtle)] leading-relaxed">
                       Switch devices or RAM/storage configurations to compare PKR pricing and hardware.
                     </p>
                   </th>
@@ -716,35 +744,36 @@ export function ComparePage({
                     return (
                       <th
                         key={phone.id}
-                        className="p-5 align-top min-w-[230px] border-r last:border-r-0 border-[#E2E8F0]"
+                        className="p-5 align-top border-r last:border-r-0 border-[var(--ds-border)]"
                       >
                         <div className="flex items-center justify-between gap-2 mb-2.5">
-                          <select
-                            aria-label={`Select phone for slot ${idx + 1}`}
-                            value={phone.id}
-                            onChange={(e) => handleReplaceSlot(idx, e.target.value)}
-                            className="w-full h-11 px-2.5 text-xs font-medium bg-[#F8F9FA] border border-[#CBD5E1] rounded-md text-[#0F172A] focus:border-[#047857]"
-                          >
-                            {allPhones.map((candidate) => (
-                              <option key={candidate.id} value={candidate.id}>
-                                {candidate.brand} {candidate.model}
-                              </option>
-                            ))}
-                          </select>
+                          <div className="flex-1 min-w-0">
+                            <ComparePhoneSelector
+                              slotIndex={idx}
+                              slotLabel={`Phone ${idx + 1}`}
+                              selectedPhone={phone}
+                              allPhones={allPhones}
+                              otherSelectedPhones={comparedPhones
+                                .map((p, otherIdx) => ({ id: p.id, slotNumber: otherIdx + 1 }))
+                                .filter((_, otherIdx) => otherIdx !== idx)}
+                              onSelectPhone={(newId) => handleReplaceSlot(idx, newId)}
+                              variant="desktop"
+                            />
+                          </div>
 
                           {comparedPhones.length > 2 && (
                             <button
                               type="button"
                               onClick={() => handleRemoveSlot(phone.id)}
                               aria-label={`Remove ${phone.model}`}
-                              className="w-11 h-11 inline-flex items-center justify-center rounded-md text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] shrink-0 cursor-pointer"
+                              className="w-11 h-11 inline-flex items-center justify-center rounded-md text-[var(--ds-text-muted)] hover:text-[var(--ds-text)] hover:bg-[var(--ds-surface-subtle)] shrink-0 cursor-pointer"
                             >
                               <X className="w-4 h-4" />
                             </button>
                           )}
                         </div>
 
-                        {phone.variants.length > 1 && (
+                        {phone.variants.length > 1 ? (
                           <select
                             aria-label={`Select configuration for ${phone.model}`}
                             value={selectedVariantIdx}
@@ -754,7 +783,7 @@ export function ComparePage({
                                 [phone.id]: Number(e.target.value),
                               }))
                             }
-                            className="w-full h-10 px-2.5 mb-3 text-xs font-mono bg-white border border-[#CBD5E1] rounded-md text-[#334155] focus:border-[#047857]"
+                            className="w-full h-10 px-2.5 mb-3 text-xs font-mono bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-md text-[var(--ds-text-secondary)] focus:border-[var(--ds-accent)]"
                           >
                             {phone.variants.map((v, vIdx) => (
                               <option key={v.label} value={vIdx}>
@@ -762,7 +791,11 @@ export function ComparePage({
                               </option>
                             ))}
                           </select>
-                        )}
+                        ) : activeVariant ? (
+                          <div className="w-full h-10 px-2.5 mb-3 text-xs font-mono bg-[var(--ds-surface-subtle)] border border-[var(--ds-border)] rounded-md text-[var(--ds-text-muted)] flex items-center truncate">
+                            {activeVariant.label} — {formatPkr(activeVariant.pricePkr)}
+                          </div>
+                        ) : null}
 
                         <a
                           href={`/phones/${phone.slug}`}
@@ -770,7 +803,7 @@ export function ComparePage({
                             e.preventDefault();
                             onNavigate(`/phones/${phone.slug}`);
                           }}
-                          className="block aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#F1F5F9] mb-3"
+                          className="block aspect-[4/3] w-full rounded-lg overflow-hidden [background:var(--ds-card-stage)] border border-[var(--ds-divider)] mb-3"
                         >
                           <PhoneHardwareVisual phone={phone} />
                         </a>
@@ -781,11 +814,11 @@ export function ComparePage({
                             e.preventDefault();
                             onNavigate(`/phones/${phone.slug}`);
                           }}
-                          className="font-display text-base font-bold text-[#0F172A] hover:text-[#047857] transition-colors block"
+                          className="font-display text-base font-bold text-[var(--ds-text)] hover:text-[var(--ds-accent-text)] transition-colors block"
                         >
                           {phone.brand} {phone.model}
                         </a>
-                        <div className="font-mono tabular-nums text-sm font-semibold text-[#047857] mt-1">
+                        <div className="font-mono tabular-nums text-sm font-semibold text-[var(--ds-accent-text)] mt-1">
                           {formatPkr(activeVariant?.pricePkr ?? phone.pricePkr)}
                         </div>
                       </th>
@@ -794,25 +827,25 @@ export function ComparePage({
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-[#E2E8F0]">
+              <tbody className="divide-y divide-[var(--ds-border)]">
                 {groupedVisibleRows.length === 0 ? (
                   <tr>
                     <td
                       colSpan={comparedPhones.length + 1}
-                      className="p-10 text-center text-sm text-[#475569]"
+                      className="p-10 text-center text-sm text-[var(--ds-text-muted)]"
                     >
                       All specifications in this category are identical across the selected models. Uncheck{' '}
-                      <strong className="font-medium text-[#0F172A]">Differences only</strong> to show matching specs.
+                      <strong className="font-medium text-[var(--ds-text)]">Differences only</strong> to show matching specs.
                     </td>
                   </tr>
                 ) : (
                   groupedVisibleRows.map((group) => (
                     <Fragment key={group.section}>
-                      <tr className="bg-[#F8F9FA]">
+                      <tr className="bg-[var(--ds-surface-subtle)]">
                         <th
                           colSpan={comparedPhones.length + 1}
                           scope="colgroup"
-                          className="py-2.5 px-5 text-xs font-display font-semibold text-[#0F172A] border-b border-[#E2E8F0]"
+                          className="py-2.5 px-5 text-xs font-display font-semibold text-[var(--ds-text)] border-b border-[var(--ds-border)]"
                         >
                           {group.section}
                         </th>
@@ -820,9 +853,9 @@ export function ComparePage({
                       {group.rows.map((row) => {
                         const bestValue = computeBestValue(row);
                         return (
-                          <tr key={row.label} className="hover:bg-[#F8F9FA]/70">
-                            <td className="sticky left-0 z-10 p-4 bg-[#F8F9FA] border-r border-[#E2E8F0] align-top shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)]">
-                              <div className="text-sm font-medium text-[#0F172A]">
+                          <tr key={row.label} className="hover:bg-[var(--ds-surface-subtle)]/70">
+                            <td className="sticky left-0 z-10 p-4 bg-[var(--ds-surface-subtle)] border-r border-[var(--ds-border)] align-top shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)]">
+                              <div className="text-sm font-medium text-[var(--ds-text)]">
                                 {row.label}
                               </div>
                             </td>
@@ -833,15 +866,15 @@ export function ComparePage({
                               return (
                                 <td
                                   key={`${phone.id}-${row.label}`}
-                                  className={`p-4 text-sm align-top border-r last:border-r-0 border-[#E2E8F0] tabular-nums ${
+                                  className={`p-4 text-sm align-top border-r last:border-r-0 border-[var(--ds-border)] tabular-nums break-words ${
                                     isLeader
-                                      ? 'bg-[#047857]/[0.05] font-semibold text-[#0F172A]'
-                                      : 'text-[#334155]'
+                                      ? 'bg-[var(--ds-accent-soft)] font-semibold text-[var(--ds-text)]'
+                                      : 'text-[var(--ds-text-secondary)]'
                                   }`}
                                 >
                                   <div>{row.getValue(phone, variant)}</div>
                                   {isLeader && (
-                                    <div className="text-[11px] font-medium text-[#047857] mt-0.5">
+                                    <div className="text-[11px] font-medium text-[var(--ds-accent-text)] mt-0.5">
                                       {row.leaderText ??
                                         (row.higherIsBetter
                                           ? 'Category Leader'

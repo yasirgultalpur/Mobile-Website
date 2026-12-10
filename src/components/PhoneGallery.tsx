@@ -151,8 +151,8 @@ export function PhoneGallery({
     <div>
       {/* Main 4:3 Visual Stage */}
       <div
-        className={`relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-[#E2E8F0] ${
-          showingPhoto && !isLocalStudioPhoto ? 'bg-white' : 'bg-[#F1F5F9]'
+        className={`relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-[var(--ds-border)] ${
+          showingPhoto && !isLocalStudioPhoto ? 'bg-white' : '[background:var(--ds-card-stage)]'
         }`}
       >
         {showingPhoto && activeAsset ? (
@@ -200,7 +200,7 @@ export function PhoneGallery({
               type="button"
               onClick={() => setLightboxOpen(true)}
               aria-label={`Inspect larger view of ${phone.brand} ${phone.model}`}
-              className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 min-h-[40px] rounded-lg bg-white/95 hover:bg-white text-[#0F172A] border border-[#E2E8F0] text-xs font-medium shadow-sm cursor-pointer whitespace-nowrap"
+              className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 min-h-[40px] rounded-lg bg-[var(--ds-surface)]/95 hover:bg-[var(--ds-surface)] text-[var(--ds-text)] border border-[var(--ds-border)] text-xs font-medium shadow-sm cursor-pointer whitespace-nowrap"
             >
               <Maximize2 className="w-3.5 h-3.5" />
               Expand
@@ -232,11 +232,11 @@ export function PhoneGallery({
               aria-label={`View ${VIEW_ANGLE_LABELS[asset.viewAngle]}`}
               title={VIEW_ANGLE_LABELS[asset.viewAngle]}
               className={`relative w-20 h-16 rounded-lg overflow-hidden border shrink-0 cursor-pointer transition-colors ${
-                isLocalThumb ? 'bg-[#F1F5F9]' : 'bg-white'
+                isLocalThumb ? '[background:var(--ds-card-stage)]' : 'bg-white'
               } ${
                 isSelectedAsset
-                  ? 'border-[#047857] ring-2 ring-[#047857]/25'
-                  : 'border-[#CBD5E1] hover:border-[#0F172A]'
+                  ? 'border-[var(--ds-accent)] ring-2 ring-[var(--ds-accent)]/25'
+                  : 'border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)]'
               }`}
             >
               <img
@@ -280,11 +280,11 @@ export function PhoneGallery({
                 aria-label={`View ${color.name} product photo`}
                 title={`${color.name} · ${VIEW_ANGLE_LABELS[colorAsset.viewAngle]}`}
                 className={`relative w-20 h-16 rounded-lg overflow-hidden border shrink-0 cursor-pointer transition-colors ${
-                  isLocalThumb ? 'bg-[#F1F5F9]' : 'bg-white'
+                  isLocalThumb ? '[background:var(--ds-card-stage)]' : 'bg-white'
                 } ${
                   isSelectedColorPhoto
-                    ? 'border-[#047857] ring-2 ring-[#047857]/25'
-                    : 'border-[#CBD5E1] hover:border-[#0F172A]'
+                    ? 'border-[var(--ds-accent)] ring-2 ring-[var(--ds-accent)]/25'
+                    : 'border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)]'
                 }`}
               >
                 <img
@@ -324,17 +324,17 @@ export function PhoneGallery({
               aria-pressed={isActiveFinish}
               aria-label={`Preview ${color.name} hardware finish`}
               title={`${color.name} (photo unavailable — hardware render)`}
-              className={`w-20 h-16 rounded-lg border bg-[#F8F9FA] shrink-0 cursor-pointer flex flex-col items-center justify-center gap-1 px-1.5 transition-colors ${
+              className={`w-20 h-16 rounded-lg border bg-[var(--ds-surface-subtle)] shrink-0 cursor-pointer flex flex-col items-center justify-center gap-1 px-1.5 transition-colors ${
                 isActiveFinish
-                  ? 'border-[#047857] ring-2 ring-[#047857]/25 bg-white'
-                  : 'border-[#CBD5E1] hover:border-[#0F172A]'
+                  ? 'border-[var(--ds-accent)] ring-2 ring-[var(--ds-accent)]/25 bg-[var(--ds-surface)]'
+                  : 'border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)]'
               }`}
             >
               <span
-                className="w-6 h-6 rounded-full border border-[#0F172A]/20 shrink-0"
+                className="w-6 h-6 rounded-full border border-[var(--ds-text)]/20 shrink-0"
                 style={{ backgroundColor: color.hex }}
               />
-              <span className="text-[10px] font-medium text-[#334155] truncate max-w-full">
+              <span className="text-[10px] font-medium text-[var(--ds-text-secondary)] truncate max-w-full">
                 {color.name}
               </span>
             </button>
@@ -366,11 +366,11 @@ export function PhoneGallery({
                 asset.colorName ? ` · ${asset.colorName}` : ''
               }`}
               className={`relative w-20 h-16 rounded-lg overflow-hidden border shrink-0 cursor-pointer transition-colors ${
-                isLocalThumb ? 'bg-[#F1F5F9]' : 'bg-white'
+                isLocalThumb ? '[background:var(--ds-card-stage)]' : 'bg-white'
               } ${
                 isSelectedAsset
-                  ? 'border-[#047857] ring-2 ring-[#047857]/25'
-                  : 'border-[#CBD5E1] hover:border-[#0F172A]'
+                  ? 'border-[var(--ds-accent)] ring-2 ring-[var(--ds-accent)]/25'
+                  : 'border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)]'
               }`}
             >
               <img
@@ -406,17 +406,17 @@ export function PhoneGallery({
             aria-pressed={!showingPhoto}
             aria-label={`Preview ${activeColor?.name ?? 'Standard'} hardware spec render`}
             title={`Spec Render · ${activeColor?.name ?? 'Standard'}`}
-            className={`w-20 h-16 rounded-lg border bg-[#F8F9FA] shrink-0 cursor-pointer flex flex-col items-center justify-center gap-1 px-1.5 transition-colors ${
+            className={`w-20 h-16 rounded-lg border bg-[var(--ds-surface-subtle)] shrink-0 cursor-pointer flex flex-col items-center justify-center gap-1 px-1.5 transition-colors ${
               !showingPhoto
-                ? 'border-[#047857] ring-2 ring-[#047857]/25 bg-white'
-                : 'border-[#CBD5E1] hover:border-[#0F172A]'
+                ? 'border-[var(--ds-accent)] ring-2 ring-[var(--ds-accent)]/25 bg-[var(--ds-surface)]'
+                : 'border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)]'
             }`}
           >
             <span
-              className="w-5 h-5 rounded-full border border-[#0F172A]/20 shrink-0"
+              className="w-5 h-5 rounded-full border border-[var(--ds-text)]/20 shrink-0"
               style={{ backgroundColor: activeColor?.hex ?? '#334155' }}
             />
-            <span className="text-[10px] font-medium text-[#334155] truncate max-w-full">
+            <span className="text-[10px] font-medium text-[var(--ds-text-secondary)] truncate max-w-full">
               Spec Render
             </span>
           </button>
@@ -424,7 +424,7 @@ export function PhoneGallery({
       </div>
 
       {/* Subtle Attribution / Availability Caption */}
-      <div className="mt-2 text-[11px] text-[#475569] flex flex-wrap items-center justify-between gap-2">
+      <div className="mt-2 text-[11px] text-[var(--ds-text-muted)] flex flex-wrap items-center justify-between gap-2">
         {showingPhoto && activeAsset ? (
           <span>
             {VIEW_ANGLE_LABELS[activeAsset.viewAngle]}
@@ -445,51 +445,51 @@ export function PhoneGallery({
             href={activeAsset.sourcePageUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[#047857] hover:underline font-medium"
-          >
-            Official Source
-            <ExternalLink className="w-3 h-3" />
-          </a>
-        )}
-      </div>
-
-      {/* Colorway Swatches & View Switch */}
-      <div className="mt-3 pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
-        <div className="text-xs text-[#475569]">
-          Finish:{' '}
-          <span className="font-medium text-[#0F172A]">
-            {activeColor?.name ?? 'Standard'}
-          </span>
-          {phone.colors.length > 1 && (
-            <span className="text-[#64748B] ml-1.5 font-mono tabular-nums">
-              ({selectedColorIdx + 1}/{phone.colors.length})
-            </span>
+              className="inline-flex items-center gap-1 text-[var(--ds-accent-text)] hover:underline font-medium"
+            >
+              Official Source
+              <ExternalLink className="w-3 h-3" />
+            </a>
           )}
         </div>
 
-        <div className="flex items-center gap-0.5">
-          {phone.colors.map((color, idx) => (
-            <button
-              key={`swatch-${color.name}-${idx}`}
-              type="button"
-              onClick={() => handleSelectColor(idx)}
-              title={color.name}
-              aria-label={`Select ${color.name} colorway`}
-              aria-pressed={selectedColorIdx === idx}
-              className="inline-flex items-center justify-center w-11 h-11 rounded-full cursor-pointer"
-            >
-              <span
-                className={`w-6 h-6 rounded-full border transition-transform ${
-                  selectedColorIdx === idx
-                    ? 'ring-2 ring-offset-2 ring-[#047857] border-[#0F172A] scale-105'
-                    : 'border-[#CBD5E1] hover:scale-105'
-                }`}
-                style={{ backgroundColor: color.hex }}
-              />
-            </button>
-          ))}
+        {/* Colorway Swatches & View Switch */}
+        <div className="mt-3 pt-3 border-t border-[var(--ds-border)] flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs text-[var(--ds-text-muted)]">
+            Finish:{' '}
+            <span className="font-medium text-[var(--ds-text)]">
+              {activeColor?.name ?? 'Standard'}
+            </span>
+            {phone.colors.length > 1 && (
+              <span className="text-[var(--ds-text-subtle)] ml-1.5 font-mono tabular-nums">
+                ({selectedColorIdx + 1}/{phone.colors.length})
+              </span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-0.5">
+            {phone.colors.map((color, idx) => (
+              <button
+                key={`swatch-${color.name}-${idx}`}
+                type="button"
+                onClick={() => handleSelectColor(idx)}
+                title={color.name}
+                aria-label={`Select ${color.name} colorway`}
+                aria-pressed={selectedColorIdx === idx}
+                className="inline-flex items-center justify-center w-11 h-11 rounded-full cursor-pointer"
+              >
+                <span
+                  className={`w-6 h-6 rounded-full border transition-transform ${
+                    selectedColorIdx === idx
+                      ? 'ring-2 ring-offset-2 ring-[var(--ds-accent)] border-[var(--ds-text)] scale-105'
+                      : 'border-[var(--ds-border-strong)] hover:scale-105'
+                  }`}
+                  style={{ backgroundColor: color.hex }}
+                />
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
 
       {/* Studio Photo Lightbox */}
       {lightboxOpen && showingPhoto && activeAsset && (
@@ -505,14 +505,14 @@ export function PhoneGallery({
             }
           }}
         >
-          <div className="relative bg-white rounded-xl max-w-3xl w-full overflow-hidden shadow-2xl border border-[#E2E8F0]">
-            <div className="flex items-center justify-between px-4 py-3 border-b border-[#E2E8F0]">
+          <div className="relative bg-[var(--ds-surface)] rounded-xl max-w-3xl w-full overflow-hidden shadow-2xl border border-[var(--ds-border)]">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--ds-border)]">
               <div className="min-w-0">
-                <span className="font-display text-sm font-semibold text-[#0F172A] block truncate">
+                <span className="font-display text-sm font-semibold text-[var(--ds-text)] block truncate">
                   {phone.brand} {phone.model} · {VIEW_ANGLE_LABELS[activeAsset.viewAngle]}
                   {activeAsset.colorName ? ` (${activeAsset.colorName})` : ''}
                 </span>
-                <span className="text-[11px] text-[#475569] block truncate">
+                <span className="text-[11px] text-[var(--ds-text-muted)] block truncate">
                   Source: {activeAsset.attribution}
                 </span>
               </div>
@@ -524,14 +524,14 @@ export function PhoneGallery({
                   window.requestAnimationFrame(() => zoomTriggerRef.current?.focus());
                 }}
                 aria-label="Close enlarged view"
-                className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[var(--ds-text-muted)] hover:text-[var(--ds-text)] hover:bg-[var(--ds-surface-subtle)] cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
             <div
               className={`aspect-[4/3] w-full flex items-center justify-center ${
-                isLocalStudioPhoto ? 'bg-[#F1F5F9]' : 'bg-white p-6'
+                isLocalStudioPhoto ? '[background:var(--ds-card-stage)]' : 'bg-white p-6'
               }`}
             >
               <img

@@ -261,14 +261,14 @@ export function PhoneDetailPage({
     <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 ${compareIds.length === 0 ? 'pb-20 lg:pb-8' : ''}`}>
       {/* Breadcrumb & Back Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
-        <nav aria-label="Breadcrumb" className="text-xs text-[#475569] flex items-center gap-2">
+        <nav aria-label="Breadcrumb" className="text-xs text-[var(--ds-text-muted)] flex items-center gap-2">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/');
             }}
-            className="hover:text-[#0F172A] inline-flex items-center min-h-[44px] px-1"
+            className="hover:text-[var(--ds-text)] inline-flex items-center min-h-[44px] px-1 transition-colors"
           >
             Home
           </a>
@@ -279,12 +279,12 @@ export function PhoneDetailPage({
               e.preventDefault();
               onNavigate(`/brand/${phone.brandSlug}`);
             }}
-            className="hover:text-[#0F172A] inline-flex items-center min-h-[44px] px-1"
+            className="hover:text-[var(--ds-text)] inline-flex items-center min-h-[44px] px-1 transition-colors"
           >
             {phone.brand}
           </a>
           <span aria-hidden="true">/</span>
-          <span className="text-[#0F172A] font-medium truncate max-w-[180px] sm:max-w-none">
+          <span className="text-[var(--ds-text)] font-medium truncate max-w-[180px] sm:max-w-none">
             {phone.model}
           </span>
         </nav>
@@ -292,7 +292,7 @@ export function PhoneDetailPage({
         <button
           type="button"
           onClick={() => onNavigate('/phones')}
-          className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-xs font-medium text-[#475569] hover:text-[#0F172A] cursor-pointer rounded-md whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-xs font-medium text-[var(--ds-text-muted)] hover:text-[var(--ds-text)] cursor-pointer rounded-md whitespace-nowrap shrink-0 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to Catalog
@@ -300,7 +300,7 @@ export function PhoneDetailPage({
       </div>
 
       {/* Top Contiguous Overview Module */}
-      <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-6 lg:p-8">
+      <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-5 sm:p-6 lg:p-8 shadow-sm">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Sticky Hardware Gallery */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
@@ -313,8 +313,8 @@ export function PhoneDetailPage({
 
           {/* Right Contiguous Summary, Pakistani Pricing & Variant Selection */}
           <div className="lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#475569] mb-2">
-              <span className="font-semibold text-[#047857]">{phone.brand}</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ds-text-muted)] mb-2">
+              <span className="font-semibold text-[var(--ds-accent-text)]">{phone.brand}</span>
               <span aria-hidden="true">·</span>
               <span>Released {phone.releaseDate}</span>
               <span aria-hidden="true">·</span>
@@ -333,64 +333,64 @@ export function PhoneDetailPage({
               )}
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0F172A] tracking-tight text-balance">
+            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[var(--ds-text)] tracking-tight text-balance">
               {displayName}
             </h1>
 
-            <p className="mt-3 text-sm sm:text-base text-[#475569] leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[var(--ds-text-muted)] leading-relaxed">
               {getPublicPhoneSummary(phone)}
             </p>
 
             {/* Pakistani Pricing Breakdown */}
-            <div className="mt-6 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] p-4 sm:p-5">
+            <div className="mt-6 rounded-xl bg-[var(--ds-surface-subtle)] border border-[var(--ds-border)] p-4 sm:p-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <span className="block text-xs font-medium text-[#475569]">
+                  <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
                     {!ptaEligible
                       ? 'Official Pakistan Price (PKR)'
                       : phone.ptaStatus === 'Non-PTA (Factory Unlocked)'
                       ? 'Market Price (Pakistan)'
                       : `Official Pakistan Price (${phone.ptaStatus})`}
                   </span>
-                  <div className="mt-1 font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#0F172A]">
+                  <div className="mt-1 font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[var(--ds-text)]">
                     {formatPkr(activePrice)}
                   </div>
-                  <p className="mt-1 text-xs text-[#475569]">
+                  <p className="mt-1 text-xs text-[var(--ds-text-muted)]">
                     {activeVariant ? `${activeVariant.label} configuration` : 'Standard configuration'}
                   </p>
                 </div>
 
                 {ptaEligible && activeNonPta !== undefined ? (
-                  <div className="sm:border-l sm:border-[#E2E8F0] sm:pl-5">
-                    <span className="block text-xs font-medium text-[#475569]">
+                  <div className="sm:border-l sm:border-[var(--ds-border)] sm:pl-5">
+                    <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
                       Non-PTA (Factory Unlocked)
                     </span>
-                    <div className="mt-1 font-mono tabular-nums text-xl sm:text-2xl font-semibold text-[#334155]">
+                    <div className="mt-1 font-mono tabular-nums text-xl sm:text-2xl font-semibold text-[var(--ds-text-secondary)]">
                       {formatPkr(activeNonPta)}
                     </div>
                     {ptaPriceDifference !== undefined && (
-                      <p className="mt-1 text-xs font-mono tabular-nums text-[#047857] font-medium">
+                      <p className="mt-1 text-xs font-mono tabular-nums text-[var(--ds-accent-text)] font-medium">
                         PTA duty gap: +{formatPkr(ptaPriceDifference)}
                       </p>
                     )}
                   </div>
                 ) : ptaEligible ? (
-                  <div className="sm:border-l sm:border-[#E2E8F0] sm:pl-5 flex flex-col justify-center">
-                    <span className="block text-xs font-medium text-[#475569]">
+                  <div className="sm:border-l sm:border-[var(--ds-border)] sm:pl-5 flex flex-col justify-center">
+                    <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
                       SIM &amp; PTA Registration
                     </span>
-                    <p className="mt-1 text-xs text-[#0F172A] font-medium">
+                    <p className="mt-1 text-xs text-[var(--ds-text)] font-medium">
                       {phone.ptaStatus === 'Non-PTA (Factory Unlocked)'
                         ? 'Requires PTA tax payment after 60-day SIM grace period'
                         : 'Ready for all Pakistani mobile networks (Jazz, Zong, Telenor, Ufone)'}
                     </p>
                   </div>
                 ) : (
-                  <div className="sm:border-l sm:border-[#E2E8F0] sm:pl-5 flex flex-col justify-center">
-                    <span className="block text-xs font-medium text-[#475569]">
+                  <div className="sm:border-l sm:border-[var(--ds-border)] sm:pl-5 flex flex-col justify-center">
+                    <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
                       Network &amp; SIM Support
                     </span>
-                    <p className="mt-1 text-xs text-[#0F172A] font-medium">
+                    <p className="mt-1 text-xs text-[var(--ds-text)] font-medium">
                       {phone.specs.connectivity.network} · {phone.specs.connectivity.sim}
                     </p>
                   </div>
@@ -398,23 +398,23 @@ export function PhoneDetailPage({
               </div>
 
               {(likeNewMarketPrice !== undefined || usedMarketPrice !== undefined) && (
-                <div className="mt-3.5 pt-3 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="mt-3.5 pt-3 border-t border-[var(--ds-border)] grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {likeNewMarketPrice !== undefined && (
                     <div>
-                      <span className="block text-xs text-[#475569]">
+                      <span className="block text-xs text-[var(--ds-text-muted)]">
                         Imported / Like-New Market (PKR)
                       </span>
-                      <span className="mt-0.5 block font-mono tabular-nums text-sm font-semibold text-[#0F172A]">
+                      <span className="mt-0.5 block font-mono tabular-nums text-sm font-semibold text-[var(--ds-text)]">
                         {formatPkr(likeNewMarketPrice)}
                       </span>
                     </div>
                   )}
                   {usedMarketPrice !== undefined && (
                     <div>
-                      <span className="block text-xs text-[#475569]">
+                      <span className="block text-xs text-[var(--ds-text-muted)]">
                         Used Market Estimate (PKR)
                       </span>
-                      <span className="mt-0.5 block font-mono tabular-nums text-sm font-semibold text-[#0F172A]">
+                      <span className="mt-0.5 block font-mono tabular-nums text-sm font-semibold text-[var(--ds-text)]">
                         {formatPkr(usedMarketPrice)}
                       </span>
                     </div>
@@ -423,13 +423,13 @@ export function PhoneDetailPage({
               )}
 
               {ptaEligible && groupedMarketRanges.length > 0 && (
-                <div className="mt-4 pt-3.5 border-t border-[#E2E8F0] space-y-4">
+                <div className="mt-4 pt-3.5 border-t border-[var(--ds-border)] space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <span className="block text-xs font-semibold text-[#0F172A]">
+                      <span className="block text-xs font-semibold text-[var(--ds-text)]">
                         Pakistan Market Price Ranges by Approval Category
                       </span>
-                      <span className="block text-[11px] text-[#475569]">
+                      <span className="block text-[11px] text-[var(--ds-text-muted)]">
                         Verified PKR asking-price ranges separated by approval tier, RAM/storage variant, and condition.
                       </span>
                     </div>
@@ -437,7 +437,7 @@ export function PhoneDetailPage({
                       <button
                         type="button"
                         onClick={() => setShowAllMarketVariants((prev) => !prev)}
-                        className="text-xs font-medium text-[#047857] hover:text-[#065F46] min-h-[36px] px-2 rounded-md hover:bg-[#047857]/10 transition-colors cursor-pointer whitespace-nowrap"
+                        className="text-xs font-medium text-[var(--ds-accent-text)] hover:text-[var(--ds-accent-hover)] min-h-[36px] px-2 rounded-md hover:bg-[var(--ds-accent-soft)] transition-colors cursor-pointer whitespace-nowrap"
                       >
                         {showAllMarketVariants
                           ? `Highlight ${activeVariant?.label ?? 'Selected'}`
@@ -450,17 +450,17 @@ export function PhoneDetailPage({
                     {groupedMarketRanges.map((group) => (
                       <div
                         key={group.category}
-                        className="rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2.5"
+                        className="rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3.5 py-2.5"
                       >
-                        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#F1F5F9]">
-                          <h2 className="font-display text-xs sm:text-sm font-semibold text-[#0F172A]">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[var(--ds-divider)]">
+                          <h2 className="font-display text-xs sm:text-sm font-semibold text-[var(--ds-text)]">
                             {displayName} {group.shortLabel}
                           </h2>
-                          <span className="text-[11px] font-medium text-[#047857]">
+                          <span className="text-[11px] font-medium text-[var(--ds-secondary-violet)]">
                             {group.category}
                           </span>
                         </div>
-                        <div className="divide-y divide-[#F1F5F9]">
+                        <div className="divide-y divide-[var(--ds-divider)]">
                           {group.entries.map((entry) => {
                             const matchesVariant =
                               activeVariant &&
@@ -474,13 +474,13 @@ export function PhoneDetailPage({
                                   !showAllMarketVariants &&
                                   activeMarketRanges.length > 0 &&
                                   matchesVariant
-                                    ? 'bg-[#047857]/[0.04] -mx-2 px-2 rounded'
+                                    ? 'bg-[var(--ds-accent-soft)] -mx-2 px-2 rounded'
                                     : ''
                                 }`}
                               >
                                 <div className="min-w-0">
-                                  <div className="text-[11px] text-[#334155]">
-                                    <span className="font-mono tabular-nums font-medium text-[#0F172A]">
+                                  <div className="text-[11px] text-[var(--ds-text-secondary)]">
+                                    <span className="font-mono tabular-nums font-medium text-[var(--ds-text)]">
                                       {entry.variantLabel}
                                     </span>
                                     <span aria-hidden="true"> · </span>
@@ -489,10 +489,10 @@ export function PhoneDetailPage({
                                     <span>{entry.simStatus}</span>
                                   </div>
                                   {entry.notes && (
-                                    <p className="text-[11px] text-[#64748B] mt-0.5">{entry.notes}</p>
+                                    <p className="text-[11px] text-[var(--ds-text-subtle)] mt-0.5">{entry.notes}</p>
                                   )}
                                 </div>
-                                <div className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[#0F172A] shrink-0">
+                                <div className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[var(--ds-text)] shrink-0">
                                   {formatPriceRangePkr(entry.minPricePkr, entry.maxPricePkr)}
                                 </div>
                               </div>
@@ -505,20 +505,20 @@ export function PhoneDetailPage({
                 </div>
               )}
 
-              <div className="mt-3.5 pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
+              <div className="mt-3.5 pt-3 border-t border-[var(--ds-border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ds-text-muted)]">
                 <span className="inline-flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#047857] shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-[var(--ds-accent-text)] shrink-0" />
                   <span>{getPublicPhoneWarranty(phone)}</span>
                 </span>
-                <span className="font-mono tabular-nums text-[#64748B]">
+                <span className="font-mono tabular-nums text-[var(--ds-text-subtle)]">
                   Updated {phone.updatedAt}
                 </span>
               </div>
 
               {(brandMeta || phone.verification) && (
-                <div className="mt-3 pt-3 border-t border-[#E2E8F0] space-y-1.5 text-xs text-[#475569]">
+                <div className="mt-3 pt-3 border-t border-[var(--ds-border)] space-y-1.5 text-xs text-[var(--ds-text-muted)]">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="font-medium text-[#0F172A]">Pakistan Channel:</span>
+                    <span className="font-medium text-[var(--ds-text)]">Pakistan Channel:</span>
                     <span>
                       {phone.verification?.availabilitySummary ?? brandMeta?.availabilityLabel}
                     </span>
@@ -532,7 +532,7 @@ export function PhoneDetailPage({
 
                   {phone.verification?.unverifiedFields &&
                     phone.verification.unverifiedFields.length > 0 && (
-                      <div className="flex items-start gap-1.5 text-[#64748B]">
+                      <div className="flex items-start gap-1.5 text-[var(--ds-text-subtle)]">
                         <Info className="w-3.5 h-3.5 mt-0.5 text-amber-700 shrink-0" />
                         <span>
                           Unverified or omitted data:{' '}
@@ -543,14 +543,14 @@ export function PhoneDetailPage({
 
                   {safeSources.length > 0 && (
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span className="text-[#64748B]">Sources:</span>
+                      <span className="text-[var(--ds-text-subtle)]">Sources:</span>
                       {safeSources.map((src) => (
                         <a
                           key={`${src.label}-${src.url}`}
                           href={src.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-medium text-[#047857] hover:text-[#065F46] underline underline-offset-2"
+                          className="inline-flex items-center gap-1 font-medium text-[var(--ds-accent-text)] hover:text-[var(--ds-accent-hover)] underline underline-offset-2"
                         >
                           <span>{src.label}</span>
                           <ExternalLink className="w-3 h-3 shrink-0" />
@@ -566,10 +566,10 @@ export function PhoneDetailPage({
             {phone.variants.length > 0 && (
               <div className="mt-6">
                 <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="text-xs font-semibold text-[#334155]">
+                  <span className="text-xs font-semibold text-[var(--ds-text-secondary)]">
                     Select RAM &amp; Storage Variant
                   </span>
-                  <span className="text-xs font-mono tabular-nums text-[#64748B]">
+                  <span className="text-xs font-mono tabular-nums text-[var(--ds-text-subtle)]">
                     {phone.variants.length} {phone.variants.length === 1 ? 'option' : 'options'}
                   </span>
                 </div>
@@ -585,8 +585,8 @@ export function PhoneDetailPage({
                         aria-pressed={isSelected}
                         className={`text-left px-4 py-2.5 min-h-[52px] rounded-lg border transition-colors cursor-pointer flex items-center justify-between gap-3 ${
                           isSelected
-                            ? 'bg-[#0F172A] border-[#0F172A] text-white'
-                            : 'bg-white border-[#CBD5E1] text-[#0F172A] hover:border-[#0F172A]'
+                            ? 'bg-[var(--ds-cta-dark)] border-[var(--ds-accent)] text-white shadow-sm'
+                            : 'bg-[var(--ds-surface)] border-[var(--ds-border-strong)] text-[var(--ds-text)] hover:border-[var(--ds-accent)]'
                         }`}
                       >
                         <div className="min-w-0">
@@ -596,7 +596,7 @@ export function PhoneDetailPage({
                           {variantNonPta !== undefined && (
                             <div
                               className={`text-[11px] font-mono tabular-nums mt-0.5 ${
-                                isSelected ? 'text-[#CBD5E1]' : 'text-[#64748B]'
+                                isSelected ? 'text-[#CBD5E1]' : 'text-[var(--ds-text-subtle)]'
                               }`}
                             >
                               Non-PTA {formatPkr(variantNonPta)}
@@ -619,10 +619,10 @@ export function PhoneDetailPage({
                 type="button"
                 onClick={() => onToggleCompare(phone.id)}
                 aria-pressed={isCompared}
-                className={`inline-flex items-center gap-2 px-5 min-h-[44px] text-sm font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`inline-flex items-center gap-2 px-5 min-h-[44px] text-sm font-medium rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   isCompared
-                    ? 'bg-[#047857] text-white hover:bg-[#065F46]'
-                    : 'bg-[#0F172A] text-white hover:bg-[#1E293B]'
+                    ? 'bg-[var(--ds-accent)] text-white hover:bg-[var(--ds-accent-hover)] shadow-sm'
+                    : '[background:var(--ds-cta-gradient)] text-white hover:[background:var(--ds-cta-gradient-hover)] shadow-sm'
                 }`}
               >
                 {isCompared ? (
@@ -642,7 +642,7 @@ export function PhoneDetailPage({
                 <button
                   type="button"
                   onClick={() => onNavigate(`/compare/${phone.slug}-vs-${rivalPhone.slug}`)}
-                  className="inline-flex items-center gap-2 px-4 min-h-[44px] text-sm font-medium text-[#0F172A] bg-[#F1F5F9] hover:bg-[#E2E8F0] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-4 min-h-[44px] text-sm font-medium text-[var(--ds-text)] bg-[var(--ds-surface-subtle)] hover:bg-[var(--ds-surface-hover)] border border-[var(--ds-border)] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Compare vs {rivalPhone.model}
                 </button>
@@ -651,11 +651,11 @@ export function PhoneDetailPage({
               <button
                 type="button"
                 onClick={handleCopyShareLink}
-                className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium text-[#334155] bg-white border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium text-[var(--ds-text-secondary)] bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 {copiedLink ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-[#047857]" />
+                    <Check className="w-3.5 h-3.5 text-[var(--ds-accent-text)]" />
                     Link Copied
                   </>
                 ) : (
@@ -668,43 +668,43 @@ export function PhoneDetailPage({
             </div>
 
             {/* 6-Metric Key Hardware Strip */}
-            <dl className="mt-8 pt-6 border-t border-[#E2E8F0] grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <dl className="mt-8 pt-6 border-t border-[var(--ds-border)] grid grid-cols-2 sm:grid-cols-3 gap-4">
               <div>
-                <dt className="text-xs text-[#475569]">Display</dt>
-                <dd className="font-mono tabular-nums text-sm font-semibold text-[#0F172A] mt-0.5">
+                <dt className="text-xs text-[var(--ds-text-muted)]">Display</dt>
+                <dd className="font-mono tabular-nums text-sm font-semibold text-[var(--ds-text)] mt-0.5">
                   {phone.specs.display.sizeInches}&quot; · {phone.specs.display.refreshRateHz}Hz
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#475569]">Processor</dt>
+                <dt className="text-xs text-[var(--ds-text-muted)]">Processor</dt>
                 <dd
-                  className="text-sm font-semibold text-[#0F172A] mt-0.5 truncate"
+                  className="text-sm font-semibold text-[var(--ds-text)] mt-0.5 truncate"
                   title={phone.specs.performance.chipset}
                 >
                   {shortChipset}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#475569]">Active Memory</dt>
-                <dd className="font-mono tabular-nums text-sm font-semibold text-[#0F172A] mt-0.5">
+                <dt className="text-xs text-[var(--ds-text-muted)]">Active Memory</dt>
+                <dd className="font-mono tabular-nums text-sm font-semibold text-[var(--ds-text)] mt-0.5">
                   {activeVariant?.label ?? `${phone.specs.memory.ramOptionsGb[0]}GB`}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#475569]">Main Camera</dt>
-                <dd className="font-mono tabular-nums text-sm font-semibold text-[#0F172A] mt-0.5">
+                <dt className="text-xs text-[var(--ds-text-muted)]">Main Camera</dt>
+                <dd className="font-mono tabular-nums text-sm font-semibold text-[var(--ds-text)] mt-0.5">
                   {phone.specs.camera.mainMp} MP
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#475569]">Battery</dt>
-                <dd className="font-mono tabular-nums text-sm font-semibold text-[#0F172A] mt-0.5">
+                <dt className="text-xs text-[var(--ds-text-muted)]">Battery</dt>
+                <dd className="font-mono tabular-nums text-sm font-semibold text-[var(--ds-text)] mt-0.5">
                   {phone.specs.battery.capacityMah} mAh
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#475569]">Charging</dt>
-                <dd className="font-mono tabular-nums text-sm font-semibold text-[#0F172A] mt-0.5">
+                <dt className="text-xs text-[var(--ds-text-muted)]">Charging</dt>
+                <dd className="font-mono tabular-nums text-sm font-semibold text-[var(--ds-text)] mt-0.5">
                   {phone.specs.battery.wiredChargingW}W Wired
                   {phone.specs.battery.wirelessChargingW
                     ? ` · ${phone.specs.battery.wirelessChargingW}W`
@@ -719,10 +719,10 @@ export function PhoneDetailPage({
       {/* Full Technical Specifications */}
       <section className="mt-10" aria-labelledby="full-specs-heading">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-          <h2 id="full-specs-heading" className="font-display text-2xl font-bold text-[#0F172A]">
+          <h2 id="full-specs-heading" className="font-display text-2xl font-bold text-[var(--ds-text)]">
             Full Technical Specifications
           </h2>
-          <span className="text-xs text-[#475569] font-mono tabular-nums">
+          <span className="text-xs text-[var(--ds-text-muted)] font-mono tabular-nums">
             {specSections.length} specification categories
           </span>
         </div>
@@ -735,7 +735,7 @@ export function PhoneDetailPage({
                 key={sec.id}
                 type="button"
                 onClick={() => scrollToSpecSection(sec.id)}
-                className="min-h-[40px] px-3 py-1.5 text-xs font-medium text-[#334155] bg-white border border-[#E2E8F0] hover:border-[#047857] hover:text-[#047857] rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                className="min-h-[40px] px-3 py-1.5 text-xs font-medium text-[var(--ds-text-secondary)] bg-[var(--ds-surface)] border border-[var(--ds-border)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
                 {sec.title}
               </button>
@@ -743,28 +743,28 @@ export function PhoneDetailPage({
           </div>
         </nav>
 
-        <div className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden divide-y divide-[#E2E8F0]">
+        <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl overflow-hidden divide-y divide-[var(--ds-border)]">
           {specSections.map((section) => (
             <div
               key={section.id}
               id={section.id}
               className="grid grid-cols-1 md:grid-cols-12 scroll-mt-24"
             >
-              <div className="md:col-span-3 bg-[#F8F9FA] px-5 py-4 border-b md:border-b-0 md:border-r border-[#E2E8F0]">
-                <h3 className="font-display text-sm font-semibold text-[#0F172A]">
+              <div className="md:col-span-3 bg-[var(--ds-surface-subtle)] px-5 py-4 border-b md:border-b-0 md:border-r border-[var(--ds-border)]">
+                <h3 className="font-display text-sm font-semibold text-[var(--ds-text)]">
                   {section.title}
                 </h3>
               </div>
-              <dl className="md:col-span-9 divide-y divide-[#F1F5F9]">
+              <dl className="md:col-span-9 divide-y divide-[var(--ds-divider)]">
                 {section.rows.map((row) => (
                   <div
                     key={row.label}
                     className="grid grid-cols-1 sm:grid-cols-12 px-5 py-3 gap-1 sm:gap-4"
                   >
-                    <dt className="sm:col-span-4 text-xs sm:text-sm text-[#475569]">
+                    <dt className="sm:col-span-4 text-xs sm:text-sm text-[var(--ds-text-muted)]">
                       {row.label}
                     </dt>
-                    <dd className="sm:col-span-8 text-sm font-medium text-[#0F172A] tabular-nums">
+                    <dd className="sm:col-span-8 text-sm font-medium text-[var(--ds-text)] tabular-nums">
                       {row.value}
                     </dd>
                   </div>
@@ -778,16 +778,16 @@ export function PhoneDetailPage({
       {/* Visible Crawlable FAQ Section */}
       {phoneFaqs.length > 0 && (
         <section className="mt-10" aria-labelledby="phone-faq-heading">
-          <h2 id="phone-faq-heading" className="font-display text-2xl font-bold text-[#0F172A] mb-4">
+          <h2 id="phone-faq-heading" className="font-display text-2xl font-bold text-[var(--ds-text)] mb-4">
             Frequently Asked Questions
           </h2>
-          <div className="bg-white border border-[#E2E8F0] rounded-xl divide-y divide-[#E2E8F0]">
+          <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl divide-y divide-[var(--ds-border)]">
             {phoneFaqs.map((faq) => (
               <div key={faq.question} className="p-5">
-                <h3 className="font-display text-sm sm:text-base font-semibold text-[#0F172A]">
+                <h3 className="font-display text-sm sm:text-base font-semibold text-[var(--ds-text)]">
                   {faq.question}
                 </h3>
-                <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">{faq.answer}</p>
+                <p className="mt-1.5 text-sm text-[var(--ds-text-muted)] leading-relaxed">{faq.answer}</p>
               </div>
             ))}
           </div>
@@ -795,8 +795,8 @@ export function PhoneDetailPage({
       )}
 
       {/* Contextual Buying Guides & Internal Links */}
-      <section className="mt-10 bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-6">
-        <h2 className="font-display text-base font-semibold text-[#0F172A]">
+      <section className="mt-10 bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-5 sm:p-6">
+        <h2 className="font-display text-base font-semibold text-[var(--ds-text)]">
           Explore Related Smartphone Guides
         </h2>
         <div className="mt-3 flex flex-wrap gap-2 text-xs">
@@ -806,7 +806,7 @@ export function PhoneDetailPage({
               e.preventDefault();
               onNavigate(`/brand/${phone.brandSlug}`);
             }}
-            className="min-h-[40px] px-3.5 inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] hover:border-[#047857] hover:text-[#047857] font-medium text-[#0F172A] transition-colors"
+            className="min-h-[40px] px-3.5 inline-flex items-center rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface-subtle)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] font-medium text-[var(--ds-text)] transition-colors"
           >
             All {phone.brand} Smartphones
           </a>
@@ -822,7 +822,7 @@ export function PhoneDetailPage({
                   : '/phones-under-200000'
               );
             }}
-            className="min-h-[40px] px-3.5 inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] hover:border-[#047857] hover:text-[#047857] font-medium text-[#0F172A] transition-colors"
+            className="min-h-[40px] px-3.5 inline-flex items-center rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface-subtle)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] font-medium text-[var(--ds-text)] transition-colors"
           >
             {activePrice <= 50000
               ? 'Phones Under Rs. 50,000'
@@ -837,7 +837,7 @@ export function PhoneDetailPage({
                 e.preventDefault();
                 onNavigate('/best-5g-phones');
               }}
-              className="min-h-[40px] px-3.5 inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] hover:border-[#047857] hover:text-[#047857] font-medium text-[#0F172A] transition-colors"
+              className="min-h-[40px] px-3.5 inline-flex items-center rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface-subtle)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] font-medium text-[var(--ds-text)] transition-colors"
             >
               Best 5G Phones
             </a>
@@ -850,7 +850,7 @@ export function PhoneDetailPage({
                   e.preventDefault();
                   onNavigate('/pta-vs-non-pta');
                 }}
-                className="min-h-[40px] px-3.5 inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] hover:border-[#047857] hover:text-[#047857] font-medium text-[#0F172A] transition-colors"
+                className="min-h-[40px] px-3.5 inline-flex items-center rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface-subtle)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] font-medium text-[var(--ds-text)] transition-colors"
               >
                 PTA vs Non-PTA Guide
               </a>
@@ -860,7 +860,7 @@ export function PhoneDetailPage({
                   e.preventDefault();
                   onNavigate('/best-pta-approved-phones');
                 }}
-                className="min-h-[40px] px-3.5 inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] hover:border-[#047857] hover:text-[#047857] font-medium text-[#0F172A] transition-colors"
+                className="min-h-[40px] px-3.5 inline-flex items-center rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface-subtle)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] font-medium text-[var(--ds-text)] transition-colors"
               >
                 Best PTA Approved Phones
               </a>
@@ -873,7 +873,7 @@ export function PhoneDetailPage({
       {relatedPhones.length > 0 && (
         <section className="mt-12">
           <div className="flex items-baseline justify-between gap-4 mb-6">
-            <h2 className="font-display text-2xl font-bold text-[#0F172A]">
+            <h2 className="font-display text-2xl font-bold text-[var(--ds-text)]">
               Similar Smartphones in Pakistan
             </h2>
             <a
@@ -882,7 +882,7 @@ export function PhoneDetailPage({
                 e.preventDefault();
                 onNavigate(`/brand/${phone.brandSlug}`);
               }}
-              className="text-xs font-medium text-[#047857] hover:text-[#065F46] min-h-[44px] inline-flex items-center whitespace-nowrap shrink-0"
+              className="text-xs font-medium text-[var(--ds-accent-text)] hover:text-[var(--ds-accent-hover)] min-h-[44px] inline-flex items-center whitespace-nowrap shrink-0"
             >
               All {phone.brand} Phones
             </a>
@@ -903,19 +903,19 @@ export function PhoneDetailPage({
 
       {/* Slim Mobile Bottom Action Bar (only shown when CompareTray is closed so <= 15% mobile sticky cap is preserved) */}
       {compareIds.length === 0 && (
-        <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#E2E8F0] px-4 py-2 flex items-center justify-between gap-3">
+        <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--ds-surface)]/95 backdrop-blur-md border-t border-[var(--ds-border)] px-4 py-2 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <div className="text-[11px] text-[#475569] truncate">
+            <div className="text-[11px] text-[var(--ds-text-muted)] truncate">
               {phone.brand} {phone.model} · {activeVariant?.label}
             </div>
-            <div className="font-mono tabular-nums text-sm font-bold text-[#0F172A]">
+            <div className="font-mono tabular-nums text-sm font-bold text-[var(--ds-text)]">
               {formatPkr(activePrice)}
             </div>
           </div>
           <button
             type="button"
             onClick={() => onToggleCompare(phone.id)}
-            className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-semibold text-white bg-[#047857] hover:bg-[#065F46] rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-semibold text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors"
           >
             <ArrowLeftRight className="w-3.5 h-3.5" />
             Compare

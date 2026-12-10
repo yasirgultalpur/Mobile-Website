@@ -603,13 +603,13 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col bg-[#F8F9FA] text-[#0F172A] ${
+      className={`min-h-screen flex flex-col bg-[var(--ds-bg)] text-[var(--ds-text)] transition-colors duration-200 ${
         showCompareTray ? 'pb-20' : ''
       }`}
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-[#0F172A] focus:text-white focus:text-sm focus:font-medium focus:rounded-lg focus:ring-2 focus:ring-[#047857]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-[#0B1120] focus:text-white focus:text-sm focus:font-medium focus:rounded-lg focus:ring-2 focus:ring-[var(--ds-accent)]"
       >
         Skip to main content
       </a>
@@ -692,11 +692,11 @@ export default function App() {
 
         {route.page === 'phone' && !activePhone && catalogLoading && (
           <div className="max-w-3xl mx-auto px-4 py-20 text-center" role="status" aria-live="polite">
-            <Loader2 className="w-7 h-7 text-[#047857] animate-spin mx-auto mb-3" />
-            <p className="font-display text-lg font-semibold text-[#0F172A]">
+            <Loader2 className="w-7 h-7 text-[var(--ds-accent)] animate-spin mx-auto mb-3" />
+            <p className="font-display text-lg font-semibold text-[var(--ds-text)]">
               Loading smartphone specifications...
             </p>
-            <p className="text-sm text-[#475569] mt-1">
+            <p className="text-sm text-[var(--ds-text-muted)] mt-1">
               Loading latest smartphone specifications and PKR pricing.
             </p>
           </div>
@@ -704,39 +704,39 @@ export default function App() {
 
         {route.page === 'phone' && !activePhone && !catalogLoading && (
           <div className="max-w-3xl mx-auto px-4 py-16 text-center">
-            <p className="text-xs font-mono font-semibold text-[#047857] uppercase tracking-wider mb-2">
+            <p className="text-xs font-mono font-semibold text-[var(--ds-accent-text)] uppercase tracking-wider mb-2">
               404 · Not Found
             </p>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A]">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ds-text)]">
               Smartphone Not Found
             </h1>
-            <p className="text-sm text-[#475569] mt-2">
+            <p className="text-sm text-[var(--ds-text-muted)] mt-2">
               This device specification page could not be found in the current catalog.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={() => navigate('/phones')}
-                className="px-5 min-h-[44px] text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg cursor-pointer"
+                className="px-5 min-h-[44px] text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg cursor-pointer"
               >
                 Browse All Smartphones
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/')}
-                className="px-5 min-h-[44px] text-sm font-medium text-[#0F172A] bg-white border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg cursor-pointer"
+                className="px-5 min-h-[44px] text-sm font-medium text-[var(--ds-text)] bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)] rounded-lg cursor-pointer"
               >
                 Back to Homepage
               </button>
             </div>
-            <div className="mt-8 pt-6 border-t border-[#E2E8F0] flex flex-wrap justify-center gap-2 text-xs">
+            <div className="mt-8 pt-6 border-t border-[var(--ds-border)] flex flex-wrap justify-center gap-2 text-xs">
               <a
                 href="/phones-under-50000"
                 onClick={(e) => {
                   e.preventDefault();
                   navigate('/phones-under-50000');
                 }}
-                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white hover:border-[#047857] text-[#0F172A]"
+                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface)] hover:border-[var(--ds-accent)] text-[var(--ds-text)]"
               >
                 Phones Under Rs. 50,000
               </a>
@@ -746,7 +746,7 @@ export default function App() {
                   e.preventDefault();
                   navigate('/best-camera-phones');
                 }}
-                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white hover:border-[#047857] text-[#0F172A]"
+                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface)] hover:border-[var(--ds-accent)] text-[var(--ds-text)]"
               >
                 Best Camera Phones
               </a>
@@ -756,7 +756,7 @@ export default function App() {
                   e.preventDefault();
                   navigate('/pta-vs-non-pta');
                 }}
-                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white hover:border-[#047857] text-[#0F172A]"
+                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface)] hover:border-[var(--ds-accent)] text-[var(--ds-text)]"
               >
                 PTA vs Non-PTA Guide
               </a>
@@ -777,15 +777,15 @@ export default function App() {
 
         {route.page === 'not-found' && (
           <div className="max-w-3xl mx-auto px-4 py-16 text-center">
-            <p className="text-xs font-mono font-semibold text-[#047857] uppercase tracking-wider mb-2">
+            <p className="text-xs font-mono font-semibold text-[var(--ds-accent-text)] uppercase tracking-wider mb-2">
               404 · Not Found
             </p>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A]">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ds-text)]">
               {route.reason === 'brand'
                 ? 'Smartphone Brand Not Found'
                 : 'Page Not Found'}
             </h1>
-            <p className="text-sm text-[#475569] mt-2">
+            <p className="text-sm text-[var(--ds-text-muted)] mt-2">
               {route.reason === 'brand'
                 ? `The brand "${route.brandSlug ?? ''}" is not in DialSpecs's supported directory yet. Browse all Pakistani market smartphone brands in our catalog.`
                 : `We could not find a page matching "${route.path}".`}
@@ -794,26 +794,26 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => navigate('/phones')}
-                className="px-5 min-h-[44px] text-sm font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg cursor-pointer"
+                className="px-5 min-h-[44px] text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg cursor-pointer"
               >
                 Browse All Smartphones
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/')}
-                className="px-5 min-h-[44px] text-sm font-medium text-[#0F172A] bg-white border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg cursor-pointer"
+                className="px-5 min-h-[44px] text-sm font-medium text-[var(--ds-text)] bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)] rounded-lg cursor-pointer"
               >
                 Back to Homepage
               </button>
             </div>
-            <div className="mt-8 pt-6 border-t border-[#E2E8F0] flex flex-wrap justify-center gap-2 text-xs">
+            <div className="mt-8 pt-6 border-t border-[var(--ds-border)] flex flex-wrap justify-center gap-2 text-xs">
               <a
                 href="/phones-under-50000"
                 onClick={(e) => {
                   e.preventDefault();
                   navigate('/phones-under-50000');
                 }}
-                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white hover:border-[#047857] text-[#0F172A]"
+                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface)] hover:border-[var(--ds-accent)] text-[var(--ds-text)]"
               >
                 Phones Under Rs. 50,000
               </a>
@@ -823,7 +823,7 @@ export default function App() {
                   e.preventDefault();
                   navigate('/best-camera-phones');
                 }}
-                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white hover:border-[#047857] text-[#0F172A]"
+                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface)] hover:border-[var(--ds-accent)] text-[var(--ds-text)]"
               >
                 Best Camera Phones
               </a>
@@ -833,7 +833,7 @@ export default function App() {
                   e.preventDefault();
                   navigate('/pta-vs-non-pta');
                 }}
-                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white hover:border-[#047857] text-[#0F172A]"
+                className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface)] hover:border-[var(--ds-accent)] text-[var(--ds-text)]"
               >
                 PTA vs Non-PTA Guide
               </a>

@@ -441,24 +441,24 @@ export function ImageManagementPanel({
   return (
     <section
       aria-labelledby="image-management-heading"
-      className="mt-6 bg-white border border-[#E2E8F0] rounded-xl overflow-hidden"
+      className="mt-6 bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl overflow-hidden shadow-xs"
     >
       {/* Panel Header */}
       <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#0F172A]">
-            <ImageIcon className="w-4 h-4 text-[#047857] shrink-0" />
+          <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[var(--ds-text)]">
+            <ImageIcon className="w-4 h-4 text-[var(--ds-accent)] shrink-0" />
             <h2 id="image-management-heading">
               Official Product Image Discovery &amp; Media Review
             </h2>
-            <span className="text-xs font-mono tabular-nums font-medium text-[#065F46]">
+            <span className="text-xs font-mono tabular-nums font-medium text-[var(--ds-accent-text)]">
               · {coverageSummary.withPrimary} / {coverageSummary.total} with photo ·{' '}
-              <span className={coverageSummary.missing > 0 ? 'text-amber-700' : 'text-[#065F46]'}>
+              <span className={coverageSummary.missing > 0 ? 'text-amber-700' : 'text-[var(--ds-accent-text)]'}>
                 {coverageSummary.missing} missing
               </span>
             </span>
           </div>
-          <p className="text-xs text-[#475569] leading-relaxed max-w-3xl">
+          <p className="text-xs text-[var(--ds-text-muted)] leading-relaxed max-w-3xl">
             Discover official manufacturer, pressroom, or authorized distributor product shots
             across all {BRANDS.length} brands and {phones.length} models. Existing approved photos
             are never replaced without explicit confirmation.
@@ -469,7 +469,7 @@ export function ImageManagementPanel({
           type="button"
           onClick={() => setPanelOpen((prev) => !prev)}
           aria-expanded={panelOpen}
-          className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-[#0F172A] bg-[#F8F9FA] border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-[var(--ds-text)] bg-[var(--ds-surface-subtle)] border border-[var(--ds-border)] hover:border-[var(--ds-accent)] rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors"
         >
           <span>{panelOpen ? 'Hide Media Manager' : 'Manage Product Images'}</span>
           <ChevronDown
@@ -479,19 +479,19 @@ export function ImageManagementPanel({
       </div>
 
       {panelOpen && (
-        <div className="border-t border-[#E2E8F0] bg-[#F8F9FA] p-5">
+        <div className="border-t border-[var(--ds-border)] bg-[var(--ds-surface-subtle)]/50 p-5">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             {/* Left Column: Catalog Filter & Model Selector */}
-            <div className="lg:col-span-4 bg-white border border-[#E2E8F0] rounded-xl p-4 space-y-3">
+            <div className="lg:col-span-4 bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-4 space-y-3">
               <div className="relative">
-                <Search className="w-4 h-4 text-[#475569] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[var(--ds-text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={`Filter ${phones.length} models...`}
                   aria-label="Filter models for image review"
-                  className="w-full h-11 pl-9 pr-3 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A] focus:bg-white focus:border-[#047857]"
+                  className="w-full h-11 pl-9 pr-3 bg-[var(--ds-surface-subtle)] border border-[var(--ds-border-strong)] rounded-lg text-xs text-[var(--ds-text)] focus:bg-[var(--ds-surface)] focus:border-[var(--ds-accent)]"
                 />
               </div>
 
@@ -500,7 +500,7 @@ export function ImageManagementPanel({
                   value={brandFilter}
                   onChange={(e) => setBrandFilter(e.target.value as BrandSlug | 'all')}
                   aria-label="Filter image manager by brand"
-                  className="h-11 px-2.5 bg-white border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A]"
+                  className="h-11 px-2.5 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-xs text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
                 >
                   <option value="all">All Brands ({BRANDS.length})</option>
                   {BRANDS.map((b) => (
@@ -514,7 +514,7 @@ export function ImageManagementPanel({
                   value={coverageFilter}
                   onChange={(e) => setCoverageFilter(e.target.value as CoverageFilter)}
                   aria-label="Filter by image coverage status"
-                  className="h-11 px-2.5 bg-white border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A]"
+                  className="h-11 px-2.5 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-xs text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
                 >
                   <option value="all">All Status ({phones.length})</option>
                   <option value="missing">Missing Photo ({coverageSummary.missing})</option>
@@ -522,7 +522,7 @@ export function ImageManagementPanel({
                 </select>
               </div>
 
-              <div className="text-[11px] font-mono text-[#64748B] flex items-center justify-between">
+              <div className="text-[11px] font-mono text-[var(--ds-text-subtle)] flex items-center justify-between">
                 <span>Showing {filteredPhones.length} models</span>
                 {(brandFilter !== 'all' || coverageFilter !== 'all' || searchQuery) && (
                   <button
@@ -532,7 +532,7 @@ export function ImageManagementPanel({
                       setCoverageFilter('all');
                       setSearchQuery('');
                     }}
-                    className="text-[#047857] hover:underline cursor-pointer"
+                    className="text-[var(--ds-accent-text)] hover:underline cursor-pointer"
                   >
                     Reset
                   </button>
@@ -542,7 +542,7 @@ export function ImageManagementPanel({
               <div
                 role="listbox"
                 aria-label="Select smartphone to manage product images"
-                className="max-h-[420px] overflow-y-auto divide-y divide-[#E2E8F0] border border-[#E2E8F0] rounded-lg"
+                className="max-h-[420px] overflow-y-auto divide-y divide-[var(--ds-border)] border border-[var(--ds-border)] rounded-lg"
               >
                 {filteredPhones.map((phone) => {
                   const isSelected = selectedPhone?.id === phone.id;
@@ -556,12 +556,12 @@ export function ImageManagementPanel({
                       onClick={() => setSelectedPhoneId(phone.id)}
                       className={`w-full text-left px-3 py-2.5 min-h-[48px] flex items-center justify-between gap-2.5 cursor-pointer transition-colors ${
                         isSelected
-                          ? 'bg-[#047857]/10 text-[#0F172A]'
-                          : 'bg-white hover:bg-[#F8F9FA] text-[#334155]'
+                          ? 'bg-[var(--ds-accent-soft)] text-[var(--ds-text)]'
+                          : 'bg-[var(--ds-surface)] hover:bg-[var(--ds-surface-subtle)] text-[var(--ds-text-secondary)]'
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className={`w-10 h-10 rounded-md border border-[#E2E8F0] overflow-hidden shrink-0 flex items-center justify-center ${safeThumb?.startsWith('/src/assets/images/') ? 'bg-[#F1F5F9]' : 'bg-white'}`}>
+                        <div className={`w-10 h-10 rounded-md border border-[var(--ds-border)] overflow-hidden shrink-0 flex items-center justify-center ${safeThumb?.startsWith('/src/assets/images/') ? 'bg-[var(--ds-surface-subtle)]' : 'bg-[var(--ds-surface)]'}`}>
                           {safeThumb ? (
                             <img
                               src={safeThumb}
@@ -571,16 +571,16 @@ export function ImageManagementPanel({
                               className={`w-full h-full ${safeThumb.startsWith('/src/assets/images/') ? 'object-cover' : 'object-contain p-0.5'}`}
                             />
                           ) : (
-                            <ImageIcon className="w-4 h-4 text-[#94A3B8]" />
+                            <ImageIcon className="w-4 h-4 text-[var(--ds-text-subtle)]" />
                           )}
                         </div>
                         <div className="min-w-0">
-                          <div className="text-xs font-semibold text-[#0F172A] truncate">
+                          <div className="text-xs font-semibold text-[var(--ds-text)] truncate">
                             {phone.brand} {phone.model}
                           </div>
-                          <div className="text-[11px] text-[#64748B] truncate">
+                          <div className="text-[11px] text-[var(--ds-text-subtle)] truncate">
                             {phone.colors.length} color{phone.colors.length === 1 ? '' : 's'} ·{' '}
-                            <span className={safeThumb ? 'text-[#065F46]' : 'text-amber-700'}>
+                            <span className={safeThumb ? 'text-[var(--ds-accent-text)]' : 'text-amber-700'}>
                               {safeThumb ? 'Approved photo' : 'Unavailable'}
                             </span>
                           </div>
@@ -590,7 +590,7 @@ export function ImageManagementPanel({
                   );
                 })}
                 {filteredPhones.length === 0 && (
-                  <div className="p-4 text-center text-xs text-[#64748B]">
+                  <div className="p-4 text-center text-xs text-[var(--ds-text-subtle)]">
                     No models match the active filters.
                   </div>
                 )}
@@ -601,13 +601,13 @@ export function ImageManagementPanel({
             {selectedPhone && (
               <div className="lg:col-span-8 space-y-4">
                 {/* Current Primary Photo & Metadata */}
-                <div className="bg-white border border-[#E2E8F0] rounded-xl p-4 sm:p-5">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+                <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-4 sm:p-5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[var(--ds-border)]">
                     <div>
-                      <h3 className="font-display text-base font-bold text-[#0F172A]">
+                      <h3 className="font-display text-base font-bold text-[var(--ds-text)]">
                         {selectedPhone.brand} {selectedPhone.model}
                       </h3>
-                      <p className="text-xs text-[#475569] mt-0.5">
+                      <p className="text-xs text-[var(--ds-text-muted)] mt-0.5">
                         Available finishes:{' '}
                         {selectedPhone.colors.map((c) => c.name).join(' · ') || 'Standard'}
                       </p>
@@ -633,12 +633,12 @@ export function ImageManagementPanel({
                           alt={`${selectedPhone.brand} ${selectedPhone.model} current primary photo`}
                         />
                       ) : (
-                        <div className="aspect-[4/3] w-full rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8F9FA] flex flex-col items-center justify-center p-4 text-center">
-                          <ImageIcon className="w-6 h-6 text-[#94A3B8] mb-2" />
-                          <span className="text-xs font-medium text-[#334155]">
+                        <div className="aspect-[4/3] w-full rounded-lg border border-dashed border-[var(--ds-border-strong)] bg-[var(--ds-surface-subtle)] flex flex-col items-center justify-center p-4 text-center">
+                          <ImageIcon className="w-6 h-6 text-[var(--ds-text-subtle)] mb-2" />
+                          <span className="text-xs font-medium text-[var(--ds-text-secondary)]">
                             Official Photo Unavailable
                           </span>
-                          <span className="text-[11px] text-[#64748B] mt-1">
+                          <span className="text-[11px] text-[var(--ds-text-subtle)] mt-1">
                             Public cards currently display DialSpecs&apos;s hardware spec render.
                           </span>
                         </div>
@@ -646,11 +646,11 @@ export function ImageManagementPanel({
                     </div>
 
                     <div className="sm:col-span-7 space-y-2.5 text-xs">
-                      <div className="font-semibold text-[#0F172A]">
+                      <div className="font-semibold text-[var(--ds-text)]">
                         Approved Gallery Views ({storedAssets.filter((a) => a.status === 'approved').length})
                       </div>
                       {storedAssets.length === 0 ? (
-                        <p className="text-[#475569] leading-relaxed">
+                        <p className="text-[var(--ds-text-muted)] leading-relaxed">
                           No gallery entries stored yet for this model. Run Official Image Discovery
                           or enter a verified official HTTPS URL below.
                         </p>
@@ -661,22 +661,22 @@ export function ImageManagementPanel({
                             return (
                               <div
                                 key={asset.assetId}
-                                className="p-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] flex items-center justify-between gap-2.5"
+                                className="p-2.5 rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface-subtle)] flex items-center justify-between gap-2.5"
                               >
                                 <div className="flex items-center gap-2.5 min-w-0">
                                   <img
                                     src={asset.url}
                                     alt={`${selectedPhone.model} ${asset.viewAngle}`}
                                     referrerPolicy="no-referrer"
-                                    className="w-12 h-10 rounded border border-[#E2E8F0] bg-white object-contain shrink-0"
+                                    className="w-12 h-10 rounded border border-[var(--ds-border)] bg-[var(--ds-surface)] object-contain shrink-0"
                                   />
                                   <div className="min-w-0">
-                                    <div className="font-medium text-[#0F172A] truncate">
+                                    <div className="font-medium text-[var(--ds-text)] truncate">
                                       {asset.viewAngle}
                                       {asset.colorName ? ` · ${asset.colorName}` : ''}
                                       {isPrimary ? ' · Primary' : ''}
                                     </div>
-                                    <div className="text-[11px] text-[#475569] truncate">
+                                    <div className="text-[11px] text-[var(--ds-text-muted)] truncate">
                                       {formatSourceTypeLabel(asset.sourceType)} · {asset.attribution}
                                     </div>
                                   </div>
@@ -690,7 +690,7 @@ export function ImageManagementPanel({
                                       onClick={() =>
                                         requestPrimaryImageApproval(selectedPhone, asset)
                                       }
-                                      className="px-2.5 min-h-[36px] text-[11px] font-medium text-white bg-[#047857] hover:bg-[#065F46] disabled:opacity-50 rounded-md cursor-pointer whitespace-nowrap"
+                                      className="px-2.5 min-h-[36px] text-[11px] font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] disabled:opacity-50 rounded-md cursor-pointer whitespace-nowrap transition-colors"
                                     >
                                       Set Primary
                                     </button>
@@ -708,7 +708,7 @@ export function ImageManagementPanel({
                                       );
                                     }}
                                     aria-label={`Remove ${asset.viewAngle} gallery asset`}
-                                    className="inline-flex items-center justify-center w-9 h-9 text-[#475569] hover:text-red-700 hover:bg-red-50 rounded-md cursor-pointer"
+                                    className="inline-flex items-center justify-center w-9 h-9 text-[var(--ds-text-muted)] hover:text-red-700 hover:bg-red-50 rounded-md cursor-pointer"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
                                   </button>
@@ -747,7 +747,7 @@ export function ImageManagementPanel({
                           type="button"
                           disabled={isSavingMedia}
                           onClick={() => setPendingReplace(null)}
-                          className="px-3.5 min-h-[40px] text-xs font-medium text-[#334155] bg-white border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg cursor-pointer"
+                          className="px-3.5 min-h-[40px] text-xs font-medium text-[var(--ds-text-secondary)] bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)] rounded-lg cursor-pointer"
                         >
                           Keep Existing Photo
                         </button>
@@ -761,7 +761,7 @@ export function ImageManagementPanel({
                               pendingReplace.candidateIdToRemove
                             )
                           }
-                          className="inline-flex items-center gap-1.5 px-4 min-h-[40px] text-xs font-medium text-white bg-[#047857] hover:bg-[#065F46] rounded-lg cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-4 min-h-[40px] text-xs font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg cursor-pointer transition-colors"
                         >
                           {isSavingMedia && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                           Confirm Replace Primary Photo
@@ -772,14 +772,14 @@ export function ImageManagementPanel({
                 </div>
 
                 {/* AI Official Image Discovery Controls */}
-                <div className="bg-white border border-[#E2E8F0] rounded-xl p-4 sm:p-5 space-y-4">
+                <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-4 sm:p-5 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <h4 className="text-sm font-semibold text-[#0F172A] flex items-center gap-1.5">
-                        <Sparkles className="w-4 h-4 text-[#047857]" />
+                      <h4 className="text-sm font-semibold text-[var(--ds-text)] flex items-center gap-1.5">
+                        <Sparkles className="w-4 h-4 text-[var(--ds-accent)]" />
                         AI-Assisted Official Image Discovery
                       </h4>
-                      <p className="text-xs text-[#475569] mt-0.5">
+                      <p className="text-xs text-[var(--ds-text-muted)] mt-0.5">
                         Searches official brand sites, pressrooms, and authorized distributors for{' '}
                         {selectedPhone.brand} {selectedPhone.model}.
                       </p>
@@ -790,7 +790,7 @@ export function ImageManagementPanel({
                         value={targetColor}
                         onChange={(e) => setTargetColor(e.target.value)}
                         aria-label="Optional target color finish"
-                        className="h-11 px-3 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A]"
+                        className="h-11 px-3 bg-[var(--ds-surface-subtle)] border border-[var(--ds-border-strong)] rounded-lg text-xs text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
                       >
                         <option value="all">All Color Finishes</option>
                         {selectedPhone.colors.map((c) => (
@@ -804,7 +804,7 @@ export function ImageManagementPanel({
                         type="button"
                         disabled={isDiscovering || isBusy || isSavingMedia}
                         onClick={handleDiscoverImages}
-                        className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-white bg-[#047857] hover:bg-[#065F46] disabled:opacity-50 rounded-lg cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-white [background:var(--ds-cta-gradient)] hover:[background:var(--ds-cta-gradient-hover)] disabled:opacity-50 rounded-lg cursor-pointer whitespace-nowrap shadow-xs transition-all"
                       >
                         {isDiscovering ? (
                           <>
@@ -847,7 +847,7 @@ export function ImageManagementPanel({
                         return (
                           <article
                             key={cand.candidateId}
-                            className="border border-[#E2E8F0] rounded-xl p-3.5 bg-[#F8F9FA] flex flex-col gap-3"
+                            className="border border-[var(--ds-border)] rounded-xl p-3.5 bg-[var(--ds-surface-subtle)]/60 flex flex-col gap-3"
                           >
                             <CandidatePreviewThumb
                               url={cand.imageUrl}
@@ -861,7 +861,7 @@ export function ImageManagementPanel({
                             />
 
                             <div className="space-y-1 text-xs">
-                              <div className="font-semibold text-[#0F172A] flex items-center justify-between gap-2">
+                              <div className="font-semibold text-[var(--ds-text)] flex items-center justify-between gap-2">
                                 <span>
                                   {cand.viewAngle}
                                   {cand.colorName ? ` · ${cand.colorName}` : ''}
@@ -869,7 +869,7 @@ export function ImageManagementPanel({
                                 <span
                                   className={`font-mono text-[11px] ${
                                     cand.reachabilityStatus === 'verified-reachable'
-                                      ? 'text-[#065F46]'
+                                      ? 'text-[var(--ds-accent-text)]'
                                       : cand.reachabilityStatus === 'unreachable'
                                       ? 'text-red-700'
                                       : 'text-amber-700'
@@ -882,11 +882,11 @@ export function ImageManagementPanel({
                                     : 'Preview Check'}
                                 </span>
                               </div>
-                              <div className="text-[#475569]">
+                              <div className="text-[var(--ds-text-muted)]">
                                 {formatSourceTypeLabel(cand.sourceType)} · {cand.attribution}
                                 {dims ? ` · ${dims.width}×${dims.height}px` : ''}
                               </div>
-                              <p className="text-[11px] text-[#475569] leading-relaxed">
+                              <p className="text-[11px] text-[var(--ds-text-muted)] leading-relaxed">
                                 {cand.permissionNote}
                               </p>
                               <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px]">
@@ -894,7 +894,7 @@ export function ImageManagementPanel({
                                   href={cand.sourcePageUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-[#047857] hover:underline font-medium"
+                                  className="inline-flex items-center gap-1 text-[var(--ds-accent-text)] hover:underline font-medium"
                                 >
                                   Source Page
                                   <ExternalLink className="w-3 h-3" />
@@ -903,7 +903,7 @@ export function ImageManagementPanel({
                                   href={cand.imageUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-[#334155] hover:underline"
+                                  className="inline-flex items-center gap-1 text-[var(--ds-text-secondary)] hover:underline"
                                 >
                                   Direct Image
                                   <ExternalLink className="w-3 h-3" />
@@ -911,7 +911,7 @@ export function ImageManagementPanel({
                               </div>
                             </div>
 
-                            <div className="mt-auto pt-2.5 border-t border-[#E2E8F0] grid grid-cols-3 gap-2">
+                            <div className="mt-auto pt-2.5 border-t border-[var(--ds-border)] grid grid-cols-3 gap-2">
                               <button
                                 type="button"
                                 disabled={isBusy || isSavingMedia}
@@ -935,7 +935,7 @@ export function ImageManagementPanel({
                                     cand.candidateId
                                   );
                                 }}
-                                className="min-h-[40px] px-2 inline-flex items-center justify-center gap-1 text-[11px] font-medium text-white bg-[#047857] hover:bg-[#065F46] disabled:opacity-50 rounded-lg cursor-pointer"
+                                className="min-h-[40px] px-2 inline-flex items-center justify-center gap-1 text-[11px] font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] disabled:opacity-50 rounded-lg cursor-pointer transition-colors"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 Primary
@@ -968,7 +968,7 @@ export function ImageManagementPanel({
                                     `Added ${cand.viewAngle} image to ${selectedPhone.brand} ${selectedPhone.model} gallery.`
                                   );
                                 }}
-                                className="min-h-[40px] px-2 inline-flex items-center justify-center gap-1 text-[11px] font-medium text-[#047857] bg-white border border-[#047857]/40 hover:bg-[#047857]/10 disabled:opacity-50 rounded-lg cursor-pointer"
+                                className="min-h-[40px] px-2 inline-flex items-center justify-center gap-1 text-[11px] font-medium text-[var(--ds-accent-text)] bg-[var(--ds-surface)] border border-[var(--ds-accent-soft-border)] hover:bg-[var(--ds-accent-soft)] disabled:opacity-50 rounded-lg cursor-pointer transition-colors"
                               >
                                 <Plus className="w-3.5 h-3.5" />
                                 Gallery
@@ -984,7 +984,7 @@ export function ImageManagementPanel({
                                     ),
                                   }))
                                 }
-                                className="min-h-[40px] px-2 inline-flex items-center justify-center gap-1 text-[11px] font-medium text-[#475569] bg-white border border-[#CBD5E1] hover:border-red-300 hover:text-red-700 rounded-lg cursor-pointer"
+                                className="min-h-[40px] px-2 inline-flex items-center justify-center gap-1 text-[11px] font-medium text-[var(--ds-text-muted)] bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] hover:border-red-300 hover:text-red-700 rounded-lg cursor-pointer"
                               >
                                 <X className="w-3.5 h-3.5" />
                                 Reject
@@ -997,15 +997,15 @@ export function ImageManagementPanel({
                   )}
 
                   {groundingSources.length > 0 && (
-                    <div className="pt-2 border-t border-[#E2E8F0] text-[11px] text-[#475569] flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span className="font-medium text-[#334155]">Search Grounding Sources:</span>
+                    <div className="pt-2 border-t border-[var(--ds-border)] text-[11px] text-[var(--ds-text-muted)] flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span className="font-medium text-[var(--ds-text-secondary)]">Search Grounding Sources:</span>
                       {groundingSources.slice(0, 5).map((src) => (
                         <a
                           key={src.uri}
                           href={src.uri}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[#047857] hover:underline"
+                          className="inline-flex items-center gap-1 text-[var(--ds-accent-text)] hover:underline"
                         >
                           {src.title}
                           <ExternalLink className="w-2.5 h-2.5" />
@@ -1018,13 +1018,13 @@ export function ImageManagementPanel({
                 {/* Manual Official Image URL Entry */}
                 <form
                   onSubmit={(e) => handleManualSubmit(e, false)}
-                  className="bg-white border border-[#E2E8F0] rounded-xl p-4 sm:p-5 space-y-4"
+                  className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-4 sm:p-5 space-y-4"
                 >
                   <div>
-                    <h4 className="text-sm font-semibold text-[#0F172A]">
+                    <h4 className="text-sm font-semibold text-[var(--ds-text)]">
                       Manual Official Image URL Entry
                     </h4>
-                    <p className="text-xs text-[#475569] mt-0.5">
+                    <p className="text-xs text-[var(--ds-text-muted)] mt-0.5">
                       Add a verified manufacturer or authorized distributor HTTPS image URL directly
                       to this model&apos;s gallery or primary slot.
                     </p>
@@ -1043,7 +1043,7 @@ export function ImageManagementPanel({
                     <div className="sm:col-span-8">
                       <label
                         htmlFor="manual-img-url"
-                        className="block text-xs font-medium text-[#334155] mb-1"
+                        className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1"
                       >
                         Direct Image URL (HTTPS or /src/assets/images/...)
                       </label>
@@ -1057,14 +1057,14 @@ export function ImageManagementPanel({
                           setManualPreviewDims(null);
                         }}
                         placeholder="https://images.samsung.com/is/image/..."
-                        className="w-full h-11 px-3 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A] focus:bg-white focus:border-[#047857]"
+                        className="w-full h-11 px-3 bg-[var(--ds-surface-subtle)] border border-[var(--ds-border-strong)] rounded-lg text-xs text-[var(--ds-text)] focus:bg-[var(--ds-surface)] focus:border-[var(--ds-accent)]"
                       />
                     </div>
 
                     <div className="sm:col-span-4">
                       <label
                         htmlFor="manual-img-angle"
-                        className="block text-xs font-medium text-[#334155] mb-1"
+                        className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1"
                       >
                         View Angle
                       </label>
@@ -1072,7 +1072,7 @@ export function ImageManagementPanel({
                         id="manual-img-angle"
                         value={manualViewAngle}
                         onChange={(e) => setManualViewAngle(e.target.value as ImageViewAngle)}
-                        className="w-full h-11 px-3 bg-white border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A]"
+                        className="w-full h-11 px-3 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-xs text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
                       >
                         {VIEW_ANGLE_OPTIONS.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -1085,7 +1085,7 @@ export function ImageManagementPanel({
                     <div className="sm:col-span-4">
                       <label
                         htmlFor="manual-img-color"
-                        className="block text-xs font-medium text-[#334155] mb-1"
+                        className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1"
                       >
                         Color Variant Match
                       </label>
@@ -1093,7 +1093,7 @@ export function ImageManagementPanel({
                         id="manual-img-color"
                         value={manualColorName}
                         onChange={(e) => setManualColorName(e.target.value)}
-                        className="w-full h-11 px-3 bg-white border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A]"
+                        className="w-full h-11 px-3 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-xs text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
                       >
                         <option value="">General / All Colors</option>
                         {selectedPhone.colors.map((c) => (
@@ -1107,7 +1107,7 @@ export function ImageManagementPanel({
                     <div className="sm:col-span-4">
                       <label
                         htmlFor="manual-img-source-type"
-                        className="block text-xs font-medium text-[#334155] mb-1"
+                        className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1"
                       >
                         Source Type
                       </label>
@@ -1115,7 +1115,7 @@ export function ImageManagementPanel({
                         id="manual-img-source-type"
                         value={manualSourceType}
                         onChange={(e) => setManualSourceType(e.target.value as ImageSourceType)}
-                        className="w-full h-11 px-3 bg-white border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A]"
+                        className="w-full h-11 px-3 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-xs text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
                       >
                         {SOURCE_TYPE_OPTIONS.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -1128,7 +1128,7 @@ export function ImageManagementPanel({
                     <div className="sm:col-span-4">
                       <label
                         htmlFor="manual-img-source-page"
-                        className="block text-xs font-medium text-[#334155] mb-1"
+                        className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1"
                       >
                         Official Source Page URL
                       </label>
@@ -1138,14 +1138,14 @@ export function ImageManagementPanel({
                         value={manualSourcePageUrl}
                         onChange={(e) => setManualSourcePageUrl(e.target.value)}
                         placeholder="https://www.samsung.com/pk/..."
-                        className="w-full h-11 px-3 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A] focus:bg-white focus:border-[#047857]"
+                        className="w-full h-11 px-3 bg-[var(--ds-surface-subtle)] border border-[var(--ds-border-strong)] rounded-lg text-xs text-[var(--ds-text)] focus:bg-[var(--ds-surface)] focus:border-[var(--ds-accent)]"
                       />
                     </div>
 
                     <div className="sm:col-span-6">
                       <label
                         htmlFor="manual-img-attribution"
-                        className="block text-xs font-medium text-[#334155] mb-1"
+                        className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1"
                       >
                         Attribution Label
                       </label>
@@ -1154,14 +1154,14 @@ export function ImageManagementPanel({
                         type="text"
                         value={manualAttribution}
                         onChange={(e) => setManualAttribution(e.target.value)}
-                        className="w-full h-11 px-3 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A] focus:bg-white focus:border-[#047857]"
+                        className="w-full h-11 px-3 bg-[var(--ds-surface-subtle)] border border-[var(--ds-border-strong)] rounded-lg text-xs text-[var(--ds-text)] focus:bg-[var(--ds-surface)] focus:border-[var(--ds-accent)]"
                       />
                     </div>
 
                     <div className="sm:col-span-6">
                       <label
                         htmlFor="manual-img-permission"
-                        className="block text-xs font-medium text-[#334155] mb-1"
+                        className="block text-xs font-medium text-[var(--ds-text-secondary)] mb-1"
                       >
                         Permission / License Note
                       </label>
@@ -1170,7 +1170,7 @@ export function ImageManagementPanel({
                         type="text"
                         value={manualPermissionNote}
                         onChange={(e) => setManualPermissionNote(e.target.value)}
-                        className="w-full h-11 px-3 bg-[#F8F9FA] border border-[#CBD5E1] rounded-lg text-xs text-[#0F172A] focus:bg-white focus:border-[#047857]"
+                        className="w-full h-11 px-3 bg-[var(--ds-surface-subtle)] border border-[var(--ds-border-strong)] rounded-lg text-xs text-[var(--ds-text)] focus:bg-[var(--ds-surface)] focus:border-[var(--ds-accent)]"
                       />
                     </div>
                   </div>
@@ -1190,11 +1190,11 @@ export function ImageManagementPanel({
                           </div>
                         )}
                       </div>
-                      <div className="sm:col-span-8 text-xs text-[#475569] space-y-1">
-                        <div className="font-medium text-[#0F172A] flex items-center gap-1.5">
+                      <div className="sm:col-span-8 text-xs text-[var(--ds-text-muted)] space-y-1">
+                        <div className="font-medium text-[var(--ds-text)] flex items-center gap-1.5">
                           {manualPreviewDims ? (
                             <>
-                              <CheckCircle2 className="w-4 h-4 text-[#047857]" />
+                              <CheckCircle2 className="w-4 h-4 text-[var(--ds-accent)]" />
                               <span>
                                 Browser verified {manualPreviewDims.width}×{manualPreviewDims.height}
                                 px
@@ -1212,11 +1212,11 @@ export function ImageManagementPanel({
                     </div>
                   )}
 
-                  <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-[#E2E8F0]">
+                  <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-[var(--ds-border)]">
                     <button
                       type="submit"
                       disabled={isBusy || isSavingMedia || !manualPreviewSafeUrl}
-                      className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-[#047857] bg-white border border-[#047857]/40 hover:bg-[#047857]/10 disabled:opacity-50 rounded-lg cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-[var(--ds-accent-text)] bg-[var(--ds-surface)] border border-[var(--ds-accent-soft-border)] hover:bg-[var(--ds-accent-soft)] disabled:opacity-50 rounded-lg cursor-pointer whitespace-nowrap transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Add to Gallery Only
@@ -1225,7 +1225,7 @@ export function ImageManagementPanel({
                       type="button"
                       disabled={isBusy || isSavingMedia || !manualPreviewSafeUrl}
                       onClick={(e) => handleManualSubmit(e, true)}
-                      className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-white bg-[#047857] hover:bg-[#065F46] disabled:opacity-50 rounded-lg cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] disabled:opacity-50 rounded-lg cursor-pointer whitespace-nowrap transition-colors"
                     >
                       <Check className="w-3.5 h-3.5" />
                       Approve as Primary Photo
