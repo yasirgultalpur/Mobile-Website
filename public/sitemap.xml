@@ -1,2027 +1,3575 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/</loc>
+    <loc>https://dialspecs.com/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones</loc>
+    <loc>https://dialspecs.com/phones</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/compare</loc>
+    <loc>https://dialspecs.com/compare</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/best-battery-phones</loc>
+    <loc>https://dialspecs.com/best-battery-phones</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/best-camera-phones</loc>
+    <loc>https://dialspecs.com/best-camera-phones</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/best-gaming-phones</loc>
+    <loc>https://dialspecs.com/best-gaming-phones</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/best-amoled-phones</loc>
+    <loc>https://dialspecs.com/best-amoled-phones</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/best-budget-phones</loc>
+    <loc>https://dialspecs.com/best-budget-phones</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/best-5g-phones</loc>
+    <loc>https://dialspecs.com/best-5g-phones</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/best-12gb-ram-phones</loc>
+    <loc>https://dialspecs.com/best-12gb-ram-phones</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/best-256gb-phones</loc>
+    <loc>https://dialspecs.com/best-256gb-phones</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones-under-20000</loc>
+    <loc>https://dialspecs.com/phones-under-20000</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones-under-30000</loc>
+    <loc>https://dialspecs.com/phones-under-30000</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones-under-50000</loc>
+    <loc>https://dialspecs.com/phones-under-50000</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones-under-70000</loc>
+    <loc>https://dialspecs.com/phones-under-70000</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones-under-100000</loc>
+    <loc>https://dialspecs.com/phones-under-100000</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones-under-150000</loc>
+    <loc>https://dialspecs.com/phones-under-150000</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones-under-200000</loc>
+    <loc>https://dialspecs.com/phones-under-200000</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/best-pta-approved-phones</loc>
+    <loc>https://dialspecs.com/best-pta-approved-phones</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/best-non-pta-phones</loc>
+    <loc>https://dialspecs.com/best-non-pta-phones</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/best-non-pta-phones-under-50000</loc>
+    <loc>https://dialspecs.com/best-non-pta-phones-under-50000</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/pta-vs-non-pta</loc>
+    <loc>https://dialspecs.com/pta-vs-non-pta</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/best-used-flagship-phones</loc>
+    <loc>https://dialspecs.com/best-used-flagship-phones</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/samsung</loc>
+    <loc>https://dialspecs.com/brand/samsung</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/apple</loc>
+    <loc>https://dialspecs.com/brand/apple</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/xiaomi</loc>
+    <loc>https://dialspecs.com/brand/xiaomi</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/redmi</loc>
+    <loc>https://dialspecs.com/brand/redmi</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/poco</loc>
+    <loc>https://dialspecs.com/brand/poco</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/vivo</loc>
+    <loc>https://dialspecs.com/brand/vivo</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/oppo</loc>
+    <loc>https://dialspecs.com/brand/oppo</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/infinix</loc>
+    <loc>https://dialspecs.com/brand/infinix</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/tecno</loc>
+    <loc>https://dialspecs.com/brand/tecno</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/realme</loc>
+    <loc>https://dialspecs.com/brand/realme</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/honor</loc>
+    <loc>https://dialspecs.com/brand/honor</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/itel</loc>
+    <loc>https://dialspecs.com/brand/itel</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/sparx</loc>
+    <loc>https://dialspecs.com/brand/sparx</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/vgotel</loc>
+    <loc>https://dialspecs.com/brand/vgotel</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/dcode</loc>
+    <loc>https://dialspecs.com/brand/dcode</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/zte-nubia</loc>
+    <loc>https://dialspecs.com/brand/zte-nubia</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/nokia-hmd</loc>
+    <loc>https://dialspecs.com/brand/nokia-hmd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/motorola</loc>
+    <loc>https://dialspecs.com/brand/motorola</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/nothing</loc>
+    <loc>https://dialspecs.com/brand/nothing</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/oneplus</loc>
+    <loc>https://dialspecs.com/brand/oneplus</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/google-pixel</loc>
+    <loc>https://dialspecs.com/brand/google-pixel</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/brand/huawei</loc>
+    <loc>https://dialspecs.com/brand/huawei</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-s24-ultra</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-s24-ultra</loc>
     <lastmod>2026-11-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-16-pro-max</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-16-pro-max</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/xiaomi-14t-pro</loc>
+    <loc>https://dialspecs.com/phones/xiaomi-14t-pro</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-v40-5g</loc>
+    <loc>https://dialspecs.com/phones/vivo-v40-5g</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-note-40-pro</loc>
+    <loc>https://dialspecs.com/phones/infinix-note-40-pro</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-a55-5g</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a55-5g</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-15</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-15</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/xiaomi-redmi-note-13-pro</loc>
+    <loc>https://dialspecs.com/phones/xiaomi-redmi-note-13-pro</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-y100</loc>
+    <loc>https://dialspecs.com/phones/vivo-y100</loc>
     <lastmod>2026-10-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-reno-12f-5g</loc>
+    <loc>https://dialspecs.com/phones/oppo-reno-12f-5g</loc>
     <lastmod>2026-10-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-a3</loc>
+    <loc>https://dialspecs.com/phones/oppo-a3</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-hot-50-pro-plus</loc>
+    <loc>https://dialspecs.com/phones/infinix-hot-50-pro-plus</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-camon-30-pro-5g</loc>
+    <loc>https://dialspecs.com/phones/tecno-camon-30-pro-5g</loc>
     <lastmod>2026-10-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-spark-30c</loc>
+    <loc>https://dialspecs.com/phones/tecno-spark-30c</loc>
     <lastmod>2026-10-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-13-plus-5g</loc>
+    <loc>https://dialspecs.com/phones/realme-13-plus-5g</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-c67</loc>
+    <loc>https://dialspecs.com/phones/realme-c67</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-s25-ultra</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-s25-ultra</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-a56-5g</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a56-5g</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-a16</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a16</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-a06</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a06</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-16e</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-16e</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-16</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-16</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/xiaomi-15</loc>
+    <loc>https://dialspecs.com/phones/xiaomi-15</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/redmi-note-14-pro-plus-5g</loc>
+    <loc>https://dialspecs.com/phones/redmi-note-14-pro-plus-5g</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/redmi-note-14-pro</loc>
+    <loc>https://dialspecs.com/phones/redmi-note-14-pro</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/redmi-note-14</loc>
+    <loc>https://dialspecs.com/phones/redmi-note-14</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/poco-x7-pro-5g</loc>
+    <loc>https://dialspecs.com/phones/poco-x7-pro-5g</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/poco-c75</loc>
+    <loc>https://dialspecs.com/phones/poco-c75</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-v50-5g</loc>
+    <loc>https://dialspecs.com/phones/vivo-v50-5g</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-y29</loc>
+    <loc>https://dialspecs.com/phones/vivo-y29</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-reno-13-5g</loc>
+    <loc>https://dialspecs.com/phones/oppo-reno-13-5g</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-reno-13f-5g</loc>
+    <loc>https://dialspecs.com/phones/oppo-reno-13f-5g</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-note-50-pro</loc>
+    <loc>https://dialspecs.com/phones/infinix-note-50-pro</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-note-50</loc>
+    <loc>https://dialspecs.com/phones/infinix-note-50</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-camon-40-pro</loc>
+    <loc>https://dialspecs.com/phones/tecno-camon-40-pro</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-camon-40</loc>
+    <loc>https://dialspecs.com/phones/tecno-camon-40</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-spark-30-pro</loc>
+    <loc>https://dialspecs.com/phones/tecno-spark-30-pro</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-14-pro-plus-5g</loc>
+    <loc>https://dialspecs.com/phones/realme-14-pro-plus-5g</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-c75</loc>
+    <loc>https://dialspecs.com/phones/realme-c75</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/honor-x9c-5g</loc>
+    <loc>https://dialspecs.com/phones/honor-x9c-5g</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/honor-200-lite-5g</loc>
+    <loc>https://dialspecs.com/phones/honor-200-lite-5g</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/honor-x6c</loc>
+    <loc>https://dialspecs.com/phones/honor-x6c</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/motorola-edge-50-fusion</loc>
+    <loc>https://dialspecs.com/phones/motorola-edge-50-fusion</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/motorola-moto-g55-5g</loc>
+    <loc>https://dialspecs.com/phones/motorola-moto-g55-5g</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-13</loc>
+    <loc>https://dialspecs.com/phones/oneplus-13</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-13r</loc>
+    <loc>https://dialspecs.com/phones/oneplus-13r</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-nord-ce-4</loc>
+    <loc>https://dialspecs.com/phones/oneplus-nord-ce-4</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-9-pro-xl</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-9-pro-xl</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/nothing-phone-3a</loc>
+    <loc>https://dialspecs.com/phones/nothing-phone-3a</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/nothing-cmf-phone-1</loc>
+    <loc>https://dialspecs.com/phones/nothing-cmf-phone-1</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/itel-s25-ultra</loc>
+    <loc>https://dialspecs.com/phones/itel-s25-ultra</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/itel-p55-plus</loc>
+    <loc>https://dialspecs.com/phones/itel-p55-plus</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/itel-a70</loc>
+    <loc>https://dialspecs.com/phones/itel-a70</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/sparx-note-20</loc>
+    <loc>https://dialspecs.com/phones/sparx-note-20</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/sparx-neo-16-pro</loc>
+    <loc>https://dialspecs.com/phones/sparx-neo-16-pro</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vgotel-note-24</loc>
+    <loc>https://dialspecs.com/phones/vgotel-note-24</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vgotel-new-16-pro</loc>
+    <loc>https://dialspecs.com/phones/vgotel-new-16-pro</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/dcode-bold-3-pro</loc>
+    <loc>https://dialspecs.com/phones/dcode-bold-3-pro</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/dcode-cygnal-3-pro</loc>
+    <loc>https://dialspecs.com/phones/dcode-cygnal-3-pro</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/zte-nubia-focus-5g</loc>
+    <loc>https://dialspecs.com/phones/zte-nubia-focus-5g</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/zte-nubia-v60-design</loc>
+    <loc>https://dialspecs.com/phones/zte-nubia-v60-design</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/hmd-crest-5g</loc>
+    <loc>https://dialspecs.com/phones/hmd-crest-5g</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/hmd-pulse-pro</loc>
+    <loc>https://dialspecs.com/phones/hmd-pulse-pro</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/huawei-pura-70</loc>
+    <loc>https://dialspecs.com/phones/huawei-pura-70</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/huawei-nova-12s</loc>
+    <loc>https://dialspecs.com/phones/huawei-nova-12s</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-a36-5g</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a36-5g</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-a26-5g</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a26-5g</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-17-pro-max</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-17-pro-max</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-17</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-17</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/xiaomi-15t-pro</loc>
+    <loc>https://dialspecs.com/phones/xiaomi-15t-pro</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/redmi-14c</loc>
+    <loc>https://dialspecs.com/phones/redmi-14c</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/poco-m8-5g</loc>
+    <loc>https://dialspecs.com/phones/poco-m8-5g</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-v50-lite-5g</loc>
+    <loc>https://dialspecs.com/phones/vivo-v50-lite-5g</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-a5-pro</loc>
+    <loc>https://dialspecs.com/phones/oppo-a5-pro</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-hot-60-pro-plus</loc>
+    <loc>https://dialspecs.com/phones/infinix-hot-60-pro-plus</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-camon-40-premier-5g</loc>
+    <loc>https://dialspecs.com/phones/tecno-camon-40-premier-5g</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-c75x</loc>
+    <loc>https://dialspecs.com/phones/realme-c75x</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/honor-x7c</loc>
+    <loc>https://dialspecs.com/phones/honor-x7c</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/motorola-edge-60-fusion</loc>
+    <loc>https://dialspecs.com/phones/motorola-edge-60-fusion</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-9a</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-9a</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-s25</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-s25</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-s25-plus</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-s25-plus</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-s24</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-s24</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-s24-fe</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-s24-fe</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-s23-ultra</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-s23-ultra</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-s23-fe</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-s23-fe</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-z-fold-6</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-z-fold-6</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-z-flip-6</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-z-flip-6</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-a54-5g</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a54-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-a35-5g</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a35-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-a15</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a15</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-a05s</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a05s</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-17-pro</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-17-pro</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-16-pro</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-16-pro</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-16-plus</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-16-plus</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-15-pro-max</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-15-pro-max</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-15-pro</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-15-pro</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-15-plus</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-15-plus</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-14-pro-max</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-14-pro-max</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-14</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-14</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-13-pro-max</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-13-pro-max</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-13</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-13</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/xiaomi-15-ultra</loc>
+    <loc>https://dialspecs.com/phones/xiaomi-15-ultra</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/xiaomi-15t</loc>
+    <loc>https://dialspecs.com/phones/xiaomi-15t</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/xiaomi-14t</loc>
+    <loc>https://dialspecs.com/phones/xiaomi-14t</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/xiaomi-14</loc>
+    <loc>https://dialspecs.com/phones/xiaomi-14</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/xiaomi-13t-pro</loc>
+    <loc>https://dialspecs.com/phones/xiaomi-13t-pro</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/redmi-note-14-pro-5g</loc>
+    <loc>https://dialspecs.com/phones/redmi-note-14-pro-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/redmi-note-14-5g</loc>
+    <loc>https://dialspecs.com/phones/redmi-note-14-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/redmi-note-14s</loc>
+    <loc>https://dialspecs.com/phones/redmi-note-14s</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/redmi-note-13-pro-plus-5g</loc>
+    <loc>https://dialspecs.com/phones/redmi-note-13-pro-plus-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/redmi-note-13</loc>
+    <loc>https://dialspecs.com/phones/redmi-note-13</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/redmi-13</loc>
+    <loc>https://dialspecs.com/phones/redmi-13</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/redmi-13c</loc>
+    <loc>https://dialspecs.com/phones/redmi-13c</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/redmi-a3</loc>
+    <loc>https://dialspecs.com/phones/redmi-a3</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/poco-f7-pro</loc>
+    <loc>https://dialspecs.com/phones/poco-f7-pro</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/poco-f6</loc>
+    <loc>https://dialspecs.com/phones/poco-f6</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/poco-x7-5g</loc>
+    <loc>https://dialspecs.com/phones/poco-x7-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/poco-x6-pro-5g</loc>
+    <loc>https://dialspecs.com/phones/poco-x6-pro-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/poco-m7-pro-5g</loc>
+    <loc>https://dialspecs.com/phones/poco-m7-pro-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-gt-30-pro</loc>
+    <loc>https://dialspecs.com/phones/infinix-gt-30-pro</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-gt-20-pro</loc>
+    <loc>https://dialspecs.com/phones/infinix-gt-20-pro</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-zero-40-5g</loc>
+    <loc>https://dialspecs.com/phones/infinix-zero-40-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-zero-40-4g</loc>
+    <loc>https://dialspecs.com/phones/infinix-zero-40-4g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-note-50-pro-plus-5g</loc>
+    <loc>https://dialspecs.com/phones/infinix-note-50-pro-plus-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-note-40</loc>
+    <loc>https://dialspecs.com/phones/infinix-note-40</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-hot-50-pro</loc>
+    <loc>https://dialspecs.com/phones/infinix-hot-50-pro</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-hot-50</loc>
+    <loc>https://dialspecs.com/phones/infinix-hot-50</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-hot-40-pro</loc>
+    <loc>https://dialspecs.com/phones/infinix-hot-40-pro</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-smart-9</loc>
+    <loc>https://dialspecs.com/phones/infinix-smart-9</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-smart-8-pro</loc>
+    <loc>https://dialspecs.com/phones/infinix-smart-8-pro</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-phantom-v-fold2-5g</loc>
+    <loc>https://dialspecs.com/phones/tecno-phantom-v-fold2-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-phantom-v-flip2-5g</loc>
+    <loc>https://dialspecs.com/phones/tecno-phantom-v-flip2-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-camon-30-premier-5g</loc>
+    <loc>https://dialspecs.com/phones/tecno-camon-30-premier-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-camon-30s</loc>
+    <loc>https://dialspecs.com/phones/tecno-camon-30s</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-camon-30</loc>
+    <loc>https://dialspecs.com/phones/tecno-camon-30</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-pova-7</loc>
+    <loc>https://dialspecs.com/phones/tecno-pova-7</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-pova-6-pro-5g</loc>
+    <loc>https://dialspecs.com/phones/tecno-pova-6-pro-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-pova-6</loc>
+    <loc>https://dialspecs.com/phones/tecno-pova-6</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-spark-30</loc>
+    <loc>https://dialspecs.com/phones/tecno-spark-30</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-spark-20-pro-plus</loc>
+    <loc>https://dialspecs.com/phones/tecno-spark-20-pro-plus</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-spark-go-1</loc>
+    <loc>https://dialspecs.com/phones/tecno-spark-go-1</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-x200-pro</loc>
+    <loc>https://dialspecs.com/phones/vivo-x200-pro</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-x200</loc>
+    <loc>https://dialspecs.com/phones/vivo-x200</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-v40e</loc>
+    <loc>https://dialspecs.com/phones/vivo-v40e</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-v40-lite</loc>
+    <loc>https://dialspecs.com/phones/vivo-v40-lite</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-v30-5g</loc>
+    <loc>https://dialspecs.com/phones/vivo-v30-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-v30e</loc>
+    <loc>https://dialspecs.com/phones/vivo-v30e</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-y200-4g</loc>
+    <loc>https://dialspecs.com/phones/vivo-y200-4g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-y28</loc>
+    <loc>https://dialspecs.com/phones/vivo-y28</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-y19s</loc>
+    <loc>https://dialspecs.com/phones/vivo-y19s</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-y18</loc>
+    <loc>https://dialspecs.com/phones/vivo-y18</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-y03</loc>
+    <loc>https://dialspecs.com/phones/vivo-y03</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-reno-14-5g</loc>
+    <loc>https://dialspecs.com/phones/oppo-reno-14-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-reno-13-pro-5g</loc>
+    <loc>https://dialspecs.com/phones/oppo-reno-13-pro-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-reno-12-5g</loc>
+    <loc>https://dialspecs.com/phones/oppo-reno-12-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-reno-12f-4g</loc>
+    <loc>https://dialspecs.com/phones/oppo-reno-12f-4g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-reno-11f-5g</loc>
+    <loc>https://dialspecs.com/phones/oppo-reno-11f-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-f27-pro-plus-5g</loc>
+    <loc>https://dialspecs.com/phones/oppo-f27-pro-plus-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-f25-pro-5g</loc>
+    <loc>https://dialspecs.com/phones/oppo-f25-pro-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-a60</loc>
+    <loc>https://dialspecs.com/phones/oppo-a60</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-a3x</loc>
+    <loc>https://dialspecs.com/phones/oppo-a3x</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-a38</loc>
+    <loc>https://dialspecs.com/phones/oppo-a38</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-a18</loc>
+    <loc>https://dialspecs.com/phones/oppo-a18</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-gt-7-pro</loc>
+    <loc>https://dialspecs.com/phones/realme-gt-7-pro</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-gt-6</loc>
+    <loc>https://dialspecs.com/phones/realme-gt-6</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-gt-6t</loc>
+    <loc>https://dialspecs.com/phones/realme-gt-6t</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-14-5g</loc>
+    <loc>https://dialspecs.com/phones/realme-14-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-13-pro-plus-5g</loc>
+    <loc>https://dialspecs.com/phones/realme-13-pro-plus-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-12-4g</loc>
+    <loc>https://dialspecs.com/phones/realme-12-4g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-12-plus-5g</loc>
+    <loc>https://dialspecs.com/phones/realme-12-plus-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-narzo-70-pro-5g</loc>
+    <loc>https://dialspecs.com/phones/realme-narzo-70-pro-5g</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-c65</loc>
+    <loc>https://dialspecs.com/phones/realme-c65</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-c63</loc>
+    <loc>https://dialspecs.com/phones/realme-c63</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-note-60</loc>
+    <loc>https://dialspecs.com/phones/realme-note-60</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/motorola-edge-50-ultra</loc>
+    <loc>https://dialspecs.com/phones/motorola-edge-50-ultra</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/motorola-edge-50-pro</loc>
+    <loc>https://dialspecs.com/phones/motorola-edge-50-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/motorola-edge-40</loc>
+    <loc>https://dialspecs.com/phones/motorola-edge-40</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/motorola-edge-40-neo</loc>
+    <loc>https://dialspecs.com/phones/motorola-edge-40-neo</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/motorola-razr-50-ultra</loc>
+    <loc>https://dialspecs.com/phones/motorola-razr-50-ultra</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/motorola-razr-40-ultra</loc>
+    <loc>https://dialspecs.com/phones/motorola-razr-40-ultra</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/motorola-moto-g85</loc>
+    <loc>https://dialspecs.com/phones/motorola-moto-g85</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/motorola-moto-g84</loc>
+    <loc>https://dialspecs.com/phones/motorola-moto-g84</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/motorola-moto-g54</loc>
+    <loc>https://dialspecs.com/phones/motorola-moto-g54</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/motorola-moto-g34</loc>
+    <loc>https://dialspecs.com/phones/motorola-moto-g34</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/motorola-moto-g-stylus-5g-2024</loc>
+    <loc>https://dialspecs.com/phones/motorola-moto-g-stylus-5g-2024</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-9-pro-fold</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-9-pro-fold</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-9-pro</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-9-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-9</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-9</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-8-pro</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-8-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-8</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-8</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-8a</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-8a</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-7-pro</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-7-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-7</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-7</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-7a</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-7a</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-6-pro</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-6-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-6</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-6</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-6a</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-6a</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-12</loc>
+    <loc>https://dialspecs.com/phones/oneplus-12</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-12r</loc>
+    <loc>https://dialspecs.com/phones/oneplus-12r</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-11</loc>
+    <loc>https://dialspecs.com/phones/oneplus-11</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-11r</loc>
+    <loc>https://dialspecs.com/phones/oneplus-11r</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-10-pro</loc>
+    <loc>https://dialspecs.com/phones/oneplus-10-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-9-pro</loc>
+    <loc>https://dialspecs.com/phones/oneplus-9-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-9</loc>
+    <loc>https://dialspecs.com/phones/oneplus-9</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-8-pro</loc>
+    <loc>https://dialspecs.com/phones/oneplus-8-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-nord-4</loc>
+    <loc>https://dialspecs.com/phones/oneplus-nord-4</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-nord-3</loc>
+    <loc>https://dialspecs.com/phones/oneplus-nord-3</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-nord-ce-4-lite</loc>
+    <loc>https://dialspecs.com/phones/oneplus-nord-ce-4-lite</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/honor-magic7-pro</loc>
+    <loc>https://dialspecs.com/phones/honor-magic7-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/honor-magic6-pro</loc>
+    <loc>https://dialspecs.com/phones/honor-magic6-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/honor-magic-v3</loc>
+    <loc>https://dialspecs.com/phones/honor-magic-v3</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/honor-200-pro</loc>
+    <loc>https://dialspecs.com/phones/honor-200-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/honor-200</loc>
+    <loc>https://dialspecs.com/phones/honor-200</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/honor-90</loc>
+    <loc>https://dialspecs.com/phones/honor-90</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/honor-x9b</loc>
+    <loc>https://dialspecs.com/phones/honor-x9b</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/honor-x8c</loc>
+    <loc>https://dialspecs.com/phones/honor-x8c</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/honor-x8b</loc>
+    <loc>https://dialspecs.com/phones/honor-x8b</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/honor-x7b</loc>
+    <loc>https://dialspecs.com/phones/honor-x7b</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/nothing-phone-3a-pro</loc>
+    <loc>https://dialspecs.com/phones/nothing-phone-3a-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/nothing-phone-2a-plus</loc>
+    <loc>https://dialspecs.com/phones/nothing-phone-2a-plus</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/nothing-phone-2a</loc>
+    <loc>https://dialspecs.com/phones/nothing-phone-2a</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/nothing-phone-2</loc>
+    <loc>https://dialspecs.com/phones/nothing-phone-2</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/nothing-phone-1</loc>
+    <loc>https://dialspecs.com/phones/nothing-phone-1</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/nothing-cmf-phone-2-pro</loc>
+    <loc>https://dialspecs.com/phones/nothing-cmf-phone-2-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/itel-super-26-ultra</loc>
+    <loc>https://dialspecs.com/phones/itel-super-26-ultra</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/itel-s25</loc>
+    <loc>https://dialspecs.com/phones/itel-s25</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/itel-s24</loc>
+    <loc>https://dialspecs.com/phones/itel-s24</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/itel-rs4</loc>
+    <loc>https://dialspecs.com/phones/itel-rs4</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/itel-city-100</loc>
+    <loc>https://dialspecs.com/phones/itel-city-100</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/itel-p65</loc>
+    <loc>https://dialspecs.com/phones/itel-p65</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/itel-power-70</loc>
+    <loc>https://dialspecs.com/phones/itel-power-70</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/itel-a80</loc>
+    <loc>https://dialspecs.com/phones/itel-a80</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/sparx-edge-20-pro</loc>
+    <loc>https://dialspecs.com/phones/sparx-edge-20-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/sparx-edge-20</loc>
+    <loc>https://dialspecs.com/phones/sparx-edge-20</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/sparx-note-12</loc>
+    <loc>https://dialspecs.com/phones/sparx-note-12</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/sparx-neo-7-ultra</loc>
+    <loc>https://dialspecs.com/phones/sparx-neo-7-ultra</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/sparx-neo-8-plus</loc>
+    <loc>https://dialspecs.com/phones/sparx-neo-8-plus</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/sparx-neo-8-pro</loc>
+    <loc>https://dialspecs.com/phones/sparx-neo-8-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vgotel-note-23</loc>
+    <loc>https://dialspecs.com/phones/vgotel-note-23</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vgotel-new-24</loc>
+    <loc>https://dialspecs.com/phones/vgotel-new-24</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vgotel-new-20</loc>
+    <loc>https://dialspecs.com/phones/vgotel-new-20</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vgotel-smart-8</loc>
+    <loc>https://dialspecs.com/phones/vgotel-smart-8</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vgotel-new-15</loc>
+    <loc>https://dialspecs.com/phones/vgotel-new-15</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vgotel-new-12</loc>
+    <loc>https://dialspecs.com/phones/vgotel-new-12</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/dcode-bold-4</loc>
+    <loc>https://dialspecs.com/phones/dcode-bold-4</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/dcode-bold-3</loc>
+    <loc>https://dialspecs.com/phones/dcode-bold-3</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/dcode-cygnal-4-pro</loc>
+    <loc>https://dialspecs.com/phones/dcode-cygnal-4-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/dcode-cygnal-4</loc>
+    <loc>https://dialspecs.com/phones/dcode-cygnal-4</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/dcode-cygnal-3</loc>
+    <loc>https://dialspecs.com/phones/dcode-cygnal-3</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/dcode-cygnal-3-lite</loc>
+    <loc>https://dialspecs.com/phones/dcode-cygnal-3-lite</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/zte-redmagic-10-pro</loc>
+    <loc>https://dialspecs.com/phones/zte-redmagic-10-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/zte-redmagic-9s-pro</loc>
+    <loc>https://dialspecs.com/phones/zte-redmagic-9s-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/zte-nubia-neo-3-5g</loc>
+    <loc>https://dialspecs.com/phones/zte-nubia-neo-3-5g</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/zte-nubia-focus-pro-5g</loc>
+    <loc>https://dialspecs.com/phones/zte-nubia-focus-pro-5g</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/zte-nubia-neo-2-5g</loc>
+    <loc>https://dialspecs.com/phones/zte-nubia-neo-2-5g</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/zte-blade-v50-design</loc>
+    <loc>https://dialspecs.com/phones/zte-blade-v50-design</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/zte-nubia-music</loc>
+    <loc>https://dialspecs.com/phones/zte-nubia-music</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/hmd-skyline</loc>
+    <loc>https://dialspecs.com/phones/hmd-skyline</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/hmd-fusion</loc>
+    <loc>https://dialspecs.com/phones/hmd-fusion</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/nokia-g42-5g</loc>
+    <loc>https://dialspecs.com/phones/nokia-g42-5g</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/nokia-g22</loc>
+    <loc>https://dialspecs.com/phones/nokia-g22</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/hmd-pulse-plus</loc>
+    <loc>https://dialspecs.com/phones/hmd-pulse-plus</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/nokia-c32</loc>
+    <loc>https://dialspecs.com/phones/nokia-c32</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/huawei-mate-x6</loc>
+    <loc>https://dialspecs.com/phones/huawei-mate-x6</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/huawei-pura-70-ultra</loc>
+    <loc>https://dialspecs.com/phones/huawei-pura-70-ultra</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/huawei-pura-70-pro</loc>
+    <loc>https://dialspecs.com/phones/huawei-pura-70-pro</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/huawei-nova-13</loc>
+    <loc>https://dialspecs.com/phones/huawei-nova-13</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/huawei-nova-12-se</loc>
+    <loc>https://dialspecs.com/phones/huawei-nova-12-se</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/huawei-nova-12i</loc>
+    <loc>https://dialspecs.com/phones/huawei-nova-12i</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-z-fold7</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-z-fold7</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-z-flip7</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-z-flip7</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-s24-plus</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-s24-plus</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-m55-5g</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-m55-5g</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/samsung-galaxy-a25-5g</loc>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a25-5g</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-air</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-air</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-14-pro</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-14-pro</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-13-pro</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-13-pro</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/apple-iphone-12</loc>
+    <loc>https://dialspecs.com/phones/apple-iphone-12</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/xiaomi-14-ultra</loc>
+    <loc>https://dialspecs.com/phones/xiaomi-14-ultra</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/xiaomi-13t</loc>
+    <loc>https://dialspecs.com/phones/xiaomi-13t</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/redmi-note-13-pro-5g</loc>
+    <loc>https://dialspecs.com/phones/redmi-note-13-pro-5g</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/redmi-12</loc>
+    <loc>https://dialspecs.com/phones/redmi-12</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/poco-f7-ultra</loc>
+    <loc>https://dialspecs.com/phones/poco-f7-ultra</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/poco-x6-5g</loc>
+    <loc>https://dialspecs.com/phones/poco-x6-5g</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/poco-m6-pro</loc>
+    <loc>https://dialspecs.com/phones/poco-m6-pro</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-10</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-10</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-10-pro</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-10-pro</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/google-pixel-10-pro-xl</loc>
+    <loc>https://dialspecs.com/phones/google-pixel-10-pro-xl</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-13s</loc>
+    <loc>https://dialspecs.com/phones/oneplus-13s</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-open</loc>
+    <loc>https://dialspecs.com/phones/oneplus-open</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oneplus-10t-5g</loc>
+    <loc>https://dialspecs.com/phones/oneplus-10t-5g</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/motorola-razr-50</loc>
+    <loc>https://dialspecs.com/phones/motorola-razr-50</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/vivo-v40-pro-5g</loc>
+    <loc>https://dialspecs.com/phones/vivo-v40-pro-5g</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/oppo-find-x8-pro</loc>
+    <loc>https://dialspecs.com/phones/oppo-find-x8-pro</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/realme-gt-7</loc>
+    <loc>https://dialspecs.com/phones/realme-gt-7</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/infinix-note-40x-5g</loc>
+    <loc>https://dialspecs.com/phones/infinix-note-40x-5g</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/tecno-camon-30s-pro</loc>
+    <loc>https://dialspecs.com/phones/tecno-camon-30s-pro</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/honor-400-pro</loc>
+    <loc>https://dialspecs.com/phones/honor-400-pro</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ais-dev-qgj25v44qpvx3vdwymlqun-553648172414.asia-southeast1.run.app/phones/nothing-phone-3</loc>
+    <loc>https://dialspecs.com/phones/nothing-phone-3</loc>
     <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/sparx-neo-16</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/sparx-neo-15-ultra</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/sparx-neo-15-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/sparx-neo-15</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/sparx-mate-10</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/sparx-note-x</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/sparx-neo-9i</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/sparx-neo-9</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/sparx-neo-7-plus</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/sparx-neo-7-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/sparx-neo-x</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/sparx-neo-11</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/dcode-cygnal-evo-2</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/dcode-cygnal-evo</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/dcode-cygnal-prime</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/dcode-cygnal-ultra</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/dcode-cygnal-x</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vgo-tel-onyx-3</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vgo-tel-onyx-2</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vgo-tel-smart-9-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vgo-tel-smart-8-go</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vgo-tel-flex-3</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vgo-tel-new-17</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vgo-tel-smart-13</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vgo-tel-smart-12</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vgo-tel-new-26-lite</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vgo-tel-new-15-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vgo-tel-flex-2</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vgo-tel-new-25</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vgo-tel-new-26</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vgo-tel-new-10</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vgo-tel-new-22</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vgo-tel-new-16</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/itel-city-300i-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/itel-city-200s</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/itel-a200</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/itel-a300-plus</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/itel-power-80</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/itel-a200-plus</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/itel-a100c-special-edition</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/itel-city-200</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/itel-a100c</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/itel-a100</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-hot-70-pro-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-hot-70</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-smart-20</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-gt-50-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-note-60-edge-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-note-60-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-note-60</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-hot-60-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-hot-60i</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-smart-10-plus</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-smart-10</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-smart-10-hd</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-pova-curve-2-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-spark-50c</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-spark-50-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-spark-50</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-camon-50-ultra-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-camon-50-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-camon-50</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-spark-go-3</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-spark-40-pro-plus</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-spark-40-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-spark-40</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-spark-go-2</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-v80</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-v80-lite-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-y05e</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-x300-fe</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-y500</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-v70-fe</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-y31d</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-y11d</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-y05</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-x300-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-v60-lite-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-v60-lite</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-v60</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-y400</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-x-fold-5</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-x200-fe</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-y04</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-a7-pro-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-reno-16-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-reno-16f-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-a6c</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-a6s-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-a6k</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-a6s</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-reno-15-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-reno-15</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-reno-15f</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-a6</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-a5</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-note-80</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-c100</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-c100x</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-c100i</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-16-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-c85-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-15-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-note-70</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-c71</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-note-60x</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/xiaomi-17-ultra</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/xiaomi-17</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/xiaomi-17t-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/xiaomi-17t</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/xiaomi-mix-flip</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-17-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-17</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-a7</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-note-15-pro-plus-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-a7-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-note-15-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-note-15</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-15</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-15c</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-a5</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/poco-x8-pro-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/poco-m8-pro-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/poco-c85</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-s26-ultra</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-s26-plus</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-s26</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-s26-fe</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-s25-fe</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a57-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a37-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a27-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a17-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a17</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a08</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a07</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/honor-x9e-pro-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/honor-x9e-s-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/honor-play-20c</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/honor-x8d</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/honor-x5c</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/honor-x9d</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/honor-x5c-plus</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/honor-play-10</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/zte-nubia-a57</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/zte-nubia-neo-5-max</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/zte-nubia-neo-5-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/zte-nubia-air-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/zte-nubia-v80-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/zte-nubia-v80-max</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/zte-blade-a35e</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/zte-nubia-a56</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/zte-nubia-a36</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/hmd-arc-2</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/hmd-aura-2</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/nothing-phone-4b</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/nothing-phone-4a-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/nothing-phone-4a</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/nothing-phone-3a-lite-5g</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/apple-iphone-18-pro-max</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/apple-iphone-18-pro</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/apple-iphone-17e</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/xiaomi-11t</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/xiaomi-11t-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/xiaomi-12</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/xiaomi-11-lite-5g-ne</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/xiaomi-12-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-a3x</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-note-12-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-12c</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-note-12</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-a2-plus</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/poco-f6-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/poco-x5-pro-5g</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/poco-c65</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-note-11-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/redmi-note-11</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-v29</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-v70</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/poco-m4-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-y32</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-y21d</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-y36</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-v29e</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-y17s</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-v27e</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/vivo-y27s</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-a6-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-a58</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-a6x</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-a78</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-reno-14f-5g</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-f21-pro-5g</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-hot-40</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-hot-50i</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-a77s</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/oppo-f21-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-note-30-vip</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-note-30-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-zero-30-5g</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-hot-40i</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-smart-8</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-spark-20-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-spark-40c</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-spark-20</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-hot-30</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/infinix-note-30</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-pova-5-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-camon-20-premier</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-camon-20</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-spark-20c</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-camon-20-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-gt-7t</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-16-pro-plus</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-16-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-c85</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/tecno-phantom-v-flip</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-c53</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/honor-90-lite</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/honor-x5b-plus</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-c61</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/realme-c33</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/honor-x9a-5g</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/honor-x5-plus</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/itel-a50c</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/honor-x6a</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/itel-a50</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/itel-s23</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/itel-p55</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/sparx-ultra-8-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/itel-s23-plus</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/sparx-neo-5-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/sparx-neo-8</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/sparx-ultra-8</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/dcode-bold-2</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/dcode-cygnal-2-lite</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/nokia-c31</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/dcode-cygnal-2</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/nokia-xr21</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/dcode-cygnal-2-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/zte-nubia-redmagic-11-pro</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/nokia-g20</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/zte-blade-v60-smart</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/nokia-g21</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/zte-blade-a55</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/zte-blade-a54</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a34-5g</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/huawei-nova-9</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/zte-blade-a35</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/huawei-nova-10</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a73-5g</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a14</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a05</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a24</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a53-5g</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a04s</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a33-5g</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/phones/samsung-galaxy-a23</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

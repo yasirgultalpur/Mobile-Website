@@ -108,32 +108,19 @@ async function startServer() {
     res.status(result.status).json(result.body);
   });
 
-  const resolveRequestOrigin = (req: Request): string => {
-    const forwardedProto = req.headers['x-forwarded-proto'];
-    const proto =
-      typeof forwardedProto === 'string' && forwardedProto.trim()
-        ? forwardedProto.split(',')[0].trim()
-        : req.protocol || 'https';
-    const host = req.get('host');
-    if (host) {
-      return `${proto}://${host}`;
-    }
-    return process.env.APP_URL || 'https://dialspecs.pk';
-  };
+  const CANONICAL_PUBLIC_ORIGIN = 'https://dialspecs.com';
 
-  const readSeoAsset = (fileName: 'robots.txt' | 'sitemap.xml', origin: string): string | null => {
+  const readSeoAsset = (fileName: 'robots.txt' | 'sitemap.xml'): string | null => {
     const distPath = path.resolve(process.cwd(), 'dist', fileName);
     const publicPath = path.resolve(process.cwd(), 'public', fileName);
     const targetPath = fs.existsSync(distPath) ? distPath : fs.existsSync(publicPath) ? publicPath : null;
     if (!targetPath) return null;
-    const raw = fs.readFileSync(targetPath, 'utf8');
-    return raw.replaceAll('https://dialspecs.pk', origin.replace(/\/+$/, ''));
+    return fs.readFileSync(targetPath, 'utf8');
   };
 
-  app.get('/robots.txt', (req: Request, res: Response) => {
-    const origin = resolveRequestOrigin(req);
+  app.get('/robots.txt', (_req: Request, res: Response) => {
     const body =
-      readSeoAsset('robots.txt', origin) ??
+      readSeoAsset('robots.txt') ??
       [
         'User-agent: *',
         'Allow: /',
@@ -141,7 +128,7 @@ async function startServer() {
         'Disallow: /admin/',
         'Disallow: /api/',
         '',
-        `Sitemap: ${origin.replace(/\/+$/, '')}/sitemap.xml`,
+        `Sitemap: ${CANONICAL_PUBLIC_ORIGIN}/sitemap.xml`,
         '',
       ].join('\n');
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
@@ -149,9 +136,8 @@ async function startServer() {
     res.status(200).send(body);
   });
 
-  app.get('/sitemap.xml', (req: Request, res: Response) => {
-    const origin = resolveRequestOrigin(req);
-    const body = readSeoAsset('sitemap.xml', origin);
+  app.get('/sitemap.xml', (_req: Request, res: Response) => {
+    const body = readSeoAsset('sitemap.xml');
     if (!body) {
       res.status(404).type('text/plain').send('Sitemap not generated.');
       return;

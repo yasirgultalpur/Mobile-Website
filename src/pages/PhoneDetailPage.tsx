@@ -24,6 +24,7 @@ import {
   groupMarketRangesByCategory,
   isPtaEligibleBrand,
 } from '../utils/ptaPolicy';
+import { buildCanonicalComparePath } from '../utils/seo';
 
 interface PhoneDetailPageProps {
   phone: Smartphone;
@@ -289,14 +290,19 @@ export function PhoneDetailPage({
           </span>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('/phones')}
-          className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-xs font-medium text-[var(--ds-text-muted)] hover:text-[var(--ds-text)] cursor-pointer rounded-md whitespace-nowrap shrink-0 transition-colors"
+        <a
+          href="/phones"
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+              e.preventDefault();
+              onNavigate('/phones');
+            }
+          }}
+          className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-xs font-medium text-[var(--ds-text-muted)] hover:text-[var(--ds-text)] rounded-md whitespace-nowrap shrink-0 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to Catalog
-        </button>
+        </a>
       </div>
 
       {/* Top Contiguous Overview Module */}
@@ -639,13 +645,18 @@ export function PhoneDetailPage({
               </button>
 
               {rivalPhone && (
-                <button
-                  type="button"
-                  onClick={() => onNavigate(`/compare/${phone.slug}-vs-${rivalPhone.slug}`)}
-                  className="inline-flex items-center gap-2 px-4 min-h-[44px] text-sm font-medium text-[var(--ds-text)] bg-[var(--ds-surface-subtle)] hover:bg-[var(--ds-surface-hover)] border border-[var(--ds-border)] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                <a
+                  href={buildCanonicalComparePath([phone.slug, rivalPhone.slug])}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      onNavigate(buildCanonicalComparePath([phone.slug, rivalPhone.slug]));
+                    }
+                  }}
+                  className="inline-flex items-center gap-2 px-4 min-h-[44px] text-sm font-medium text-[var(--ds-text)] bg-[var(--ds-surface-subtle)] hover:bg-[var(--ds-surface-hover)] border border-[var(--ds-border)] rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   Compare vs {rivalPhone.model}
-                </button>
+                </a>
               )}
 
               <button

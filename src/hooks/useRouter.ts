@@ -22,7 +22,7 @@ export type AppRoute =
   | ({ page: 'brand'; brandSlug: BrandSlug } & CatalogFilterParams)
   | { page: 'guide'; slug: SeoGuideSlug }
   | { page: 'phone'; slug: string }
-  | { page: 'compare'; slugs?: string[] }
+  | { page: 'compare'; slugs?: string[]; isQueryBased?: boolean }
   | { page: 'admin' }
   | { page: 'not-found'; path: string; reason?: 'page' | 'brand'; brandSlug?: string };
 
@@ -94,8 +94,9 @@ function parseLocation(): AppRoute {
   }
 
   if (pathname === '/compare') {
+    const hasModelsParam = params.has('models');
     const ids = params.get('models')?.split(',').filter(Boolean);
-    return { page: 'compare', slugs: ids };
+    return { page: 'compare', slugs: ids, isQueryBased: hasModelsParam };
   }
 
   if (pathname.startsWith('/compare/')) {
@@ -104,7 +105,7 @@ function parseLocation(): AppRoute {
       return { page: 'not-found', path: pathname, reason: 'page' };
     }
     const slugs = raw.split('-vs-').filter(Boolean);
-    return { page: 'compare', slugs };
+    return { page: 'compare', slugs, isQueryBased: false };
   }
 
   const guideSlug = pathname.startsWith('/') ? pathname.slice(1).toLowerCase() : '';

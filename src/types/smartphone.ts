@@ -187,6 +187,8 @@ export interface BrandMeta {
   availabilityTier: BrandAvailabilityTier;
   availabilityLabel: string;
   ptaSummary: string;
+  editorialOverview: string;
+  seriesHighlights: string[];
   firestoreRulesCompatible: boolean;
   parentBrandSlug?: BrandSlug;
 }

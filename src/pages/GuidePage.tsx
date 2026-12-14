@@ -127,14 +127,19 @@ export function GuidePage({
           <span className="text-[var(--ds-text)] font-medium">{guide.shortTitle}</span>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('/phones')}
-          className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-xs font-medium text-[var(--ds-text-muted)] hover:text-[var(--ds-accent-text)] cursor-pointer rounded-md whitespace-nowrap shrink-0"
+        <a
+          href="/phones"
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+              e.preventDefault();
+              onNavigate('/phones');
+            }
+          }}
+          className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-xs font-medium text-[var(--ds-text-muted)] hover:text-[var(--ds-accent-text)] rounded-md whitespace-nowrap shrink-0"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Browse All Smartphones
-        </button>
+        </a>
       </div>
 
       {/* Hero Editorial Header */}
@@ -213,13 +218,18 @@ export function GuidePage({
             <p className="text-sm text-[var(--ds-text-muted)]">
               No verified devices currently meet every condition for this filter. Browse all smartphones to explore available models.
             </p>
-            <button
-              type="button"
-              onClick={() => onNavigate('/phones')}
-              className="mt-4 px-5 min-h-[44px] text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg cursor-pointer"
+            <a
+              href="/phones"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  onNavigate('/phones');
+                }
+              }}
+              className="mt-4 inline-flex items-center px-5 min-h-[44px] text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg"
             >
               View All Smartphones
-            </button>
+            </a>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">

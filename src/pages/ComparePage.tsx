@@ -10,6 +10,7 @@ import {
   getPrimaryVariantIndex,
 } from '../utils/formatters';
 import { getPublicPhoneWarranty, isPtaEligibleBrand } from '../utils/ptaPolicy';
+import { buildCanonicalComparePath } from '../utils/seo';
 
 interface ComparePageProps {
   allPhones: Smartphone[];
@@ -342,8 +343,7 @@ export function ComparePage({
 
   const handleCopyShareLink = async () => {
     const slugs = comparedPhones.map((p) => p.slug);
-    const path =
-      slugs.length >= 2 ? `/compare/${slugs.join('-vs-')}` : `/compare`;
+    const path = slugs.length >= 2 ? buildCanonicalComparePath(slugs) : '/compare';
     try {
       await navigator.clipboard.writeText(`${window.location.origin}${path}`);
       setCopiedShare(true);
@@ -487,13 +487,18 @@ export function ComparePage({
           <p className="text-sm text-[var(--ds-text-muted)] mt-1">
             Browse the smartphone catalog and select up to three devices to run side-by-side comparisons.
           </p>
-          <button
-            type="button"
-            onClick={() => onNavigate('/phones')}
-            className="mt-4 px-5 min-h-[44px] text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg transition-colors cursor-pointer"
+          <a
+            href="/phones"
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                e.preventDefault();
+                onNavigate('/phones');
+              }
+            }}
+            className="mt-4 inline-flex items-center px-5 min-h-[44px] text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg transition-colors"
           >
             Browse Smartphones
-          </button>
+          </a>
         </div>
       ) : (
         <>

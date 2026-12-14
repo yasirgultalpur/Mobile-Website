@@ -39,13 +39,15 @@ import { Smartphone } from './types/smartphone';
 import { PriceRangeKey } from './utils/formatters';
 import {
   applySeo,
-  buildCollectionSchema,
+  buildCanonicalComparePath,
   buildCompareSeo,
   buildGuideSchema,
   buildHomeSchema,
   buildPhoneProductSchema,
   buildPhoneSeoDescription,
   buildPhoneSeoTitle,
+  resolveCatalogListingSeo,
+  resolveComparePhonesForSeo,
 } from './utils/seo';
 
 const FIRESTORE_ACTIVE_FLAG = 'dialspecs_firestore_active_v1';
@@ -223,9 +225,6 @@ export default function App() {
   }, [catalogError, firestorePhones.length, firestoreCatalogActive]);
 
   const phones = useMemo(() => {
-    if (catalogLoading && firestorePhoneRepository && firestorePhones.length === 0) {
-      return [];
-    }
     if (catalogSource === 'firestore') {
       const seenIds = new Set(firestorePhones.map((p) => p.id));
       const seenSlugs = new Set(firestorePhones.map((p) => p.slug));
@@ -256,7 +255,7 @@ export default function App() {
     return uniqueFallback.sort(
       (a, b) => a.popularityRank - b.popularityRank || a.model.localeCompare(b.model)
     );
-  }, [catalogLoading, catalogSource, firestorePhones, fallbackPhones]);
+  }, [catalogSource, firestorePhones, fallbackPhones]);
 
   // Prune invalid comparison IDs once catalog has finished loading
   useEffect(() => {
@@ -312,13 +311,12 @@ export default function App() {
     };
   }, [route, activePhone, catalogLoading]);
 
-  const comparedPhonesForSeo = useMemo(() => {
-    if (route.page !== 'compare') return [];
-    const resolved = compareIds
-      .map((id) => phones.find((p) => p.id === id))
-      .filter((p): p is Smartphone => Boolean(p));
-    return resolved.length > 0 ? resolved.slice(0, 3) : phones.slice(0, 2);
-  }, [route.page, compareIds, phones]);
+  const compareSeoResolution = useMemo(() => {
+    if (route.page !== 'compare') {
+      return { phones: [], isValidRoute: true, canonicalPath: '/compare' };
+    }
+    return resolveComparePhonesForSeo(route.slugs, phones);
+  }, [route, phones]);
 
   const activeGuide = useMemo(() => {
     if (route.page !== 'guide') return undefined;
@@ -350,10 +348,10 @@ export default function App() {
     if (route.page === 'phone' && !activePhone) {
       if (catalogLoading) {
         applySeo({
-          title: 'Loading Smartphone Specifications – DialSpecs',
-          description: 'Loading verified smartphone specifications and PKR pricing from DialSpecs.',
+          title: 'Smartphone Specifications – DialSpecs',
+          description: 'Checking verified smartphone specifications and PKR pricing from DialSpecs.',
           path: cleanPathname,
-          robots: 'index, follow',
+          robots: 'noindex, follow',
         });
         return;
       }
@@ -415,32 +413,46 @@ export default function App() {
 
     if (route.page === 'brand') {
       const brand = BRANDS.find((b) => b.slug === route.brandSlug);
-      const name = brand?.name ?? 'Smartphones';
-      const title = `${name} Mobile Prices in Pakistan 2026 & Specs – DialSpecs`;
-      const description = `Explore Technology with DialSpecs. Browse ${name} smartphone specifications, 2026 PKR prices, cameras, displays, and processors in Pakistan.`;
-      const canonicalBrandPath = `/brand/${route.brandSlug}`;
-      applySeo({
-        title,
-        description,
-        path: canonicalBrandPath,
-        robots: 'index, follow',
-        structuredData: buildCollectionSchema(title, description, canonicalBrandPath, name),
+      const seoResult = resolveCatalogListingSeo({
+        brandSlug: route.brandSlug,
+        brandName: brand?.name ?? 'Smartphones',
+        query: route.query,
+        budget: route.budget,
+        network: route.network,
+        pta: route.pta,
+        ram: route.ram,
+        feature: route.feature,
+        sort: route.sort,
+        pageNumber: route.pageNumber,
+        phones,
       });
-      trackPublicPageView({ route, title, path: canonicalBrandPath });
+      applySeo(seoResult);
+      trackPublicPageView({ route, title: seoResult.title, path: seoResult.path });
       return;
     }
 
     if (route.page === 'compare') {
-      const compareSeo = buildCompareSeo(comparedPhonesForSeo);
+      const compareSeo = buildCompareSeo(
+        compareSeoResolution.phones,
+        compareSeoResolution.canonicalPath
+      );
+      const compareRobots =
+        compareSeoResolution.isValidRoute && !route.isQueryBased
+          ? 'index, follow'
+          : 'noindex, follow';
       applySeo({
         title: compareSeo.title,
         description: compareSeo.description,
-        path: cleanPathname,
-        robots: 'index, follow',
+        path: compareSeoResolution.canonicalPath,
+        robots: compareRobots,
         structuredData: compareSeo.structuredData,
       });
       if (!catalogLoading) {
-        trackPublicPageView({ route, title: compareSeo.title, path: cleanPathname });
+        trackPublicPageView({
+          route,
+          title: compareSeo.title,
+          path: compareSeoResolution.canonicalPath,
+        });
       }
       return;
     }
@@ -458,31 +470,52 @@ export default function App() {
     }
 
     if (route.page === 'catalog') {
-      const title = 'All Smartphone Specifications & PKR Prices 2026 – DialSpecs';
-      const description =
-        'DialSpecs – Explore Technology. Filter and compare smartphone specifications, 2026 PKR market prices, cameras, and battery life across leading mobile brands.';
-      applySeo({
-        title,
-        description,
-        path: '/phones',
-        robots: 'index, follow',
-        structuredData: buildCollectionSchema(title, description, '/phones'),
+      const queriedBrand =
+        route.brand && route.brand !== 'all'
+          ? BRANDS.find((b) => b.slug === route.brand)
+          : undefined;
+      const seoResult = resolveCatalogListingSeo({
+        brandSlug: route.brand ?? 'all',
+        brandName: queriedBrand?.name,
+        query: route.query,
+        budget: route.budget,
+        network: route.network,
+        pta: route.pta,
+        ram: route.ram,
+        feature: route.feature,
+        sort: route.sort,
+        pageNumber: route.pageNumber,
+        phones,
+        isViaCatalogBrandQuery: Boolean(route.brand && route.brand !== 'all'),
       });
-      trackPublicPageView({ route, title, path: '/phones' });
+      applySeo(seoResult);
+      trackPublicPageView({ route, title: seoResult.title, path: seoResult.path });
       return;
     }
 
     const homeTitle = 'DialSpecs – Explore Technology. | Smartphone Specs & Prices in Pakistan';
+    const hasHomeQueryParams =
+      route.page === 'home' &&
+      Boolean(
+        route.query?.trim() ||
+          (route.budget && route.budget !== 'all') ||
+          (route.network && route.network !== 'all') ||
+          (route.pta && route.pta !== 'all') ||
+          (route.ram && route.ram !== 'all') ||
+          (route.feature && route.feature !== 'all') ||
+          (route.sort && route.sort !== 'popular') ||
+          (route.pageNumber && route.pageNumber > 1)
+      );
     applySeo({
       title: homeTitle,
       description:
         'DialSpecs – Explore Technology. Compare 2026 smartphone specifications, Pakistani market prices (PKR), cameras, processors, and battery life across leading brands.',
       path: '/',
-      robots: 'index, follow',
+      robots: hasHomeQueryParams ? 'noindex, follow' : 'index, follow',
       structuredData: buildHomeSchema(),
     });
     trackPublicPageView({ route, title: homeTitle, path: '/' });
-  }, [route, activePhone, activeGuide, phones, catalogLoading, comparedPhonesForSeo]);
+  }, [route, activePhone, activeGuide, phones, catalogLoading, compareSeoResolution]);
 
   const handleToggleCompare = (id: string) => {
     setCompareIds((prev) => {
@@ -506,7 +539,7 @@ export default function App() {
 
   const handleOpenCompare = () => {
     if (comparedPhones.length >= 2) {
-      navigate(`/compare/${comparedPhones.map((p) => p.slug).join('-vs-')}`);
+      navigate(buildCanonicalComparePath(comparedPhones.map((p) => p.slug)));
     } else if (comparedPhones.length === 1) {
       navigate(`/compare?models=${comparedPhones[0].slug}`);
     } else {
@@ -714,20 +747,30 @@ export default function App() {
               This device specification page could not be found in the current catalog.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => navigate('/phones')}
-                className="px-5 min-h-[44px] text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg cursor-pointer"
+              <a
+                href="/phones"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    navigate('/phones');
+                  }
+                }}
+                className="inline-flex items-center px-5 min-h-[44px] text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg"
               >
                 Browse All Smartphones
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/')}
-                className="px-5 min-h-[44px] text-sm font-medium text-[var(--ds-text)] bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)] rounded-lg cursor-pointer"
+              </a>
+              <a
+                href="/"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    navigate('/');
+                  }
+                }}
+                className="inline-flex items-center px-5 min-h-[44px] text-sm font-medium text-[var(--ds-text)] bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)] rounded-lg"
               >
                 Back to Homepage
-              </button>
+              </a>
             </div>
             <div className="mt-8 pt-6 border-t border-[var(--ds-border)] flex flex-wrap justify-center gap-2 text-xs">
               <a
@@ -791,20 +834,30 @@ export default function App() {
                 : `We could not find a page matching "${route.path}".`}
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => navigate('/phones')}
-                className="px-5 min-h-[44px] text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg cursor-pointer"
+              <a
+                href="/phones"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    navigate('/phones');
+                  }
+                }}
+                className="inline-flex items-center px-5 min-h-[44px] text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg"
               >
                 Browse All Smartphones
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/')}
-                className="px-5 min-h-[44px] text-sm font-medium text-[var(--ds-text)] bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)] rounded-lg cursor-pointer"
+              </a>
+              <a
+                href="/"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    navigate('/');
+                  }
+                }}
+                className="inline-flex items-center px-5 min-h-[44px] text-sm font-medium text-[var(--ds-text)] bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)] rounded-lg"
               >
                 Back to Homepage
-              </button>
+              </a>
             </div>
             <div className="mt-8 pt-6 border-t border-[var(--ds-border)] flex flex-wrap justify-center gap-2 text-xs">
               <a

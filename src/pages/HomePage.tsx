@@ -1,5 +1,5 @@
 import { ArrowRight, ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from 'lucide-react';
-import { FormEvent, KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { PhoneCard } from '../components/PhoneCard';
 import { BRANDS } from '../data/brands';
 import { SEO_GUIDES, SeoGuideCategory } from '../data/seoGuides';
@@ -11,6 +11,7 @@ import {
 } from '../utils/curatedHome';
 import { PRICE_RANGES, PriceRangeKey, getPositivePrice, getPrimaryVariant } from '../utils/formatters';
 import { isPtaEligibleBrand } from '../utils/ptaPolicy';
+import { buildCanonicalComparePath } from '../utils/seo';
 
 export type NetworkFilter = 'all' | '5G' | '4G LTE';
 export type PtaFilter = 'all' | 'pta-ready' | 'official-pta' | 'non-pta-available';
@@ -47,7 +48,7 @@ interface HomePageProps {
 const PAGE_SIZE = 24;
 const TAB_KEYS: (BrandSlug | 'all')[] = ['all', ...BRANDS.map((b) => b.slug)];
 
-function buildCatalogUrl(
+export function buildCatalogUrl(
   paramsState: {
     brand: BrandSlug | 'all';
     query: string;
@@ -134,7 +135,6 @@ export function HomePage({
       initialRam !== 'all' ||
       initialFeature !== 'all'
   );
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   // Sync external URL changes (e.g., browser back/forward)
   useEffect(() => {
@@ -368,7 +368,7 @@ export function HomePage({
     document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleBrandTab = (slug: BrandSlug | 'all', fromKeyboard = false) => {
+  const handleBrandTab = (slug: BrandSlug | 'all') => {
     setSelectedBrand(slug);
     setCurrentPage(1);
     const nextState = {
@@ -383,30 +383,8 @@ export function HomePage({
       pageNumber: 1,
     };
     onNavigate(buildCatalogUrl(nextState, false), {
-      scrollTop: !fromKeyboard && !isCatalogView,
+      scrollTop: !isCatalogView,
     });
-  };
-
-  const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    let nextIndex: number | null = null;
-    if (e.key === 'ArrowRight') {
-      nextIndex = (index + 1) % TAB_KEYS.length;
-    } else if (e.key === 'ArrowLeft') {
-      nextIndex = (index - 1 + TAB_KEYS.length) % TAB_KEYS.length;
-    } else if (e.key === 'Home') {
-      nextIndex = 0;
-    } else if (e.key === 'End') {
-      nextIndex = TAB_KEYS.length - 1;
-    }
-
-    if (nextIndex !== null) {
-      e.preventDefault();
-      const targetSlug = TAB_KEYS[nextIndex];
-      handleBrandTab(targetSlug, true);
-      window.requestAnimationFrame(() => {
-        tabRefs.current[nextIndex]?.focus();
-      });
-    }
   };
 
   const activeSpecFilterCount =
@@ -436,7 +414,22 @@ export function HomePage({
     onNavigate(isCatalogView ? '/phones' : '/', { scrollTop: false });
   };
 
-  const activeTabId = `brand-tab-${selectedBrand}`;
+  const buildPageHref = (targetPage: number) =>
+    buildCatalogUrl(
+      {
+        brand: selectedBrand,
+        query: searchInput,
+        budget,
+        network: networkFilter,
+        pta: ptaFilter,
+        ram: ramFilter,
+        feature: featureFilter,
+        sort: sortBy,
+        pageNumber: targetPage,
+      },
+      selectedBrand === 'all' && !isCatalogView
+    );
+
   const paginationTokens = useMemo(
     () => getPaginationTokens(safePage, totalPages),
     [safePage, totalPages]
@@ -489,29 +482,50 @@ export function HomePage({
                 {/* Quick Budget Shortcuts & Direct Full Catalog Link */}
                 <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--ds-hero-muted)]">
                   <span className="font-medium text-[var(--ds-hero-text)] py-2">Popular tiers:</span>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('/phones?budget=under-50k')}
-                    className="min-h-[44px] inline-flex items-center hover:text-[var(--ds-hero-kicker)] underline underline-offset-4 decoration-[var(--ds-hero-border)] hover:decoration-[var(--ds-hero-kicker)] cursor-pointer transition-colors"
+                  <a
+                    href="/phones?budget=under-50k"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        onNavigate('/phones?budget=under-50k');
+                      }
+                    }}
+                    className="min-h-[44px] inline-flex items-center hover:text-[var(--ds-hero-kicker)] underline underline-offset-4 decoration-[var(--ds-hero-border)] hover:decoration-[var(--ds-hero-kicker)] transition-colors"
                   >
                     Under Rs. 50,000
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('/phones?budget=50k-100k')}
-                    className="min-h-[44px] inline-flex items-center hover:text-[var(--ds-hero-kicker)] underline underline-offset-4 decoration-[var(--ds-hero-border)] hover:decoration-[var(--ds-hero-kicker)] cursor-pointer transition-colors"
+                  </a>
+                  <a
+                    href="/phones?budget=50k-100k"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        onNavigate('/phones?budget=50k-100k');
+                      }
+                    }}
+                    className="min-h-[44px] inline-flex items-center hover:text-[var(--ds-hero-kicker)] underline underline-offset-4 decoration-[var(--ds-hero-border)] hover:decoration-[var(--ds-hero-kicker)] transition-colors"
                   >
                     Rs. 50k – 100k
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onNavigate('/compare/samsung-galaxy-s24-ultra-vs-apple-iphone-16-pro-max');
+                  </a>
+                  <a
+                    href={buildCanonicalComparePath([
+                      'samsung-galaxy-s24-ultra',
+                      'apple-iphone-16-pro-max',
+                    ])}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        onNavigate(
+                          buildCanonicalComparePath([
+                            'samsung-galaxy-s24-ultra',
+                            'apple-iphone-16-pro-max',
+                          ])
+                        );
+                      }
                     }}
-                    className="min-h-[44px] inline-flex items-center hover:text-[var(--ds-hero-kicker)] underline underline-offset-4 decoration-[var(--ds-hero-border)] hover:decoration-[var(--ds-hero-kicker)] cursor-pointer transition-colors"
+                    className="min-h-[44px] inline-flex items-center hover:text-[var(--ds-hero-kicker)] underline underline-offset-4 decoration-[var(--ds-hero-border)] hover:decoration-[var(--ds-hero-kicker)] transition-colors"
                   >
                     S24 Ultra vs iPhone 16 Pro Max
-                  </button>
+                  </a>
                 </div>
               </div>
 
@@ -611,6 +625,21 @@ export function HomePage({
                 <strong className="font-medium text-[var(--ds-hero-text)]">PTA &amp; Market Status:</strong>{' '}
                 {activeBrandMeta.ptaSummary}
               </p>
+            )}
+            {activeBrandMeta && (
+              <div className="mt-4 rounded-xl bg-[var(--ds-hero-card-bg)] border border-[var(--ds-hero-border)] p-4 sm:p-5">
+                <p className="text-sm text-[var(--ds-hero-text)] leading-relaxed">
+                  {activeBrandMeta.editorialOverview}
+                </p>
+                <ul className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs text-[var(--ds-hero-muted)] leading-relaxed">
+                  {activeBrandMeta.seriesHighlights.map((point) => (
+                    <li key={point} className="flex items-start gap-2">
+                      <span aria-hidden="true" className="text-[var(--ds-hero-kicker)] font-bold">·</span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
         </section>
@@ -861,43 +890,41 @@ export function HomePage({
               )}
             </div>
 
-            {/* Accessible Keyboard-Navigable Brand Filter Tabs */}
-            <div
-              role="tablist"
+            {/* Crawlable Brand Navigation Links */}
+            <nav
               aria-label="Filter smartphones by brand"
               className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-[var(--ds-border)]"
             >
-              {TAB_KEYS.map((slug, index) => {
+              {TAB_KEYS.map((slug) => {
                 const active = selectedBrand === slug;
                 const brandName =
                   slug === 'all'
                     ? 'All Brands'
                     : BRANDS.find((b) => b.slug === slug)?.name ?? slug;
+                const brandHref = slug === 'all' ? '/phones' : `/brand/${slug}`;
                 return (
-                  <button
+                  <a
                     key={slug}
-                    ref={(el) => {
-                      tabRefs.current[index] = el;
-                    }}
                     id={`brand-tab-${slug}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    aria-controls="catalog-results"
-                    tabIndex={active ? 0 : -1}
-                    onClick={() => handleBrandTab(slug)}
-                    onKeyDown={(e) => handleTabKeyDown(e, index)}
-                    className={`px-3.5 min-h-[44px] inline-flex items-center text-sm font-medium rounded-t-lg border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    href={brandHref}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        handleBrandTab(slug);
+                      }
+                    }}
+                    className={`px-3.5 min-h-[44px] inline-flex items-center text-sm font-medium rounded-t-lg border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                       active
                         ? 'border-[var(--ds-accent)] text-[var(--ds-accent-text)] bg-[var(--ds-accent-soft)]'
                         : 'border-transparent text-[var(--ds-text-muted)] hover:text-[var(--ds-text)]'
                     }`}
                   >
                     <span>{brandName}</span>
-                  </button>
+                  </a>
                 );
               })}
-            </div>
+            </nav>
 
             {/* Primary Search, Budget, Sort & Spec Filters Toggle */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
@@ -1073,11 +1100,9 @@ export function HomePage({
             )}
           </div>
 
-          {/* Phone Grid Tabpanel */}
+          {/* Phone Grid Results */}
           <div
             id="catalog-results"
-            role="tabpanel"
-            aria-labelledby={activeTabId}
             aria-busy={isLoadingCatalog && phones.length === 0}
           >
             {isLoadingCatalog && phones.length === 0 ? (
@@ -1120,15 +1145,30 @@ export function HomePage({
                       Page {safePage} of {totalPages}
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-1.5">
-                      <button
-                        type="button"
-                        disabled={safePage <= 1}
-                        onClick={() => handlePageChange(safePage - 1)}
-                        className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-sm font-medium text-[var(--ds-text)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] disabled:opacity-45 disabled:pointer-events-none cursor-pointer transition-colors"
-                      >
-                        <ChevronLeft className="w-4 h-4" />
-                        <span>Previous</span>
-                      </button>
+                      {safePage > 1 ? (
+                        <a
+                          href={buildPageHref(safePage - 1)}
+                          rel="prev"
+                          onClick={(e) => {
+                            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                              e.preventDefault();
+                              handlePageChange(safePage - 1);
+                            }
+                          }}
+                          className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-sm font-medium text-[var(--ds-text)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] transition-colors"
+                        >
+                          <ChevronLeft className="w-4 h-4" />
+                          <span>Previous</span>
+                        </a>
+                      ) : (
+                        <span
+                          aria-disabled="true"
+                          className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-sm font-medium text-[var(--ds-text)] opacity-45 pointer-events-none"
+                        >
+                          <ChevronLeft className="w-4 h-4" />
+                          <span>Previous</span>
+                        </span>
+                      )}
 
                       {paginationTokens.map((token, idx) =>
                         token === 'ellipsis' ? (
@@ -1140,31 +1180,51 @@ export function HomePage({
                             …
                           </span>
                         ) : (
-                          <button
+                          <a
                             key={token}
-                            type="button"
+                            href={buildPageHref(token)}
                             aria-current={token === safePage ? 'page' : undefined}
-                            onClick={() => handlePageChange(token)}
-                            className={`min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center rounded-lg border text-sm font-mono tabular-nums font-medium transition-colors cursor-pointer ${
+                            onClick={(e) => {
+                              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                                e.preventDefault();
+                                handlePageChange(token);
+                              }
+                            }}
+                            className={`min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center rounded-lg border text-sm font-mono tabular-nums font-medium transition-colors ${
                               token === safePage
                                 ? 'bg-[var(--ds-accent)] border-[var(--ds-accent)] text-white'
                                 : 'bg-[var(--ds-surface)] border-[var(--ds-border-strong)] text-[var(--ds-text)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)]'
                             }`}
                           >
                             {token}
-                          </button>
+                          </a>
                         )
                       )}
 
-                      <button
-                        type="button"
-                        disabled={safePage >= totalPages}
-                        onClick={() => handlePageChange(safePage + 1)}
-                        className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-sm font-medium text-[var(--ds-text)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] disabled:opacity-45 disabled:pointer-events-none cursor-pointer transition-colors"
-                      >
-                        <span>Next</span>
-                        <ChevronRight className="w-4 h-4" />
-                      </button>
+                      {safePage < totalPages ? (
+                        <a
+                          href={buildPageHref(safePage + 1)}
+                          rel="next"
+                          onClick={(e) => {
+                            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                              e.preventDefault();
+                              handlePageChange(safePage + 1);
+                            }
+                          }}
+                          className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-sm font-medium text-[var(--ds-text)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] transition-colors"
+                        >
+                          <span>Next</span>
+                          <ChevronRight className="w-4 h-4" />
+                        </a>
+                      ) : (
+                        <span
+                          aria-disabled="true"
+                          className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-sm font-medium text-[var(--ds-text)] opacity-45 pointer-events-none"
+                        >
+                          <span>Next</span>
+                          <ChevronRight className="w-4 h-4" />
+                        </span>
+                      )}
                     </div>
                   </nav>
                 )}

@@ -11,23 +11,33 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="DialSpecs" />
-    <title>DialSpecs – Explore Technology. | Smartphone Specs &amp; Prices</title>
+    <title>DialSpecs – Explore Technology. | Smartphone Specs &amp; Prices in Pakistan</title>
     <meta
       name="description"
-      content="DialSpecs – Explore Technology. Compare detailed smartphone specifications, Pakistani market prices (PKR), cameras, processors, and battery life across leading brands."
+      content="DialSpecs – Explore Technology. Compare 2026 smartphone specifications, Pakistani market prices (PKR), cameras, processors, and battery life across leading brands."
     />
-    <meta property="og:title" content="DialSpecs – Explore Technology. | Smartphone Specs &amp; Prices" />
+    <link rel="canonical" href="https://dialspecs.com/" />
+    <meta property="og:title" content="DialSpecs – Explore Technology. | Smartphone Specs &amp; Prices in Pakistan" />
     <meta
       property="og:description"
-      content="Explore Technology with DialSpecs. Compare smartphone specifications, PKR market prices, and features across top mobile brands."
+      content="DialSpecs – Explore Technology. Compare 2026 smartphone specifications, Pakistani market prices (PKR), cameras, processors, and battery life across leading brands."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DialSpecs" />
+    <meta property="og:url" content="https://dialspecs.com/" />
+    <meta
+      property="og:image"
+      content="https://dialspecs.com/src/assets/images/hero_smartphones_pakistan_1796114072853.webp"
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="DialSpecs – Explore Technology. | Smartphone Specs &amp; Prices" />
+    <meta name="twitter:title" content="DialSpecs – Explore Technology. | Smartphone Specs &amp; Prices in Pakistan" />
     <meta
       name="twitter:description"
-      content="Explore Technology with DialSpecs. Compare smartphone specifications, PKR market prices, and features."
+      content="DialSpecs – Explore Technology. Compare 2026 smartphone specifications, Pakistani market prices (PKR), cameras, processors, and battery life across leading brands."
+    />
+    <meta
+      name="twitter:image"
+      content="https://dialspecs.com/src/assets/images/hero_smartphones_pakistan_1796114072853.webp"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,14 +48,31 @@
     <script id="structured-data" type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "DialSpecs",
-        "description": "Explore Technology. Smartphone specifications, Pakistani market prices (PKR), and side-by-side comparisons.",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "/phones?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://dialspecs.com/#organization",
+            "name": "DialSpecs",
+            "url": "https://dialspecs.com/",
+            "logo": "https://dialspecs.com/pwa-512x512.png",
+            "description": "DialSpecs – Explore Technology. Pakistan-focused smartphone specification index, PKR market price references, and device comparisons."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://dialspecs.com/#website",
+            "name": "DialSpecs",
+            "url": "https://dialspecs.com/",
+            "publisher": {
+              "@id": "https://dialspecs.com/#organization"
+            },
+            "description": "Explore Technology. Smartphone specifications, Pakistani market prices (PKR), and side-by-side comparisons.",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://dialspecs.com/phones?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
       }
     </script>
   </head>

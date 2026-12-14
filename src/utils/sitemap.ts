@@ -4,12 +4,16 @@ import { BATCH_2_PHONES } from '../data/batch2Catalog';
 import { BATCH_3_PHONES } from '../data/batch3Catalog';
 import { BATCH_4_PHONES } from '../data/batch4Catalog';
 import { BATCH_5_PHONES } from '../data/batch5Catalog';
+import { BATCH_6_PHONES } from '../data/batch6Catalog';
+import { BATCH_7_PHONES } from '../data/batch7Catalog';
+import { BATCH_8_PHONES } from '../data/batch8Catalog';
+import { BATCH_9_PHONES } from '../data/batch9Catalog';
 import { EXPANDED_PAKISTAN_PHONES } from '../data/pakistanCatalog';
 import { INITIAL_PHONES } from '../data/phones';
 import { SEO_GUIDES } from '../data/seoGuides';
 import { Smartphone } from '../types/smartphone';
 
-export const DEFAULT_PUBLIC_ORIGIN = 'https://dialspecs.pk';
+export const DEFAULT_PUBLIC_ORIGIN = 'https://dialspecs.com';
 
 function getCatalogForSitemap(): Smartphone[] {
   const seenIds = new Set<string>(INITIAL_PHONES.map((p) => p.id));
@@ -23,6 +27,10 @@ function getCatalogForSitemap(): Smartphone[] {
     ...BATCH_3_PHONES,
     ...BATCH_4_PHONES,
     ...BATCH_5_PHONES,
+    ...BATCH_6_PHONES,
+    ...BATCH_7_PHONES,
+    ...BATCH_8_PHONES,
+    ...BATCH_9_PHONES,
   ]) {
     if (!seenIds.has(phone.id) && !seenSlugs.has(phone.slug)) {
       seenIds.add(phone.id);

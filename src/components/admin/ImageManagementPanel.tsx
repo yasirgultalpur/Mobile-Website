@@ -309,9 +309,7 @@ export function ImageManagementPanel({
         ...phone,
         imageUrl: undefined,
       });
-      onStatusMessage(
-        `Cleared primary photo for ${phone.brand} ${phone.model}; vector hardware render will display instead.`
-      );
+      onStatusMessage(`Cleared primary photo for ${phone.brand} ${phone.model}.`);
     } catch (err) {
       onErrorMessage(
         err instanceof Error ? err.message : 'Unable to clear primary product image.'

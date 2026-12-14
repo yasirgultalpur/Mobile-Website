@@ -1,4 +1,5 @@
 import { BRANDS } from '../data/brands';
+import { buildCanonicalComparePath } from '../utils/seo';
 
 interface FooterProps {
   onNavigate: (path: string, options?: { hash?: string }) => void;
@@ -109,10 +110,18 @@ export function Footer({ onNavigate }: FooterProps) {
             <ul className="space-y-0.5 text-sm text-[var(--ds-footer-muted)]">
               <li>
                 <a
-                  href="/compare/samsung-galaxy-s24-ultra-vs-apple-iphone-16-pro-max"
+                  href={buildCanonicalComparePath([
+                    'samsung-galaxy-s24-ultra',
+                    'apple-iphone-16-pro-max',
+                  ])}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('/compare/samsung-galaxy-s24-ultra-vs-apple-iphone-16-pro-max');
+                    onNavigate(
+                      buildCanonicalComparePath([
+                        'samsung-galaxy-s24-ultra',
+                        'apple-iphone-16-pro-max',
+                      ])
+                    );
                   }}
                   className="inline-flex items-center min-h-[44px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
                 >
@@ -121,10 +130,10 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/compare/xiaomi-14t-pro-vs-vivo-v40-5g"
+                  href={buildCanonicalComparePath(['xiaomi-14t-pro', 'vivo-v40-5g'])}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('/compare/xiaomi-14t-pro-vs-vivo-v40-5g');
+                    onNavigate(buildCanonicalComparePath(['xiaomi-14t-pro', 'vivo-v40-5g']));
                   }}
                   className="inline-flex items-center min-h-[44px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
                 >
@@ -133,10 +142,18 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/compare/infinix-note-40-pro-vs-xiaomi-redmi-note-13-pro"
+                  href={buildCanonicalComparePath([
+                    'infinix-note-40-pro',
+                    'xiaomi-redmi-note-13-pro',
+                  ])}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('/compare/infinix-note-40-pro-vs-xiaomi-redmi-note-13-pro');
+                    onNavigate(
+                      buildCanonicalComparePath([
+                        'infinix-note-40-pro',
+                        'xiaomi-redmi-note-13-pro',
+                      ])
+                    );
                   }}
                   className="inline-flex items-center min-h-[44px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
                 >
@@ -171,18 +188,6 @@ export function Footer({ onNavigate }: FooterProps) {
                   className="inline-flex items-center min-h-[44px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
                 >
                   Comparison Matrix
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/admin"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/admin');
-                  }}
-                  className="inline-flex items-center min-h-[44px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
-                >
-                  Catalog Manager
                 </a>
               </li>
             </ul>

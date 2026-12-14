@@ -2,7 +2,7 @@ import { ExternalLink, Maximize2, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MEDIA_UPDATED_EVENT, imageMediaRepository } from '../services/imageMediaRepository';
 import { ImageViewAngle, PhoneImageAsset, Smartphone } from '../types/smartphone';
-import { PhoneHardwareVisual, buildResponsiveWebpSrcSet } from './PhoneHardwareVisual';
+import { buildResponsiveWebpSrcSet } from './PhoneHardwareVisual';
 
 interface PhoneGalleryProps {
   phone: Smartphone;
@@ -207,11 +207,22 @@ export function PhoneGallery({
             </button>
           </>
         ) : (
-          <PhoneHardwareVisual
-            phone={phone}
-            selectedHex={activeColor?.hex}
-            forceVector
-          />
+          <div
+            className="w-full h-full flex items-center justify-center p-6 text-center [background:var(--ds-card-stage)]"
+            aria-label={
+              activeColor
+                ? `Official photo unavailable for ${phone.brand} ${phone.model} in ${activeColor.name}`
+                : `Official photo unavailable for ${phone.brand} ${phone.model}`
+            }
+          >
+            <p className="text-xs font-medium text-[var(--ds-text-muted)] max-w-[240px]">
+              {workingAssets.length === 0
+                ? 'Official product photo unavailable'
+                : activeColor
+                  ? `Official photo unavailable for ${activeColor.name}`
+                  : 'Official product photo unavailable'}
+            </p>
+          </div>
         )}
       </div>
 
@@ -322,8 +333,8 @@ export function PhoneGallery({
               type="button"
               onClick={() => handleSelectColor(idx)}
               aria-pressed={isActiveFinish}
-              aria-label={`Preview ${color.name} hardware finish`}
-              title={`${color.name} (photo unavailable — hardware render)`}
+              aria-label={`Select ${color.name} colorway (photo unavailable)`}
+              title={`${color.name} · Photo unavailable`}
               className={`w-20 h-16 rounded-lg border bg-[var(--ds-surface-subtle)] shrink-0 cursor-pointer flex flex-col items-center justify-center gap-1 px-1.5 transition-colors ${
                 isActiveFinish
                   ? 'border-[var(--ds-accent)] ring-2 ring-[var(--ds-accent)]/25 bg-[var(--ds-surface)]'
@@ -396,31 +407,6 @@ export function PhoneGallery({
           );
         })}
 
-        {workingAssets.length > 0 && (
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedAssetId(null);
-              setActiveSlideMode('finish');
-            }}
-            aria-pressed={!showingPhoto}
-            aria-label={`Preview ${activeColor?.name ?? 'Standard'} hardware spec render`}
-            title={`Spec Render · ${activeColor?.name ?? 'Standard'}`}
-            className={`w-20 h-16 rounded-lg border bg-[var(--ds-surface-subtle)] shrink-0 cursor-pointer flex flex-col items-center justify-center gap-1 px-1.5 transition-colors ${
-              !showingPhoto
-                ? 'border-[var(--ds-accent)] ring-2 ring-[var(--ds-accent)]/25 bg-[var(--ds-surface)]'
-                : 'border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)]'
-            }`}
-          >
-            <span
-              className="w-5 h-5 rounded-full border border-[var(--ds-text)]/20 shrink-0"
-              style={{ backgroundColor: activeColor?.hex ?? '#334155' }}
-            />
-            <span className="text-[10px] font-medium text-[var(--ds-text-secondary)] truncate max-w-full">
-              Spec Render
-            </span>
-          </button>
-        )}
       </div>
 
       {/* Subtle Attribution / Availability Caption */}
@@ -434,10 +420,10 @@ export function PhoneGallery({
         ) : (
           <span>
             {workingAssets.length === 0
-              ? 'Product illustration — specifications and pricing below'
+              ? 'Official product photos unavailable — specifications and pricing below'
               : !activeColorHasPhoto && activeColor
-                ? `Preview illustration for ${activeColor.name}`
-                : `Finish preview · ${activeColor?.name ?? 'Standard'}`}
+                ? `Official photo unavailable for ${activeColor.name}`
+                : `${activeColor?.name ?? 'Standard'}`}
           </span>
         )}
         {showingPhoto && activeAsset?.sourcePageUrl && (
