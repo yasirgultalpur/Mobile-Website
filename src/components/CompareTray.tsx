@@ -15,11 +15,11 @@ export function CompareTray({ phones, onRemove, onClear, onOpenCompare }: Compar
     <div
       role="region"
       aria-label="Phone comparison tray"
-      className="fixed bottom-0 inset-x-0 z-40 bg-[var(--ds-tray-bg)] text-white border-t border-[var(--ds-tray-border)] shadow-lg"
+      className="fixed bottom-0 inset-x-0 z-40 [background:var(--ds-tray-bg)] text-white border-t border-[var(--ds-tray-border)] shadow-lg"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[60px] py-2 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0 overflow-x-auto">
-          <span className="text-xs font-medium text-[#CBD5E1] whitespace-nowrap shrink-0 hidden sm:inline">
+          <span className="text-xs font-medium text-[var(--ds-header-muted)] whitespace-nowrap shrink-0 hidden sm:inline">
             Compare ({phones.length}/3):
           </span>
           {phones.map((phone) => (
@@ -34,7 +34,7 @@ export function CompareTray({ phones, onRemove, onClear, onOpenCompare }: Compar
                 type="button"
                 onClick={() => onRemove(phone.id)}
                 aria-label={`Remove ${phone.model} from comparison`}
-                className="inline-flex items-center justify-center w-11 h-11 rounded text-[#CBD5E1] hover:text-white hover:bg-white/10 cursor-pointer"
+                className="inline-flex items-center justify-center w-11 h-11 rounded text-[var(--ds-header-muted)] hover:text-white hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -46,7 +46,7 @@ export function CompareTray({ phones, onRemove, onClear, onOpenCompare }: Compar
           <button
             type="button"
             onClick={onClear}
-            className="hidden sm:inline-flex items-center justify-center px-3.5 min-h-[44px] text-xs font-medium text-[#CBD5E1] hover:text-white cursor-pointer whitespace-nowrap rounded-md"
+            className="hidden sm:inline-flex items-center justify-center px-3.5 min-h-[44px] text-xs font-medium text-[var(--ds-header-muted)] hover:text-white cursor-pointer whitespace-nowrap rounded-md"
           >
             Clear
           </button>

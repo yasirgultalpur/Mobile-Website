@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CompareTray } from './components/CompareTray';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { BRANDS } from './data/brands';
+import { getBrandLandingMeta } from './data/brands';
 import { getSeoGuideBySlug } from './data/seoGuides';
 import { useFirebaseAuth } from './hooks/useFirebaseAuth';
 import { useRouter } from './hooks/useRouter';
@@ -412,7 +412,7 @@ export default function App() {
     }
 
     if (route.page === 'brand') {
-      const brand = BRANDS.find((b) => b.slug === route.brandSlug);
+      const brand = getBrandLandingMeta(route.brandSlug);
       const seoResult = resolveCatalogListingSeo({
         brandSlug: route.brandSlug,
         brandName: brand?.name ?? 'Smartphones',
@@ -472,7 +472,7 @@ export default function App() {
     if (route.page === 'catalog') {
       const queriedBrand =
         route.brand && route.brand !== 'all'
-          ? BRANDS.find((b) => b.slug === route.brand)
+          ? getBrandLandingMeta(route.brand)
           : undefined;
       const seoResult = resolveCatalogListingSeo({
         brandSlug: route.brand ?? 'all',
@@ -634,15 +634,18 @@ export default function App() {
   const isCatalogListingRoute =
     route.page === 'home' || route.page === 'catalog' || route.page === 'brand';
 
+  const showPhoneMobileBar =
+    route.page === 'phone' && Boolean(activePhone) && comparedPhones.length === 0;
+
   return (
     <div
       className={`min-h-screen flex flex-col bg-[var(--ds-bg)] text-[var(--ds-text)] transition-colors duration-200 ${
-        showCompareTray ? 'pb-20' : ''
+        showCompareTray ? 'pb-20' : showPhoneMobileBar ? 'pb-16 lg:pb-0' : ''
       }`}
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-[#0B1120] focus:text-white focus:text-sm focus:font-medium focus:rounded-lg focus:ring-2 focus:ring-[var(--ds-accent)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-[var(--ds-cta-dark)] focus:text-white focus:text-sm focus:font-medium focus:rounded-lg focus:ring-2 focus:ring-[var(--ds-accent)]"
       >
         Skip to main content
       </a>
@@ -934,7 +937,7 @@ export default function App() {
         )}
       </main>
 
-      <Footer onNavigate={navigate} />
+      <Footer onNavigate={navigate} flushTop={isCatalogListingRoute} />
 
       {showCompareTray && (
         <CompareTray

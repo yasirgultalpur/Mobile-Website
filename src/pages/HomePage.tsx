@@ -1,16 +1,16 @@
 import { ArrowRight, ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from 'lucide-react';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { PhoneCard } from '../components/PhoneCard';
-import { BRANDS } from '../data/brands';
+import { BRANDS, getBrandLandingMeta } from '../data/brands';
 import { SEO_GUIDES, SeoGuideCategory } from '../data/seoGuides';
-import { BrandSlug, Smartphone } from '../types/smartphone';
+import { BrandLandingSlug, Smartphone } from '../types/smartphone';
 import {
   computeCameraGamingScore,
   getReleaseSortKey,
   selectCuratedHomepageCategories,
 } from '../utils/curatedHome';
 import { PRICE_RANGES, PriceRangeKey, getPositivePrice, getPrimaryVariant } from '../utils/formatters';
-import { isPtaEligibleBrand } from '../utils/ptaPolicy';
+import { isPtaEligibleBrand, matchesBrandLandingFilter } from '../utils/ptaPolicy';
 import { buildCanonicalComparePath } from '../utils/seo';
 
 export type NetworkFilter = 'all' | '5G' | '4G LTE';
@@ -29,7 +29,7 @@ export type SortOption =
 interface HomePageProps {
   phones: Smartphone[];
   compareIds: string[];
-  initialBrand?: BrandSlug | 'all';
+  initialBrand?: BrandLandingSlug | 'all';
   initialQuery?: string;
   initialBudget?: PriceRangeKey;
   initialNetwork?: NetworkFilter;
@@ -46,11 +46,16 @@ interface HomePageProps {
 }
 
 const PAGE_SIZE = 24;
-const TAB_KEYS: (BrandSlug | 'all')[] = ['all', ...BRANDS.map((b) => b.slug)];
+const TAB_KEYS: (BrandLandingSlug | 'all')[] = [
+  'all',
+  ...BRANDS.flatMap((b): BrandLandingSlug[] =>
+    b.slug === 'samsung' ? ['samsung', 'samsung-flagships'] : [b.slug]
+  ),
+];
 
 export function buildCatalogUrl(
   paramsState: {
-    brand: BrandSlug | 'all';
+    brand: BrandLandingSlug | 'all';
     query: string;
     budget: PriceRangeKey;
     network: NetworkFilter;
@@ -119,7 +124,7 @@ export function HomePage({
   onToggleCompare,
   onNavigate,
 }: HomePageProps) {
-  const [selectedBrand, setSelectedBrand] = useState<BrandSlug | 'all'>(initialBrand);
+  const [selectedBrand, setSelectedBrand] = useState<BrandLandingSlug | 'all'>(initialBrand);
   const [searchInput, setSearchInput] = useState(initialQuery);
   const [heroSearch, setHeroSearch] = useState(initialQuery);
   const [budget, setBudget] = useState<PriceRangeKey>(initialBudget);
@@ -171,7 +176,7 @@ export function HomePage({
   }, [initialPage]);
 
   const activeBrandMeta = useMemo(
-    () => BRANDS.find((b) => b.slug === selectedBrand),
+    () => (selectedBrand !== 'all' ? getBrandLandingMeta(selectedBrand) : undefined),
     [selectedBrand]
   );
 
@@ -190,7 +195,7 @@ export function HomePage({
     const list = phones.filter((phone) => {
       const effectivePrice = getPrimaryVariant(phone)?.pricePkr ?? phone.pricePkr;
 
-      if (selectedBrand !== 'all' && phone.brandSlug !== selectedBrand) return false;
+      if (selectedBrand !== 'all' && !matchesBrandLandingFilter(phone, selectedBrand)) return false;
       if (effectivePrice < budgetDef.min || effectivePrice > budgetDef.max) return false;
 
       if (networkFilter !== 'all' && phone.specs.connectivity.network !== networkFilter) {
@@ -306,7 +311,7 @@ export function HomePage({
 
   const syncUrlParams = (
     overrides: Partial<{
-      brand: BrandSlug | 'all';
+      brand: BrandLandingSlug | 'all';
       query: string;
       budget: PriceRangeKey;
       network: NetworkFilter;
@@ -368,7 +373,7 @@ export function HomePage({
     document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleBrandTab = (slug: BrandSlug | 'all') => {
+  const handleBrandTab = (slug: BrandLandingSlug | 'all') => {
     setSelectedBrand(slug);
     setCurrentPage(1);
     const nextState = {
@@ -447,7 +452,7 @@ export function HomePage({
                 <p className="text-xs font-semibold text-[var(--ds-hero-kicker)] tracking-wide mb-3">
                   DialSpecs · Explore Technology.
                 </p>
-                <h1 className="font-display text-[clamp(2.25rem,3.8vw,3.35rem)] font-bold tracking-tight text-[var(--ds-hero-text)] leading-[1.1] text-balance">
+                <h1 className="font-display text-[clamp(1.95rem,3.8vw,3.35rem)] font-bold tracking-tight text-[var(--ds-hero-text)] leading-[1.1] text-balance">
                   Verified mobile specs and PKR rates, side by side.
                 </h1>
                 <p className="mt-4 text-base text-[var(--ds-hero-muted)] leading-relaxed max-w-xl">
@@ -460,14 +465,14 @@ export function HomePage({
                   className="mt-7 flex flex-col sm:flex-row gap-2.5 max-w-xl"
                 >
                   <div className="relative flex-1">
-                    <Search className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Search className="w-4 h-4 text-[var(--ds-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="search"
                       value={heroSearch}
                       onChange={(e) => setHeroSearch(e.target.value)}
                       placeholder="Search Galaxy S24 Ultra, iPhone 16, Snapdragon, 5G..."
                       aria-label="Search smartphones by model or processor"
-                      className="w-full h-11 pl-10 pr-4 bg-white border border-[var(--ds-border-strong)] rounded-lg text-sm text-[#0B1120] placeholder:text-[#475569] focus:border-[var(--ds-accent)] focus-visible:ring-2 focus-visible:ring-[var(--ds-accent)]/25 shadow-sm"
+                      className="w-full h-11 pl-10 pr-4 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-sm text-[var(--ds-text)] placeholder:text-[var(--ds-text-muted)] focus:border-[var(--ds-accent)] focus-visible:ring-2 focus-visible:ring-[var(--ds-accent)]/25 shadow-sm"
                     />
                   </div>
                   <button
@@ -544,7 +549,7 @@ export function HomePage({
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-center lg:h-full"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#070B19]/85 via-[#070B19]/45 to-transparent p-5 text-white">
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#15254D]/82 via-[#15254D]/40 to-transparent p-5 text-white">
                     <p className="text-xs text-white/90">Featured Flagship Showcase</p>
                     <p className="font-display text-base font-semibold">
                       2024–2026 PTA-Approved Flagships &amp; Mid-Range Leaders
@@ -607,12 +612,22 @@ export function HomePage({
               </a>
               <span aria-hidden="true">/</span>
               <span className="text-[var(--ds-hero-text)] font-medium">
-                {activeBrandMeta ? `${activeBrandMeta.name} Smartphones` : 'All Smartphones'}
+                {activeBrandMeta
+                  ? activeBrandMeta.slug === 'samsung'
+                    ? 'All Samsung Smartphones'
+                    : activeBrandMeta.slug === 'samsung-flagships'
+                    ? 'Samsung Flagship Models'
+                    : `${activeBrandMeta.name} Smartphones`
+                  : 'All Smartphones'}
               </span>
             </nav>
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ds-hero-text)]">
               {activeBrandMeta
-                ? `${activeBrandMeta.name} Mobile Prices & Specs in Pakistan`
+                ? activeBrandMeta.slug === 'samsung'
+                  ? 'Samsung Mobile Prices in Pakistan 2026 & Specifications'
+                  : activeBrandMeta.slug === 'samsung-flagships'
+                  ? 'Samsung Flagship Mobile Prices in Pakistan (Galaxy S & Z Series)'
+                  : `${activeBrandMeta.name} Mobile Prices & Specs in Pakistan`
                 : 'All Smartphone Specifications & PKR Prices'}
             </h1>
             <p className="mt-1.5 text-sm text-[var(--ds-hero-muted)] max-w-3xl">
@@ -620,8 +635,46 @@ export function HomePage({
                 ? `${activeBrandMeta.tagline} · ${activeBrandMeta.availabilityLabel} · ${activeBrandMeta.distributor}`
                 : 'Filter across active smartphone brands in Pakistan by PKR budget, hardware specifications, PTA status, or model name.'}
             </p>
+            {(selectedBrand === 'samsung' || selectedBrand === 'samsung-flagships') && (
+              <div className="mt-3 flex flex-wrap items-center gap-2" aria-label="Samsung catalog views">
+                <a
+                  href="/brand/samsung"
+                  aria-current={selectedBrand === 'samsung' ? 'page' : undefined}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      onNavigate('/brand/samsung');
+                    }
+                  }}
+                  className={`inline-flex items-center min-h-[44px] px-4 rounded-lg text-xs font-medium border transition-colors ${
+                    selectedBrand === 'samsung'
+                      ? 'bg-[var(--ds-accent)] border-[var(--ds-accent)] text-white shadow-xs'
+                      : 'bg-[var(--ds-surface)] border-[var(--ds-border-strong)] text-[var(--ds-text)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)]'
+                  }`}
+                >
+                  All Samsung Phones
+                </a>
+                <a
+                  href="/brand/samsung-flagships"
+                  aria-current={selectedBrand === 'samsung-flagships' ? 'page' : undefined}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      onNavigate('/brand/samsung-flagships');
+                    }
+                  }}
+                  className={`inline-flex items-center min-h-[44px] px-4 rounded-lg text-xs font-medium border transition-colors ${
+                    selectedBrand === 'samsung-flagships'
+                      ? 'bg-[var(--ds-accent)] border-[var(--ds-accent)] text-white shadow-xs'
+                      : 'bg-[var(--ds-surface)] border-[var(--ds-border-strong)] text-[var(--ds-text)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)]'
+                  }`}
+                >
+                  Samsung Flagship Models
+                </a>
+              </div>
+            )}
             {activeBrandMeta && isPtaEligibleBrand(activeBrandMeta.slug) && (
-              <p className="mt-1.5 text-xs text-[var(--ds-hero-muted)]">
+              <p className="mt-2 text-xs text-[var(--ds-hero-muted)]">
                 <strong className="font-medium text-[var(--ds-hero-text)]">PTA &amp; Market Status:</strong>{' '}
                 {activeBrandMeta.ptaSummary}
               </p>
@@ -673,17 +726,24 @@ export function HomePage({
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {BRANDS.map((brand) => (
+              {BRANDS.flatMap((brand) =>
+                brand.slug === 'samsung'
+                  ? [
+                      { slug: 'samsung', label: 'All Samsung Phones' },
+                      { slug: 'samsung-flagships', label: 'Samsung Flagship Models' },
+                    ]
+                  : [{ slug: brand.slug, label: brand.name }]
+              ).map((item) => (
                 <a
-                  key={brand.slug}
-                  href={`/brand/${brand.slug}`}
+                  key={item.slug}
+                  href={`/brand/${item.slug}`}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate(`/brand/${brand.slug}`);
+                    onNavigate(`/brand/${item.slug}`);
                   }}
                   className="inline-flex items-center min-h-[44px] px-3.5 bg-[var(--ds-surface)] border border-[var(--ds-border)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] hover:bg-[var(--ds-accent-soft)] rounded-lg text-sm font-medium text-[var(--ds-text)] transition-colors"
                 >
-                  <span>{brand.name}</span>
+                  <span>{item.label}</span>
                 </a>
               ))}
             </div>
@@ -872,6 +932,10 @@ export function HomePage({
                 <p className="text-sm text-[var(--ds-text-muted)] mt-0.5">
                   {filteredPhones.length === 0
                     ? 'No matching devices found'
+                    : selectedBrand === 'samsung'
+                    ? 'Showing all Samsung smartphones across Galaxy S, Z Fold/Flip, A, and M series'
+                    : selectedBrand === 'samsung-flagships'
+                    ? 'Showing Samsung flagship models across Galaxy S and Galaxy Z Fold/Flip series'
                     : selectedBrand !== 'all' && activeBrandMeta
                     ? `Showing smartphones from ${activeBrandMeta.name}`
                     : 'Showing smartphones across all brands'}
@@ -900,6 +964,10 @@ export function HomePage({
                 const brandName =
                   slug === 'all'
                     ? 'All Brands'
+                    : slug === 'samsung'
+                    ? 'All Samsung Phones'
+                    : slug === 'samsung-flagships'
+                    ? 'Samsung Flagship Models'
                     : BRANDS.find((b) => b.slug === slug)?.name ?? slug;
                 const brandHref = slug === 'all' ? '/phones' : `/brand/${slug}`;
                 return (
@@ -927,8 +995,8 @@ export function HomePage({
             </nav>
 
             {/* Primary Search, Budget, Sort & Spec Filters Toggle */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-              <div className="md:col-span-5 relative">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
+              <div className="sm:col-span-2 lg:col-span-5 relative">
                 <Search className="w-4 h-4 text-[var(--ds-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="search"
@@ -950,7 +1018,7 @@ export function HomePage({
                 )}
               </div>
 
-              <div className="md:col-span-3">
+              <div className="lg:col-span-3">
                 <select
                   value={budget}
                   onChange={(e) => handleBudgetChange(e.target.value as PriceRangeKey)}
@@ -965,7 +1033,7 @@ export function HomePage({
                 </select>
               </div>
 
-              <div className="md:col-span-2">
+              <div className="lg:col-span-2">
                 <select
                   value={sortBy}
                   onChange={(e) => {
@@ -987,7 +1055,7 @@ export function HomePage({
                 </select>
               </div>
 
-              <div className="md:col-span-2">
+              <div className="sm:col-span-2 lg:col-span-2">
                 <button
                   type="button"
                   aria-expanded={specFiltersOpen}
@@ -1251,7 +1319,7 @@ export function HomePage({
       )}
 
       {/* Pakistani Market & PTA Pricing Guide Section */}
-      <section id="market-guide" className="bg-[var(--ds-surface)] border-y border-[var(--ds-border)]">
+      <section id="market-guide" className="bg-[var(--ds-surface)] border-t border-[var(--ds-border)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="max-w-2xl mb-8">
             <h2 className="font-display text-2xl font-bold text-[var(--ds-text)]">

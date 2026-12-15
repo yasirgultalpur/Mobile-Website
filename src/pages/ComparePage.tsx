@@ -390,7 +390,7 @@ export function ComparePage({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       {/* Header */}
-      <div className="[background:var(--ds-hero-bg)] border border-[var(--ds-hero-border)] rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div className="[background:var(--ds-hero-bg)] border border-[var(--ds-hero-border)] rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4 shadow-xs">
         <div>
           <nav aria-label="Breadcrumb" className="text-xs text-[var(--ds-hero-muted)] mb-1.5 flex items-center gap-2">
             <a
@@ -691,7 +691,7 @@ export function ComparePage({
                               return (
                                 <div
                                   key={`${phone.id}-${row.label}`}
-                                  className={`p-2.5 rounded-lg border text-xs tabular-nums ${
+                                  className={`min-w-0 break-words p-2.5 rounded-lg border text-xs tabular-nums ${
                                     isLeader
                                       ? 'bg-[var(--ds-accent-soft)] border-[var(--ds-accent-soft-border)] text-[var(--ds-text)]'
                                       : 'bg-[var(--ds-surface-subtle)] border-[var(--ds-border)] text-[var(--ds-text-secondary)]'

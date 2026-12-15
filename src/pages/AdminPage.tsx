@@ -445,7 +445,7 @@ export function AdminPage({
   if (!auth.isFirebaseConfigured) {
     return (
       <div className="max-w-lg mx-auto px-4 py-16">
-        <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-2xl p-8 text-center shadow-xs">
+        <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-8 text-center shadow-xs">
           <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 mx-auto flex items-center justify-center mb-4">
             <AlertTriangle className="w-6 h-6" />
           </div>
@@ -477,7 +477,7 @@ export function AdminPage({
         <div
           role="status"
           aria-live="polite"
-          className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-2xl p-10 min-h-[240px] flex flex-col items-center justify-center text-center shadow-xs"
+          className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-10 min-h-[240px] flex flex-col items-center justify-center text-center shadow-xs"
         >
           <Loader2 className="w-7 h-7 text-[var(--ds-accent)] animate-spin mb-3" />
           <h1 className="font-display text-lg font-semibold text-[var(--ds-text)]">
@@ -494,7 +494,7 @@ export function AdminPage({
   if (!auth.user) {
     return (
       <div className="max-w-md mx-auto px-4 py-14">
-        <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-2xl p-7 sm:p-8 shadow-sm">
+        <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-7 sm:p-8 shadow-sm">
           <div className="flex items-center gap-3 mb-5">
             <div className="w-11 h-11 rounded-xl bg-[var(--ds-accent-soft)] text-[var(--ds-accent)] flex items-center justify-center shrink-0">
               <Lock className="w-5 h-5" />
@@ -600,7 +600,7 @@ export function AdminPage({
   if (!auth.isAuthorizedAdmin) {
     return (
       <div className="max-w-lg mx-auto px-4 py-16">
-        <div className="bg-[var(--ds-surface)] border border-red-200 rounded-2xl p-8 text-center shadow-sm">
+        <div className="bg-[var(--ds-surface)] border border-red-200 rounded-xl p-8 text-center shadow-sm">
           <div className="w-12 h-12 rounded-xl bg-red-50 text-red-700 mx-auto flex items-center justify-center mb-4">
             <ShieldAlert className="w-6 h-6" />
           </div>
@@ -644,7 +644,7 @@ export function AdminPage({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       {/* Header */}
-      <header className="[background:var(--ds-hero-bg)] border border-[var(--ds-hero-border)] rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4 shadow-[0_14px_34px_-16px_rgba(37,99,235,0.28)]">
+      <header className="[background:var(--ds-hero-bg)] border border-[var(--ds-hero-border)] rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4 shadow-xs">
         <div>
           <nav aria-label="Breadcrumb" className="text-xs text-[var(--ds-hero-muted)] mb-1.5 flex items-center gap-2">
             <a
@@ -670,7 +670,7 @@ export function AdminPage({
             <span aria-hidden="true">·</span>
             <span
               className={`inline-flex items-center gap-1.5 font-medium ${
-                catalogSource === 'firestore' ? 'text-[var(--ds-cyan-bright)]' : 'text-amber-300'
+                catalogSource === 'firestore' ? 'text-[#0E7490]' : 'text-amber-700'
               }`}
             >
               <Cloud className="w-3.5 h-3.5 shrink-0" />
@@ -685,7 +685,7 @@ export function AdminPage({
           <button
             type="button"
             onClick={() => auth.onLogout()}
-            className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium text-[var(--ds-hero-text)] bg-white/10 border border-white/20 hover:bg-white/15 hover:border-white/35 rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] text-xs font-medium text-[var(--ds-hero-text)] bg-white/85 border border-[var(--ds-hero-border)] hover:bg-white hover:border-[var(--ds-accent)] rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors shadow-xs"
           >
             <LogOut className="w-3.5 h-3.5" />
             Sign Out
@@ -695,7 +695,7 @@ export function AdminPage({
             type="button"
             disabled={isBusy || isMigrating}
             onClick={() => setConfirmAction({ type: 'reset' })}
-            className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-[var(--ds-hero-text)] bg-white/10 border border-white/20 hover:bg-white/15 hover:border-white/35 disabled:opacity-50 rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 min-h-[44px] text-xs font-medium text-[var(--ds-hero-text)] bg-white/85 border border-[var(--ds-hero-border)] hover:bg-white hover:border-[var(--ds-accent)] disabled:opacity-50 rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors shadow-xs"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset Seed Data
@@ -1233,7 +1233,7 @@ export function AdminPage({
             <code className="font-mono bg-[var(--ds-surface-subtle)] px-1 rounded">LocalPhoneRepository</code>{' '}
             preserved as fallback.
           </p>
-          <pre className="bg-[#070B19] text-[#E2E8F0] p-4 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed">
+          <pre className="bg-[var(--ds-mobile-drawer-bg)] text-[var(--ds-header-muted)] border border-[var(--ds-header-border)] p-4 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed">
             {JSON.stringify(FIRESTORE_SCHEMA_BLUEPRINT, null, 2)}
           </pre>
         </div>
@@ -1246,7 +1246,7 @@ export function AdminPage({
           aria-modal="true"
           aria-labelledby="confirm-dialog-title"
           aria-describedby="confirm-dialog-desc"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#070B19]/60 backdrop-blur-[2px] p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#132248]/55 backdrop-blur-[2px] p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget && !isBusy) setConfirmAction(null);
           }}

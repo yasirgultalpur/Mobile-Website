@@ -1,12 +1,21 @@
 import { BRANDS } from '../data/brands';
 import { buildCanonicalComparePath } from '../utils/seo';
+import { DialSpecsLogo } from './DialSpecsLogo';
 
 interface FooterProps {
   onNavigate: (path: string, options?: { hash?: string }) => void;
+  flushTop?: boolean;
 }
 
-export function Footer({ onNavigate }: FooterProps) {
-  const featuredFooterBrands = BRANDS.slice(0, 12);
+export function Footer({ onNavigate, flushTop = false }: FooterProps) {
+  const featuredFooterBrands = BRANDS.slice(0, 12).flatMap((brand) =>
+    brand.slug === 'samsung'
+      ? [
+          { slug: 'samsung', label: 'All Samsung Phones', fullRow: true },
+          { slug: 'samsung-flagships', label: 'Samsung Flagship Models', fullRow: true },
+        ]
+      : [{ slug: brand.slug, label: brand.name, fullRow: false }]
+  );
   const featuredGuides = [
     { label: 'Best Battery Phones', href: '/best-battery-phones' },
     { label: 'Best Camera Phones', href: '/best-camera-phones' },
@@ -19,42 +28,44 @@ export function Footer({ onNavigate }: FooterProps) {
   ];
 
   return (
-    <footer className="bg-[var(--ds-footer-bg)] border-t border-[var(--ds-footer-border)] mt-16 transition-colors duration-200">
+    <footer
+      className={`[background:var(--ds-footer-bg)] border-t border-[var(--ds-footer-border)] transition-colors duration-200 ${
+        flushTop ? 'mt-0' : 'mt-12'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
-          <div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-3">
             <a
               href="/"
+              aria-label="DialSpecs – Explore Technology. Home"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');
               }}
-              className="font-display text-lg font-bold text-[var(--ds-footer-text)] inline-flex items-center min-h-[44px]"
+              className="inline-flex items-center min-h-[44px] rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-header-active)]"
             >
-              DialSpecs
+              <DialSpecsLogo variant="full" tone="dark" />
             </a>
-            <p className="mt-1 text-xs font-semibold text-[var(--ds-hero-kicker)]">
-              Explore Technology.
-            </p>
-            <p className="mt-2.5 text-sm text-[var(--ds-footer-muted)] leading-relaxed">
+            <p className="mt-3 text-sm text-[var(--ds-footer-muted)] leading-relaxed">
               Independent smartphone specification index and Pakistani market pricing reference (PKR) across leading mobile brands.
             </p>
           </div>
 
-          <div>
+          <div className="lg:col-span-3">
             <h4 className="font-display text-sm font-semibold text-[var(--ds-footer-text)] mb-3">Popular Brands</h4>
             <ul className="grid grid-cols-2 gap-y-0.5 gap-x-4 text-sm text-[var(--ds-footer-muted)]">
               {featuredFooterBrands.map((brand) => (
-                <li key={brand.slug}>
+                <li key={brand.slug} className={brand.fullRow ? 'col-span-2' : undefined}>
                   <a
                     href={`/brand/${brand.slug}`}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(`/brand/${brand.slug}`);
                     }}
-                    className="inline-flex items-center min-h-[44px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
+                    className="inline-flex items-center min-h-[40px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
                   >
-                    {brand.name}
+                    {brand.label}
                   </a>
                 </li>
               ))}
@@ -65,7 +76,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     e.preventDefault();
                     onNavigate('/phones');
                   }}
-                  className="inline-flex items-center min-h-[44px] py-1 text-xs font-medium text-[var(--ds-hero-kicker)] hover:underline"
+                  className="inline-flex items-center min-h-[40px] py-1 text-xs font-medium text-[var(--ds-footer-accent)] hover:underline"
                 >
                   Browse all Pakistani market brands →
                 </a>
@@ -73,7 +84,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </ul>
           </div>
 
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="font-display text-sm font-semibold text-[var(--ds-footer-text)] mb-3">Buying Guides</h4>
             <ul className="space-y-0.5 text-sm text-[var(--ds-footer-muted)]">
               {featuredGuides.map((guide) => (
@@ -84,7 +95,7 @@ export function Footer({ onNavigate }: FooterProps) {
                       e.preventDefault();
                       onNavigate(guide.href);
                     }}
-                    className="inline-flex items-center min-h-[40px] py-0.5 hover:text-[var(--ds-footer-link-hover)] transition-colors"
+                    className="inline-flex items-center min-h-[40px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
                   >
                     {guide.label}
                   </a>
@@ -97,7 +108,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     e.preventDefault();
                     onNavigate('/', { hash: 'guides' });
                   }}
-                  className="inline-flex items-center min-h-[40px] py-0.5 text-xs font-medium text-[var(--ds-hero-kicker)] hover:underline"
+                  className="inline-flex items-center min-h-[40px] py-1 text-xs font-medium text-[var(--ds-footer-accent)] hover:underline"
                 >
                   View all buying guides →
                 </a>
@@ -105,7 +116,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </ul>
           </div>
 
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="font-display text-sm font-semibold text-[var(--ds-footer-text)] mb-3">Popular Comparisons</h4>
             <ul className="space-y-0.5 text-sm text-[var(--ds-footer-muted)]">
               <li>
@@ -123,7 +134,7 @@ export function Footer({ onNavigate }: FooterProps) {
                       ])
                     );
                   }}
-                  className="inline-flex items-center min-h-[44px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
+                  className="inline-flex items-center min-h-[40px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
                 >
                   Galaxy S24 Ultra vs iPhone 16 Pro Max
                 </a>
@@ -135,7 +146,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     e.preventDefault();
                     onNavigate(buildCanonicalComparePath(['xiaomi-14t-pro', 'vivo-v40-5g']));
                   }}
-                  className="inline-flex items-center min-h-[44px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
+                  className="inline-flex items-center min-h-[40px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
                 >
                   Xiaomi 14T Pro vs Vivo V40 5G
                 </a>
@@ -155,7 +166,7 @@ export function Footer({ onNavigate }: FooterProps) {
                       ])
                     );
                   }}
-                  className="inline-flex items-center min-h-[44px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
+                  className="inline-flex items-center min-h-[40px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
                 >
                   Infinix Note 40 Pro vs Redmi Note 13 Pro
                 </a>
@@ -163,7 +174,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </ul>
           </div>
 
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="font-display text-sm font-semibold text-[var(--ds-footer-text)] mb-3">Directory &amp; Tools</h4>
             <ul className="space-y-0.5 text-sm text-[var(--ds-footer-muted)]">
               <li>
@@ -173,7 +184,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     e.preventDefault();
                     onNavigate('/phones');
                   }}
-                  className="inline-flex items-center min-h-[44px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
+                  className="inline-flex items-center min-h-[40px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
                 >
                   All Smartphones
                 </a>
@@ -185,7 +196,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     e.preventDefault();
                     onNavigate('/compare');
                   }}
-                  className="inline-flex items-center min-h-[44px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
+                  className="inline-flex items-center min-h-[40px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
                 >
                   Comparison Matrix
                 </a>

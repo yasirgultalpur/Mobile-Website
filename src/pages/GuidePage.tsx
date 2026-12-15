@@ -108,7 +108,7 @@ export function GuidePage({
               e.preventDefault();
               onNavigate('/');
             }}
-            className="hover:text-[var(--ds-accent-text)] inline-flex items-center min-h-[44px] px-1"
+            className="hover:text-[var(--ds-text)] inline-flex items-center min-h-[44px] px-1 transition-colors"
           >
             Home
           </a>
@@ -119,7 +119,7 @@ export function GuidePage({
               e.preventDefault();
               onNavigate('/', { hash: 'guides' });
             }}
-            className="hover:text-[var(--ds-accent-text)] inline-flex items-center min-h-[44px] px-1"
+            className="hover:text-[var(--ds-text)] inline-flex items-center min-h-[44px] px-1 transition-colors"
           >
             Guides &amp; Best Phones
           </a>
@@ -135,7 +135,7 @@ export function GuidePage({
               onNavigate('/phones');
             }
           }}
-          className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-xs font-medium text-[var(--ds-text-muted)] hover:text-[var(--ds-accent-text)] rounded-md whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 text-xs font-medium text-[var(--ds-text-muted)] hover:text-[var(--ds-text)] rounded-md whitespace-nowrap shrink-0 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Browse All Smartphones
@@ -143,7 +143,7 @@ export function GuidePage({
       </div>
 
       {/* Hero Editorial Header */}
-      <header className="[background:var(--ds-hero-bg)] border border-[var(--ds-hero-border)] rounded-2xl p-6 sm:p-8 shadow-sm">
+      <header className="[background:var(--ds-hero-bg)] border border-[var(--ds-hero-border)] rounded-xl p-5 sm:p-7 shadow-xs">
         <p className="text-xs font-semibold text-[var(--ds-hero-kicker)] tracking-wide mb-2">
           DialSpecs · {guide.category}
         </p>
@@ -256,26 +256,26 @@ export function GuidePage({
                   </a>
 
                   <div className="p-4 sm:p-5 flex-1 flex flex-col min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--ds-text-muted)] mb-1">
-                      <span className="font-semibold text-[var(--ds-accent-text)]">{phone.brand}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{phone.specs.connectivity.network}</span>
+                    <div className="flex items-center gap-1.5 text-xs text-[var(--ds-text-muted)] mb-1.5 min-w-0 overflow-hidden whitespace-nowrap">
+                      <span className="font-semibold text-[var(--ds-accent-text)] shrink-0">{phone.brand}</span>
+                      <span aria-hidden="true" className="shrink-0">·</span>
+                      <span className="shrink-0">{phone.specs.connectivity.network}</span>
                       {item.conditionLabel && (
                         <>
-                          <span aria-hidden="true">·</span>
-                          <span className="font-medium text-[var(--ds-text)]">{item.conditionLabel}</span>
+                          <span aria-hidden="true" className="shrink-0">·</span>
+                          <span className="font-medium text-[var(--ds-text)] truncate">{item.conditionLabel}</span>
                         </>
                       )}
                     </div>
 
-                    <h3 className="font-display text-base sm:text-lg font-bold text-[var(--ds-text)] leading-snug">
+                    <h3 className="font-display text-base sm:text-lg font-bold text-[var(--ds-text)] leading-snug min-h-[2.75rem]">
                       <a
                         href={`/phones/${phone.slug}`}
                         onClick={(e) => {
                           e.preventDefault();
                           onSelectPhone(phone.slug);
                         }}
-                        className="hover:text-[var(--ds-accent-text)] transition-colors"
+                        className="line-clamp-2 hover:text-[var(--ds-accent-text)] transition-colors"
                       >
                         {displayName}
                       </a>

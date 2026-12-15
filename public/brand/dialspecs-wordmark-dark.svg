@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 112" fill="none">
+  <defs>
+    <linearGradient id="ds-rim-dark" x1="18" y1="10" x2="96" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="48%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#C026D3" />
+    </linearGradient>
+    <linearGradient id="ds-bevel-dark" x1="72" y1="14" x2="96" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="50%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <linearGradient id="ds-swoosh-dark" x1="8" y1="68" x2="104" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="45%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#D946EF" />
+    </linearGradient>
+    <linearGradient id="ds-specs-dark" x1="232" y1="18" x2="424" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00C6FF" />
+      <stop offset="45%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#D946EF" />
+    </linearGradient>
+    <linearGradient id="ds-line-l" x1="114" y1="90" x2="162" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+    <linearGradient id="ds-line-r" x1="382" y1="90" x2="430" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C026D3" />
+      <stop offset="100%" stop-color="#C026D3" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(2, 0)">
+    <g transform="rotate(13 54 56)">
+      <rect x="33" y="14" width="49" height="84" rx="11" fill="url(#ds-bevel-dark)" opacity="0.9" />
+      <rect x="28" y="14" width="49" height="84" rx="11" fill="#070C1E" stroke="url(#ds-rim-dark)" stroke-width="5" />
+      <rect x="45.5" y="21.5" width="14" height="3.8" rx="1.9" fill="#22D3EE" />
+      <rect x="36" y="53" width="8" height="17" rx="2.5" fill="#F8FAFC" />
+      <rect x="47.5" y="45" width="8" height="25" rx="2.5" fill="#F8FAFC" />
+      <rect x="59" y="35" width="8" height="35" rx="2.5" fill="#F8FAFC" />
+    </g>
+    <path d="M18 40C3 72 44 90 98 43C62 74 18 69 18 40Z" fill="url(#ds-swoosh-dark)" />
+  </g>
+
+  <text
+    x="116"
+    y="66"
+    font-family="'Plus Jakarta Sans', 'DM Sans', ui-sans-serif, system-ui, sans-serif"
+    font-size="56"
+    font-weight="800"
+    font-style="italic"
+    letter-spacing="-1.5"
+  >
+    <tspan fill="#FFFFFF">Dial</tspan><tspan fill="url(#ds-specs-dark)">Specs</tspan>
+  </text>
+
+  <polygon points="116,90 162,88.6 162,91.4" fill="url(#ds-line-l)" />
+  <text
+    x="272"
+    y="96"
+    text-anchor="middle"
+    fill="#E2E8F0"
+    font-family="'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif"
+    font-size="18.5"
+    font-weight="500"
+    font-style="italic"
+    letter-spacing="0.4"
+  >Explore Technology.</text>
+  <polygon points="382,88.6 428,90 382,91.4" fill="url(#ds-line-r)" />
+</svg>

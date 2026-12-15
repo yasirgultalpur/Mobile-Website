@@ -1,11 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#0F172A" />
-  <rect x="10" y="10" width="44" height="44" rx="11" stroke="#334155" stroke-width="2" />
+  <defs>
+    <linearGradient id="ds-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080F26" />
+      <stop offset="100%" stop-color="#050918" />
+    </linearGradient>
+    <linearGradient id="ds-rim" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="48%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#C026D3" />
+    </linearGradient>
+    <linearGradient id="ds-bevel" x1="40" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="55%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <linearGradient id="ds-swoosh" x1="8" y1="36" x2="57" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="45%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#D946EF" />
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="14" fill="url(#ds-bg)" />
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="rgba(56,189,248,0.22)" stroke-width="1.5" />
+
+  <g transform="rotate(13 32 32)">
+    <!-- Subtle 3D right edge depth -->
+    <rect x="20.5" y="10" width="27" height="44" rx="6.5" fill="url(#ds-bevel)" opacity="0.85" />
+    <!-- Main smartphone body -->
+    <rect x="17.5" y="10" width="27" height="44" rx="6.5" fill="#070C1E" stroke="url(#ds-rim)" stroke-width="3" />
+    <!-- Earpiece pill -->
+    <rect x="27" y="14" width="8" height="2.2" rx="1.1" fill="#22D3EE" />
+    <!-- 3 rising spec bars -->
+    <rect x="21.5" y="31.5" width="4.5" height="9" rx="1.5" fill="#F8FAFC" />
+    <rect x="28" y="27" width="4.5" height="13.5" rx="1.5" fill="#F8FAFC" />
+    <rect x="34.5" y="21.5" width="4.5" height="19" rx="1.5" fill="#F8FAFC" />
+  </g>
+
+  <!-- Sweeping cyan-to-magenta arc -->
   <path
-    d="M22 18.5H31.5C38.4036 18.5 44 24.0964 44 31V33C44 39.9036 38.4036 45.5 31.5 45.5H22V18.5Z"
-    stroke="#F8FAFC"
-    stroke-width="4.5"
-    stroke-linejoin="round"
+    d="M13 24C4.5 41 26 50.5 55.5 25.5C36 42.5 13 40 13 24Z"
+    fill="url(#ds-swoosh)"
   />
-  <circle cx="43" cy="20" r="4" fill="#047857" />
 </svg>

@@ -46,6 +46,8 @@ export type BrandSlug =
   | 'vgotel'
   | 'zte-nubia';
 
+export type BrandLandingSlug = BrandSlug | 'samsung-flagships';
+
 export type PTAStatus = 'PTA Approved' | 'Non-PTA (Factory Unlocked)' | 'Official PTA';
 
 export type DeviceCondition = 'official-new' | 'imported-like-new' | 'used';
@@ -191,6 +193,18 @@ export interface BrandMeta {
   seriesHighlights: string[];
   firestoreRulesCompatible: boolean;
   parentBrandSlug?: BrandSlug;
+}
+
+export interface BrandLandingMeta {
+  name: string;
+  slug: BrandLandingSlug;
+  tagline: string;
+  distributor: string;
+  availabilityTier: BrandAvailabilityTier;
+  availabilityLabel: string;
+  ptaSummary: string;
+  editorialOverview: string;
+  seriesHighlights: string[];
 }
 
 export interface DiscoverySourceRef {

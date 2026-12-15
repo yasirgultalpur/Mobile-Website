@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BRANDS } from '../data/phones';
 import { SEO_GUIDE_SLUGS, SeoGuideSlug } from '../data/seoGuides';
-import { BrandSlug } from '../types/smartphone';
+import { BrandLandingSlug } from '../types/smartphone';
 
-const VALID_BRAND_SLUGS = new Set<string>(BRANDS.map((b) => b.slug));
+const VALID_BRAND_LANDING_SLUGS = new Set<string>([
+  ...BRANDS.map((b) => b.slug),
+  'samsung-flagships',
+]);
 
 export interface CatalogFilterParams {
   query?: string;
@@ -18,8 +21,8 @@ export interface CatalogFilterParams {
 
 export type AppRoute =
   | ({ page: 'home' } & CatalogFilterParams)
-  | ({ page: 'catalog'; brand?: BrandSlug | 'all' } & CatalogFilterParams)
-  | ({ page: 'brand'; brandSlug: BrandSlug } & CatalogFilterParams)
+  | ({ page: 'catalog'; brand?: BrandLandingSlug | 'all' } & CatalogFilterParams)
+  | ({ page: 'brand'; brandSlug: BrandLandingSlug } & CatalogFilterParams)
   | { page: 'guide'; slug: SeoGuideSlug }
   | { page: 'phone'; slug: string }
   | { page: 'compare'; slugs?: string[]; isQueryBased?: boolean }
@@ -57,7 +60,7 @@ function parseLocation(): AppRoute {
 
   if (pathname === '/phones') {
     const brandParam = params.get('brand');
-    if (brandParam && brandParam !== 'all' && !VALID_BRAND_SLUGS.has(brandParam.toLowerCase())) {
+    if (brandParam && brandParam !== 'all' && !VALID_BRAND_LANDING_SLUGS.has(brandParam.toLowerCase())) {
       return {
         page: 'not-found',
         path: pathname,
@@ -67,14 +70,14 @@ function parseLocation(): AppRoute {
     }
     return {
       page: 'catalog',
-      brand: (brandParam?.toLowerCase() as BrandSlug | 'all') ?? 'all',
+      brand: (brandParam?.toLowerCase() as BrandLandingSlug | 'all') ?? 'all',
       ...catalogParams,
     };
   }
 
   if (pathname.startsWith('/brand/')) {
     const brandSlug = pathname.slice('/brand/'.length).toLowerCase();
-    if (!brandSlug || brandSlug.includes('/') || !VALID_BRAND_SLUGS.has(brandSlug)) {
+    if (!brandSlug || brandSlug.includes('/') || !VALID_BRAND_LANDING_SLUGS.has(brandSlug)) {
       return {
         page: 'not-found',
         path: pathname,
@@ -82,7 +85,7 @@ function parseLocation(): AppRoute {
         brandSlug: brandSlug || undefined,
       };
     }
-    return { page: 'brand', brandSlug: brandSlug as BrandSlug, ...catalogParams };
+    return { page: 'brand', brandSlug: brandSlug as BrandLandingSlug, ...catalogParams };
   }
 
   if (pathname.startsWith('/phones/')) {

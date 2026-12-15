@@ -125,12 +125,12 @@ export function PhoneCard({
             </div>
           )}
 
-          <div className="flex items-center gap-1.5 @xs:gap-2 shrink-0 @xs:ml-auto">
+          <div className="flex items-center gap-1.5 @xs:gap-2 min-w-0 @xs:shrink-0 @xs:ml-auto">
             <button
               type="button"
               onClick={() => onToggleCompare(phone.id)}
               aria-pressed={isCompared}
-              className={`flex-1 @xs:flex-initial justify-center inline-flex items-center gap-1.5 px-2.5 @xs:px-3.5 min-h-[44px] text-xs font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`flex-1 @xs:flex-initial min-w-0 justify-center inline-flex items-center gap-1 @[260px]:gap-1.5 px-2 @[260px]:px-2.5 @xs:px-3.5 min-h-[44px] text-[11px] @[260px]:text-xs font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                 isCompared
                   ? 'bg-[var(--ds-accent)] border-[var(--ds-accent)] text-white'
                   : 'bg-[var(--ds-surface)] border-[var(--ds-border-strong)] text-[var(--ds-text-secondary)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)]'
@@ -138,12 +138,12 @@ export function PhoneCard({
             >
               {isCompared ? (
                 <>
-                  <Check className="w-3.5 h-3.5" />
+                  <Check className="w-3.5 h-3.5 shrink-0" />
                   Added
                 </>
               ) : (
                 <>
-                  <ArrowLeftRight className="w-3.5 h-3.5" />
+                  <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
                   Compare
                 </>
               )}
@@ -156,7 +156,7 @@ export function PhoneCard({
                 onSelectPhone(phone.slug);
               }}
               aria-label={`View full specifications for ${displayName}`}
-              className="inline-flex items-center justify-center w-10 @xs:w-11 h-11 rounded-lg bg-[var(--ds-surface-subtle)] text-[var(--ds-text)] hover:bg-[var(--ds-accent)] hover:text-white transition-colors shrink-0"
+              className="inline-flex items-center justify-center w-9 @[260px]:w-10 @xs:w-11 h-11 rounded-lg bg-[var(--ds-surface-subtle)] text-[var(--ds-text)] hover:bg-[var(--ds-accent)] hover:text-white transition-colors shrink-0"
             >
               <ChevronRight className="w-4 h-4" />
             </a>

@@ -1,7 +1,7 @@
 import { getBrandMeta } from '../data/brands';
 import { imageMediaRepository } from '../services/imageMediaRepository';
 import { MarketDeviceCondition, MarketPriceRangeEntry } from '../types/marketPrice';
-import { BrandSlug, DeviceCondition, Smartphone } from '../types/smartphone';
+import { BrandLandingSlug, BrandSlug, DeviceCondition, Smartphone } from '../types/smartphone';
 import {
   formatPkr,
   formatPriceRangePkr,
@@ -13,10 +13,13 @@ import {
   PhoneFaqItem,
   buildPhoneFaqs,
   getPhoneDisplayName,
+  getPhoneSeoDisplayName,
   getPublicPhoneSummary,
   getPublicPhoneWarranty,
   groupMarketRangesByCategory,
+  isImportedSeoModel,
   isPtaEligibleBrand,
+  matchesBrandLandingFilter,
 } from './ptaPolicy';
 
 interface SeoPayload {
@@ -29,7 +32,7 @@ interface SeoPayload {
   structuredData?: Record<string, unknown>;
 }
 
-const DEFAULT_OG_IMAGE_PATH = '/src/assets/images/hero_smartphones_pakistan_1796114072853.webp';
+const DEFAULT_OG_IMAGE_PATH = '/og-dialspecs.jpg';
 const FALLBACK_ORIGIN = 'https://dialspecs.com';
 
 function getOrigin(): string {
@@ -769,62 +772,74 @@ export function buildCompareSeo(comparedPhones: Smartphone[], canonicalPath = '/
   };
 }
 
+const IMPORTED_BRAND_SEO_TITLES: Partial<Record<BrandLandingSlug, string>> = {
+  'google-pixel':
+    'Google Pixel Mobile Prices in Pakistan 2026 – PTA Approved, Non-PTA, CPID & Specifications',
+  apple:
+    'Apple iPhone Prices in Pakistan 2026 – PTA Approved, Non-PTA, CPID & Specifications',
+  'samsung-flagships':
+    'Samsung Flagship Mobile Prices in Pakistan 2026 – PTA Approved, Non-PTA, CPID & Specifications',
+  oneplus:
+    'OnePlus Mobile Prices in Pakistan 2026 – PTA Approved, Non-PTA, CPID & Specifications',
+  motorola:
+    'Motorola Mobile Prices in Pakistan 2026 – PTA Approved, Non-PTA, CPID & Specifications',
+};
+
 export function buildPhoneSeoTitle(
   phone: Smartphone,
   marketRanges: MarketPriceRangeEntry[] = []
 ): string {
-  const displayName = getPhoneDisplayName(phone);
-  const ptaEligible = isPtaEligibleBrand(phone.brandSlug);
+  const seoName = getPhoneSeoDisplayName(phone);
 
-  // Strict Exclusion: Local Pakistani brands and non-5 brands never receive PTA SEO keywords
-  if (!ptaEligible) {
-    return `${displayName} Price in Pakistan 2026 – Specifications & Features | DialSpecs`;
+  // Local Pakistani brands, other brands, and non-flagship Samsung models
+  // never receive PTA Approved, Non-PTA, or CPID labels in SEO titles.
+  if (!isImportedSeoModel(phone)) {
+    return `${seoName} Price in Pakistan 2026 & Specifications | DialSpecs`;
   }
 
-  const groups = groupMarketRangesByCategory(marketRanges);
-  const nonPtaProp = getPositivePrice(
-    getPrimaryVariant(phone)?.nonPtaPricePkr ?? phone.nonPtaPricePkr
+  const hasPtaRange = marketRanges.some(
+    (r) =>
+      r.approvalCategory === 'Official PTA / Tax Paid' ||
+      r.approvalCategory === 'PTA Approved'
+  );
+  const hasNonPtaRange = marketRanges.some(
+    (r) =>
+      r.approvalCategory === 'Non-PTA' ||
+      r.approvalCategory === 'Factory Unlocked Non-PTA' ||
+      r.approvalCategory === 'JV / Factory Locked / SIM Locked'
+  );
+  const hasCpidRange = marketRanges.some(
+    (r) => r.approvalCategory === 'Server Approved / CPID'
   );
 
-  // Multiple approval categories or dual PTA + Non-PTA -> neutral main title
-  if (groups.length > 1 || (groups.length === 0 && nonPtaProp !== undefined)) {
-    return `${displayName} Price in Pakistan 2026 – Specs & PTA Status | DialSpecs`;
+  const hasPtaBase =
+    phone.ptaStatus === 'Official PTA' || phone.ptaStatus === 'PTA Approved';
+  const hasNonPtaBase =
+    phone.ptaStatus === 'Non-PTA (Factory Unlocked)' ||
+    getPositivePrice(phone.nonPtaPricePkr) !== undefined ||
+    phone.variants.some((v) => getPositivePrice(v.nonPtaPricePkr) !== undefined);
+
+  const hasPta = hasPtaRange || hasPtaBase;
+  const hasNonPta = hasNonPtaRange || hasNonPtaBase;
+  const hasCpid = hasCpidRange;
+
+  const categories: string[] = [];
+  if (hasPta) categories.push('PTA Approved');
+  if (hasNonPta) categories.push('Non-PTA');
+  if (hasCpid) categories.push('CPID');
+
+  if (categories.length === 0) {
+    return `${seoName} Price in Pakistan 2026 & Specifications | DialSpecs`;
   }
 
-  if (groups.length === 1) {
-    const onlyCategory = groups[0].category;
-    switch (onlyCategory) {
-      case 'Official PTA / Tax Paid':
-        return `${displayName} Official PTA Price in Pakistan 2026 – Specs | DialSpecs`;
-      case 'PTA Approved':
-        return `${displayName} PTA Approved Price in Pakistan 2026 – Specs | DialSpecs`;
-      case 'Server Approved / CPID':
-        return `${displayName} CPID Price in Pakistan 2026 – Specs & PTA Status | DialSpecs`;
-      case 'Non-PTA':
-      case 'Factory Unlocked Non-PTA':
-        return `${displayName} Non-PTA Price in Pakistan 2026 – Specs | DialSpecs`;
-      case 'JV / Factory Locked / SIM Locked':
-        return `${displayName} JV Price in Pakistan 2026 – Specs & PTA Status | DialSpecs`;
-      default:
-        return `${displayName} Price in Pakistan 2026 – Specs & PTA Status | DialSpecs`;
-    }
-  }
-
-  // Fallback for 5-brand models without marketRanges rows (e.g., Galaxy A-series)
-  if (phone.ptaStatus === 'Official PTA') {
-    return `${displayName} Official PTA Price in Pakistan 2026 – Specs | DialSpecs`;
-  }
-  if (phone.ptaStatus === 'Non-PTA (Factory Unlocked)') {
-    return `${displayName} Non-PTA Price in Pakistan 2026 – Specs | DialSpecs`;
-  }
-  return `${displayName} Price in Pakistan 2026 – Specs & PTA Status | DialSpecs`;
+  return `${seoName} Price in Pakistan 2026 – ${categories.join(', ')} & Specifications | DialSpecs`;
 }
 
 export function buildPhoneSeoDescription(
   phone: Smartphone,
   marketRanges: MarketPriceRangeEntry[] = []
 ): string {
-  const displayName = getPhoneDisplayName(phone);
+  const displayName = getPhoneSeoDisplayName(phone);
   const ptaEligible = isPtaEligibleBrand(phone.brandSlug);
   const primaryVariant = getPrimaryVariant(phone);
   const price = getPositivePrice(primaryVariant?.pricePkr ?? phone.pricePkr);
@@ -851,7 +866,7 @@ export function buildPhoneSeoDescription(
 }
 
 export function resolveCatalogListingSeo(params: {
-  brandSlug?: BrandSlug | 'all';
+  brandSlug?: BrandLandingSlug | 'all';
   brandName?: string;
   query?: string;
   budget?: string;
@@ -887,7 +902,7 @@ export function resolveCatalogListingSeo(params: {
   );
 
   const matchingPhones = effectiveBrand
-    ? params.phones.filter((p) => p.brandSlug === effectiveBrand)
+    ? params.phones.filter((p) => matchesBrandLandingFilter(p, effectiveBrand))
     : params.phones;
 
   const totalPages = Math.max(1, Math.ceil(matchingPhones.length / pageSize));
@@ -905,10 +920,33 @@ export function resolveCatalogListingSeo(params: {
 
   if (effectiveBrand) {
     const name = params.brandName ?? 'Smartphones';
-    const title = `${name} Mobile Prices in Pakistan 2026 & Specs${pageSuffix} – DialSpecs`;
-    const description = isPaginatedValid
-      ? `Explore Technology with DialSpecs. Browse page ${requestedPage} of ${name} smartphone specifications, 2026 PKR prices, cameras, displays, and processors in Pakistan.`
-      : `Explore Technology with DialSpecs. Browse ${name} smartphone specifications, 2026 PKR prices, cameras, displays, and processors in Pakistan.`;
+    const importedBaseTitle = IMPORTED_BRAND_SEO_TITLES[effectiveBrand];
+
+    let title: string;
+    let description: string;
+
+    if (effectiveBrand === 'samsung') {
+      title = `Samsung Mobile Prices in Pakistan 2026 & Specifications${pageSuffix} | DialSpecs`;
+      description = isPaginatedValid
+        ? `Explore Technology with DialSpecs. Browse page ${requestedPage} of all Samsung smartphone prices in Pakistan 2026 across Galaxy S, Galaxy Z Fold/Flip, Galaxy A, and Galaxy M series.`
+        : 'Explore Technology with DialSpecs. Browse all 2026 Samsung mobile prices in Pakistan across Galaxy S, Galaxy Z Fold/Flip, Galaxy A, and Galaxy M series with complete specifications.';
+    } else if (effectiveBrand === 'samsung-flagships') {
+      title = `${importedBaseTitle}${pageSuffix} | DialSpecs`;
+      description = isPaginatedValid
+        ? `Explore page ${requestedPage} of Samsung flagship mobile prices in Pakistan 2026 across Galaxy S and Galaxy Z Fold/Flip series, with verified PTA Approved, Non-PTA, and CPID tiers on DialSpecs.`
+        : 'Explore Samsung flagship mobile prices in Pakistan 2026 across Galaxy S and Galaxy Z Fold/Flip series, with verified PTA Approved, Non-PTA, and CPID tiers and full specifications on DialSpecs.';
+    } else if (importedBaseTitle) {
+      title = `${importedBaseTitle}${pageSuffix} | DialSpecs`;
+      description = isPaginatedValid
+        ? `Explore Technology with DialSpecs. Browse page ${requestedPage} of ${name} smartphone specifications, 2026 PKR prices, cameras, displays, and processors in Pakistan.`
+        : `Explore Technology with DialSpecs. Browse ${name} smartphone specifications, 2026 PKR prices, cameras, displays, and processors in Pakistan.`;
+    } else {
+      title = `${name} Mobile Prices in Pakistan 2026 & Specs${pageSuffix} – DialSpecs`;
+      description = isPaginatedValid
+        ? `Explore Technology with DialSpecs. Browse page ${requestedPage} of ${name} smartphone specifications, 2026 PKR prices, cameras, displays, and processors in Pakistan.`
+        : `Explore Technology with DialSpecs. Browse ${name} smartphone specifications, 2026 PKR prices, cameras, displays, and processors in Pakistan.`;
+    }
+
     return {
       title,
       description,

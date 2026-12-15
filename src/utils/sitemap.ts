@@ -105,6 +105,13 @@ export function getSitemapEntries(): SitemapUrlEntry[] {
       changefreq: 'weekly',
       priority: '0.85',
     });
+    if (brand.slug === 'samsung') {
+      entries.push({
+        path: '/brand/samsung-flagships',
+        changefreq: 'weekly',
+        priority: '0.85',
+      });
+    }
   }
 
   for (const phone of getCatalogForSitemap()) {

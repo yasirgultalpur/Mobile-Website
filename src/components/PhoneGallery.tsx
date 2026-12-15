@@ -319,7 +319,7 @@ export function PhoneGallery({
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute bottom-1 left-1 w-2.5 h-2.5 rounded-full border border-[#0F172A]/25 shadow-xs"
+                  className="absolute bottom-1 left-1 w-2.5 h-2.5 rounded-full border border-[var(--ds-text)]/25 shadow-xs"
                   style={{ backgroundColor: color.hex }}
                 />
               </button>

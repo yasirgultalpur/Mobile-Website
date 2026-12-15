@@ -1,5 +1,5 @@
 import { MARKET_APPROVAL_CATEGORIES, MarketApprovalCategory, MarketPriceRangeEntry } from '../types/marketPrice';
-import { BrandSlug, Smartphone } from '../types/smartphone';
+import { BrandLandingSlug, BrandSlug, Smartphone } from '../types/smartphone';
 import { formatPkr, formatPriceRangePkr, getPositivePrice, getPrimaryVariant } from './formatters';
 
 /**
@@ -23,6 +23,9 @@ export const LOCAL_PAKISTANI_BRAND_SLUGS = new Set<BrandSlug>([
 
 export function isPtaEligibleBrand(brandSlugOrName: string): boolean {
   const normalized = brandSlugOrName.trim().toLowerCase();
+  if (normalized === 'samsung-flagships') {
+    return true;
+  }
   if (PTA_ELIGIBLE_BRAND_SLUGS.has(normalized as BrandSlug)) {
     return true;
   }
@@ -42,6 +45,38 @@ export function isLocalPakistaniBrand(brandSlugOrName: string): boolean {
     normalized === 'sparx' ||
     normalized === 'dcode' ||
     normalized === 'vgo tel'
+  );
+}
+
+export function isSamsungFlagshipModel(
+  phone: Pick<Smartphone, 'brandSlug' | 'model'>
+): boolean {
+  return (
+    phone.brandSlug === 'samsung' &&
+    /\bgalaxy\s+(s\d+|z\s+(fold|flip)|note\s*\d+)/i.test(phone.model.trim())
+  );
+}
+
+export function matchesBrandLandingFilter(
+  phone: Pick<Smartphone, 'brandSlug' | 'model'>,
+  brandFilter: BrandLandingSlug | 'all'
+): boolean {
+  if (brandFilter === 'all') return true;
+  if (brandFilter === 'samsung-flagships') {
+    return isSamsungFlagshipModel(phone);
+  }
+  return phone.brandSlug === brandFilter;
+}
+
+export function isImportedSeoModel(
+  phone: Pick<Smartphone, 'brandSlug' | 'model'>
+): boolean {
+  return (
+    phone.brandSlug === 'apple' ||
+    phone.brandSlug === 'google-pixel' ||
+    phone.brandSlug === 'oneplus' ||
+    phone.brandSlug === 'motorola' ||
+    isSamsungFlagshipModel(phone)
   );
 }
 
@@ -85,6 +120,16 @@ export function getPhoneDisplayName(phone: Pick<Smartphone, 'brand' | 'brandSlug
   }
 
   return `${phone.brand} ${model}`;
+}
+
+export function getPhoneSeoDisplayName(
+  phone: Pick<Smartphone, 'brand' | 'brandSlug' | 'model'>
+): string {
+  const model = phone.model.trim();
+  if (phone.brandSlug === 'apple') {
+    return model.toLowerCase().startsWith('apple') ? model : `Apple ${model}`;
+  }
+  return getPhoneDisplayName(phone);
 }
 
 export function getPublicPhoneSummary(

@@ -259,7 +259,7 @@ export function PhoneDetailPage({
   };
 
   return (
-    <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 ${compareIds.length === 0 ? 'pb-20 lg:pb-8' : ''}`}>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       {/* Breadcrumb & Back Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
         <nav aria-label="Breadcrumb" className="text-xs text-[var(--ds-text-muted)] flex items-center gap-2">
@@ -602,7 +602,7 @@ export function PhoneDetailPage({
                           {variantNonPta !== undefined && (
                             <div
                               className={`text-[11px] font-mono tabular-nums mt-0.5 ${
-                                isSelected ? 'text-[#CBD5E1]' : 'text-[var(--ds-text-subtle)]'
+                                isSelected ? 'text-[var(--ds-header-muted)]' : 'text-[var(--ds-text-subtle)]'
                               }`}
                             >
                               Non-PTA {formatPkr(variantNonPta)}

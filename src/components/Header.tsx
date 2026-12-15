@@ -1,5 +1,6 @@
 import { Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { DialSpecsLogo } from './DialSpecsLogo';
 
 interface HeaderProps {
   currentPage: string;
@@ -52,19 +53,25 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
   return (
     <header
       ref={headerRef}
-      className="md:sticky md:top-0 z-40 bg-[var(--ds-header-bg)] backdrop-blur-md border-b border-[var(--ds-header-border)] transition-colors duration-200"
+      className="md:sticky md:top-0 z-40 [background:var(--ds-header-bg)] backdrop-blur-md border-b border-[var(--ds-header-border)] transition-colors duration-200"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single text element wordmark */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-8">
+        {/* Zone 1: Brand Logo (full wordmark on sm+, compact lockup on mobile) */}
         <a
           href="/"
+          aria-label="DialSpecs – Explore Technology. Home"
           onClick={(e) => {
             e.preventDefault();
             handleLink('/');
           }}
-          className="font-display text-xl font-bold tracking-tight text-[var(--ds-header-text)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-header-active)] rounded-sm"
+          className="inline-flex items-center min-h-[44px] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-header-active)] rounded-md"
         >
-          DialSpecs
+          <span className="hidden sm:inline-flex">
+            <DialSpecsLogo variant="full" tone="dark" />
+          </span>
+          <span className="inline-flex sm:hidden">
+            <DialSpecsLogo variant="compact" tone="dark" />
+          </span>
         </a>
 
         {/* Zone 2: Concise single-line text navigation links */}
@@ -163,7 +170,7 @@ export function Header({ currentPage, compareCount, onNavigate }: HeaderProps) {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[var(--ds-header-text)] hover:bg-white/10 transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#15254D] bg-[#EBF2FF]/95 hover:bg-white border border-[#C7D6F4] transition-colors cursor-pointer shadow-xs"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
