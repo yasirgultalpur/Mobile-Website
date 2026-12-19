@@ -11,7 +11,9 @@ import { BATCH_9_PHONES } from '../data/batch9Catalog';
 import { EXPANDED_PAKISTAN_PHONES } from '../data/pakistanCatalog';
 import { INITIAL_PHONES } from '../data/phones';
 import { SEO_GUIDES } from '../data/seoGuides';
+import { UPCOMING_PHONES, getUpcomingPhoneSlug } from '../data/upcomingPhones';
 import { Smartphone } from '../types/smartphone';
+import { isUpcomingPhoneIndexable } from './seo';
 
 export const DEFAULT_PUBLIC_ORIGIN = 'https://dialspecs.com';
 
@@ -120,6 +122,16 @@ export function getSitemapEntries(): SitemapUrlEntry[] {
       changefreq: 'weekly',
       priority: '0.8',
       lastmod: normalizeLastMod(phone.updatedAt),
+    });
+  }
+
+  for (const upcomingPhone of UPCOMING_PHONES) {
+    if (!isUpcomingPhoneIndexable(upcomingPhone)) continue;
+    entries.push({
+      path: `/upcoming/${getUpcomingPhoneSlug(upcomingPhone)}`,
+      changefreq: 'weekly',
+      priority: '0.7',
+      lastmod: normalizeLastMod(upcomingPhone.internalResearch.lastVerifiedAt),
     });
   }
 

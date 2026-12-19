@@ -48,8 +48,10 @@ import {
   buildPhoneProductSchema,
   buildPhoneSeoDescription,
   buildPhoneSeoTitle,
+  buildUpcomingPhoneSchema,
   buildUpcomingPhoneSeoDescription,
   buildUpcomingPhoneSeoTitle,
+  isUpcomingPhoneIndexable,
   resolveCatalogListingSeo,
   resolveComparePhonesForSeo,
 } from './utils/seo';
@@ -380,11 +382,15 @@ export default function App() {
         const upcomingPath = `/upcoming/${getUpcomingPhoneSlug(activeUpcomingPhone)}`;
         const title = buildUpcomingPhoneSeoTitle(activeUpcomingPhone);
         const description = buildUpcomingPhoneSeoDescription(activeUpcomingPhone);
+        const isIndexable = isUpcomingPhoneIndexable(activeUpcomingPhone);
         applySeo({
           title,
           description,
           path: upcomingPath,
-          robots: 'noindex, follow',
+          robots: isIndexable ? 'index, follow' : 'noindex, follow',
+          structuredData: isIndexable
+            ? buildUpcomingPhoneSchema(activeUpcomingPhone, upcomingPath)
+            : undefined,
         });
         trackPublicPageView({ route, title, path: upcomingPath });
         return;

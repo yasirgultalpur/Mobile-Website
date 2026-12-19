@@ -1085,4 +1085,105 @@ export function buildUpcomingPhoneSeoDescription(phone: UpcomingPhone): string {
   return `Check ${seoName} (${year}) ${statusLabel} specs and Pakistan price outlook: ${hardwareSummary}. ${priceOutlook} Rumored specifications may change before official release on DialSpecs.`;
 }
 
+const UPCOMING_SPEC_FIELD_KEYS = [
+  'display',
+  'chipset',
+  'ram',
+  'storage',
+  'mainCamera',
+  'ultrawideCamera',
+  'telephotoCamera',
+  'frontCamera',
+  'battery',
+  'charging',
+  'os',
+] as const;
+
+export function isUpcomingPhoneIndexable(phone: UpcomingPhone): boolean {
+  if (!phone.hasDetailedSpecs || !phone.detailedSpecs) {
+    return false;
+  }
+
+  const populatedCount = UPCOMING_SPEC_FIELD_KEYS.reduce((count, key) => {
+    const field = phone.detailedSpecs?.[key];
+    if (!field) return count;
+    const value = field.value.trim();
+    if (!value || field.level === 'Not available yet' || /^not available yet/i.test(value)) {
+      return count;
+    }
+    return count + 1;
+  }, 0);
+
+  if (populatedCount < 8) {
+    return false;
+  }
+
+  const rawPrice = phone.expectedPriceRangePkr?.trim() ?? '';
+  if (!rawPrice || /^not available yet/i.test(rawPrice)) {
+    return false;
+  }
+
+  return /\b20\d{2}\b/.test(phone.expectedLaunch);
+}
+
+export function buildUpcomingPhoneSchema(
+  phone: UpcomingPhone,
+  path: string
+): Record<string, unknown> {
+  const origin = getOrigin();
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const pageUrl = `${origin}${normalizedPath}`;
+  const title = buildUpcomingPhoneSeoTitle(phone);
+  const description = buildUpcomingPhoneSeoDescription(phone);
+  const brandMeta = getBrandMeta(phone.brandSlug);
+  const brandLabel = brandMeta?.name ?? phone.brand;
+  const displayName = getPhoneSeoDisplayName({
+    brand: phone.brand,
+    brandSlug: phone.brandSlug,
+    model: phone.model,
+  });
+  const verifiedDate = phone.internalResearch.lastVerifiedAt?.trim();
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: title,
+        description,
+        isPartOf: { '@id': `${origin}/#website` },
+        publisher: { '@id': `${origin}/#organization` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        ...(verifiedDate ? { dateModified: verifiedDate } : {}),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${origin}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: brandLabel,
+            item: `${origin}/brand/${phone.brandSlug}`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: displayName,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
+
 
