@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="OnePlus OnePlus 15R concept render">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="backG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b2d42"/>
+      <stop offset="100%" stop-color="#171826"/>
+    </linearGradient>
+    <linearGradient id="frameG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="50%" stop-color="#f8fafc" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="wallG" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="52%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <linearGradient id="metalRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="272" cy="530" rx="115" ry="18" fill="#0f172a" opacity="0.12"/>
+  <ellipse cx="528" cy="530" rx="115" ry="18" fill="#0f172a" opacity="0.14"/>
+
+  <!-- Left: Rear Hardware Chassis -->
+  <g filter="url(#shadow)">
+    <rect x="160" y="64" width="224" height="448" rx="34" fill="url(#frameG)"/>
+    <rect x="167" y="70" width="210" height="436" rx="28" fill="url(#backG)"/>
+    
+    
+    
+        <rect x="193" y="94" width="50" height="118" rx="25" fill="#0f172a" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.5"/>
+        
+    <circle cx="218" cy="120" r="16.5" fill="url(#metalRing)"/>
+    <circle cx="218" cy="120" r="14" fill="#0a0f1c"/>
+    <circle cx="218" cy="120" r="8.1" fill="#111b33" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="218" cy="120" r="4.8" fill="#38bdf8" opacity="0.55"/>
+    <circle cx="214.5" cy="116.5" r="2.2" fill="#ffffff" opacity="0.72"/>
+  
+        
+    <circle cx="218" cy="158" r="16.5" fill="url(#metalRing)"/>
+    <circle cx="218" cy="158" r="14" fill="#0a0f1c"/>
+    <circle cx="218" cy="158" r="8.1" fill="#111b33" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="218" cy="158" r="4.8" fill="#38bdf8" opacity="0.55"/>
+    <circle cx="214.5" cy="154.5" r="2.2" fill="#ffffff" opacity="0.72"/>
+  
+        
+    <circle cx="218" cy="192" r="12.5" fill="url(#metalRing)"/>
+    <circle cx="218" cy="192" r="10" fill="#0a0f1c"/>
+    <circle cx="218" cy="192" r="5.8" fill="#111b33" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="218" cy="192" r="3.4" fill="#38bdf8" opacity="0.55"/>
+    <circle cx="215.5" cy="189.5" r="1.6" fill="#ffffff" opacity="0.72"/>
+  
+        <circle cx="257" cy="120" r="5" fill="#fef3c7"/>
+      
+    <rect x="236" y="458" width="72" height="5" rx="2.5" fill="#ffffff" opacity="0.24"/>
+  </g>
+
+  <!-- Right: Front OLED Display -->
+  <g filter="url(#shadow)">
+    <rect x="416" y="64" width="224" height="448" rx="34" fill="url(#frameG)"/>
+    <rect x="423" y="70" width="210" height="436" rx="28" fill="#090d16"/>
+    <rect x="429" y="77" width="198" height="422" rx="24" fill="url(#wallG)"/>
+    <!-- Abstract luminous glass wave inside wallpaper -->
+    <path d="M429 360 Q528 240 627 320 L627 499 L429 499 Z" fill="#ffffff" opacity="0.12"/>
+    <path d="M429 170 Q510 260 627 150" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+    <!-- Front Selfie Cutout -->
+    <circle cx="528" cy="92" r="5" fill="#090d16"/>
+    <text x="456" y="156" fill="#ffffff" font-family="system-ui,sans-serif" font-size="38" font-weight="600" opacity="0.94">10:08</text>
+  </g>
+</svg>

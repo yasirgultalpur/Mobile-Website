@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Tecno Tecno Pova 8 5G concept render">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecfeff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="backG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="frameG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="50%" stop-color="#f8fafc" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="wallG" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="52%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#a5f3fc"/>
+    </linearGradient>
+    <linearGradient id="metalRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="272" cy="530" rx="115" ry="18" fill="#0f172a" opacity="0.12"/>
+  <ellipse cx="528" cy="530" rx="115" ry="18" fill="#0f172a" opacity="0.14"/>
+
+  <!-- Left: Rear Hardware Chassis -->
+  <g filter="url(#shadow)">
+    <rect x="160" y="64" width="224" height="448" rx="22" fill="url(#frameG)"/>
+    <rect x="167" y="70" width="210" height="436" rx="18" fill="url(#backG)"/>
+    
+    <path d="M180 390 L240 440 L360 440" fill="none" stroke="#22d3ee" stroke-width="2" opacity="0.6"/>
+    
+        <path d="M191 98 L281 98 L295 114 L295 202 L281 218 L191 218 Z" fill="#090d16" stroke="#22d3ee" stroke-opacity="0.7" stroke-width="1.8"/>
+        
+    <circle cx="221" cy="128" r="18.5" fill="url(#metalRing)"/>
+    <circle cx="221" cy="128" r="16" fill="#0a0f1c"/>
+    <circle cx="221" cy="128" r="9.3" fill="#111b33" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="221" cy="128" r="5.4" fill="#22d3ee" opacity="0.55"/>
+    <circle cx="217.0" cy="124.0" r="2.6" fill="#ffffff" opacity="0.72"/>
+  
+        
+    <circle cx="221" cy="176" r="18.5" fill="url(#metalRing)"/>
+    <circle cx="221" cy="176" r="16" fill="#0a0f1c"/>
+    <circle cx="221" cy="176" r="9.3" fill="#111b33" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="221" cy="176" r="5.4" fill="#22d3ee" opacity="0.55"/>
+    <circle cx="217.0" cy="172.0" r="2.6" fill="#ffffff" opacity="0.72"/>
+  
+        
+    <circle cx="265" cy="152" r="15.5" fill="url(#metalRing)"/>
+    <circle cx="265" cy="152" r="13" fill="#0a0f1c"/>
+    <circle cx="265" cy="152" r="7.5" fill="#111b33" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="265" cy="152" r="4.4" fill="#22d3ee" opacity="0.55"/>
+    <circle cx="261.8" cy="148.8" r="2.1" fill="#ffffff" opacity="0.72"/>
+  
+        <path d="M335 118 L355 144 L355 250" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+      
+    <rect x="236" y="458" width="72" height="5" rx="2.5" fill="#ffffff" opacity="0.24"/>
+  </g>
+
+  <!-- Right: Front OLED Display -->
+  <g filter="url(#shadow)">
+    <rect x="416" y="64" width="224" height="448" rx="22" fill="url(#frameG)"/>
+    <rect x="423" y="70" width="210" height="436" rx="18" fill="#090d16"/>
+    <rect x="429" y="77" width="198" height="422" rx="14" fill="url(#wallG)"/>
+    <!-- Abstract luminous glass wave inside wallpaper -->
+    <path d="M429 360 Q528 240 627 320 L627 499 L429 499 Z" fill="#ffffff" opacity="0.12"/>
+    <path d="M429 170 Q510 260 627 150" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+    <!-- Front Selfie Cutout -->
+    <circle cx="528" cy="92" r="5" fill="#090d16"/>
+    <text x="456" y="156" fill="#ffffff" font-family="system-ui,sans-serif" font-size="38" font-weight="600" opacity="0.94">10:08</text>
+  </g>
+</svg>

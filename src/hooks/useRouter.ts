@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BRANDS } from '../data/phones';
 import { SEO_GUIDE_SLUGS, SeoGuideSlug } from '../data/seoGuides';
-import { BrandLandingSlug } from '../types/smartphone';
+import { BrandLandingSlug, BrandMarketTab } from '../types/smartphone';
 
 const VALID_BRAND_LANDING_SLUGS = new Set<string>([
   ...BRANDS.map((b) => b.slug),
@@ -17,6 +17,7 @@ export interface CatalogFilterParams {
   feature?: string;
   sort?: string;
   pageNumber?: number;
+  tab?: BrandMarketTab;
 }
 
 export type AppRoute =
@@ -25,6 +26,7 @@ export type AppRoute =
   | ({ page: 'brand'; brandSlug: BrandLandingSlug } & CatalogFilterParams)
   | { page: 'guide'; slug: SeoGuideSlug }
   | { page: 'phone'; slug: string }
+  | { page: 'upcoming-phone'; slug: string; fromBrand?: BrandLandingSlug }
   | { page: 'compare'; slugs?: string[]; isQueryBased?: boolean }
   | { page: 'admin' }
   | { page: 'not-found'; path: string; reason?: 'page' | 'brand'; brandSlug?: string };
@@ -36,6 +38,14 @@ function parsePageParam(raw: string | null): number | undefined {
 }
 
 function parseCatalogParams(params: URLSearchParams): CatalogFilterParams {
+  const rawTab = params.get('tab');
+  const tab: BrandMarketTab | undefined =
+    rawTab === 'coming-soon'
+      ? 'coming-soon'
+      : rawTab === 'current-market'
+      ? 'current-market'
+      : undefined;
+
   return {
     query: params.get('q') ?? undefined,
     budget: params.get('budget') ?? undefined,
@@ -45,6 +55,7 @@ function parseCatalogParams(params: URLSearchParams): CatalogFilterParams {
     feature: params.get('feature') ?? undefined,
     sort: params.get('sort') ?? undefined,
     pageNumber: parsePageParam(params.get('page')),
+    tab,
   };
 }
 
@@ -94,6 +105,19 @@ function parseLocation(): AppRoute {
       return { page: 'not-found', path: pathname, reason: 'page' };
     }
     return { page: 'phone', slug };
+  }
+
+  if (pathname.startsWith('/upcoming/')) {
+    const slug = pathname.slice('/upcoming/'.length).toLowerCase();
+    if (!slug || slug.includes('/')) {
+      return { page: 'not-found', path: pathname, reason: 'page' };
+    }
+    const fromParam = params.get('from')?.toLowerCase();
+    const fromBrand =
+      fromParam && VALID_BRAND_LANDING_SLUGS.has(fromParam)
+        ? (fromParam as BrandLandingSlug)
+        : undefined;
+    return { page: 'upcoming-phone', slug, fromBrand };
   }
 
   if (pathname === '/compare') {

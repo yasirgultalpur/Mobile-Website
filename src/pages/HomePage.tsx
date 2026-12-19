@@ -1,9 +1,12 @@
 import { ArrowRight, ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from 'lucide-react';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
+import { BrandComingSoonSection } from '../components/BrandComingSoonSection';
+import { BrandMarketTabs } from '../components/BrandMarketTabs';
 import { PhoneCard } from '../components/PhoneCard';
 import { BRANDS, getBrandLandingMeta } from '../data/brands';
 import { SEO_GUIDES, SeoGuideCategory } from '../data/seoGuides';
-import { BrandLandingSlug, Smartphone } from '../types/smartphone';
+import { getUpcomingPhonesForBrand } from '../data/upcomingPhones';
+import { BrandLandingSlug, BrandMarketTab, Smartphone } from '../types/smartphone';
 import {
   computeCameraGamingScore,
   getReleaseSortKey,
@@ -38,6 +41,7 @@ interface HomePageProps {
   initialFeature?: FeatureFilter;
   initialSort?: SortOption;
   initialPage?: number;
+  initialTab?: BrandMarketTab;
   isCatalogView?: boolean;
   isLoadingCatalog?: boolean;
   onSelectPhone: (slug: string) => void;
@@ -64,6 +68,7 @@ export function buildCatalogUrl(
     feature: FeatureFilter;
     sort: SortOption;
     pageNumber?: number;
+    tab?: BrandMarketTab;
   },
   isHomeBase: boolean
 ): string {
@@ -74,6 +79,11 @@ export function buildCatalogUrl(
       ? '/'
       : '/phones';
   const params = new URLSearchParams();
+  if (paramsState.brand !== 'all' && paramsState.tab === 'coming-soon') {
+    params.set('tab', 'coming-soon');
+    const qsTab = params.toString();
+    return qsTab ? `${base}?${qsTab}` : base;
+  }
   const trimmed = paramsState.query.trim();
   if (trimmed) params.set('q', trimmed);
   if (paramsState.budget !== 'all') params.set('budget', paramsState.budget);
@@ -118,6 +128,7 @@ export function HomePage({
   initialFeature = 'all',
   initialSort = 'popular',
   initialPage = 1,
+  initialTab = 'current-market',
   isCatalogView = false,
   isLoadingCatalog = false,
   onSelectPhone,
@@ -125,6 +136,7 @@ export function HomePage({
   onNavigate,
 }: HomePageProps) {
   const [selectedBrand, setSelectedBrand] = useState<BrandLandingSlug | 'all'>(initialBrand);
+  const [activeMarketTab, setActiveMarketTab] = useState<BrandMarketTab>(initialTab);
   const [searchInput, setSearchInput] = useState(initialQuery);
   const [heroSearch, setHeroSearch] = useState(initialQuery);
   const [budget, setBudget] = useState<PriceRangeKey>(initialBudget);
@@ -145,6 +157,10 @@ export function HomePage({
   useEffect(() => {
     setSelectedBrand(initialBrand);
   }, [initialBrand]);
+
+  useEffect(() => {
+    setActiveMarketTab(initialBrand === 'all' ? 'current-market' : initialTab);
+  }, [initialBrand, initialTab]);
 
   useEffect(() => {
     setSearchInput((prev) => (prev.trim() === initialQuery.trim() ? prev : initialQuery));
@@ -177,6 +193,19 @@ export function HomePage({
 
   const activeBrandMeta = useMemo(
     () => (selectedBrand !== 'all' ? getBrandLandingMeta(selectedBrand) : undefined),
+    [selectedBrand]
+  );
+
+  const brandCurrentMarketCount = useMemo(
+    () =>
+      selectedBrand !== 'all'
+        ? phones.filter((p) => matchesBrandLandingFilter(p, selectedBrand)).length
+        : phones.length,
+    [phones, selectedBrand]
+  );
+
+  const brandUpcomingPhones = useMemo(
+    () => (selectedBrand !== 'all' ? getUpcomingPhonesForBrand(selectedBrand) : []),
     [selectedBrand]
   );
 
@@ -375,6 +404,7 @@ export function HomePage({
 
   const handleBrandTab = (slug: BrandLandingSlug | 'all') => {
     setSelectedBrand(slug);
+    setActiveMarketTab('current-market');
     setCurrentPage(1);
     const nextState = {
       brand: slug,
@@ -386,10 +416,33 @@ export function HomePage({
       feature: featureFilter,
       sort: sortBy,
       pageNumber: 1,
+      tab: 'current-market' as BrandMarketTab,
     };
     onNavigate(buildCatalogUrl(nextState, false), {
       scrollTop: !isCatalogView,
     });
+  };
+
+  const handleMarketTabChange = (nextTab: BrandMarketTab) => {
+    if (selectedBrand === 'all') return;
+    setActiveMarketTab(nextTab);
+    setCurrentPage(1);
+    const nextUrl = buildCatalogUrl(
+      {
+        brand: selectedBrand,
+        query: nextTab === 'current-market' ? searchInput : '',
+        budget: nextTab === 'current-market' ? budget : 'all',
+        network: nextTab === 'current-market' ? networkFilter : 'all',
+        pta: nextTab === 'current-market' ? ptaFilter : 'all',
+        ram: nextTab === 'current-market' ? ramFilter : 'all',
+        feature: nextTab === 'current-market' ? featureFilter : 'all',
+        sort: nextTab === 'current-market' ? sortBy : 'popular',
+        pageNumber: 1,
+        tab: nextTab,
+      },
+      false
+    );
+    onNavigate(nextUrl, { scrollTop: false, replace: false });
   };
 
   const activeSpecFilterCount =
@@ -407,6 +460,7 @@ export function HomePage({
 
   const resetFilters = () => {
     setSelectedBrand('all');
+    setActiveMarketTab('current-market');
     setSearchInput('');
     setHeroSearch('');
     setBudget('all');
@@ -538,8 +592,7 @@ export function HomePage({
               <div className="lg:col-span-6">
                 <div className="relative h-full min-h-[260px] lg:min-h-[380px] rounded-xl overflow-hidden bg-[var(--ds-hero-card-bg)] border border-[var(--ds-hero-border)] shadow-[0_20px_48px_-14px_rgba(37,99,235,0.28)]">
                   <img
-                    src="/src/assets/images/hero_smartphones_pakistan_1796114072853.webp"
-                    srcSet="/src/assets/images/hero_smartphones_pakistan_1796114072853-800w.webp 800w, /src/assets/images/hero_smartphones_pakistan_1796114072853.webp 1376w"
+                    src="/assets/aistudio/IMG-20261219-WA4206_618e209d.jpg"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     width={1376}
                     height={768}
@@ -930,7 +983,9 @@ export function HomePage({
                   Browse Smartphones
                 </h2>
                 <p className="text-sm text-[var(--ds-text-muted)] mt-0.5">
-                  {filteredPhones.length === 0
+                  {selectedBrand !== 'all' && activeMarketTab === 'coming-soon'
+                    ? `Tracking upcoming, expected & rumored ${activeBrandMeta?.name ?? 'brand'} smartphones`
+                    : filteredPhones.length === 0
                     ? 'No matching devices found'
                     : selectedBrand === 'samsung'
                     ? 'Showing all Samsung smartphones across Galaxy S, Z Fold/Flip, A, and M series'
@@ -942,7 +997,7 @@ export function HomePage({
                 </p>
               </div>
 
-              {hasAnyFilter && (
+              {hasAnyFilter && !(selectedBrand !== 'all' && activeMarketTab === 'coming-soon') && (
                 <button
                   type="button"
                   onClick={resetFilters}
@@ -994,10 +1049,23 @@ export function HomePage({
               })}
             </nav>
 
-            {/* Primary Search, Budget, Sort & Spec Filters Toggle */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
-              <div className="sm:col-span-2 lg:col-span-5 relative">
-                <Search className="w-4 h-4 text-[var(--ds-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            {/* Two-Tab System (Current Market & Coming Soon) on Every Brand Page */}
+            {selectedBrand !== 'all' && activeBrandMeta && (
+              <BrandMarketTabs
+                brandSlug={selectedBrand}
+                brandName={activeBrandMeta.name}
+                activeTab={activeMarketTab}
+                currentMarketCount={brandCurrentMarketCount}
+                comingSoonCount={brandUpcomingPhones.length}
+                onTabChange={handleMarketTabChange}
+              />
+            )}
+
+            {/* Primary Search, Budget, Sort & Spec Filters Toggle (Current Market Only) */}
+            {(selectedBrand === 'all' || activeMarketTab === 'current-market') && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
+                <div className="sm:col-span-2 lg:col-span-5 relative">
+                  <Search className="w-4 h-4 text-[var(--ds-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="search"
                   value={searchInput}
@@ -1006,76 +1074,77 @@ export function HomePage({
                   aria-label="Filter phones by name or specifications"
                   className="w-full h-11 pl-10 pr-10 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-sm text-[var(--ds-text)] placeholder:text-[var(--ds-text-muted)] focus:border-[var(--ds-accent)] focus-visible:ring-2 focus-visible:ring-[var(--ds-accent)]/25"
                 />
-                {searchInput.trim().length > 0 && (
+                  {searchInput.trim().length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => handleSearchChange('')}
+                      aria-label="Clear search query"
+                      className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 inline-flex items-center justify-center rounded-md text-[var(--ds-text-muted)] hover:text-[var(--ds-text)] hover:bg-[var(--ds-surface-subtle)] cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+
+                <div className="lg:col-span-3">
+                  <select
+                    value={budget}
+                    onChange={(e) => handleBudgetChange(e.target.value as PriceRangeKey)}
+                    aria-label="Filter by PKR budget"
+                    className="w-full h-11 px-3 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-sm text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
+                  >
+                    {PRICE_RANGES.map((range) => (
+                      <option key={range.key} value={range.key}>
+                        {range.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="lg:col-span-2">
+                  <select
+                    value={sortBy}
+                    onChange={(e) => {
+                      const next = e.target.value as SortOption;
+                      setSortBy(next);
+                      setCurrentPage(1);
+                      syncUrlParams({ sort: next, pageNumber: 1 });
+                    }}
+                    aria-label="Sort smartphones"
+                    className="w-full h-11 px-3 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-sm text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
+                  >
+                    <option value="popular">Sort: Popular</option>
+                    <option value="latest">Sort: Latest Releases</option>
+                    <option value="camera-gaming">Sort: Camera &amp; Gaming</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="battery-desc">Battery: Largest</option>
+                    <option value="camera-desc">Camera: Highest MP</option>
+                  </select>
+                </div>
+
+                <div className="sm:col-span-2 lg:col-span-2">
                   <button
                     type="button"
-                    onClick={() => handleSearchChange('')}
-                    aria-label="Clear search query"
-                    className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 inline-flex items-center justify-center rounded-md text-[var(--ds-text-muted)] hover:text-[var(--ds-text)] hover:bg-[var(--ds-surface-subtle)] cursor-pointer"
+                    aria-expanded={specFiltersOpen}
+                    onClick={() => setSpecFiltersOpen((prev) => !prev)}
+                    className={`w-full h-11 px-3 inline-flex items-center justify-center gap-2 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
+                      specFiltersOpen || activeSpecFilterCount > 0
+                        ? 'bg-[var(--ds-accent-soft)] border-[var(--ds-accent)] text-[var(--ds-accent-text)]'
+                        : 'bg-[var(--ds-surface)] border-[var(--ds-border-strong)] text-[var(--ds-text-secondary)] hover:border-[var(--ds-accent)]'
+                    }`}
                   >
-                    <X className="w-4 h-4" />
+                    <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
+                    <span>
+                      Spec Filters{activeSpecFilterCount > 0 ? ` (${activeSpecFilterCount})` : ''}
+                    </span>
                   </button>
-                )}
+                </div>
               </div>
-
-              <div className="lg:col-span-3">
-                <select
-                  value={budget}
-                  onChange={(e) => handleBudgetChange(e.target.value as PriceRangeKey)}
-                  aria-label="Filter by PKR budget"
-                  className="w-full h-11 px-3 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-sm text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
-                >
-                  {PRICE_RANGES.map((range) => (
-                    <option key={range.key} value={range.key}>
-                      {range.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="lg:col-span-2">
-                <select
-                  value={sortBy}
-                  onChange={(e) => {
-                    const next = e.target.value as SortOption;
-                    setSortBy(next);
-                    setCurrentPage(1);
-                    syncUrlParams({ sort: next, pageNumber: 1 });
-                  }}
-                  aria-label="Sort smartphones"
-                  className="w-full h-11 px-3 bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] rounded-lg text-sm text-[var(--ds-text)] focus:border-[var(--ds-accent)]"
-                >
-                  <option value="popular">Sort: Popular</option>
-                  <option value="latest">Sort: Latest Releases</option>
-                  <option value="camera-gaming">Sort: Camera &amp; Gaming</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                  <option value="battery-desc">Battery: Largest</option>
-                  <option value="camera-desc">Camera: Highest MP</option>
-                </select>
-              </div>
-
-              <div className="sm:col-span-2 lg:col-span-2">
-                <button
-                  type="button"
-                  aria-expanded={specFiltersOpen}
-                  onClick={() => setSpecFiltersOpen((prev) => !prev)}
-                  className={`w-full h-11 px-3 inline-flex items-center justify-center gap-2 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
-                    specFiltersOpen || activeSpecFilterCount > 0
-                      ? 'bg-[var(--ds-accent-soft)] border-[var(--ds-accent)] text-[var(--ds-accent-text)]'
-                      : 'bg-[var(--ds-surface)] border-[var(--ds-border-strong)] text-[var(--ds-text-secondary)] hover:border-[var(--ds-accent)]'
-                  }`}
-                >
-                  <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
-                  <span>
-                    Spec Filters{activeSpecFilterCount > 0 ? ` (${activeSpecFilterCount})` : ''}
-                  </span>
-                </button>
-              </div>
-            </div>
+            )}
 
             {/* Expandable Specification Filters (Network, PTA Status, RAM, Key Hardware) */}
-            {specFiltersOpen && (
+            {(selectedBrand === 'all' || activeMarketTab === 'current-market') && specFiltersOpen && (
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 p-3.5 bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl">
                 <div>
                   <label htmlFor="filter-network" className="block text-[11px] font-medium text-[var(--ds-text-muted)] mb-1">
@@ -1168,153 +1237,190 @@ export function HomePage({
             )}
           </div>
 
-          {/* Phone Grid Results */}
-          <div
-            id="catalog-results"
-            aria-busy={isLoadingCatalog && phones.length === 0}
-          >
-            {isLoadingCatalog && phones.length === 0 ? (
-              <div
-                className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-5"
-                aria-label="Loading smartphones"
-              >
-                {Array.from({ length: 8 }).map((_, idx) => (
-                  <div
-                    key={idx}
-                    className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-3 sm:p-5 animate-pulse space-y-4"
-                  >
-                    <div className="h-36 sm:h-44 [background:var(--ds-card-stage)] rounded-lg" />
-                    <div className="h-4 w-2/3 bg-[var(--ds-border)] rounded" />
-                    <div className="h-3 w-1/2 bg-[var(--ds-surface-subtle)] rounded" />
-                    <div className="h-8 w-full bg-[var(--ds-surface-subtle)] rounded-lg" />
-                  </div>
-                ))}
-              </div>
-            ) : paginatedPhones.length > 0 ? (
-              <>
-                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
-                  {paginatedPhones.map((phone) => (
-                    <PhoneCard
-                      key={phone.id}
-                      phone={phone}
-                      isCompared={compareIds.includes(phone.id)}
-                      onSelectPhone={onSelectPhone}
-                      onToggleCompare={onToggleCompare}
-                    />
+          {/* Tab Panel: Coming Soon OR Current Market Phone Grid */}
+          {selectedBrand !== 'all' && activeBrandMeta && activeMarketTab === 'coming-soon' ? (
+            <BrandComingSoonSection
+              brandSlug={selectedBrand}
+              brandName={activeBrandMeta.name}
+              upcomingPhones={brandUpcomingPhones}
+              currentMarketCount={brandCurrentMarketCount}
+              onSelectUpcomingPhone={(path) => onNavigate(path)}
+              onSwitchToCurrentMarket={() => handleMarketTabChange('current-market')}
+            />
+          ) : (
+            <div
+              id={selectedBrand !== 'all' ? 'catalog-tabpanel-current-market' : 'catalog-results'}
+              role={selectedBrand !== 'all' ? 'tabpanel' : undefined}
+              aria-labelledby={
+                selectedBrand !== 'all' ? `brand-market-tab-current-${selectedBrand}` : undefined
+              }
+              aria-busy={isLoadingCatalog && phones.length === 0}
+            >
+              {isLoadingCatalog && phones.length === 0 ? (
+                <div
+                  className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-5"
+                  aria-label="Loading smartphones"
+                >
+                  {Array.from({ length: 8 }).map((_, idx) => (
+                    <div
+                      key={idx}
+                      className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-3 sm:p-5 animate-pulse space-y-4"
+                    >
+                      <div className="h-36 sm:h-44 [background:var(--ds-card-stage)] rounded-lg" />
+                      <div className="h-4 w-2/3 bg-[var(--ds-border)] rounded" />
+                      <div className="h-3 w-1/2 bg-[var(--ds-surface-subtle)] rounded" />
+                      <div className="h-8 w-full bg-[var(--ds-surface-subtle)] rounded-lg" />
+                    </div>
                   ))}
                 </div>
+              ) : paginatedPhones.length > 0 ? (
+                <>
+                  <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
+                    {paginatedPhones.map((phone) => (
+                      <PhoneCard
+                        key={phone.id}
+                        phone={phone}
+                        isCompared={compareIds.includes(phone.id)}
+                        onSelectPhone={onSelectPhone}
+                        onToggleCompare={onToggleCompare}
+                      />
+                    ))}
+                  </div>
 
-                {totalPages > 1 && (
-                  <nav
-                    aria-label="Catalog pagination"
-                    className="mt-10 pt-6 border-t border-[var(--ds-border)] flex flex-col sm:flex-row items-center justify-between gap-4"
-                  >
-                    <p className="text-xs text-[var(--ds-text-muted)] font-mono tabular-nums">
-                      Page {safePage} of {totalPages}
-                    </p>
-                    <div className="flex flex-wrap items-center justify-center gap-1.5">
-                      {safePage > 1 ? (
-                        <a
-                          href={buildPageHref(safePage - 1)}
-                          rel="prev"
-                          onClick={(e) => {
-                            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                              e.preventDefault();
-                              handlePageChange(safePage - 1);
-                            }
-                          }}
-                          className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-sm font-medium text-[var(--ds-text)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] transition-colors"
-                        >
-                          <ChevronLeft className="w-4 h-4" />
-                          <span>Previous</span>
-                        </a>
-                      ) : (
-                        <span
-                          aria-disabled="true"
-                          className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-sm font-medium text-[var(--ds-text)] opacity-45 pointer-events-none"
-                        >
-                          <ChevronLeft className="w-4 h-4" />
-                          <span>Previous</span>
-                        </span>
-                      )}
-
-                      {paginationTokens.map((token, idx) =>
-                        token === 'ellipsis' ? (
-                          <span
-                            key={`ellipsis-${idx}`}
-                            aria-hidden="true"
-                            className="min-h-[44px] px-2 inline-flex items-center text-sm text-[var(--ds-text-subtle)]"
-                          >
-                            …
-                          </span>
-                        ) : (
+                  {totalPages > 1 && (
+                    <nav
+                      aria-label="Catalog pagination"
+                      className="mt-10 pt-6 border-t border-[var(--ds-border)] flex flex-col sm:flex-row items-center justify-between gap-4"
+                    >
+                      <p className="text-xs text-[var(--ds-text-muted)] font-mono tabular-nums">
+                        Page {safePage} of {totalPages}
+                      </p>
+                      <div className="flex flex-wrap items-center justify-center gap-1.5">
+                        {safePage > 1 ? (
                           <a
-                            key={token}
-                            href={buildPageHref(token)}
-                            aria-current={token === safePage ? 'page' : undefined}
+                            href={buildPageHref(safePage - 1)}
+                            rel="prev"
                             onClick={(e) => {
                               if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                                 e.preventDefault();
-                                handlePageChange(token);
+                                handlePageChange(safePage - 1);
                               }
                             }}
-                            className={`min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center rounded-lg border text-sm font-mono tabular-nums font-medium transition-colors ${
-                              token === safePage
-                                ? 'bg-[var(--ds-accent)] border-[var(--ds-accent)] text-white'
-                                : 'bg-[var(--ds-surface)] border-[var(--ds-border-strong)] text-[var(--ds-text)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)]'
-                            }`}
+                            className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-sm font-medium text-[var(--ds-text)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] transition-colors"
                           >
-                            {token}
+                            <ChevronLeft className="w-4 h-4" />
+                            <span>Previous</span>
                           </a>
-                        )
-                      )}
+                        ) : (
+                          <span
+                            aria-disabled="true"
+                            className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-sm font-medium text-[var(--ds-text)] opacity-45 pointer-events-none"
+                          >
+                            <ChevronLeft className="w-4 h-4" />
+                            <span>Previous</span>
+                          </span>
+                        )}
 
-                      {safePage < totalPages ? (
-                        <a
-                          href={buildPageHref(safePage + 1)}
-                          rel="next"
-                          onClick={(e) => {
-                            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                              e.preventDefault();
-                              handlePageChange(safePage + 1);
-                            }
-                          }}
-                          className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-sm font-medium text-[var(--ds-text)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] transition-colors"
-                        >
-                          <span>Next</span>
-                          <ChevronRight className="w-4 h-4" />
-                        </a>
-                      ) : (
-                        <span
-                          aria-disabled="true"
-                          className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-sm font-medium text-[var(--ds-text)] opacity-45 pointer-events-none"
-                        >
-                          <span>Next</span>
-                          <ChevronRight className="w-4 h-4" />
-                        </span>
-                      )}
+                        {paginationTokens.map((token, idx) =>
+                          token === 'ellipsis' ? (
+                            <span
+                              key={`ellipsis-${idx}`}
+                              aria-hidden="true"
+                              className="min-h-[44px] px-2 inline-flex items-center text-sm text-[var(--ds-text-subtle)]"
+                            >
+                              …
+                            </span>
+                          ) : (
+                            <a
+                              key={token}
+                              href={buildPageHref(token)}
+                              aria-current={token === safePage ? 'page' : undefined}
+                              onClick={(e) => {
+                                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                                  e.preventDefault();
+                                  handlePageChange(token);
+                                }
+                              }}
+                              className={`min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center rounded-lg border text-sm font-mono tabular-nums font-medium transition-colors ${
+                                token === safePage
+                                  ? 'bg-[var(--ds-accent)] border-[var(--ds-accent)] text-white'
+                                  : 'bg-[var(--ds-surface)] border-[var(--ds-border-strong)] text-[var(--ds-text)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)]'
+                              }`}
+                            >
+                              {token}
+                            </a>
+                          )
+                        )}
+
+                        {safePage < totalPages ? (
+                          <a
+                            href={buildPageHref(safePage + 1)}
+                            rel="next"
+                            onClick={(e) => {
+                              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                                e.preventDefault();
+                                handlePageChange(safePage + 1);
+                              }
+                            }}
+                            className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-sm font-medium text-[var(--ds-text)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] transition-colors"
+                          >
+                            <span>Next</span>
+                            <ChevronRight className="w-4 h-4" />
+                          </a>
+                        ) : (
+                          <span
+                            aria-disabled="true"
+                            className="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-sm font-medium text-[var(--ds-text)] opacity-45 pointer-events-none"
+                          >
+                            <span>Next</span>
+                            <ChevronRight className="w-4 h-4" />
+                          </span>
+                        )}
+                      </div>
+                    </nav>
+                  )}
+
+                  {selectedBrand !== 'all' && activeBrandMeta && brandUpcomingPhones.length > 0 && (
+                    <div className="mt-8 pt-6 border-t border-[var(--ds-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <p className="text-xs sm:text-sm text-[var(--ds-text-muted)]">
+                        Looking ahead? Explore {brandUpcomingPhones.length} expected &amp; rumored upcoming {activeBrandMeta.name} releases.
+                      </p>
+                      <a
+                        href={`/brand/${selectedBrand}?tab=coming-soon`}
+                        onClick={(e) => {
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                            e.preventDefault();
+                            handleMarketTabChange('coming-soon');
+                            document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+                          }
+                        }}
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-lg border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] hover:border-[var(--ds-accent)] text-xs sm:text-sm font-medium text-[var(--ds-accent-text)] transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <span>View Coming Soon ({brandUpcomingPhones.length})</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </a>
                     </div>
-                  </nav>
-                )}
-              </>
-            ) : (
-              <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-12 text-center">
-                <h3 className="font-display text-lg font-semibold text-[var(--ds-text)]">
-                  No smartphones match these filters
-                </h3>
-                <p className="text-sm text-[var(--ds-text-muted)] mt-1">
-                  Try clearing your search term or relaxing one of the specification or budget filters.
-                </p>
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className="mt-4 px-5 min-h-[44px] text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg transition-colors cursor-pointer"
-                >
-                  Show All Smartphones
-                </button>
-              </div>
-            )}
-          </div>
+                  )}
+                </>
+              ) : (
+                <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-12 text-center">
+                  <h3 className="font-display text-lg font-semibold text-[var(--ds-text)]">
+                    No smartphones match these filters
+                  </h3>
+                  <p className="text-sm text-[var(--ds-text-muted)] mt-1">
+                    Try clearing your search term or relaxing one of the specification or budget filters.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="mt-4 px-5 min-h-[44px] text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg transition-colors cursor-pointer"
+                  >
+                    Show All Smartphones
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </section>
       )}
 

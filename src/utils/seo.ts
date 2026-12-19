@@ -1,7 +1,13 @@
 import { getBrandMeta } from '../data/brands';
 import { imageMediaRepository } from '../services/imageMediaRepository';
 import { MarketDeviceCondition, MarketPriceRangeEntry } from '../types/marketPrice';
-import { BrandLandingSlug, BrandSlug, DeviceCondition, Smartphone } from '../types/smartphone';
+import {
+  BrandLandingSlug,
+  BrandSlug,
+  DeviceCondition,
+  Smartphone,
+  UpcomingPhone,
+} from '../types/smartphone';
 import {
   formatPkr,
   formatPriceRangePkr,
@@ -983,4 +989,100 @@ export function resolveCatalogListingSeo(params: {
     ),
   };
 }
+
+export function isImportedUpcomingPhone(
+  phone: Pick<UpcomingPhone, 'brandSlug' | 'model' | 'isSamsungFlagship'>
+): boolean {
+  return (
+    isImportedSeoModel({ brandSlug: phone.brandSlug, model: phone.model }) ||
+    (phone.brandSlug === 'samsung' && phone.isSamsungFlagship === true)
+  );
+}
+
+export function resolveUpcomingSeoYear(
+  phone: Pick<UpcomingPhone, 'expectedLaunch' | 'internalResearch'>
+): string {
+  const launchMatch = phone.expectedLaunch.match(/\b(20\d{2})\b/);
+  if (launchMatch?.[1]) {
+    return launchMatch[1];
+  }
+  const baseText = `${phone.internalResearch.basedOnModel ?? ''} ${phone.internalResearch.verificationNote ?? ''}`;
+  const baseMatch = baseText.match(/\b(20\d{2})\b/);
+  if (baseMatch?.[1]) {
+    const parsedYear = Number.parseInt(baseMatch[1], 10);
+    return String(parsedYear + 1);
+  }
+  return '2027';
+}
+
+const FORBIDDEN_UPCOMING_TITLE_WORDS = /\b(upcoming|expected|rumored|estimated|coming soon|launch)\b/gi;
+
+export function buildUpcomingPhoneSeoTitle(phone: UpcomingPhone): string {
+  const rawName = getPhoneSeoDisplayName({
+    brand: phone.brand,
+    brandSlug: phone.brandSlug,
+    model: phone.model,
+  });
+  const seoName = rawName.replace(FORBIDDEN_UPCOMING_TITLE_WORDS, '').replace(/\s{2,}/g, ' ').trim();
+  const year = resolveUpcomingSeoYear(phone);
+
+  if (isImportedUpcomingPhone(phone)) {
+    return `${seoName} Price in Pakistan ${year} – PTA Approved, Non-PTA & Specifications | DialSpecs`;
+  }
+
+  return `${seoName} Price in Pakistan ${year} & Specifications | DialSpecs`;
+}
+
+export function buildUpcomingPhoneSeoDescription(phone: UpcomingPhone): string {
+  const seoName = getPhoneSeoDisplayName({
+    brand: phone.brand,
+    brandSlug: phone.brandSlug,
+    model: phone.model,
+  });
+  const year = resolveUpcomingSeoYear(phone);
+  const ds = phone.detailedSpecs;
+
+  const specSnippets: string[] = [];
+  if (ds?.display.value && ds.display.level !== 'Not available yet') {
+    specSnippets.push(ds.display.value.split(',')[0].trim());
+  } else if (phone.highlightSpecs[0]?.value) {
+    specSnippets.push(phone.highlightSpecs[0].value);
+  }
+  if (ds?.chipset.value && ds.chipset.level !== 'Not available yet') {
+    specSnippets.push(ds.chipset.value.replace(/\s*\([^)]*\)/g, '').trim());
+  }
+  if (ds?.mainCamera.value && ds.mainCamera.level !== 'Not available yet') {
+    specSnippets.push(ds.mainCamera.value);
+  }
+  if (ds?.battery.value && ds.battery.level !== 'Not available yet') {
+    specSnippets.push(`${ds.battery.value} battery`);
+  }
+
+  const hardwareSummary =
+    specSnippets.length > 0
+      ? specSnippets.slice(0, 4).join(', ')
+      : phone.highlightSpecs
+          .map((h) => h.value)
+          .filter(Boolean)
+          .slice(0, 3)
+          .join(', ');
+
+  const statusLabel = phone.status.toLowerCase();
+  const hasEstimatedPrice =
+    Boolean(phone.expectedPriceRangePkr) &&
+    !phone.expectedPriceRangePkr!.toLowerCase().startsWith('not available yet');
+
+  if (isImportedUpcomingPhone(phone)) {
+    const ptaOutlook = hasEstimatedPrice
+      ? `Estimated Pakistan range: ${phone.expectedPriceRangePkr}.`
+      : `Estimated PTA and Non-PTA Pakistan pricing will update upon release.`;
+    return `View ${seoName} (${year}) ${statusLabel} specifications and estimated PTA Approved & Non-PTA price outlook in Pakistan: ${hardwareSummary}. ${ptaOutlook} Pre-release details may change on DialSpecs.`;
+  }
+
+  const priceOutlook = hasEstimatedPrice
+    ? `Estimated Pakistan price: ${phone.expectedPriceRangePkr}.`
+    : `Estimated PKR pricing and release schedule (${phone.expectedLaunch}) are unconfirmed.`;
+  return `Check ${seoName} (${year}) ${statusLabel} specs and Pakistan price outlook: ${hardwareSummary}. ${priceOutlook} Rumored specifications may change before official release on DialSpecs.`;
+}
+
 

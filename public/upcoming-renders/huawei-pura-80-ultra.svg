@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Huawei Huawei Pura 80 Ultra concept render">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="backG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c1917"/>
+      <stop offset="100%" stop-color="#0c0a09"/>
+    </linearGradient>
+    <linearGradient id="frameG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d6d3d1"/>
+      <stop offset="50%" stop-color="#f8fafc" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#78716c"/>
+    </linearGradient>
+    <linearGradient id="wallG" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#292524"/>
+      <stop offset="52%" stop-color="#ca8a04"/>
+      <stop offset="100%" stop-color="#fef08a"/>
+    </linearGradient>
+    <linearGradient id="metalRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="272" cy="530" rx="115" ry="18" fill="#0f172a" opacity="0.12"/>
+  <ellipse cx="528" cy="530" rx="115" ry="18" fill="#0f172a" opacity="0.14"/>
+
+  <!-- Left: Rear Hardware Chassis -->
+  <g filter="url(#shadow)">
+    <rect x="160" y="64" width="224" height="448" rx="34" fill="url(#frameG)"/>
+    <rect x="163" y="70" width="218" height="436" rx="28" fill="url(#backG)"/>
+    <rect x="165" y="74" width="8" height="428" rx="4" fill="#ffffff" opacity="0.18"/>
+    
+    
+        <path d="M191 104 Q191 92 205 92 L287 118 Q299 124 293 138 L261 204 Q253 216 239 210 L195 186 Q187 180 187 166 Z" fill="#09090b" stroke="#ca8a04" stroke-width="2"/>
+        
+    <circle cx="223" cy="126" r="19.5" fill="url(#metalRing)"/>
+    <circle cx="223" cy="126" r="17" fill="#0a0f1c"/>
+    <circle cx="223" cy="126" r="9.9" fill="#111b33" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="223" cy="126" r="5.8" fill="#ca8a04" opacity="0.55"/>
+    <circle cx="218.8" cy="121.8" r="2.7" fill="#ffffff" opacity="0.72"/>
+  
+        
+    <circle cx="267" cy="138" r="16.5" fill="url(#metalRing)"/>
+    <circle cx="267" cy="138" r="14" fill="#0a0f1c"/>
+    <circle cx="267" cy="138" r="8.1" fill="#111b33" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="267" cy="138" r="4.8" fill="#ca8a04" opacity="0.55"/>
+    <circle cx="263.5" cy="134.5" r="2.2" fill="#ffffff" opacity="0.72"/>
+  
+        
+    <circle cx="237" cy="176" r="18.5" fill="url(#metalRing)"/>
+    <circle cx="237" cy="176" r="16" fill="#0a0f1c"/>
+    <circle cx="237" cy="176" r="9.3" fill="#111b33" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="237" cy="176" r="5.4" fill="#ca8a04" opacity="0.55"/>
+    <circle cx="233.0" cy="172.0" r="2.6" fill="#ffffff" opacity="0.72"/>
+  
+      
+    <rect x="236" y="458" width="72" height="5" rx="2.5" fill="#ffffff" opacity="0.24"/>
+  </g>
+
+  <!-- Right: Front OLED Display -->
+  <g filter="url(#shadow)">
+    <rect x="416" y="64" width="224" height="448" rx="34" fill="url(#frameG)"/>
+    <rect x="419" y="70" width="218" height="436" rx="28" fill="#090d16"/>
+    <rect x="425" y="77" width="206" height="422" rx="24" fill="url(#wallG)"/>
+    <!-- Abstract luminous glass wave inside wallpaper -->
+    <path d="M425 360 Q528 240 631 320 L631 499 L425 499 Z" fill="#ffffff" opacity="0.12"/>
+    <path d="M425 170 Q510 260 631 150" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+    <!-- Front Selfie Cutout -->
+    <circle cx="528" cy="92" r="5" fill="#090d16"/>
+    <text x="456" y="156" fill="#ffffff" font-family="system-ui,sans-serif" font-size="38" font-weight="600" opacity="0.94">10:08</text>
+  </g>
+</svg>

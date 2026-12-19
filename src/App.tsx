@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { getBrandLandingMeta } from './data/brands';
 import { getSeoGuideBySlug } from './data/seoGuides';
+import { findUpcomingPhoneBySlug, getUpcomingPhoneSlug } from './data/upcomingPhones';
 import { useFirebaseAuth } from './hooks/useFirebaseAuth';
 import { useRouter } from './hooks/useRouter';
 import { AdminPage } from './pages/AdminPage';
@@ -19,6 +20,7 @@ import {
   SortOption,
 } from './pages/HomePage';
 import { PhoneDetailPage } from './pages/PhoneDetailPage';
+import { UpcomingPhoneDetailPage } from './pages/UpcomingPhoneDetailPage';
 import { trackPublicPageView } from './services/analytics';
 import {
   isFirebaseConfigured,
@@ -46,6 +48,8 @@ import {
   buildPhoneProductSchema,
   buildPhoneSeoDescription,
   buildPhoneSeoTitle,
+  buildUpcomingPhoneSeoDescription,
+  buildUpcomingPhoneSeoTitle,
   resolveCatalogListingSeo,
   resolveComparePhonesForSeo,
 } from './utils/seo';
@@ -323,6 +327,11 @@ export default function App() {
     return getSeoGuideBySlug(route.slug);
   }, [route]);
 
+  const activeUpcomingPhone = useMemo(() => {
+    if (route.page !== 'upcoming-phone') return undefined;
+    return findUpcomingPhoneBySlug(route.slug);
+  }, [route]);
+
   // Dynamic SEO title, description, robots, canonical URL, OpenGraph, JSON-LD, and GA4 SPA page views
   useEffect(() => {
     const cleanPathname = window.location.pathname || '/';
@@ -359,6 +368,31 @@ export default function App() {
       applySeo({
         title,
         description: 'The requested smartphone specification page could not be found in the DialSpecs catalog.',
+        path: cleanPathname,
+        robots: 'noindex, nofollow',
+      });
+      trackPublicPageView({ route, title, path: cleanPathname, isNotFoundPhone: true });
+      return;
+    }
+
+    if (route.page === 'upcoming-phone') {
+      if (activeUpcomingPhone) {
+        const upcomingPath = `/upcoming/${getUpcomingPhoneSlug(activeUpcomingPhone)}`;
+        const title = buildUpcomingPhoneSeoTitle(activeUpcomingPhone);
+        const description = buildUpcomingPhoneSeoDescription(activeUpcomingPhone);
+        applySeo({
+          title,
+          description,
+          path: upcomingPath,
+          robots: 'noindex, follow',
+        });
+        trackPublicPageView({ route, title, path: upcomingPath });
+        return;
+      }
+      const title = 'Upcoming Smartphone Not Found (404) – DialSpecs';
+      applySeo({
+        title,
+        description: 'The requested upcoming smartphone page could not be found on DialSpecs.',
         path: cleanPathname,
         robots: 'noindex, nofollow',
       });
@@ -426,8 +460,12 @@ export default function App() {
         pageNumber: route.pageNumber,
         phones,
       });
-      applySeo(seoResult);
-      trackPublicPageView({ route, title: seoResult.title, path: seoResult.path });
+      const finalSeo =
+        route.tab === 'coming-soon'
+          ? { ...seoResult, robots: 'noindex, follow' }
+          : seoResult;
+      applySeo(finalSeo);
+      trackPublicPageView({ route, title: finalSeo.title, path: finalSeo.path });
       return;
     }
 
@@ -515,7 +553,7 @@ export default function App() {
       structuredData: buildHomeSchema(),
     });
     trackPublicPageView({ route, title: homeTitle, path: '/' });
-  }, [route, activePhone, activeGuide, phones, catalogLoading, compareSeoResolution]);
+  }, [route, activePhone, activeUpcomingPhone, activeGuide, phones, catalogLoading, compareSeoResolution]);
 
   const handleToggleCompare = (id: string) => {
     setCompareIds((prev) => {
@@ -707,6 +745,7 @@ export default function App() {
             initialFeature={(route.feature as FeatureFilter) ?? 'all'}
             initialSort={(route.sort as SortOption) ?? 'popular'}
             initialPage={route.pageNumber ?? 1}
+            initialTab={route.page === 'brand' || route.page === 'catalog' ? route.tab ?? 'current-market' : 'current-market'}
             isCatalogView={route.page !== 'home'}
             isLoadingCatalog={catalogLoading}
             onSelectPhone={(slug) => navigate(`/phones/${slug}`)}
@@ -805,6 +844,58 @@ export default function App() {
                 className="px-3.5 min-h-[40px] inline-flex items-center rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface)] hover:border-[var(--ds-accent)] text-[var(--ds-text)]"
               >
                 PTA vs Non-PTA Guide
+              </a>
+            </div>
+          </div>
+        )}
+
+        {route.page === 'upcoming-phone' && activeUpcomingPhone && (
+          <UpcomingPhoneDetailPage
+            key={activeUpcomingPhone.id}
+            upcomingPhone={activeUpcomingPhone}
+            fromBrand={route.fromBrand}
+            allPhones={phones}
+            compareIds={compareIds}
+            onToggleCompare={handleToggleCompare}
+            onNavigate={navigate}
+          />
+        )}
+
+        {route.page === 'upcoming-phone' && !activeUpcomingPhone && (
+          <div className="max-w-3xl mx-auto px-4 py-16 text-center">
+            <p className="text-xs font-mono font-semibold text-[var(--ds-accent-text)] uppercase tracking-wider mb-2">
+              404 · Not Found
+            </p>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ds-text)]">
+              Upcoming Smartphone Not Found
+            </h1>
+            <p className="text-sm text-[var(--ds-text-muted)] mt-2">
+              This pre-launch smartphone entry could not be found in our Coming Soon directory.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="/phones"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    navigate('/phones');
+                  }
+                }}
+                className="inline-flex items-center px-5 min-h-[44px] text-sm font-medium text-white bg-[var(--ds-accent)] hover:bg-[var(--ds-accent-hover)] rounded-lg"
+              >
+                Browse All Smartphones
+              </a>
+              <a
+                href="/"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    navigate('/');
+                  }
+                }}
+                className="inline-flex items-center px-5 min-h-[44px] text-sm font-medium text-[var(--ds-text)] bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] hover:border-[var(--ds-accent)] rounded-lg"
+              >
+                Back to Homepage
               </a>
             </div>
           </div>

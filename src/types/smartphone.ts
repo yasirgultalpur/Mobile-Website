@@ -268,3 +268,76 @@ export interface PhoneImageDiscoveryCandidate {
   detectedContentType?: string;
   notes: string;
 }
+
+export type BrandMarketTab = 'current-market' | 'coming-soon';
+
+export type UpcomingStatus = 'Expected' | 'Rumored' | 'Officially Announced';
+
+export type UpcomingInfoLevel =
+  | 'Rumored'
+  | 'Expected'
+  | 'Estimated'
+  | 'Officially Announced'
+  | 'Not available yet';
+
+export type UpcomingSpecStatus =
+  | 'Officially Confirmed'
+  | 'Rumored & Estimated Specs'
+  | 'Expected & Estimated Specs'
+  | 'Rumored / Partial Specs'
+  | 'Basic Info Only (Not Confirmed)';
+
+export interface UpcomingSpecField {
+  value: string;
+  level: UpcomingInfoLevel;
+}
+
+export interface UpcomingDetailedSpecs {
+  display: UpcomingSpecField;
+  chipset: UpcomingSpecField;
+  ram: UpcomingSpecField;
+  storage: UpcomingSpecField;
+  mainCamera: UpcomingSpecField;
+  ultrawideCamera: UpcomingSpecField;
+  telephotoCamera?: UpcomingSpecField;
+  frontCamera: UpcomingSpecField;
+  battery: UpcomingSpecField;
+  charging: UpcomingSpecField;
+  os: UpcomingSpecField;
+}
+
+export interface UpcomingInternalResearch {
+  basedOnModel?: string;
+  rumoredFields: string[];
+  expectedFields: string[];
+  estimatedFields: string[];
+  verificationNote: string;
+  lastVerifiedAt: string;
+}
+
+export interface UpcomingPhone {
+  id: string;
+  brand: BrandName;
+  brandSlug: BrandSlug;
+  model: string;
+  isSamsungFlagship?: boolean;
+  status: UpcomingStatus;
+  announcementStatus: string;
+  expectedLaunch: string;
+  expectedLaunchLevel: UpcomingInfoLevel;
+  specStatus: UpcomingSpecStatus;
+  hasDetailedSpecs: boolean;
+  highlightSpecs: UpcomingSpecField[];
+  detailedSpecs?: UpcomingDetailedSpecs;
+  expectedPriceRangePkr?: string;
+  expectedNonPtaPriceRangePkr?: string;
+  expectedPriceLevel: 'Estimated' | 'Rumored' | 'Not available yet';
+  pakistanAvailability: string;
+  ptaStatusNote: string;
+  expectedImageUrl?: string;
+  expectedImageLabel?: 'Concept Render' | 'AI Concept Render' | 'Unofficial Render' | 'Official Render';
+  summaryNote: string;
+  /** Strictly for internal provenance & quality control; never displayed publicly as confirmed source claims */
+  internalResearch: UpcomingInternalResearch;
+}
+
