@@ -2801,7 +2801,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year HMD Official / Importer Warranty',
     popularityRank: 259,
-    imageUrl: 'https://cdn.sanity.io/images/nsyec4mj/production/0ff28bb8c1109ed2748a079a7546626b07ce54d3-2474x4000.png?w=800&fm=webp',
+    imageUrl: 'https://fdn2.gsmarena.com/vv/bigpic/hmd-skyline.jpg',
     cameraStyle: 'square-matrix',
     colors: [
       { name: 'Neon Pink', hex: '#D85E8B' },
@@ -2889,7 +2889,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year HMD Official Warranty',
     popularityRank: 260,
-    imageUrl: 'https://cdn.sanity.io/images/nsyec4mj/production/b1301f4a7fbc9992b98d349ef549160ef92e041f-2200x4000.png?w=800&fm=webp',
+    imageUrl: 'https://fdn2.gsmarena.com/vv/bigpic/hmd-fusion.jpg',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Noir', hex: '#23252A' },
@@ -2974,7 +2974,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Nokia / HMD Official Warranty',
     popularityRank: 261,
-    imageUrl: 'https://cdn.sanity.io/images/nsyec4mj/production/98383668705f1a3ae2c868be023afe7f4b173f79-3234x4000.png?w=600&fm=webp',
+    imageUrl: 'https://fdn2.gsmarena.com/vv/bigpic/nokia-g42-5g.jpg',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'So Purple', hex: '#7D6A96' },
@@ -3058,7 +3058,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Nokia / HMD Official Warranty',
     popularityRank: 262,
-    imageUrl: 'https://cdn.sanity.io/images/nsyec4mj/production/69b442eabcf1606bc5534dd66db763370dc6fa53-3254x4000.png?w=600&fm=webp',
+    imageUrl: 'https://fdn2.gsmarena.com/vv/bigpic/nokia-g22-2023.jpg',
     cameraStyle: 'triple-vertical',
     colors: [
       { name: 'Meteor Grey', hex: '#545860' },
@@ -3142,7 +3142,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year HMD Official Warranty',
     popularityRank: 263,
-    imageUrl: 'https://cdn.sanity.io/images/nsyec4mj/production/0358d950fde441ef2105c7437f49f7c069acc17f-1842x4000.png?w=800&fm=webp',
+    imageUrl: 'https://fdn2.gsmarena.com/vv/pics/hmd/hmd-pulse-plus-1.jpg',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Glacier Green', hex: '#68A092' },
@@ -3226,7 +3226,7 @@ export const BATCH_4_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year Nokia / HMD Official Warranty',
     popularityRank: 264,
-    imageUrl: 'https://cdn.sanity.io/images/nsyec4mj/production/e66375cb08c0137a373f83c4b363848bc5197d20-3247x4000.png?w=600&fm=webp',
+    imageUrl: 'https://fdn2.gsmarena.com/vv/bigpic/nokia-c32-2023.jpg',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Charcoal', hex: '#2D3036' },

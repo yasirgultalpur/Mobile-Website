@@ -3973,7 +3973,7 @@ export const EXPANDED_PAKISTAN_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year HMD Official Warranty',
     popularityRank: 62,
-    imageUrl: 'https://cdn.sanity.io/images/nsyec4mj/production/4a317a9cd44d096cc81f1a4dfb70c786f531399a-1886x4000.png?w=800&fm=webp',
+    imageUrl: 'https://fdn2.gsmarena.com/vv/bigpic/hmd-crest.jpg',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Midnight Blue', hex: '#27354D' },
@@ -4056,7 +4056,7 @@ export const EXPANDED_PAKISTAN_PHONES: Smartphone[] = [
     ptaStatus: 'PTA Approved',
     warranty: '1 Year HMD Official Warranty',
     popularityRank: 63,
-    imageUrl: 'https://cdn.sanity.io/images/nsyec4mj/production/7d6c448b41ed57c073d6519379ceb25000793982-1850x4000.png?w=800&fm=webp',
+    imageUrl: 'https://fdn2.gsmarena.com/vv/bigpic/hmd-pulse-pro.jpg',
     cameraStyle: 'dual-ring',
     colors: [
       { name: 'Black Ocean', hex: '#222830' },

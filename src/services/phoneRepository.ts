@@ -22,6 +22,12 @@ import { BATCH_6_PHONES } from '../data/batch6Catalog';
 import { BATCH_7_PHONES } from '../data/batch7Catalog';
 import { BATCH_8_PHONES } from '../data/batch8Catalog';
 import { BATCH_9_PHONES } from '../data/batch9Catalog';
+import { BATCH_10_PHONES } from '../data/batch10Catalog';
+import { BATCH_11_PHONES } from '../data/batch11Catalog';
+import { BATCH_12_PHONES } from '../data/batch12Catalog';
+import { BATCH_13_PHONES } from '../data/batch13Catalog';
+import { BATCH_14_PHONES } from '../data/batch14Catalog';
+import { BATCH_15_PHONES } from '../data/batch15Catalog';
 import { EXPANDED_PAKISTAN_PHONES } from '../data/pakistanCatalog';
 import { INITIAL_PHONES } from '../data/phones';
 import {
@@ -77,6 +83,12 @@ export const DEFAULT_FULL_CATALOG: Smartphone[] = (() => {
     ...BATCH_7_PHONES,
     ...BATCH_8_PHONES,
     ...BATCH_9_PHONES,
+    ...BATCH_10_PHONES,
+    ...BATCH_11_PHONES,
+    ...BATCH_12_PHONES,
+    ...BATCH_13_PHONES,
+    ...BATCH_14_PHONES,
+    ...BATCH_15_PHONES,
   ]) {
     if (!seenIds.has(phone.id) && !seenSlugs.has(phone.slug)) {
       seenIds.add(phone.id);

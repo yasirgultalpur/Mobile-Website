@@ -589,22 +589,26 @@ export function HomePage({
               </div>
 
               {/* Right Studio Hardware Photography (Optimized WebP + explicit dimensions + fetchPriority=high) */}
-              <div className="lg:col-span-6">
-                <div className="relative h-full min-h-[260px] lg:min-h-[380px] rounded-xl overflow-hidden bg-[var(--ds-hero-card-bg)] border border-[var(--ds-hero-border)] shadow-[0_20px_48px_-14px_rgba(37,99,235,0.28)]">
-                  <img
-                    src="/assets/aistudio/IMG-20261219-WA4206_618e209d.jpg"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    width={1376}
-                    height={768}
-                    fetchPriority="high"
-                    decoding="sync"
-                    alt="Modern flagship smartphones arranged on neutral architectural limestone surface"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-center lg:h-full"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#15254D]/82 via-[#15254D]/40 to-transparent p-5 text-white">
-                    <p className="text-xs text-white/90">Featured Flagship Showcase</p>
-                    <p className="font-display text-base font-semibold">
+              <div className="lg:col-span-6 flex items-center">
+                <div className="w-full rounded-xl overflow-hidden bg-[var(--ds-surface)] border border-[var(--ds-hero-border)] shadow-[0_20px_48px_-14px_rgba(37,99,235,0.28)]">
+                  <div className="w-full bg-[var(--ds-surface)]">
+                    <img
+                      src="/assets/aistudio/IMG-20261219-WA4206_618e209d.jpg"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      width={2048}
+                      height={1152}
+                      fetchPriority="high"
+                      decoding="sync"
+                      alt="Modern flagship smartphones arranged on neutral architectural limestone surface"
+                      referrerPolicy="no-referrer"
+                      className="block w-full h-auto aspect-video object-contain"
+                    />
+                  </div>
+                  <div className="border-t border-[var(--ds-hero-border)] bg-[var(--ds-surface)] px-4 py-3.5 sm:px-5 sm:py-4">
+                    <p className="text-xs font-medium text-[var(--ds-hero-kicker)]">
+                      Featured Flagship Showcase
+                    </p>
+                    <p className="font-display text-sm sm:text-base font-semibold text-[var(--ds-hero-text)] mt-0.5">
                       2024–2026 PTA-Approved Flagships &amp; Mid-Range Leaders
                     </p>
                   </div>

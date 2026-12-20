@@ -932,7 +932,7 @@ export function resolveCatalogListingSeo(params: {
     let description: string;
 
     if (effectiveBrand === 'samsung') {
-      title = `Samsung Mobile Prices in Pakistan 2026 & Specifications${pageSuffix} | DialSpecs`;
+      title = `Samsung Mobile Prices in Pakistan 2026 & Specs${pageSuffix} – DialSpecs`;
       description = isPaginatedValid
         ? `Explore Technology with DialSpecs. Browse page ${requestedPage} of all Samsung smartphone prices in Pakistan 2026 across Galaxy S, Galaxy Z Fold/Flip, Galaxy A, and Galaxy M series.`
         : 'Explore Technology with DialSpecs. Browse all 2026 Samsung mobile prices in Pakistan across Galaxy S, Galaxy Z Fold/Flip, Galaxy A, and Galaxy M series with complete specifications.';
@@ -969,7 +969,7 @@ export function resolveCatalogListingSeo(params: {
     };
   }
 
-  const title = `All Smartphone Specifications & PKR Prices 2026${pageSuffix} – DialSpecs`;
+  const title = `Mobile Prices in Pakistan 2026 – Specs & Comparisons${pageSuffix} | DialSpecs`;
   const description = isPaginatedValid
     ? `DialSpecs – Explore Technology. Page ${requestedPage} of smartphone specifications, 2026 PKR market prices, cameras, and battery life across leading mobile brands.`
     : 'DialSpecs – Explore Technology. Filter and compare smartphone specifications, 2026 PKR market prices, cameras, and battery life across leading mobile brands.';

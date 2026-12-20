@@ -2,7 +2,9 @@ import { ArrowLeft, ArrowLeftRight, Check, ExternalLink, Info, Share2, ShieldChe
 import { useEffect, useMemo, useState } from 'react';
 import { PhoneCard } from '../components/PhoneCard';
 import { PhoneGallery } from '../components/PhoneGallery';
+import { PtaTaxCard } from '../components/PtaTaxCard';
 import { getBrandMeta } from '../data/brands';
+import { getPtaTaxEstimate } from '../data/ptaTaxEstimates';
 import {
   MARKET_PRICES_UPDATED_EVENT,
   filterMarketRangesForVariant,
@@ -63,6 +65,7 @@ export function PhoneDetailPage({
   }, []);
 
   const ptaEligible = isPtaEligibleBrand(phone.brandSlug);
+  const ptaTaxEstimate = useMemo(() => getPtaTaxEstimate(phone), [phone]);
   const displayName = getPhoneDisplayName(phone);
   const activeVariant = phone.variants[selectedVariantIdx] ?? phone.variants[0];
   const activePrice = activeVariant?.pricePkr ?? phone.pricePkr;
@@ -510,6 +513,8 @@ export function PhoneDetailPage({
                   </div>
                 </div>
               )}
+
+              {ptaTaxEstimate && <PtaTaxCard estimate={ptaTaxEstimate} />}
 
               <div className="mt-3.5 pt-3 border-t border-[var(--ds-border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ds-text-muted)]">
                 <span className="inline-flex items-center gap-2">
