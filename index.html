@@ -44,6 +44,68 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        if (window.location.pathname !== '/') return;
+        if (!('imageSizes' in HTMLLinkElement.prototype)) return;
+        var sizes =
+          '(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) calc(100vw - 3rem), (max-width: 1279px) calc(50vw - 3.5rem), 584px';
+        function addPreload(type, srcset) {
+          if (window.location.pathname !== '/') return;
+          if (document.querySelector('link[data-hero-preload]')) return;
+          var link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'image';
+          link.type = type;
+          link.imageSrcset = srcset;
+          link.imageSizes = sizes;
+          link.setAttribute('fetchpriority', 'high');
+          link.setAttribute('data-hero-preload', '1');
+          document.head.appendChild(link);
+        }
+        function supportsWebp() {
+          try {
+            var c = document.createElement('canvas');
+            return !!(c.getContext && c.getContext('2d')) &&
+              c.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+          } catch (e) {
+            return false;
+          }
+        }
+        var probe = new Image();
+        var done = false;
+        function fallback() {
+          if (done) return;
+          done = true;
+          if (supportsWebp()) {
+            addPreload(
+              'image/webp',
+              '/assets/showcase/hero-showcase-v1-640.webp 640w, /assets/showcase/hero-showcase-v1-960.webp 960w, /assets/showcase/hero-showcase-v1-1280.webp 1280w, /assets/showcase/hero-showcase-v1-2048.webp 2048w'
+            );
+          } else {
+            addPreload(
+              'image/jpeg',
+              '/assets/showcase/hero-showcase-v1-640.jpg 640w, /assets/showcase/hero-showcase-v1-960.jpg 960w, /assets/showcase/hero-showcase-v1-1280.jpg 1280w, /assets/showcase/hero-showcase-v1-2048.jpg 2048w'
+            );
+          }
+        }
+        probe.onload = function () {
+          if (done) return;
+          if (probe.width > 0 && probe.height > 0) {
+            done = true;
+            addPreload(
+              'image/avif',
+              '/assets/showcase/hero-showcase-v1-640.avif 640w, /assets/showcase/hero-showcase-v1-960.avif 960w, /assets/showcase/hero-showcase-v1-1280.avif 1280w, /assets/showcase/hero-showcase-v1-2048.avif 2048w'
+            );
+          } else {
+            fallback();
+          }
+        };
+        probe.onerror = fallback;
+        probe.src =
+          'data:image/avif;base64,AAAAHGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZgAAARNtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAAA5waXRtAAAAAAABAAAAImlsb2MAAAAAREAAAQABAAAAAAE3AAEAAAAAAAAAFwAAACNpaW5mAAAAAAABAAAAFWluZmUCAAAAAAEAAGF2MDEAAAAAk2lwcnAAAABzaXBjbwAAABNjb2xybmNseAACAAIABoAAAAAMYXYxQ4EADAAAAAAUaXNwZQAAAAAAAAABAAAAAQAAAChjbGFwAAAAAQAAAAEAAAABAAAAAf////EAAAAC////8QAAAAIAAAAQcGl4aQAAAAADCAgIAAAAGGlwbWEAAAAAAAAAAQABBYGCA4SFAAAAH21kYXQSAAoFGAAGhCAyDBfwAABIAAAAsBKaqA==';
+      })();
+    </script>
     <script id="structured-data" type="application/ld+json">
       {
         "@context": "https://schema.org",

@@ -588,21 +588,33 @@ export function HomePage({
                 </div>
               </div>
 
-              {/* Right Studio Hardware Photography (Optimized WebP + explicit dimensions + fetchPriority=high) */}
+              {/* Right Showcase Banner (Responsive AVIF/WebP/progressive JPEG + explicit 16:9 dimensions + fetchPriority=high) */}
               <div className="lg:col-span-6 flex items-center">
                 <div className="w-full rounded-xl overflow-hidden bg-[var(--ds-surface)] border border-[var(--ds-hero-border)] shadow-[0_20px_48px_-14px_rgba(37,99,235,0.28)]">
                   <div className="w-full bg-[var(--ds-surface)]">
-                    <img
-                      src="/assets/aistudio/IMG-20261219-WA4206_618e209d.jpg"
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      width={2048}
-                      height={1152}
-                      fetchPriority="high"
-                      decoding="sync"
-                      alt="Modern flagship smartphones arranged on neutral architectural limestone surface"
-                      referrerPolicy="no-referrer"
-                      className="block w-full h-auto aspect-video object-contain"
-                    />
+                    <picture className="block w-full">
+                      <source
+                        type="image/avif"
+                        srcSet="/assets/showcase/hero-showcase-v1-640.avif 640w, /assets/showcase/hero-showcase-v1-960.avif 960w, /assets/showcase/hero-showcase-v1-1280.avif 1280w, /assets/showcase/hero-showcase-v1-2048.avif 2048w"
+                        sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) calc(100vw - 3rem), (max-width: 1279px) calc(50vw - 3.5rem), 584px"
+                      />
+                      <source
+                        type="image/webp"
+                        srcSet="/assets/showcase/hero-showcase-v1-640.webp 640w, /assets/showcase/hero-showcase-v1-960.webp 960w, /assets/showcase/hero-showcase-v1-1280.webp 1280w, /assets/showcase/hero-showcase-v1-2048.webp 2048w"
+                        sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) calc(100vw - 3rem), (max-width: 1279px) calc(50vw - 3.5rem), 584px"
+                      />
+                      <img
+                        src="/assets/showcase/hero-showcase-v1-1280.jpg"
+                        srcSet="/assets/showcase/hero-showcase-v1-640.jpg 640w, /assets/showcase/hero-showcase-v1-960.jpg 960w, /assets/showcase/hero-showcase-v1-1280.jpg 1280w, /assets/showcase/hero-showcase-v1-2048.jpg 2048w"
+                        sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) calc(100vw - 3rem), (max-width: 1279px) calc(50vw - 3.5rem), 584px"
+                        width={2048}
+                        height={1152}
+                        fetchPriority="high"
+                        decoding="sync"
+                        alt="Modern flagship smartphones arranged on neutral architectural limestone surface"
+                        className="block w-full h-auto aspect-video object-contain"
+                      />
+                    </picture>
                   </div>
                   <div className="border-t border-[var(--ds-hero-border)] bg-[var(--ds-surface)] px-4 py-3.5 sm:px-5 sm:py-4">
                     <p className="text-xs font-medium text-[var(--ds-hero-kicker)]">
