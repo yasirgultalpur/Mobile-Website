@@ -666,7 +666,7 @@ export function buildGuideSchema(params: {
           '@type': 'ListItem',
           position: 2,
           name: 'Guides & Best Phones',
-          item: `${origin}/#guides`,
+          item: `${origin}/phones`,
         },
         {
           '@type': 'ListItem',
@@ -777,66 +777,26 @@ export function buildCompareSeo(comparedPhones: Smartphone[], canonicalPath = '/
 }
 
 const IMPORTED_BRAND_SEO_TITLES: Partial<Record<BrandLandingSlug, string>> = {
-  'google-pixel':
-    'Google Pixel Mobile Prices in Pakistan 2026 – PTA Approved, Non-PTA, CPID & Specifications',
-  apple:
-    'Apple iPhone Prices in Pakistan 2026 – PTA Approved, Non-PTA, CPID & Specifications',
-  'samsung-flagships':
-    'Samsung Flagship Mobile Prices in Pakistan 2026 – PTA Approved, Non-PTA, CPID & Specifications',
-  oneplus:
-    'OnePlus Mobile Prices in Pakistan 2026 – PTA Approved, Non-PTA, CPID & Specifications',
-  motorola:
-    'Motorola Mobile Prices in Pakistan 2026 – PTA Approved, Non-PTA, CPID & Specifications',
+  'google-pixel': 'Google Pixel Price in Pakistan 2026 – PTA & Non-PTA',
+  apple: 'Apple iPhone Price in Pakistan 2026 – PTA & Non-PTA',
+  'samsung-flagships': 'Samsung Flagships Price in Pakistan 2026 – PTA & Non-PTA',
+  oneplus: 'OnePlus Price in Pakistan 2026 – PTA & Non-PTA',
+  motorola: 'Motorola Price in Pakistan 2026 – PTA & Non-PTA',
 };
 
 export function buildPhoneSeoTitle(
   phone: Smartphone,
-  marketRanges: MarketPriceRangeEntry[] = []
+  _marketRanges: MarketPriceRangeEntry[] = []
 ): string {
   const seoName = getPhoneSeoDisplayName(phone);
 
   // Local Pakistani brands, other brands, and non-flagship Samsung models
   // never receive PTA Approved, Non-PTA, or CPID labels in SEO titles.
   if (!isImportedSeoModel(phone)) {
-    return `${seoName} Price in Pakistan 2026 & Specifications | DialSpecs`;
+    return `${seoName} Price in Pakistan 2026 & Specs | DialSpecs`;
   }
 
-  const hasPtaRange = marketRanges.some(
-    (r) =>
-      r.approvalCategory === 'Official PTA / Tax Paid' ||
-      r.approvalCategory === 'PTA Approved'
-  );
-  const hasNonPtaRange = marketRanges.some(
-    (r) =>
-      r.approvalCategory === 'Non-PTA' ||
-      r.approvalCategory === 'Factory Unlocked Non-PTA' ||
-      r.approvalCategory === 'JV / Factory Locked / SIM Locked'
-  );
-  const hasCpidRange = marketRanges.some(
-    (r) => r.approvalCategory === 'Server Approved / CPID'
-  );
-
-  const hasPtaBase =
-    phone.ptaStatus === 'Official PTA' || phone.ptaStatus === 'PTA Approved';
-  const hasNonPtaBase =
-    phone.ptaStatus === 'Non-PTA (Factory Unlocked)' ||
-    getPositivePrice(phone.nonPtaPricePkr) !== undefined ||
-    phone.variants.some((v) => getPositivePrice(v.nonPtaPricePkr) !== undefined);
-
-  const hasPta = hasPtaRange || hasPtaBase;
-  const hasNonPta = hasNonPtaRange || hasNonPtaBase;
-  const hasCpid = hasCpidRange;
-
-  const categories: string[] = [];
-  if (hasPta) categories.push('PTA Approved');
-  if (hasNonPta) categories.push('Non-PTA');
-  if (hasCpid) categories.push('CPID');
-
-  if (categories.length === 0) {
-    return `${seoName} Price in Pakistan 2026 & Specifications | DialSpecs`;
-  }
-
-  return `${seoName} Price in Pakistan 2026 – ${categories.join(', ')} & Specifications | DialSpecs`;
+  return `${seoName} Price in Pakistan 2026 – PTA & Non-PTA | DialSpecs`;
 }
 
 export function buildPhoneSeoDescription(

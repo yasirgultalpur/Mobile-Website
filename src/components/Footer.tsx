@@ -8,7 +8,14 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigate, flushTop = false }: FooterProps) {
-  const featuredFooterBrands = BRANDS.slice(0, 12).flatMap((brand) =>
+  const extraFooterBrandSlugs = ['motorola', 'google-pixel', 'oneplus', 'nothing', 'sparx', 'vgotel'];
+  const baseFooterBrands = BRANDS.slice(0, 12);
+  const extraFooterBrands = extraFooterBrandSlugs
+    .map((slug) => BRANDS.find((brand) => brand.slug === slug))
+    .filter((brand): brand is (typeof BRANDS)[number] => Boolean(brand))
+    .filter((brand) => !baseFooterBrands.some((existing) => existing.slug === brand.slug));
+
+  const featuredFooterBrands = [...baseFooterBrands, ...extraFooterBrands].flatMap((brand) =>
     brand.slug === 'samsung'
       ? [
           { slug: 'samsung', label: 'All Samsung Phones', fullRow: true },

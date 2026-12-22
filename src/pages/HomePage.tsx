@@ -542,11 +542,11 @@ export function HomePage({
                 <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--ds-hero-muted)]">
                   <span className="font-medium text-[var(--ds-hero-text)] py-2">Popular tiers:</span>
                   <a
-                    href="/phones?budget=under-50k"
+                    href="/phones-under-50000"
                     onClick={(e) => {
                       if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                         e.preventDefault();
-                        onNavigate('/phones?budget=under-50k');
+                        onNavigate('/phones-under-50000');
                       }
                     }}
                     className="min-h-[44px] inline-flex items-center hover:text-[var(--ds-hero-kicker)] underline underline-offset-4 decoration-[var(--ds-hero-border)] hover:decoration-[var(--ds-hero-kicker)] transition-colors"
@@ -554,11 +554,11 @@ export function HomePage({
                     Under Rs. 50,000
                   </a>
                   <a
-                    href="/phones?budget=50k-100k"
+                    href="/phones-under-100000"
                     onClick={(e) => {
                       if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                         e.preventDefault();
-                        onNavigate('/phones?budget=50k-100k');
+                        onNavigate('/phones-under-100000');
                       }
                     }}
                     className="min-h-[44px] inline-flex items-center hover:text-[var(--ds-hero-kicker)] underline underline-offset-4 decoration-[var(--ds-hero-border)] hover:decoration-[var(--ds-hero-kicker)] transition-colors"
