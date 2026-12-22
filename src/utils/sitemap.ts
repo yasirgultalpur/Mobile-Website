@@ -137,6 +137,12 @@ export function getSitemapEntries(): SitemapUrlEntry[] {
     });
   }
 
+  entries.push({
+    path: '/upcoming',
+    changefreq: 'weekly',
+    priority: '0.8',
+  });
+
   for (const upcomingPhone of UPCOMING_PHONES) {
     if (!isUpcomingPhoneIndexable(upcomingPhone)) continue;
     entries.push({

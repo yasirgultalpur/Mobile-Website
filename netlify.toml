@@ -6,6 +6,19 @@
 [functions]
   node_bundler = "esbuild"
 
+# Redirect legacy Netlify default subdomain to canonical domain (host-specific; does not affect www or deploy previews)
+[[redirects]]
+  from = "https://specoratech.netlify.app/*"
+  to = "https://dialspecs.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://specoratech.netlify.app/*"
+  to = "https://dialspecs.com/:splat"
+  status = 301
+  force = true
+
 # Route AI discovery API requests to Netlify Functions before the SPA catch-all
 [[redirects]]
   from = "/api/admin/discover-phones"

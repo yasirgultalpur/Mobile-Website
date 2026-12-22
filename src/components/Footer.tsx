@@ -201,6 +201,18 @@ export function Footer({ onNavigate, flushTop = false }: FooterProps) {
                   Comparison Matrix
                 </a>
               </li>
+              <li>
+                <a
+                  href="/upcoming"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/upcoming');
+                  }}
+                  className="inline-flex items-center min-h-[40px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
+                >
+                  Upcoming Phones
+                </a>
+              </li>
             </ul>
           </div>
         </div>

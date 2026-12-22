@@ -42,9 +42,7 @@ const DEFAULT_OG_IMAGE_PATH = '/og-dialspecs.jpg';
 const FALLBACK_ORIGIN = 'https://dialspecs.com';
 
 function getOrigin(): string {
-  return typeof window !== 'undefined' && window.location?.origin
-    ? window.location.origin
-    : FALLBACK_ORIGIN;
+  return FALLBACK_ORIGIN;
 }
 
 export function normalizeCompareSlugs(slugs: string[]): string[] {
@@ -1182,6 +1180,65 @@ export function buildUpcomingPhoneSchema(
           },
         ],
       },
+    ],
+  };
+}
+
+export function buildUpcomingHubSchema(
+  upcomingPhones: { slug: string; name: string }[]
+): Record<string, unknown> {
+  const origin = getOrigin();
+  const pageUrl = `${origin}/upcoming`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${pageUrl}#collection`,
+        name: 'Upcoming Smartphones in Pakistan 2026–2027 | DialSpecs',
+        description:
+          'Browse pre-launch smartphones with estimated Pakistan release timelines, preliminary specifications, and tentative PKR price outlook on DialSpecs.',
+        url: pageUrl,
+        isPartOf: { '@id': `${origin}/#website` },
+        publisher: { '@id': `${origin}/#organization` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        ...(upcomingPhones.length > 0 ? { mainEntity: { '@id': `${pageUrl}#itemlist` } } : {}),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${origin}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Upcoming Phones',
+            item: pageUrl,
+          },
+        ],
+      },
+      ...(upcomingPhones.length > 0
+        ? [
+            {
+              '@type': 'ItemList',
+              '@id': `${pageUrl}#itemlist`,
+              name: 'Upcoming Smartphones in Pakistan',
+              itemListOrder: 'https://schema.org/ItemListOrderAscending',
+              itemListElement: upcomingPhones.map((item, index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                name: item.name,
+                url: `${origin}/upcoming/${item.slug}`,
+              })),
+            },
+          ]
+        : []),
     ],
   };
 }

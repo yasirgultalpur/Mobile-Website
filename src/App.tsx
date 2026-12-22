@@ -5,7 +5,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { getBrandLandingMeta } from './data/brands';
 import { getSeoGuideBySlug } from './data/seoGuides';
-import { findUpcomingPhoneBySlug, getUpcomingPhoneSlug } from './data/upcomingPhones';
+import { UPCOMING_PHONES, findUpcomingPhoneBySlug, getUpcomingPhoneSlug } from './data/upcomingPhones';
 import { useFirebaseAuth } from './hooks/useFirebaseAuth';
 import { useRouter } from './hooks/useRouter';
 import { AdminPage } from './pages/AdminPage';
@@ -20,6 +20,7 @@ import {
   SortOption,
 } from './pages/HomePage';
 import { PhoneDetailPage } from './pages/PhoneDetailPage';
+import { UpcomingHubPage } from './pages/UpcomingHubPage';
 import { UpcomingPhoneDetailPage } from './pages/UpcomingPhoneDetailPage';
 import { trackPublicPageView } from './services/analytics';
 import {
@@ -48,6 +49,7 @@ import {
   buildPhoneProductSchema,
   buildPhoneSeoDescription,
   buildPhoneSeoTitle,
+  buildUpcomingHubSchema,
   buildUpcomingPhoneSchema,
   buildUpcomingPhoneSeoDescription,
   buildUpcomingPhoneSeoTitle,
@@ -362,7 +364,7 @@ export default function App() {
           title: 'Smartphone Specifications – DialSpecs',
           description: 'Checking verified smartphone specifications and PKR pricing from DialSpecs.',
           path: cleanPathname,
-          robots: 'noindex, follow',
+          robots: 'index, follow',
         });
         return;
       }
@@ -374,6 +376,29 @@ export default function App() {
         robots: 'noindex, nofollow',
       });
       trackPublicPageView({ route, title, path: cleanPathname, isNotFoundPhone: true });
+      return;
+    }
+
+    if (route.page === 'upcoming-hub') {
+      const indexableUpcoming = UPCOMING_PHONES.filter(isUpcomingPhoneIndexable).sort(
+        (a, b) => a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model)
+      );
+      const title = 'Upcoming Smartphones in Pakistan 2026–2027 – Expected Specs & Price Outlook | DialSpecs';
+      const description =
+        `Browse ${indexableUpcoming.length} upcoming smartphones in Pakistan with expected release windows, preliminary specifications, and tentative PKR price ranges on DialSpecs.`;
+      applySeo({
+        title,
+        description,
+        path: '/upcoming',
+        robots: 'index, follow',
+        structuredData: buildUpcomingHubSchema(
+          indexableUpcoming.map((item) => ({
+            slug: getUpcomingPhoneSlug(item),
+            name: `${item.brand} ${item.model}`,
+          }))
+        ),
+      });
+      trackPublicPageView({ route, title, path: '/upcoming' });
       return;
     }
 
@@ -853,6 +878,10 @@ export default function App() {
               </a>
             </div>
           </div>
+        )}
+
+        {route.page === 'upcoming-hub' && (
+          <UpcomingHubPage onNavigate={navigate} />
         )}
 
         {route.page === 'upcoming-phone' && activeUpcomingPhone && (

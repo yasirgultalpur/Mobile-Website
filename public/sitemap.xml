@@ -7155,6 +7155,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://dialspecs.com/upcoming</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dialspecs.com/upcoming/samsung-galaxy-s27-ultra</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>

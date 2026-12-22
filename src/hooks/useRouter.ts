@@ -26,6 +26,7 @@ export type AppRoute =
   | ({ page: 'brand'; brandSlug: BrandLandingSlug } & CatalogFilterParams)
   | { page: 'guide'; slug: SeoGuideSlug }
   | { page: 'phone'; slug: string }
+  | { page: 'upcoming-hub' }
   | { page: 'upcoming-phone'; slug: string; fromBrand?: BrandLandingSlug }
   | { page: 'compare'; slugs?: string[]; isQueryBased?: boolean }
   | { page: 'admin' }
@@ -105,6 +106,10 @@ function parseLocation(): AppRoute {
       return { page: 'not-found', path: pathname, reason: 'page' };
     }
     return { page: 'phone', slug };
+  }
+
+  if (pathname === '/upcoming') {
+    return { page: 'upcoming-hub' };
   }
 
   if (pathname.startsWith('/upcoming/')) {
