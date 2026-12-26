@@ -271,13 +271,22 @@ export interface PhoneImageDiscoveryCandidate {
 
 export type BrandMarketTab = 'current-market' | 'coming-soon';
 
-export type UpcomingStatus = 'Expected' | 'Rumored' | 'Officially Announced';
+export type UpcomingStatus =
+  | 'Expected'
+  | 'Rumored'
+  | 'Rumoured'
+  | 'Officially Announced'
+  | 'Launched Internationally'
+  | 'Available in Pakistan';
 
 export type UpcomingInfoLevel =
   | 'Rumored'
+  | 'Rumoured'
   | 'Expected'
   | 'Estimated'
   | 'Officially Announced'
+  | 'Launched Internationally'
+  | 'Available in Pakistan'
   | 'Not available yet';
 
 export type UpcomingSpecStatus =
@@ -306,6 +315,12 @@ export interface UpcomingDetailedSpecs {
   os: UpcomingSpecField;
 }
 
+export interface UpcomingSource {
+  label: string;
+  url: string;
+  type: 'official' | 'publication' | 'certification';
+}
+
 export interface UpcomingInternalResearch {
   basedOnModel?: string;
   rumoredFields: string[];
@@ -313,6 +328,7 @@ export interface UpcomingInternalResearch {
   estimatedFields: string[];
   verificationNote: string;
   lastVerifiedAt: string;
+  sources?: UpcomingSource[];
 }
 
 export interface UpcomingPhone {
@@ -325,6 +341,17 @@ export interface UpcomingPhone {
   announcementStatus: string;
   expectedLaunch: string;
   expectedLaunchLevel: UpcomingInfoLevel;
+  launchCountry?: string;
+  launchDate?: string;
+  internationalPrice?: string;
+  internationalPriceAmount?: number;
+  internationalPriceCurrency?: string;
+  pakistanPriceStatus?: 'Not Announced' | 'Estimated' | 'Announced';
+  pakistanLaunchStatus?: 'Awaited' | 'Expected' | 'Available in Pakistan' | 'Unconfirmed';
+  addedAt?: string;
+  durability?: string;
+  colors?: string[];
+  variants?: { storage: string; price: string }[];
   specStatus: UpcomingSpecStatus;
   hasDetailedSpecs: boolean;
   highlightSpecs: UpcomingSpecField[];

@@ -23,7 +23,7 @@ import { isUpcomingPhoneIndexable } from './seo';
 
 export const DEFAULT_PUBLIC_ORIGIN = 'https://dialspecs.com';
 
-function getCatalogForSitemap(): Smartphone[] {
+export function getCatalogForSitemap(): Smartphone[] {
   const seenIds = new Set<string>(INITIAL_PHONES.map((p) => p.id));
   const seenSlugs = new Set<string>(INITIAL_PHONES.map((p) => p.slug));
   const merged: Smartphone[] = [...INITIAL_PHONES];

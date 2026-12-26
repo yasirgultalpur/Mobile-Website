@@ -10,8 +10,10 @@ interface UpcomingPhoneCardProps {
 }
 
 function getStatusAccentClass(status: UpcomingStatus): string {
-  if (status === 'Officially Announced') return 'text-emerald-700';
-  if (status === 'Rumored') return 'text-amber-700';
+  if (status === 'Available in Pakistan') return 'text-emerald-700';
+  if (status === 'Launched Internationally') return 'text-teal-700';
+  if (status === 'Officially Announced') return 'text-sky-700';
+  if (status === 'Rumored' || status === 'Rumoured') return 'text-amber-700';
   return 'text-[var(--ds-secondary-violet)]';
 }
 

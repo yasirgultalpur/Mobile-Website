@@ -2,6 +2,7 @@ import { BrandLandingSlug, UpcomingPhone } from '../types/smartphone';
 import { getUpcomingPhoneImageMeta } from './upcomingPhoneImages';
 import { UPCOMING_PHONES_GLOBAL } from './upcomingPhonesGlobal';
 import { UPCOMING_PHONES_REGIONAL } from './upcomingPhonesRegional';
+import { UPCOMING_PHONES_EXPANSION_2026 } from './upcomingPhonesExpansion2026';
 
 /**
  * Upcoming / Coming Soon smartphone catalog entries across all 22 DialSpecs brands.
@@ -9,6 +10,7 @@ import { UPCOMING_PHONES_REGIONAL } from './upcomingPhonesRegional';
  * Every upcoming entry carries a dedicated model-specific concept image.
  */
 export const UPCOMING_PHONES: UpcomingPhone[] = [
+  ...UPCOMING_PHONES_EXPANSION_2026,
   ...UPCOMING_PHONES_GLOBAL,
   ...UPCOMING_PHONES_REGIONAL,
 ].map((phone) => {
@@ -104,13 +106,19 @@ export function getUpcomingCardSummary(phone: UpcomingPhone): {
     ? 'Launch TBD'
     : phone.expectedLaunch.replace(/\s*\([^)]*\)/g, '').trim();
 
-  let priceShort = 'Price TBD';
-  if (phone.expectedPriceRangePkr && !/not available yet/i.test(phone.expectedPriceRangePkr)) {
+  let priceShort = 'PK Price: Not Announced';
+  if (phone.pakistanPriceStatus === 'Not Announced') {
+    priceShort = phone.internationalPrice
+      ? `${phone.internationalPrice.split('(')[0].trim()} (Intl)`
+      : 'PK Price: Not Announced';
+  } else if (phone.expectedPriceRangePkr && !/not available yet/i.test(phone.expectedPriceRangePkr)) {
     const cleanPrice = phone.expectedPriceRangePkr
       .replace(/\s*\([^)]*\)/g, '')
       .replace(/\s*\/\s*.*$/, '')
       .trim();
     priceShort = `Est. ${cleanPrice}`;
+  } else if (phone.internationalPrice) {
+    priceShort = `${phone.internationalPrice.split('(')[0].trim()} (Intl)`;
   }
 
   return {

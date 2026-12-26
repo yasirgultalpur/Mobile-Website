@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Google Pixel 11 Pro Fold concept render">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="backG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3f3f46"/>
+      <stop offset="100%" stop-color="#27272a"/>
+    </linearGradient>
+    <linearGradient id="frameG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d4d4d8"/>
+      <stop offset="50%" stop-color="#f8fafc" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="wallG" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#27272a"/>
+      <stop offset="55%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#d4d4d8"/>
+    </linearGradient>
+    <linearGradient id="metalRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="256" cy="530" rx="128.96" ry="18" fill="#0f172a" opacity="0.12"/>
+  <ellipse cx="539" cy="530" rx="134.16" ry="18" fill="#0f172a" opacity="0.14"/>
+  <g filter="url(#shadow)">
+    <rect x="132" y="64" width="248" height="448" rx="34" fill="url(#frameG)"/>
+    <rect x="139" y="70" width="234" height="436" rx="28" fill="url(#backG)"/>
+    <line x1="256" y1="70" x2="256" y2="506" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <rect x="200" y="96" width="84" height="122" rx="22" fill="#0f172a" stroke="url(#metalRing)" stroke-width="2"/>
+      <circle cx="242" cy="126" r="16" fill="url(#metalRing)"/>
+    <circle cx="242" cy="126" r="13.8" fill="#0a0f1c"/>
+    <circle cx="242" cy="126" r="8.0" fill="#111b33" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="242" cy="126" r="4.8" fill="#10b981" opacity="0.58"/>
+    <circle cx="238.6" cy="122.6" r="2.2" fill="#ffffff" opacity="0.72"/><circle cx="242" cy="162" r="16" fill="url(#metalRing)"/>
+    <circle cx="242" cy="162" r="13.8" fill="#0a0f1c"/>
+    <circle cx="242" cy="162" r="8.0" fill="#111b33" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="242" cy="162" r="4.8" fill="#10b981" opacity="0.58"/>
+    <circle cx="238.6" cy="158.6" r="2.2" fill="#ffffff" opacity="0.72"/><circle cx="242" cy="196" r="15" fill="url(#metalRing)"/>
+    <circle cx="242" cy="196" r="12.9" fill="#0a0f1c"/>
+    <circle cx="242" cy="196" r="7.5" fill="#111b33" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="242" cy="196" r="4.5" fill="#10b981" opacity="0.58"/>
+    <circle cx="238.8" cy="192.8" r="2.1" fill="#ffffff" opacity="0.72"/>
+      <circle cx="298" cy="116" r="6" fill="#fef3c7"/>
+    <rect x="220" y="458" width="72" height="5" rx="2.5" fill="#ffffff" opacity="0.22"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="410" y="64" width="258" height="448" rx="34" fill="url(#frameG)"/>
+    <rect x="417" y="70" width="244" height="436" rx="28" fill="#090d16"/>
+    <rect x="423" y="77" width="232" height="422" rx="24" fill="url(#wallG)"/>
+    <path d="M423 360 Q539 240 655 320 L655 499 L423 499 Z" fill="#ffffff" opacity="0.12"/>
+    <path d="M423 170 Q518.36 260 655 150" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+    <circle cx="539" cy="92" r="5" fill="#090d16"/>
+    <text x="446" y="156" fill="#ffffff" font-family="system-ui,sans-serif" font-size="38" font-weight="600" opacity="0.94">10:08</text>
+  </g>
+</svg>

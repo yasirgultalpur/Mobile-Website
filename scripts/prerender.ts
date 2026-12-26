@@ -1,0 +1,1030 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { BRANDS, SAMSUNG_FLAGSHIPS_LANDING_META } from '../src/data/brands';
+import { SEEDED_MARKET_PRICE_RANGES } from '../src/data/marketPrices';
+import { SEO_GUIDES } from '../src/data/seoGuides';
+import { UPCOMING_PHONES, getUpcomingPhoneSlug } from '../src/data/upcomingPhones';
+import { imageMediaRepository } from '../src/services/imageMediaRepository';
+import { MarketPriceRangeEntry } from '../src/types/marketPrice';
+import { BrandLandingMeta, Smartphone, UpcomingPhone } from '../src/types/smartphone';
+import {
+  formatPkr,
+  getPositivePrice,
+  getPrimaryVariant,
+  sanitizeImageUrl,
+} from '../src/utils/formatters';
+import {
+  buildPhoneFaqs,
+  getPhoneDisplayName,
+  getPhoneSeoDisplayName,
+  getPublicPhoneSummary,
+  getPublicPhoneWarranty,
+  isPtaEligibleBrand,
+  matchesBrandLandingFilter,
+} from '../src/utils/ptaPolicy';
+import {
+  buildCompareSeo,
+  buildGuideSchema,
+  buildHomeSchema,
+  buildPhoneProductSchema,
+  buildPhoneSeoDescription,
+  buildPhoneSeoTitle,
+  buildUpcomingHubSchema,
+  buildUpcomingPhoneSchema,
+  buildUpcomingPhoneSeoDescription,
+  buildUpcomingPhoneSeoTitle,
+  isUpcomingPhoneIndexable,
+  resolveAbsoluteUrl,
+  resolveCatalogListingSeo,
+  resolveUpcomingSeoYear,
+} from '../src/utils/seo';
+import { getCatalogForSitemap } from '../src/utils/sitemap';
+
+const SITE_ORIGIN = 'https://dialspecs.com';
+const DIST_DIR = path.resolve(process.cwd(), 'dist');
+const INDEX_PATH = path.join(DIST_DIR, 'index.html');
+const APP_FALLBACK_PATH = path.join(DIST_DIR, 'app.html');
+const PRERENDER_MARKER = 'data-prerendered="true"';
+const FORBIDDEN_UPCOMING_TITLE_RE =
+  /\b(coming soon|upcoming|rumoured|rumored|expected|launch)\b/i;
+
+const HOME_TITLE = 'DialSpecs – Explore Technology. | Smartphone Specs & Prices in Pakistan';
+const HOME_DESCRIPTION =
+  'DialSpecs – Explore Technology. Compare 2026 smartphone specifications, Pakistani market prices (PKR), cameras, processors, and battery life across leading brands.';
+
+interface PrerenderRoute {
+  routePath: string;
+  outRelPath: string;
+  routeType: 'home' | 'hub' | 'guide' | 'brand' | 'phone' | 'upcoming-phone';
+  title: string;
+  description: string;
+  robots: string;
+  ogType: 'website' | 'product';
+  image: string;
+  structuredData?: Record<string, unknown>;
+  bodyHtml: string;
+  verifyPhone?: {
+    displayName: string;
+    expectedPrice?: string;
+    expectedChipset: string;
+    expectedBattery: string;
+  };
+  verifyUpcoming?: {
+    model: string;
+  };
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function escapeJsonForScript(obj: Record<string, unknown>): string {
+  return JSON.stringify(obj).replace(/</g, '\\u003c');
+}
+
+function routePathToOutRelPath(routePath: string): string {
+  if (routePath === '/') return 'index.html';
+  const clean = routePath.replace(/^\/+|\/+$/g, '');
+  if (!clean) return 'index.html';
+  return `${clean}.html`;
+}
+
+function replaceOrThrow(
+  html: string,
+  pattern: RegExp,
+  replacement: string | ((match: string, ...args: string[]) => string),
+  label: string
+): string {
+  const globalFlags = pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`;
+  const matches = html.match(new RegExp(pattern.source, globalFlags));
+  if (!matches || matches.length !== 1) {
+    throw new Error(
+      `Template tag check failed for "${label}": expected exactly 1 match, found ${matches ? matches.length : 0}.`
+    );
+  }
+  if (typeof replacement === 'function') {
+    return html.replace(pattern, replacement);
+  }
+  return html.replace(pattern, () => replacement);
+}
+
+function upsertHeadTag(
+  html: string,
+  pattern: RegExp,
+  newTag: string,
+  insertBefore = '</head>'
+): string {
+  const globalFlags = pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`;
+  const globalPattern = new RegExp(pattern.source, globalFlags);
+  const matches = html.match(globalPattern);
+  if (matches && matches.length > 0) {
+    // Replace first match and remove any accidental duplicates
+    let replaced = false;
+    return html.replace(globalPattern, () => {
+      if (!replaced) {
+        replaced = true;
+        return newTag;
+      }
+      return '';
+    });
+  }
+  const idx = html.indexOf(insertBefore);
+  if (idx === -1) {
+    throw new Error(`Could not find "${insertBefore}" in dist/index.html template.`);
+  }
+  return `${html.slice(0, idx)}    ${newTag}\n  ${html.slice(idx)}`;
+}
+
+function renderHtmlFromTemplate(template: string, route: PrerenderRoute): string {
+  const normalizedPath = route.routePath === '/' ? '/' : route.routePath.replace(/\/+$/, '');
+  const canonicalUrl = `${SITE_ORIGIN}${normalizedPath}`;
+  const ogImage = resolveAbsoluteUrl(route.image);
+
+  let html = template;
+
+  // Mark <html> as prerendered so repeated runs never overwrite dist/app.html with prerendered output
+  if (!html.includes(PRERENDER_MARKER)) {
+    html = replaceOrThrow(
+      html,
+      /<html\b([^>]*)>/i,
+      (_match, attrs) => `<html${attrs} ${PRERENDER_MARKER}>`,
+      '<html>'
+    );
+  }
+
+  // Replace core metadata strictly in place (zero duplicates)
+  html = replaceOrThrow(
+    html,
+    /<title>[\s\S]*?<\/title>/i,
+    `<title>${escapeHtml(route.title)}</title>`,
+    '<title>'
+  );
+  html = replaceOrThrow(
+    html,
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="description" content="${escapeHtml(route.description)}" />`,
+    'meta[name="description"]'
+  );
+  html = upsertHeadTag(
+    html,
+    /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/gi,
+    `<meta name="robots" content="${escapeHtml(route.robots)}" />`
+  );
+  html = upsertHeadTag(
+    html,
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/gi,
+    `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`
+  );
+
+  // OpenGraph
+  html = upsertHeadTag(
+    html,
+    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/gi,
+    `<meta property="og:title" content="${escapeHtml(route.title)}" />`
+  );
+  html = upsertHeadTag(
+    html,
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/gi,
+    `<meta property="og:description" content="${escapeHtml(route.description)}" />`
+  );
+  html = upsertHeadTag(
+    html,
+    /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/gi,
+    `<meta property="og:type" content="${escapeHtml(route.ogType)}" />`
+  );
+  html = upsertHeadTag(
+    html,
+    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/gi,
+    `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`
+  );
+  html = upsertHeadTag(
+    html,
+    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/gi,
+    `<meta property="og:image" content="${escapeHtml(ogImage)}" />`
+  );
+
+  // Twitter
+  html = upsertHeadTag(
+    html,
+    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/gi,
+    `<meta name="twitter:title" content="${escapeHtml(route.title)}" />`
+  );
+  html = upsertHeadTag(
+    html,
+    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/gi,
+    `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`
+  );
+  html = upsertHeadTag(
+    html,
+    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/gi,
+    `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />`
+  );
+
+  // JSON-LD #structured-data
+  const ldPattern =
+    /<script\s+id="structured-data"\s+type="application\/ld\+json">[\s\S]*?<\/script>/gi;
+  if (route.structuredData) {
+    const ldBlock = `<script id="structured-data" type="application/ld+json">${escapeJsonForScript(
+      route.structuredData
+    )}</script>`;
+    html = upsertHeadTag(html, ldPattern, ldBlock);
+  } else {
+    html = html.replace(ldPattern, '');
+  }
+
+  // Semantic static HTML fallback inside <div id="root"> (cleanly replaced by createRoot on mount)
+  html = replaceOrThrow(
+    html,
+    /<div\s+id="root"><\/div>/i,
+    `<div id="root">${route.bodyHtml}</div>`,
+    '<div id="root"></div>'
+  );
+
+  return html;
+}
+
+function buildFooterLinksHtml(): string {
+  const brandLinks = BRANDS.slice(0, 12)
+    .map((b) => `<a href="/brand/${escapeHtml(b.slug)}">${escapeHtml(b.name)}</a>`)
+    .join(' · ');
+  const guideLinks = SEO_GUIDES.slice(0, 6)
+    .map((g) => `<a href="/${escapeHtml(g.slug)}">${escapeHtml(g.shortTitle)}</a>`)
+    .join(' · ');
+  return `<footer style="padding:1.5rem;border-top:1px solid #dbe4f3;font-size:0.875rem"><p><a href="/">Home</a> · <a href="/phones">All Smartphones</a> · <a href="/compare">Compare Phones</a> · <a href="/upcoming">Upcoming Phones</a></p><p>Brands: ${brandLinks}</p><p>Guides: ${guideLinks}</p></footer>`;
+}
+
+function wrapStaticShell(mainHtml: string, breadcrumbHtml = ''): string {
+  return `<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">${breadcrumbHtml}<main>${mainHtml}</main>${buildFooterLinksHtml()}</div>`;
+}
+
+function buildHomeBody(phones: Smartphone[]): string {
+  const brandList = BRANDS.map(
+    (b) => `<li><a href="/brand/${escapeHtml(b.slug)}">${escapeHtml(b.name)} Mobile Prices in Pakistan</a></li>`
+  ).join('');
+  const guideList = SEO_GUIDES.map(
+    (g) => `<li><a href="/${escapeHtml(g.slug)}">${escapeHtml(g.shortTitle)}</a></li>`
+  ).join('');
+  const featured = phones
+    .slice(0, 24)
+    .map((p) => {
+      const name = getPhoneDisplayName(p);
+      const price = getPositivePrice(getPrimaryVariant(p)?.pricePkr ?? p.pricePkr);
+      return `<li><a href="/phones/${escapeHtml(p.slug)}">${escapeHtml(name)}</a>${price ? ` — ${escapeHtml(formatPkr(price))}` : ''}</li>`;
+    })
+    .join('');
+
+  return wrapStaticShell(
+    `<h1>Smartphone Specs &amp; Prices in Pakistan (2026)</h1>
+<p>${escapeHtml(HOME_DESCRIPTION)}</p>
+<section><h2>Popular Smartphones</h2><ul>${featured}</ul></section>
+<section><h2>Browse by Brand</h2><ul>${brandList}<li><a href="/brand/samsung-flagships">Samsung Flagships</a></li></ul></section>
+<section><h2>Buying Guides</h2><ul>${guideList}</ul></section>
+<section><h2>Explore More</h2><p><a href="/phones">Browse All ${phones.length} Smartphones</a> · <a href="/compare">Compare Phones</a> · <a href="/upcoming">Upcoming Smartphones</a></p></section>`
+  );
+}
+
+function buildPhonesHubBody(phones: Smartphone[]): string {
+  const brandLinks = BRANDS.map(
+    (b) => `<li><a href="/brand/${escapeHtml(b.slug)}">${escapeHtml(b.name)}</a></li>`
+  ).join('');
+  const phoneItems = phones
+    .slice(0, 60)
+    .map((p) => {
+      const name = getPhoneDisplayName(p);
+      const price = getPositivePrice(getPrimaryVariant(p)?.pricePkr ?? p.pricePkr);
+      return `<li><a href="/phones/${escapeHtml(p.slug)}">${escapeHtml(name)}</a>${price ? ` — ${escapeHtml(formatPkr(price))}` : ''}</li>`;
+    })
+    .join('');
+  return wrapStaticShell(
+    `<h1>All Mobile Prices in Pakistan 2026</h1>
+<p>Browse ${phones.length} smartphone specifications, PKR market prices, cameras, processors, and battery endurance on DialSpecs.</p>
+<section><h2>Brands</h2><ul>${brandLinks}<li><a href="/brand/samsung-flagships">Samsung Flagships</a></li></ul></section>
+<section><h2>Popular Models</h2><ul>${phoneItems}</ul></section>`,
+    `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>All Smartphones</span></nav>`
+  );
+}
+
+function buildCompareHubBody(phones: Smartphone[]): string {
+  const popular = phones
+    .slice(0, 12)
+    .map((p) => `<li><a href="/phones/${escapeHtml(p.slug)}">${escapeHtml(getPhoneDisplayName(p))}</a></li>`)
+    .join('');
+  return wrapStaticShell(
+    `<h1>Compare Smartphone Specs &amp; Prices in Pakistan</h1>
+<p>Compare up to 3 smartphones side by side across display, processor, camera sensors, battery life, and PKR pricing on DialSpecs.</p>
+<section><h2>Popular Phones to Compare</h2><ul>${popular}</ul></section>`,
+    `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>Compare Phones</span></nav>`
+  );
+}
+
+const FOREIGN_CURRENCY_RE =
+  /\b(?:CNY|USD|EUR|GBP|INR|RMB|AED|JPY|KRW|yuan|dollars?|euros?)\b|[\$¥₹£€]/i;
+
+function hasPkrExpectedPrice(value?: string): boolean {
+  if (!value) return false;
+  const trimmed = value.trim();
+  if (!trimmed || /^not available yet/i.test(trimmed)) return false;
+  return !FOREIGN_CURRENCY_RE.test(trimmed);
+}
+
+function sanitizeUpcomingSummary(text: string): string {
+  return text
+    .replace(/\s*International launch price starts at CNY\s*[\d,]+(?:\s+in\s+China)?;\s*/gi, ' ')
+    .replace(/\s*Starts at CNY\s*[\d,]+(?:\s+in\s+China)?;\s*/gi, ' ')
+    .replace(/\s*Starts at CNY\s*[\d,]+(?:\s+in\s+China)?\.?/gi, '')
+    .replace(/\s*China starting price is CNY\s*[\d,]+\.?/gi, '')
+    .replace(/\s+starting at CNY\s*[\d,]+/gi, '')
+    .replace(/\s+at CNY\s*[\d,]+/gi, '')
+    .replace(/\s*,\s*CNY\s*[\d,]+/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s+\./g, '.')
+    .replace(/\s+;/g, ';')
+    .trim();
+}
+
+function buildUpcomingHubBody(indexableUpcoming: UpcomingPhone[]): string {
+  const items = indexableUpcoming
+    .map((u) => {
+      const slug = getUpcomingPhoneSlug(u);
+      const priceNote =
+        u.pakistanPriceStatus !== 'Not Announced' && hasPkrExpectedPrice(u.expectedPriceRangePkr)
+          ? ` — ${escapeHtml(u.expectedPriceRangePkr!)}`
+          : ' — Pakistan Price Not Announced';
+      return `<li><a href="/upcoming/${escapeHtml(slug)}">${escapeHtml(u.brand)} ${escapeHtml(u.model)}</a> (${escapeHtml(u.status)})${priceNote}</li>`;
+    })
+    .join('');
+  return wrapStaticShell(
+    `<h1>Upcoming Smartphones in Pakistan (2026–2027)</h1>
+<p>Browse ${indexableUpcoming.length} internationally launched, officially announced, and rumoured smartphones awaiting official Pakistan availability.</p>
+<section><h2>All Upcoming &amp; Awaited Models</h2><ul>${items}</ul></section>`,
+    `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>Upcoming Phones</span></nav>`
+  );
+}
+
+function buildBrandBody(
+  brandMeta: BrandLandingMeta,
+  matchedPhones: Smartphone[],
+  upcomingForBrand: UpcomingPhone[]
+): string {
+  const phoneItems = matchedPhones
+    .slice(0, 60)
+    .map((p) => {
+      const name = getPhoneDisplayName(p);
+      const price = getPositivePrice(getPrimaryVariant(p)?.pricePkr ?? p.pricePkr);
+      return `<li><a href="/phones/${escapeHtml(p.slug)}">${escapeHtml(name)}</a>${price ? ` — ${escapeHtml(formatPkr(price))}` : ''}</li>`;
+    })
+    .join('');
+  const upcomingItems = upcomingForBrand
+    .map(
+      (u) =>
+        `<li><a href="/upcoming/${escapeHtml(getUpcomingPhoneSlug(u))}">${escapeHtml(u.brand)} ${escapeHtml(u.model)}</a> (${escapeHtml(u.status)})</li>`
+    )
+    .join('');
+
+  return wrapStaticShell(
+    `<h1>${escapeHtml(brandMeta.name)} Mobile Prices in Pakistan 2026</h1>
+<p>${escapeHtml(brandMeta.editorialOverview)}</p>
+<p><strong>Channel:</strong> ${escapeHtml(brandMeta.availabilityLabel)} · <strong>PTA Summary:</strong> ${escapeHtml(brandMeta.ptaSummary)}</p>
+<section><h2>${escapeHtml(brandMeta.name)} Smartphones (${matchedPhones.length})</h2><ul>${phoneItems}</ul></section>
+${upcomingItems ? `<section><h2>Upcoming ${escapeHtml(brandMeta.name)} Models</h2><ul>${upcomingItems}</ul></section>` : ''}`,
+    `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/phones">All Smartphones</a> / <span>${escapeHtml(brandMeta.name)}</span></nav>`
+  );
+}
+
+function buildGuideBody(
+  guide: (typeof SEO_GUIDES)[number],
+  matches: ReturnType<(typeof SEO_GUIDES)[number]['selectPhones']>
+): string {
+  const listItems = matches
+    .slice(0, 24)
+    .map(
+      (m) =>
+        `<li><a href="/phones/${escapeHtml(m.phone.slug)}">${escapeHtml(getPhoneDisplayName(m.phone))}</a> — ${escapeHtml(m.priceHeadline)} (${escapeHtml(m.eligibilityLabel)})</li>`
+    )
+    .join('');
+  const faqItems = guide.faqs
+    .slice(0, 6)
+    .map((f) => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`)
+    .join('');
+  const related = guide.relatedSlugs
+    .map((slug) => {
+      const target = SEO_GUIDES.find((g) => g.slug === slug);
+      if (!target) return '';
+      return `<li><a href="/${escapeHtml(target.slug)}">${escapeHtml(target.shortTitle)}</a></li>`;
+    })
+    .filter(Boolean)
+    .join('');
+
+  return wrapStaticShell(
+    `<h1>${escapeHtml(guide.h1)}</h1>
+<p>${escapeHtml(guide.intro)}</p>
+<section><h2>Top Matching Smartphones</h2><ul>${listItems}</ul></section>
+${faqItems ? `<section><h2>Frequently Asked Questions</h2><dl>${faqItems}</dl></section>` : ''}
+${related ? `<section><h2>Related Guides</h2><ul>${related}</ul></section>` : ''}`,
+    `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/phones">Guides &amp; Best Phones</a> / <span>${escapeHtml(guide.shortTitle)}</span></nav>`
+  );
+}
+
+function buildPhoneBody(
+  phone: Smartphone,
+  marketRanges: MarketPriceRangeEntry[],
+  relatedPhones: Smartphone[]
+): { bodyHtml: string; expectedPrice?: string } {
+  const displayName = getPhoneDisplayName(phone);
+  const ptaEligible = isPtaEligibleBrand(phone.brandSlug);
+  const primaryVariant = getPrimaryVariant(phone);
+  const primaryPrice = getPositivePrice(primaryVariant?.pricePkr ?? phone.pricePkr);
+  const nonPtaPrice = ptaEligible
+    ? getPositivePrice(primaryVariant?.nonPtaPricePkr ?? phone.nonPtaPricePkr)
+    : undefined;
+  const priceLabel = primaryPrice !== undefined ? formatPkr(primaryPrice) : undefined;
+  const summary = getPublicPhoneSummary(phone);
+  const warranty = getPublicPhoneWarranty(phone);
+  const faqs = buildPhoneFaqs(phone, marketRanges);
+
+  const variantsHtml =
+    phone.variants.length > 0
+      ? `<ul>${phone.variants
+          .map((v) => {
+            const vp = getPositivePrice(v.pricePkr);
+            const vn = ptaEligible ? getPositivePrice(v.nonPtaPricePkr) : undefined;
+            return `<li>${escapeHtml(v.label)}${vp ? ` — ${escapeHtml(formatPkr(vp))}` : ''}${vn ? ` (Non-PTA: ${escapeHtml(formatPkr(vn))})` : ''}</li>`;
+          })
+          .join('')}</ul>`
+      : '';
+
+  const specRows: [string, string][] = [
+    [
+      'Display',
+      `${phone.specs.display.sizeInches}" ${phone.specs.display.type}, ${phone.specs.display.resolution}, ${phone.specs.display.refreshRateHz}Hz`,
+    ],
+    ['Processor', phone.specs.performance.chipset],
+    ['CPU / GPU', `${phone.specs.performance.cpu} / ${phone.specs.performance.gpu}`],
+    ['Operating System', phone.specs.performance.os],
+    ['RAM Options', `${phone.specs.memory.ramOptionsGb.join(' / ')} GB`],
+    ['Storage Options', `${phone.specs.memory.storageOptionsGb.join(' / ')} GB (${phone.specs.memory.storageType})`],
+    ['Rear Camera', phone.specs.camera.rearSetup],
+    ['Front Camera', phone.specs.camera.frontDetails],
+    [
+      'Battery',
+      `${phone.specs.battery.capacityMah} mAh${phone.specs.battery.wiredChargingW > 0 ? ` · ${phone.specs.battery.wiredChargingW}W Wired` : ''}`,
+    ],
+    ['Network', phone.specs.connectivity.network],
+    ['SIM', phone.specs.connectivity.sim],
+    ...(ptaEligible ? [['PTA Status', phone.ptaStatus] as [string, string]] : []),
+    ['Warranty', warranty],
+    ['Release Date', phone.releaseDate],
+  ];
+
+  const specsTable = `<table><tbody>${specRows
+    .map(([k, v]) => `<tr><th scope="row">${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`)
+    .join('')}</tbody></table>`;
+
+  const relatedHtml =
+    relatedPhones.length > 0
+      ? `<section><h2>More ${escapeHtml(phone.brand)} Smartphones</h2><ul>${relatedPhones
+          .map((rp) => {
+            const rPrice = getPositivePrice(getPrimaryVariant(rp)?.pricePkr ?? rp.pricePkr);
+            return `<li><a href="/phones/${escapeHtml(rp.slug)}">${escapeHtml(getPhoneDisplayName(rp))}</a>${rPrice ? ` — ${escapeHtml(formatPkr(rPrice))}` : ''}</li>`;
+          })
+          .join('')}</ul></section>`
+      : '';
+
+  const faqHtml =
+    faqs.length > 0
+      ? `<section><h2>Frequently Asked Questions</h2><dl>${faqs
+          .slice(0, 5)
+          .map((f) => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`)
+          .join('')}</dl></section>`
+      : '';
+
+  const bodyHtml = wrapStaticShell(
+    `<article>
+<h1>${escapeHtml(displayName)} Price in Pakistan 2026 &amp; Specifications</h1>
+<p>${escapeHtml(summary)}</p>
+<section>
+<h2>Price in Pakistan</h2>
+<p><strong>${escapeHtml(priceLabel ?? 'Check local market availability')}</strong>${ptaEligible ? ` (${escapeHtml(phone.ptaStatus)})` : ''}${nonPtaPrice ? ` · Non-PTA: ${escapeHtml(formatPkr(nonPtaPrice))}` : ''}</p>
+${variantsHtml}
+</section>
+<section>
+<h2>Full Specifications</h2>
+${specsTable}
+</section>
+${faqHtml}
+${relatedHtml}
+</article>`,
+    `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/brand/${escapeHtml(phone.brandSlug)}">${escapeHtml(phone.brand)}</a> / <span>${escapeHtml(displayName)}</span></nav>`
+  );
+
+  return { bodyHtml, expectedPrice: priceLabel };
+}
+
+function buildUpcomingPhoneBody(phone: UpcomingPhone): string {
+  const displayName = getPhoneSeoDisplayName({
+    brand: phone.brand,
+    brandSlug: phone.brandSlug,
+    model: phone.model,
+  });
+  const year = resolveUpcomingSeoYear(phone);
+  const ds = phone.detailedSpecs;
+  const pakistanPriceLabel =
+    phone.pakistanPriceStatus === 'Not Announced' || !hasPkrExpectedPrice(phone.expectedPriceRangePkr)
+      ? 'Pakistan Price Not Announced'
+      : phone.expectedPriceRangePkr!;
+
+  const specRows: [string, string][] = [
+    ['Status', `${phone.status} (${phone.announcementStatus})`],
+    ['Launch Window', phone.expectedLaunch],
+    ...(phone.launchCountry ? [['Launch Country', phone.launchCountry] as [string, string]] : []),
+    ['Pakistan Price', pakistanPriceLabel],
+    ['Pakistan Launch', phone.pakistanLaunchStatus ?? 'Unconfirmed'],
+    ...(ds
+      ? ([
+          ['Display', ds.display.value],
+          ['Processor', ds.chipset.value],
+          ['RAM', ds.ram.value],
+          ['Storage', ds.storage.value],
+          ['Main Camera', ds.mainCamera.value],
+          ['Front Camera', ds.frontCamera.value],
+          ['Battery', ds.battery.value],
+          ['Charging', ds.charging.value],
+          ['Operating System', ds.os.value],
+        ] as [string, string][])
+      : []),
+  ];
+
+  const specsTable = `<table><tbody>${specRows
+    .map(([k, v]) => `<tr><th scope="row">${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`)
+    .join('')}</tbody></table>`;
+
+  const cleanSummary = sanitizeUpcomingSummary(phone.summaryNote);
+
+  return wrapStaticShell(
+    `<article>
+<h1>${escapeHtml(displayName)} Price in Pakistan ${escapeHtml(year)} &amp; Specifications</h1>
+<p><strong>Status:</strong> ${escapeHtml(phone.status)}</p>
+<p>${escapeHtml(cleanSummary)}</p>
+<section><h2>Specifications &amp; Availability</h2>${specsTable}</section>
+<p><a href="/upcoming">Browse All Upcoming Smartphones</a> · <a href="/brand/${escapeHtml(phone.brandSlug)}">More ${escapeHtml(phone.brand)} Phones</a></p>
+</article>`,
+    `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/upcoming">Upcoming Phones</a> / <a href="/brand/${escapeHtml(phone.brandSlug)}">${escapeHtml(phone.brand)}</a> / <span>${escapeHtml(phone.model)}</span></nav>`
+  );
+}
+
+function validateGeneratedHtml(html: string, route: PrerenderRoute): string[] {
+  const errors: string[] = [];
+  const label = `${route.routePath} (${route.outRelPath})`;
+
+  const titleMatches = html.match(/<title>([\s\S]*?)<\/title>/gi) ?? [];
+  if (titleMatches.length !== 1) {
+    errors.push(`${label}: expected 1 <title>, found ${titleMatches.length}`);
+  } else {
+    const inner = titleMatches[0].replace(/<\/?title>/gi, '').trim();
+    if (!inner) errors.push(`${label}: empty <title>`);
+  }
+
+  const descMatches = html.match(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/gi) ?? [];
+  if (descMatches.length !== 1) {
+    errors.push(`${label}: expected 1 meta[name="description"], found ${descMatches.length}`);
+  }
+
+  const canonicalMatches = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"\s*\/?>/gi) ?? [];
+  const expectedCanonical = `${SITE_ORIGIN}${route.routePath === '/' ? '/' : route.routePath.replace(/\/+$/, '')}`;
+  if (canonicalMatches.length !== 1) {
+    errors.push(`${label}: expected 1 canonical link, found ${canonicalMatches.length}`);
+  } else {
+    const hrefMatch = canonicalMatches[0].match(/href="([^"]*)"/i);
+    const actualHref = hrefMatch?.[1] ?? '';
+    if (actualHref !== expectedCanonical) {
+      errors.push(`${label}: canonical mismatch (${actualHref} !== ${expectedCanonical})`);
+    }
+  }
+
+  const robotsMatches = html.match(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/gi) ?? [];
+  if (robotsMatches.length !== 1) {
+    errors.push(`${label}: expected 1 meta[name="robots"], found ${robotsMatches.length}`);
+  }
+
+  const h1Matches = html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi) ?? [];
+  if (h1Matches.length !== 1) {
+    errors.push(`${label}: expected 1 <h1>, found ${h1Matches.length}`);
+  }
+
+  const ldMatch = html.match(
+    /<script\s+id="structured-data"\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i
+  );
+  if (route.structuredData) {
+    if (!ldMatch) {
+      errors.push(`${label}: missing #structured-data JSON-LD`);
+    } else {
+      try {
+        JSON.parse(ldMatch[1]);
+      } catch (err) {
+        errors.push(`${label}: invalid JSON-LD (${(err as Error).message})`);
+      }
+    }
+  }
+
+  if (!html.includes(PRERENDER_MARKER)) {
+    errors.push(`${label}: missing ${PRERENDER_MARKER}`);
+  }
+
+  if (route.verifyPhone) {
+    const lower = html.toLowerCase();
+    if (!lower.includes(route.verifyPhone.displayName.toLowerCase())) {
+      errors.push(`${label}: phone HTML missing display name "${route.verifyPhone.displayName}"`);
+    }
+    if (route.verifyPhone.expectedPrice && !html.includes(route.verifyPhone.expectedPrice)) {
+      errors.push(`${label}: phone HTML missing price "${route.verifyPhone.expectedPrice}"`);
+    }
+    if (!html.includes(escapeHtml(route.verifyPhone.expectedChipset)) && !html.includes(route.verifyPhone.expectedChipset)) {
+      errors.push(`${label}: phone HTML missing chipset "${route.verifyPhone.expectedChipset}"`);
+    }
+    if (!html.includes(route.verifyPhone.expectedBattery)) {
+      errors.push(`${label}: phone HTML missing battery "${route.verifyPhone.expectedBattery}"`);
+    }
+  }
+
+  if (route.verifyUpcoming) {
+    if (FORBIDDEN_UPCOMING_TITLE_RE.test(route.title)) {
+      errors.push(`${label}: forbidden word in upcoming SEO title "${route.title}"`);
+    }
+    if (!html.toLowerCase().includes(route.verifyUpcoming.model.toLowerCase())) {
+      errors.push(`${label}: upcoming HTML missing model "${route.verifyUpcoming.model}"`);
+    }
+  }
+
+  // Enforce strict PKR-only currency policy on all prerendered upcoming pages and hub
+  if (route.routeType === 'upcoming-phone' || route.routePath === '/upcoming') {
+    const contentWithoutInlineJs = html
+      .replace(/<script(?![^>]*id="structured-data")[\s\S]*?<\/script>/gi, '')
+      .replace(/<style[\s\S]*?<\/style>/gi, '');
+    const foreignMatch = contentWithoutInlineJs.match(FOREIGN_CURRENCY_RE);
+    if (foreignMatch) {
+      errors.push(`${label}: foreign currency mention found in upcoming HTML ("${foreignMatch[0]}")`);
+    }
+    if (ldMatch) {
+      try {
+        const parsed = JSON.parse(ldMatch[1]) as { '@graph'?: Record<string, unknown>[] };
+        const nodes = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+        for (const node of nodes) {
+          const offers = (node as Record<string, unknown>).offers as
+            | { priceCurrency?: string }
+            | { priceCurrency?: string }[]
+            | undefined;
+          const offerList = Array.isArray(offers) ? offers : offers ? [offers] : [];
+          for (const offer of offerList) {
+            if (offer?.priceCurrency && offer.priceCurrency !== 'PKR') {
+              errors.push(`${label}: non-PKR JSON-LD Offer (${offer.priceCurrency})`);
+            }
+          }
+        }
+      } catch {
+        // Already reported above
+      }
+    }
+  }
+
+  return errors;
+}
+
+function main() {
+  const startedAt = Date.now();
+
+  if (!fs.existsSync(INDEX_PATH)) {
+    throw new Error(`Missing Vite build output: ${INDEX_PATH}. Run vite build first.`);
+  }
+
+  const currentIndexHtml = fs.readFileSync(INDEX_PATH, 'utf8');
+  let templateHtml: string;
+
+  // Safeguard: NEVER overwrite dist/app.html with a prerendered file, and NEVER use a prerendered file as the SPA template
+  if (currentIndexHtml.includes(PRERENDER_MARKER)) {
+    if (!fs.existsSync(APP_FALLBACK_PATH)) {
+      throw new Error(
+        'dist/index.html is already prerendered and dist/app.html is missing. Run a clean vite build first.'
+      );
+    }
+    templateHtml = fs.readFileSync(APP_FALLBACK_PATH, 'utf8');
+    if (templateHtml.includes(PRERENDER_MARKER)) {
+      throw new Error('dist/app.html is unexpectedly marked as prerendered.');
+    }
+  } else {
+    templateHtml = currentIndexHtml;
+    fs.writeFileSync(APP_FALLBACK_PATH, templateHtml, 'utf8');
+  }
+
+  // Load bundled catalog data and fail loudly if anything is missing/empty
+  const phones = getCatalogForSitemap();
+  if (!phones.length || phones.length < 1000) {
+    throw new Error(`Bundled phone catalog check failed: expected >= 1000 phones, got ${phones.length}.`);
+  }
+  if (!BRANDS.length || BRANDS.length < 22) {
+    throw new Error(`Brand catalog check failed: expected >= 22 brands, got ${BRANDS.length}.`);
+  }
+  if (!SEO_GUIDES.length || SEO_GUIDES.length < 20) {
+    throw new Error(`SEO guides check failed: expected >= 20 guides, got ${SEO_GUIDES.length}.`);
+  }
+  if (!UPCOMING_PHONES.length || UPCOMING_PHONES.length < 64) {
+    throw new Error(`Upcoming catalog check failed: expected >= 64 phones, got ${UPCOMING_PHONES.length}.`);
+  }
+
+  // Build lookup map of seeded market price ranges by phoneId
+  const rangesByPhoneId = new Map<string, MarketPriceRangeEntry[]>();
+  for (const entry of SEEDED_MARKET_PRICE_RANGES) {
+    if (!entry.phoneId) continue;
+    const bucket = rangesByPhoneId.get(entry.phoneId) ?? [];
+    bucket.push(entry);
+    rangesByPhoneId.set(entry.phoneId, bucket);
+  }
+
+  const indexableUpcoming = UPCOMING_PHONES.filter(isUpcomingPhoneIndexable).sort(
+    (a, b) => a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model)
+  );
+
+  const routes: PrerenderRoute[] = [];
+
+  // 1. Homepage (/)
+  routes.push({
+    routePath: '/',
+    outRelPath: 'index.html',
+    routeType: 'home',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    robots: 'index, follow',
+    ogType: 'website',
+    image: '/og-dialspecs.jpg',
+    structuredData: buildHomeSchema(),
+    bodyHtml: buildHomeBody(phones),
+  });
+
+  // 2. /phones hub
+  const phonesHubSeo = resolveCatalogListingSeo({
+    brandSlug: 'all',
+    phones,
+  });
+  routes.push({
+    routePath: '/phones',
+    outRelPath: routePathToOutRelPath('/phones'),
+    routeType: 'hub',
+    title: phonesHubSeo.title,
+    description: phonesHubSeo.description,
+    robots: phonesHubSeo.robots,
+    ogType: 'website',
+    image: '/og-dialspecs.jpg',
+    structuredData: phonesHubSeo.structuredData,
+    bodyHtml: buildPhonesHubBody(phones),
+  });
+
+  // 3. /compare hub
+  const compareSeo = buildCompareSeo([], '/compare');
+  routes.push({
+    routePath: '/compare',
+    outRelPath: routePathToOutRelPath('/compare'),
+    routeType: 'hub',
+    title: compareSeo.title,
+    description: compareSeo.description,
+    robots: 'index, follow',
+    ogType: 'website',
+    image: '/og-dialspecs.jpg',
+    structuredData: compareSeo.structuredData,
+    bodyHtml: buildCompareHubBody(phones),
+  });
+
+  // 4. /upcoming hub
+  routes.push({
+    routePath: '/upcoming',
+    outRelPath: routePathToOutRelPath('/upcoming'),
+    routeType: 'hub',
+    title: 'Upcoming Smartphones in Pakistan 2026–2027 – Expected Specs & Price Outlook | DialSpecs',
+    description: `Browse ${indexableUpcoming.length} upcoming smartphones in Pakistan with expected release windows, preliminary specifications, and tentative PKR price ranges on DialSpecs.`,
+    robots: 'index, follow',
+    ogType: 'website',
+    image: '/og-dialspecs.jpg',
+    structuredData: buildUpcomingHubSchema(
+      indexableUpcoming.map((item) => ({
+        slug: getUpcomingPhoneSlug(item),
+        name: `${item.brand} ${item.model}`,
+      }))
+    ),
+    bodyHtml: buildUpcomingHubBody(indexableUpcoming),
+  });
+
+  // 5. All 20 SEO guides
+  for (const guide of SEO_GUIDES) {
+    const guidePath = `/${guide.slug}`;
+    const matches = guide.selectPhones(phones, rangesByPhoneId);
+    routes.push({
+      routePath: guidePath,
+      outRelPath: routePathToOutRelPath(guidePath),
+      routeType: 'guide',
+      title: guide.seoTitle,
+      description: guide.metaDescription,
+      robots: 'index, follow',
+      ogType: 'website',
+      image: '/og-dialspecs.jpg',
+      structuredData: buildGuideSchema({
+        title: guide.h1,
+        description: guide.metaDescription,
+        path: guidePath,
+        breadcrumbName: guide.shortTitle,
+        phones: matches.map((m) => m.phone),
+        faqs: guide.faqs,
+      }),
+      bodyHtml: buildGuideBody(guide, matches),
+    });
+  }
+
+  // 6. All 23 brand landing pages (22 brands + samsung-flagships)
+  const brandLandings: BrandLandingMeta[] = [];
+  for (const brand of BRANDS) {
+    brandLandings.push(brand);
+    if (brand.slug === 'samsung') {
+      brandLandings.push(SAMSUNG_FLAGSHIPS_LANDING_META);
+    }
+  }
+  for (const brandMeta of brandLandings) {
+    const brandPath = `/brand/${brandMeta.slug}`;
+    const matchedPhones = phones.filter((p) => matchesBrandLandingFilter(p, brandMeta.slug));
+    const upcomingForBrand =
+      brandMeta.slug === 'samsung-flagships'
+        ? UPCOMING_PHONES.filter((u) => u.brandSlug === 'samsung' && u.isSamsungFlagship === true)
+        : UPCOMING_PHONES.filter((u) => u.brandSlug === brandMeta.slug);
+    const brandSeo = resolveCatalogListingSeo({
+      brandSlug: brandMeta.slug,
+      brandName: brandMeta.name,
+      phones,
+    });
+    routes.push({
+      routePath: brandPath,
+      outRelPath: routePathToOutRelPath(brandPath),
+      routeType: 'brand',
+      title: brandSeo.title,
+      description: brandSeo.description,
+      robots: brandSeo.robots,
+      ogType: 'website',
+      image: '/og-dialspecs.jpg',
+      structuredData: brandSeo.structuredData,
+      bodyHtml: buildBrandBody(brandMeta, matchedPhones, upcomingForBrand),
+    });
+  }
+
+  // 7. All bundled Current Market smartphone detail pages (/phones/:slug)
+  const phonesByBrand = new Map<string, Smartphone[]>();
+  for (const phone of phones) {
+    const bucket = phonesByBrand.get(phone.brandSlug) ?? [];
+    bucket.push(phone);
+    phonesByBrand.set(phone.brandSlug, bucket);
+  }
+
+  for (const phone of phones) {
+    const phonePath = `/phones/${phone.slug}`;
+    const marketRanges = rangesByPhoneId.get(phone.id) ?? [];
+    const displayName = getPhoneDisplayName(phone);
+    const related = (phonesByBrand.get(phone.brandSlug) ?? [])
+      .filter((p) => p.id !== phone.id)
+      .slice(0, 8);
+    const { bodyHtml, expectedPrice } = buildPhoneBody(phone, marketRanges, related);
+    const image =
+      sanitizeImageUrl(imageMediaRepository.getPrimaryProductImageUrl(phone)) ??
+      sanitizeImageUrl(phone.imageUrl) ??
+      '/og-dialspecs.jpg';
+
+    routes.push({
+      routePath: phonePath,
+      outRelPath: routePathToOutRelPath(phonePath),
+      routeType: 'phone',
+      title: buildPhoneSeoTitle(phone, marketRanges),
+      description: buildPhoneSeoDescription(phone, marketRanges),
+      robots: 'index, follow',
+      ogType: 'product',
+      image,
+      structuredData: buildPhoneProductSchema(phone, marketRanges),
+      bodyHtml,
+      verifyPhone: {
+        displayName,
+        expectedPrice,
+        expectedChipset: phone.specs.performance.chipset,
+        expectedBattery: `${phone.specs.battery.capacityMah} mAh`,
+      },
+    });
+  }
+
+  // 8. All upcoming smartphone detail pages (/upcoming/:slug)
+  for (const upcoming of UPCOMING_PHONES) {
+    const slug = getUpcomingPhoneSlug(upcoming);
+    const upcomingPath = `/upcoming/${slug}`;
+    const isIndexable = isUpcomingPhoneIndexable(upcoming);
+    routes.push({
+      routePath: upcomingPath,
+      outRelPath: routePathToOutRelPath(upcomingPath),
+      routeType: 'upcoming-phone',
+      title: buildUpcomingPhoneSeoTitle(upcoming),
+      description: buildUpcomingPhoneSeoDescription(upcoming),
+      robots: isIndexable ? 'index, follow' : 'noindex, follow',
+      ogType: 'website',
+      image: upcoming.expectedImageUrl ?? '/og-dialspecs.jpg',
+      structuredData: isIndexable ? buildUpcomingPhoneSchema(upcoming, upcomingPath) : undefined,
+      bodyHtml: buildUpcomingPhoneBody(upcoming),
+      verifyUpcoming: {
+        model: upcoming.model,
+      },
+    });
+  }
+
+  // Duplicate checks BEFORE writing files
+  const seenOutPaths = new Set<string>();
+  const seenCanonicals = new Set<string>();
+  const titleMap = new Map<string, string[]>();
+  const preErrors: string[] = [];
+
+  for (const route of routes) {
+    if (seenOutPaths.has(route.outRelPath)) {
+      preErrors.push(`Duplicate output file path: ${route.outRelPath}`);
+    }
+    seenOutPaths.add(route.outRelPath);
+
+    const canonical = `${SITE_ORIGIN}${route.routePath === '/' ? '/' : route.routePath.replace(/\/+$/, '')}`;
+    if (seenCanonicals.has(canonical)) {
+      preErrors.push(`Duplicate canonical URL: ${canonical}`);
+    }
+    seenCanonicals.add(canonical);
+
+    const existing = titleMap.get(route.title) ?? [];
+    existing.push(route.routePath);
+    titleMap.set(route.title, existing);
+  }
+
+  for (const [title, paths] of titleMap.entries()) {
+    if (paths.length > 1) {
+      preErrors.push(`Duplicate <title> "${title}" across: ${paths.join(', ')}`);
+    }
+  }
+
+  if (preErrors.length > 0) {
+    console.error('Prerender pre-flight validation failed:');
+    for (const err of preErrors.slice(0, 40)) {
+      console.error(`  - ${err}`);
+    }
+    process.exit(1);
+  }
+
+  // Render, validate, and write every route
+  const auditErrors: string[] = [];
+  const countsByType: Record<string, number> = {};
+
+  for (const route of routes) {
+    const html = renderHtmlFromTemplate(templateHtml, route);
+    const errors = validateGeneratedHtml(html, route);
+    if (errors.length > 0) {
+      auditErrors.push(...errors);
+    }
+
+    const fullOutPath = path.join(DIST_DIR, route.outRelPath);
+    if (fullOutPath === APP_FALLBACK_PATH) {
+      throw new Error('Safeguard triggered: attempted to overwrite dist/app.html during prerender.');
+    }
+    fs.mkdirSync(path.dirname(fullOutPath), { recursive: true });
+    fs.writeFileSync(fullOutPath, html, 'utf8');
+    countsByType[route.routeType] = (countsByType[route.routeType] ?? 0) + 1;
+  }
+
+  // Final safeguard check on app.html vs index.html
+  const finalAppHtml = fs.readFileSync(APP_FALLBACK_PATH, 'utf8');
+  const finalIndexHtml = fs.readFileSync(INDEX_PATH, 'utf8');
+  if (finalAppHtml.includes(PRERENDER_MARKER)) {
+    auditErrors.push('dist/app.html must remain un-prerendered SPA fallback.');
+  }
+  if (!finalIndexHtml.includes(PRERENDER_MARKER)) {
+    auditErrors.push('dist/index.html must be prerendered homepage.');
+  }
+
+  const durationMs = Date.now() - startedAt;
+  console.log(`=== DIALSPECS PRERENDER SUMMARY ===`);
+  console.log(`Total prerendered routes: ${routes.length} (+ dist/app.html SPA fallback)`);
+  console.log(`Breakdown:`, JSON.stringify(countsByType));
+  console.log(`Unique titles: ${titleMap.size}`);
+  console.log(`Unique canonicals: ${seenCanonicals.size}`);
+  console.log(`Duration: ${durationMs} ms`);
+  if (auditErrors.length === 0) {
+    console.log(`Audit status: passed (0 issues)`);
+  } else {
+    console.error(`Audit status: FAILED (${auditErrors.length} issues)`);
+  }
+
+  if (auditErrors.length > 0) {
+    console.error('Prerender audit FAILED:');
+    for (const err of auditErrors.slice(0, 40)) {
+      console.error(`  - ${err}`);
+    }
+    process.exit(1);
+  }
+}
+
+main();

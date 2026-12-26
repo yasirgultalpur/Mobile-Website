@@ -22,6 +22,12 @@ const AI_CONCEPT_RENDERS: Record<string, string> = {
     '/src/assets/images/concept_xiaomi_18_ultra_1797420977707.webp',
   'upcoming-nothing-phone-5':
     '/src/assets/images/concept_nothing_phone_5_1797420978880.webp',
+  'upcoming-redmi-note-18':
+    '/src/assets/images/redmi_note_18_concept_1798104855373.jpg',
+  'upcoming-redmi-note-18-pro':
+    '/src/assets/images/redmi_note_18_pro_concept_1798104854395.jpg',
+  'upcoming-redmi-note-18-pro-max':
+    '/src/assets/images/redmi_note_18_pro_max_concept_1798104929648.jpg',
 };
 
 export function resolveUpcomingSlugFromId(id: string): string {

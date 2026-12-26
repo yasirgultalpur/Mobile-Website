@@ -46,11 +46,29 @@ interface UpcomingSpecSection {
 }
 
 function getLevelTextClass(level: UpcomingInfoLevel): string {
-  if (level === 'Officially Announced') return 'text-emerald-700';
-  if (level === 'Rumored') return 'text-amber-700';
+  if (level === 'Available in Pakistan') return 'text-emerald-700';
+  if (level === 'Launched Internationally') return 'text-teal-700';
+  if (level === 'Officially Announced') return 'text-sky-700';
+  if (level === 'Rumored' || level === 'Rumoured') return 'text-amber-700';
   if (level === 'Expected') return 'text-[var(--ds-secondary-violet)]';
   if (level === 'Estimated') return 'text-[var(--ds-accent-text)]';
   return 'text-[var(--ds-text-subtle)]';
+}
+
+function getStatusBadgeClass(status: UpcomingPhone['status']): string {
+  if (status === 'Available in Pakistan') {
+    return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+  }
+  if (status === 'Launched Internationally') {
+    return 'bg-teal-50 text-teal-800 border-teal-200';
+  }
+  if (status === 'Officially Announced') {
+    return 'bg-sky-50 text-sky-800 border-sky-200';
+  }
+  if (status === 'Rumored' || status === 'Rumoured') {
+    return 'bg-amber-50 text-amber-800 border-amber-200';
+  }
+  return 'bg-violet-50 text-violet-800 border-violet-200';
 }
 
 function splitImportedUpcomingPrices(phone: UpcomingPhone): {
@@ -193,46 +211,111 @@ export function UpcomingPhoneDetailPage({
       {
         label: 'Release Status',
         value: `${upcomingPhone.status} (${upcomingPhone.announcementStatus})`,
-        level:
-          upcomingPhone.status === 'Officially Announced'
-            ? 'Officially Announced'
-            : upcomingPhone.expectedLaunchLevel,
+        level: upcomingPhone.status,
       },
+      ...(upcomingPhone.launchCountry
+        ? [
+            {
+              label: 'Launch Country / Market',
+              value: upcomingPhone.launchCountry,
+              level: upcomingPhone.expectedLaunchLevel,
+            },
+          ]
+        : []),
+      ...(upcomingPhone.launchDate
+        ? [
+            {
+              label: 'Launch Date',
+              value: upcomingPhone.launchDate,
+              level: upcomingPhone.expectedLaunchLevel,
+            },
+          ]
+        : []),
       {
-        label: 'Expected Launch Window',
+        label: 'Launch Window',
         value: upcomingPhone.expectedLaunch,
+        level: upcomingPhone.expectedLaunchLevel,
+      },
+      ...(upcomingPhone.internationalPrice
+        ? [
+            {
+              label: 'International Launch Price',
+              value: upcomingPhone.internationalPrice,
+              level: upcomingPhone.expectedLaunchLevel,
+            },
+          ]
+        : []),
+      {
+        label: 'Pakistan Launch',
+        value: upcomingPhone.pakistanLaunchStatus ?? 'Unconfirmed',
         level: upcomingPhone.expectedLaunchLevel,
       },
       ...(isImportedModel && importedPriceSplit
         ? [
             {
               label: 'Estimated PTA Price (PKR)',
-              value: importedPriceSplit.ptaPrice,
+              value:
+                upcomingPhone.pakistanPriceStatus === 'Not Announced'
+                  ? 'Not Announced'
+                  : importedPriceSplit.ptaPrice,
               level: upcomingPhone.expectedPriceLevel,
             },
             {
               label: 'Estimated Non-PTA Price (PKR)',
-              value: importedPriceSplit.nonPtaPrice,
+              value:
+                upcomingPhone.pakistanPriceStatus === 'Not Announced'
+                  ? 'Not Announced'
+                  : importedPriceSplit.nonPtaPrice,
               level: upcomingPhone.expectedPriceLevel,
             },
           ]
         : [
             {
-              label: 'Estimated Pakistan Price (PKR)',
-              value: upcomingPhone.expectedPriceRangePkr ?? 'Not available yet',
+              label: 'Pakistan Price',
+              value:
+                upcomingPhone.pakistanPriceStatus === 'Not Announced'
+                  ? 'Not Announced'
+                  : upcomingPhone.expectedPriceRangePkr ?? 'Not Announced',
               level: upcomingPhone.expectedPriceLevel,
             },
           ]),
+      ...(upcomingPhone.durability
+        ? [
+            {
+              label: 'Build & Durability',
+              value: upcomingPhone.durability,
+              level: 'Officially Announced' as UpcomingInfoLevel,
+            },
+          ]
+        : []),
+      ...(upcomingPhone.colors?.length
+        ? [
+            {
+              label: 'Colors',
+              value: upcomingPhone.colors.join(', '),
+              level: 'Officially Announced' as UpcomingInfoLevel,
+            },
+          ]
+        : []),
       {
-        label: 'Pakistan Availability Outlook',
+        label: 'Pakistan Availability',
         value: upcomingPhone.pakistanAvailability,
         level: upcomingPhone.expectedLaunchLevel,
       },
       {
-        label: isImportedModel ? 'PTA & Network Outlook' : 'Local Channel & Warranty Outlook',
+        label: isImportedModel ? 'PTA & Network Status' : 'Local Channel & Warranty',
         value: upcomingPhone.ptaStatusNote,
         level: 'Expected' as UpcomingInfoLevel,
       },
+      ...(upcomingPhone.internalResearch.lastVerifiedAt
+        ? [
+            {
+              label: 'Last Updated',
+              value: upcomingPhone.internalResearch.lastVerifiedAt,
+              level: 'Officially Announced' as UpcomingInfoLevel,
+            },
+          ]
+        : []),
     ];
 
     return [
@@ -461,15 +544,7 @@ export function UpcomingPhoneDetailPage({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span>
                   Status:{' '}
-                  <strong
-                    className={`font-semibold ${
-                      upcomingPhone.status === 'Officially Announced'
-                        ? 'text-emerald-700'
-                        : upcomingPhone.status === 'Rumored'
-                        ? 'text-amber-700'
-                        : 'text-[var(--ds-secondary-violet)]'
-                    }`}
-                  >
+                  <strong className={`font-semibold ${getLevelTextClass(upcomingPhone.status)}`}>
                     {upcomingPhone.status}
                   </strong>
                 </span>
@@ -485,24 +560,25 @@ export function UpcomingPhoneDetailPage({
 
           {/* Right Contiguous Summary, Expected Pakistan Pricing & Key Specs */}
           <div className="lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ds-text-muted)] mb-2">
-              <span className="font-semibold text-[var(--ds-accent-text)]">{upcomingPhone.brand}</span>
-              <span aria-hidden="true">·</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ds-text-muted)] mb-2.5">
               <span
-                className={`font-semibold ${
-                  upcomingPhone.status === 'Officially Announced'
-                    ? 'text-emerald-700'
-                    : upcomingPhone.status === 'Rumored'
-                    ? 'text-amber-700'
-                    : 'text-[var(--ds-secondary-violet)]'
-                }`}
+                className={`inline-flex items-center px-2.5 py-0.5 rounded-md border text-[11px] font-semibold ${getStatusBadgeClass(
+                  upcomingPhone.status
+                )}`}
               >
                 {upcomingPhone.status}
               </span>
+              <span className="font-semibold text-[var(--ds-accent-text)]">{upcomingPhone.brand}</span>
               <span aria-hidden="true">·</span>
               <span>{upcomingPhone.announcementStatus}</span>
-              <span aria-hidden="true">·</span>
-              <span>{upcomingPhone.expectedLaunch}</span>
+              {upcomingPhone.internalResearch.lastVerifiedAt && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="text-[var(--ds-text-subtle)]">
+                    Updated {upcomingPhone.internalResearch.lastVerifiedAt}
+                  </span>
+                </>
+              )}
             </div>
 
             <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--ds-text)] tracking-tight text-balance">
@@ -513,66 +589,114 @@ export function UpcomingPhoneDetailPage({
               {upcomingPhone.summaryNote}
             </p>
 
-            {/* Expected Pricing & Pakistan Market Outlook Box */}
+            {/* Pricing & Pakistan Market Outlook Box */}
             <div className="mt-6 rounded-xl bg-[var(--ds-surface-subtle)] border border-[var(--ds-border)] p-4 sm:p-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {isImportedModel && importedPriceSplit ? (
-                  <div className="space-y-3">
+                <div className="space-y-3">
+                  {upcomingPhone.internationalPrice && (
                     <div>
                       <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
-                        Estimated PTA Price (PKR)
+                        International Price{upcomingPhone.launchCountry ? ` (${upcomingPhone.launchCountry})` : ''}
                       </span>
                       <div className="mt-0.5 font-mono tabular-nums text-lg sm:text-xl font-bold text-[var(--ds-text)] leading-snug">
-                        {importedPriceSplit.ptaPrice}
+                        {upcomingPhone.internationalPrice}
                       </div>
                     </div>
-                    <div className="pt-2.5 border-t border-[var(--ds-border)]">
+                  )}
+
+                  {upcomingPhone.pakistanPriceStatus === 'Not Announced' ? (
+                    <div className={upcomingPhone.internationalPrice ? 'pt-2.5 border-t border-[var(--ds-border)]' : ''}>
                       <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
-                        Estimated Non-PTA Price (PKR)
+                        Pakistan Price
                       </span>
-                      <div className="mt-0.5 font-mono tabular-nums text-base sm:text-lg font-semibold text-[var(--ds-text)] leading-snug">
-                        {importedPriceSplit.nonPtaPrice}
+                      <div className="mt-0.5 font-mono tabular-nums text-base sm:text-lg font-bold text-[var(--ds-text)]">
+                        Not Announced
                       </div>
+                      <p className="mt-0.5 text-xs text-[var(--ds-text-subtle)]">
+                        Pakistan Launch: {upcomingPhone.pakistanLaunchStatus ?? 'Awaited'}
+                      </p>
                     </div>
-                    <p className={`text-xs font-medium ${getLevelTextClass(upcomingPhone.expectedPriceLevel)}`}>
-                      {upcomingPhone.expectedPriceLevel === 'Not available yet'
-                        ? 'Awaiting official pricing, FBR valuation, or import confirmation'
-                        : `${upcomingPhone.expectedPriceLevel} pre-launch pricing — official PTA approval & final tax unconfirmed`}
-                    </p>
-                  </div>
-                ) : (
+                  ) : isImportedModel && importedPriceSplit ? (
+                    <div className={upcomingPhone.internationalPrice ? 'pt-2.5 border-t border-[var(--ds-border)] space-y-2.5' : 'space-y-2.5'}>
+                      <div>
+                        <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
+                          Estimated PTA Price (PKR)
+                        </span>
+                        <div className="mt-0.5 font-mono tabular-nums text-lg sm:text-xl font-bold text-[var(--ds-text)] leading-snug">
+                          {importedPriceSplit.ptaPrice}
+                        </div>
+                      </div>
+                      <div className="pt-2 border-t border-[var(--ds-border)]">
+                        <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
+                          Estimated Non-PTA Price (PKR)
+                        </span>
+                        <div className="mt-0.5 font-mono tabular-nums text-base sm:text-lg font-semibold text-[var(--ds-text)] leading-snug">
+                          {importedPriceSplit.nonPtaPrice}
+                        </div>
+                      </div>
+                      <p className={`text-xs font-medium ${getLevelTextClass(upcomingPhone.expectedPriceLevel)}`}>
+                        {upcomingPhone.expectedPriceLevel === 'Not available yet'
+                          ? 'Awaiting official pricing, FBR valuation, or import confirmation'
+                          : `${upcomingPhone.expectedPriceLevel} pre-launch pricing — official PTA approval & final tax unconfirmed`}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className={upcomingPhone.internationalPrice ? 'pt-2.5 border-t border-[var(--ds-border)]' : ''}>
+                      <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
+                        Estimated Pakistan Price (PKR)
+                      </span>
+                      <div className="mt-1 font-mono tabular-nums text-xl sm:text-2xl font-bold text-[var(--ds-text)]">
+                        {upcomingPhone.expectedPriceRangePkr ?? 'Not Announced'}
+                      </div>
+                      <p className={`mt-1 text-xs font-medium ${getLevelTextClass(upcomingPhone.expectedPriceLevel)}`}>
+                        {upcomingPhone.expectedPriceLevel === 'Not available yet'
+                          ? 'Awaiting official pricing or reliable leak range'
+                          : `${upcomingPhone.expectedPriceLevel} pre-launch price projection`}
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                <div className="sm:border-l sm:border-[var(--ds-border)] sm:pl-5 space-y-2">
                   <div>
                     <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
-                      Estimated Pakistan Price (PKR)
+                      {isImportedModel ? 'Pakistan Channel & PTA Status' : 'Pakistan Availability'}
                     </span>
-                    <div className="mt-1 font-mono tabular-nums text-xl sm:text-2xl font-bold text-[var(--ds-text)]">
-                      {upcomingPhone.expectedPriceRangePkr ?? 'Not available yet'}
-                    </div>
-                    <p className={`mt-1 text-xs font-medium ${getLevelTextClass(upcomingPhone.expectedPriceLevel)}`}>
-                      {upcomingPhone.expectedPriceLevel === 'Not available yet'
-                        ? 'Awaiting official pricing or reliable leak range'
-                        : `${upcomingPhone.expectedPriceLevel} pre-launch price projection`}
+                    <p className="mt-1 text-xs text-[var(--ds-text)] font-medium leading-relaxed">
+                      {upcomingPhone.pakistanAvailability}
+                    </p>
+                    <p className="mt-1.5 text-xs text-[var(--ds-text-muted)] leading-relaxed">
+                      {upcomingPhone.ptaStatusNote}
                     </p>
                   </div>
-                )}
 
-                <div className="sm:border-l sm:border-[var(--ds-border)] sm:pl-5">
-                  <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
-                    {isImportedModel ? 'Pakistan Channel & PTA Status' : 'Pakistan Market Outlook'}
-                  </span>
-                  <p className="mt-1 text-xs text-[var(--ds-text)] font-medium leading-relaxed">
-                    {upcomingPhone.pakistanAvailability}
-                  </p>
-                  <p className="mt-1.5 text-xs text-[var(--ds-text-muted)] leading-relaxed">
-                    {upcomingPhone.ptaStatusNote}
-                  </p>
+                  {upcomingPhone.variants && upcomingPhone.variants.length > 0 && (
+                    <div className="pt-2.5 border-t border-[var(--ds-border)]">
+                      <span className="block text-[11px] font-medium text-[var(--ds-text-muted)] mb-1.5">
+                        International Launch Variants
+                      </span>
+                      <div className="grid grid-cols-1 gap-1">
+                        {upcomingPhone.variants.map((variant) => (
+                          <div
+                            key={variant.storage}
+                            className="flex items-center justify-between text-xs font-mono tabular-nums"
+                          >
+                            <span className="text-[var(--ds-text-secondary)]">{variant.storage}</span>
+                            <span className="font-semibold text-[var(--ds-text)]">{variant.price}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
               <div className="mt-4 pt-3 border-t border-[var(--ds-border)] flex items-start gap-2 text-xs text-[var(--ds-text-muted)]">
                 <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
                 <p className="leading-relaxed">
-                  This model has not launched officially in Pakistan. Expected specifications, launch timeline, and PKR pricing are pre-launch projections that may change before official release.
+                  {upcomingPhone.status === 'Launched Internationally' || upcomingPhone.status === 'Officially Announced'
+                    ? 'International specifications and launch pricing reflect official overseas announcements. Local Pakistan launch dates, retail prices, and PTA taxes may differ if released domestically.'
+                    : 'This model has not launched officially in Pakistan. Expected specifications, launch timeline, and pricing are pre-launch projections that may change before official release.'}
                 </p>
               </div>
             </div>

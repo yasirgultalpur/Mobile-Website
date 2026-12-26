@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="OPPO Reno 16 Pro concept render">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="backG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
+    </linearGradient>
+    <linearGradient id="frameG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="50%" stop-color="#f8fafc" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="wallG" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="55%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#c4b5fd"/>
+    </linearGradient>
+    <linearGradient id="metalRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="272" cy="530" rx="116.48" ry="18" fill="#0f172a" opacity="0.12"/>
+  <ellipse cx="528" cy="530" rx="116.48" ry="18" fill="#0f172a" opacity="0.14"/>
+  <g filter="url(#shadow)">
+    <rect x="160" y="64" width="224" height="448" rx="34" fill="url(#frameG)"/>
+    <rect x="167" y="70" width="210" height="436" rx="28" fill="url(#backG)"/>
+    
+    <rect x="196" y="98" width="54" height="118" rx="27" fill="#0f172a" stroke="url(#metalRing)" stroke-width="2"/>
+      <circle cx="223" cy="128" r="17" fill="url(#metalRing)"/>
+    <circle cx="223" cy="128" r="14.6" fill="#0a0f1c"/>
+    <circle cx="223" cy="128" r="8.5" fill="#111b33" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="223" cy="128" r="5.1" fill="#8b5cf6" opacity="0.58"/>
+    <circle cx="219.4" cy="124.4" r="2.4" fill="#ffffff" opacity="0.72"/><circle cx="223" cy="182" r="17" fill="url(#metalRing)"/>
+    <circle cx="223" cy="182" r="14.6" fill="#0a0f1c"/>
+    <circle cx="223" cy="182" r="8.5" fill="#111b33" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="223" cy="182" r="5.1" fill="#8b5cf6" opacity="0.58"/>
+    <circle cx="219.4" cy="178.4" r="2.4" fill="#ffffff" opacity="0.72"/>
+      <circle cx="268" cy="154" r="6" fill="#fef3c7"/>
+    <rect x="236" y="458" width="72" height="5" rx="2.5" fill="#ffffff" opacity="0.22"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="416" y="64" width="224" height="448" rx="34" fill="url(#frameG)"/>
+    <rect x="423" y="70" width="210" height="436" rx="28" fill="#090d16"/>
+    <rect x="429" y="77" width="198" height="422" rx="24" fill="url(#wallG)"/>
+    <path d="M429 360 Q528 240 627 320 L627 499 L429 499 Z" fill="#ffffff" opacity="0.12"/>
+    <path d="M429 170 Q510.08 260 627 150" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+    <circle cx="528" cy="92" r="5" fill="#090d16"/>
+    <text x="452" y="156" fill="#ffffff" font-family="system-ui,sans-serif" font-size="38" font-weight="600" opacity="0.94">10:08</text>
+  </g>
+</svg>

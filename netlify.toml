@@ -32,10 +32,30 @@
   status = 200
   force = true
 
-# SPA client-side routes (/phones/:slug, /brand/:slug, /compare/*, /admin)
+# Explicit hub rewrites prevent file/folder collision redirects when Pretty URLs is enabled
+[[redirects]]
+  from = "/phones"
+  to = "/phones.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/upcoming"
+  to = "/upcoming.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/compare"
+  to = "/compare.html"
+  status = 200
+  force = true
+
+# SPA fallback ONLY for non-prerendered / dynamic routes (/admin, /compare/a-vs-b, future Firestore phones)
+# Never force=true so Netlify always serves prerendered static HTML files first.
 [[redirects]]
   from = "/*"
-  to = "/index.html"
+  to = "/app.html"
   status = 200
 
 [[headers]]
