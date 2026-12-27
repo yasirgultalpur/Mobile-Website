@@ -9,6 +9,7 @@ import {
   getPrimaryVariant,
   getPrimaryVariantIndex,
 } from '../utils/formatters';
+import { buildComparisonInsights } from '../utils/editorialInsights';
 import { getPublicPhoneWarranty, isPtaEligibleBrand } from '../utils/ptaPolicy';
 import { buildCanonicalComparePath } from '../utils/seo';
 
@@ -386,6 +387,11 @@ export function ComparePage({
     if (numericValues.length < 2 || new Set(numericValues).size <= 1) return undefined;
     return row.higherIsBetter ? Math.max(...numericValues) : Math.min(...numericValues);
   };
+
+  const comparisonInsights = useMemo(
+    () => buildComparisonInsights(comparedPhones),
+    [comparedPhones]
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
@@ -898,6 +904,79 @@ export function ComparePage({
               </tbody>
             </table>
           </div>
+
+          {comparedPhones.length >= 2 && comparisonInsights.verdict && (
+            <section className="mt-10" aria-labelledby="compare-verdict-heading">
+              <h2
+                id="compare-verdict-heading"
+                className="font-display text-2xl font-bold text-[var(--ds-text)] mb-4"
+              >
+                Comparison Verdict &amp; Pros/Cons
+              </h2>
+              <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-5 sm:p-6 space-y-5">
+                <p className="text-sm sm:text-base text-[var(--ds-text-secondary)] leading-relaxed">
+                  {comparisonInsights.verdict}
+                </p>
+                <div
+                  className={`grid grid-cols-1 gap-4 pt-4 border-t border-[var(--ds-divider)] ${
+                    comparisonInsights.perPhone.length === 3
+                      ? 'lg:grid-cols-3'
+                      : 'md:grid-cols-2'
+                  }`}
+                >
+                  {comparisonInsights.perPhone.map((item) => (
+                    <div
+                      key={item.phoneId}
+                      className="rounded-lg bg-[var(--ds-surface-subtle)] border border-[var(--ds-border)] p-4 space-y-3"
+                    >
+                      <h3 className="font-display text-sm font-bold text-[var(--ds-text)]">
+                        {item.displayName}
+                      </h3>
+                      <div>
+                        <p className="text-xs font-semibold text-emerald-800 mb-1">Pros</p>
+                        <ul className="space-y-1 text-xs sm:text-sm text-[var(--ds-text-secondary)] list-disc pl-4">
+                          {item.pros.map((pro) => (
+                            <li key={pro}>{pro}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold text-amber-800 mb-1">Cons</p>
+                        <ul className="space-y-1 text-xs sm:text-sm text-[var(--ds-text-secondary)] list-disc pl-4">
+                          {item.cons.map((con) => (
+                            <li key={con}>{con}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {comparedPhones.length >= 2 && comparisonInsights.faqs.length > 0 && (
+            <section className="mt-10" aria-labelledby="compare-faq-heading">
+              <h2
+                id="compare-faq-heading"
+                className="font-display text-2xl font-bold text-[var(--ds-text)] mb-4"
+              >
+                Frequently Asked Questions
+              </h2>
+              <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl divide-y divide-[var(--ds-border)]">
+                {comparisonInsights.faqs.map((faq) => (
+                  <div key={faq.question} className="p-5">
+                    <h3 className="font-display text-sm sm:text-base font-semibold text-[var(--ds-text)]">
+                      {faq.question}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-[var(--ds-text-muted)] leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
         </>
       )}
     </div>

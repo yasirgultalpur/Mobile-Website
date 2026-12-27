@@ -26,6 +26,7 @@ import {
   groupMarketRangesByCategory,
   isPtaEligibleBrand,
 } from '../utils/ptaPolicy';
+import { buildPhoneInsights, selectRivalPhone } from '../utils/editorialInsights';
 import { buildCanonicalComparePath } from '../utils/seo';
 
 interface PhoneDetailPageProps {
@@ -103,12 +104,12 @@ export function PhoneDetailPage({
       ? []
       : (phone.verification?.sources ?? []).filter((src) => /^https?:\/\//i.test(src.url));
 
-  const rivalPhone =
-    allPhones.find(
-      (p) =>
-        p.id !== phone.id &&
-        Math.abs(p.pricePkr - phone.pricePkr) <= Math.max(40000, phone.pricePkr * 0.35)
-    ) ?? allPhones.find((p) => p.id !== phone.id);
+  const rivalPhone = useMemo(
+    () => selectRivalPhone(phone, allPhones),
+    [phone, allPhones]
+  );
+
+  const insights = useMemo(() => buildPhoneInsights(phone), [phone]);
 
   const relatedPhones = allPhones
     .filter((p) => p.id !== phone.id)
@@ -788,6 +789,40 @@ export function PhoneDetailPage({
               </dl>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Quick Verdict & Pros/Cons */}
+      <section className="mt-10" aria-labelledby="phone-verdict-heading">
+        <h2 id="phone-verdict-heading" className="font-display text-2xl font-bold text-[var(--ds-text)] mb-4">
+          Quick Verdict &amp; Key Takeaways
+        </h2>
+        <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-5 sm:p-6 space-y-5">
+          <p className="text-sm sm:text-base text-[var(--ds-text-secondary)] leading-relaxed">
+            {insights.verdict}
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[var(--ds-divider)]">
+            <div className="rounded-lg bg-emerald-50/60 border border-emerald-200/80 p-4">
+              <h3 className="font-display text-sm font-semibold text-emerald-900 mb-2">
+                Strengths (Pros)
+              </h3>
+              <ul className="space-y-1.5 text-sm text-emerald-950/90 list-disc pl-5">
+                {insights.pros.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-lg bg-amber-50/70 border border-amber-200/80 p-4">
+              <h3 className="font-display text-sm font-semibold text-amber-900 mb-2">
+                Trade-offs (Cons)
+              </h3>
+              <ul className="space-y-1.5 text-sm text-amber-950/90 list-disc pl-5">
+                {insights.cons.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 

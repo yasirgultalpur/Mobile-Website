@@ -64,6 +64,8 @@ const STORAGE_KEY = 'dialspecs_catalog_v1';
 const LEGACY_STORAGE_KEY = 'dialspecs_legacy_catalog_v1';
 const EXPANSION_MERGE_KEY = 'dialspecs_catalog_expansion_v1';
 const DELETED_LOCAL_IDS_KEY = 'dialspecs_deleted_local_ids_v1';
+const PUBLIC_FIRESTORE_CACHE_KEY = 'dialspecs_firestore_phones_cache_v1';
+export const PUBLIC_CATALOG_CACHE_TTL_MS = 30 * 60 * 1000;
 export const PHONES_COLLECTION = 'phones';
 
 export const INITIAL_SEED_ID_SET = new Set<string>(INITIAL_PHONES.map((p) => p.id));
@@ -480,8 +482,13 @@ export interface MigrationResult {
   details: MigrationRecordOutcome[];
 }
 
+export interface PhoneListOptions {
+  forceRefresh?: boolean;
+  ttlMs?: number;
+}
+
 export interface PhoneRepository {
-  listPhones(): Promise<Smartphone[]>;
+  listPhones(options?: PhoneListOptions): Promise<Smartphone[]>;
   getPhoneBySlug(slug: string): Promise<Smartphone | undefined>;
   savePhone(phone: Smartphone, mode?: 'create' | 'update'): Promise<Smartphone>;
   deletePhone(id: string): Promise<void>;
@@ -623,6 +630,10 @@ export class LocalPhoneRepository implements PhoneRepository {
  * and server-side Firebase Admin SDK Cloud Functions / Express API for all writes.
  */
 export class FirestorePhoneRepository implements PhoneRepository {
+  private cachedPhones: Smartphone[] | null = null;
+  private cachedAtMs = 0;
+  private inFlightListPromise: Promise<Smartphone[]> | null = null;
+
   private requireDb() {
     if (!db) {
       throw new Error('Firebase Firestore is not configured.');
@@ -630,19 +641,114 @@ export class FirestorePhoneRepository implements PhoneRepository {
     return db;
   }
 
-  async listPhones(): Promise<Smartphone[]> {
-    const firestore = this.requireDb();
-    try {
-      const snapshot = await getDocs(collection(firestore, PHONES_COLLECTION));
-      const items = snapshot.docs
-        .map((docSnap) => sanitizeSmartphone({ ...docSnap.data(), id: docSnap.id }))
-        .filter((phone): phone is Smartphone => phone !== null);
-      return items.sort(
-        (a, b) => a.popularityRank - b.popularityRank || a.model.localeCompare(b.model)
-      );
-    } catch (error) {
-      handleFirestoreError(error, OperationType.LIST, PHONES_COLLECTION);
+  private sortPhones(items: Smartphone[]): Smartphone[] {
+    return [...items].sort(
+      (a, b) => a.popularityRank - b.popularityRank || a.model.localeCompare(b.model)
+    );
+  }
+
+  readCachedPhones(ttlMs = PUBLIC_CATALOG_CACHE_TTL_MS): Smartphone[] | null {
+    const now = Date.now();
+    if (this.cachedPhones && this.cachedAtMs > 0 && now - this.cachedAtMs < ttlMs) {
+      return this.cachedPhones;
     }
+
+    if (typeof window === 'undefined') return null;
+    try {
+      const raw = window.localStorage.getItem(PUBLIC_FIRESTORE_CACHE_KEY);
+      if (!raw) return null;
+      const parsed: unknown = JSON.parse(raw);
+      if (!isRecord(parsed) || typeof parsed.cachedAtMs !== 'number' || !Array.isArray(parsed.phones)) {
+        return null;
+      }
+      if (now - parsed.cachedAtMs >= ttlMs) {
+        return null;
+      }
+      const sanitized = parsed.phones
+        .map(sanitizeSmartphone)
+        .filter((phone): phone is Smartphone => phone !== null);
+      if (sanitized.length === 0) return null;
+      const sorted = this.sortPhones(sanitized);
+      this.cachedPhones = sorted;
+      this.cachedAtMs = parsed.cachedAtMs;
+      return sorted;
+    } catch {
+      return null;
+    }
+  }
+
+  hasFreshCache(ttlMs = PUBLIC_CATALOG_CACHE_TTL_MS): boolean {
+    return this.readCachedPhones(ttlMs) !== null;
+  }
+
+  updateCache(phones: Smartphone[]): void {
+    const sorted = this.sortPhones(phones);
+    const now = Date.now();
+    this.cachedPhones = sorted;
+    this.cachedAtMs = now;
+
+    if (typeof window === 'undefined') return;
+    try {
+      window.localStorage.setItem(
+        PUBLIC_FIRESTORE_CACHE_KEY,
+        JSON.stringify({ cachedAtMs: now, phones: sorted })
+      );
+    } catch {
+      // Avoid leaving a stale/partial entry when storage quota is exceeded;
+      // in-memory TTL cache remains active for the current session.
+      try {
+        window.localStorage.removeItem(PUBLIC_FIRESTORE_CACHE_KEY);
+      } catch {
+        // Ignore cleanup errors
+      }
+    }
+  }
+
+  invalidateCache(): void {
+    this.cachedPhones = null;
+    this.cachedAtMs = 0;
+    if (typeof window === 'undefined') return;
+    try {
+      window.localStorage.removeItem(PUBLIC_FIRESTORE_CACHE_KEY);
+    } catch {
+      // Ignore cleanup errors
+    }
+  }
+
+  async listPhones(options?: PhoneListOptions): Promise<Smartphone[]> {
+    const forceRefresh = Boolean(options?.forceRefresh);
+    const ttlMs = options?.ttlMs ?? PUBLIC_CATALOG_CACHE_TTL_MS;
+
+    if (!forceRefresh) {
+      const cached = this.readCachedPhones(ttlMs);
+      if (cached) return cached;
+      if (this.inFlightListPromise) return this.inFlightListPromise;
+    }
+
+    const firestore = this.requireDb();
+    let request: Promise<Smartphone[]> | undefined;
+    request = (async () => {
+      try {
+        const snapshot = await getDocs(collection(firestore, PHONES_COLLECTION));
+        const items = snapshot.docs
+          .map((docSnap) => sanitizeSmartphone({ ...docSnap.data(), id: docSnap.id }))
+          .filter((phone): phone is Smartphone => phone !== null);
+        const sorted = this.sortPhones(items);
+        if (sorted.length > 0) {
+          this.updateCache(sorted);
+        }
+        return sorted;
+      } catch (error) {
+        handleFirestoreError(error, OperationType.LIST, PHONES_COLLECTION);
+      } finally {
+        if (this.inFlightListPromise === request) {
+          this.inFlightListPromise = null;
+        }
+      }
+    })();
+
+    this.inFlightListPromise = request;
+    return request;
   }
 
   subscribeToPhones(
@@ -653,12 +759,14 @@ export class FirestorePhoneRepository implements PhoneRepository {
     return onSnapshot(
       collection(firestore, PHONES_COLLECTION),
       (snapshot) => {
-        const items = snapshot.docs
-          .map((docSnap) => sanitizeSmartphone({ ...docSnap.data(), id: docSnap.id }))
-          .filter((phone): phone is Smartphone => phone !== null)
-          .sort(
-            (a, b) => a.popularityRank - b.popularityRank || a.model.localeCompare(b.model)
-          );
+        const items = this.sortPhones(
+          snapshot.docs
+            .map((docSnap) => sanitizeSmartphone({ ...docSnap.data(), id: docSnap.id }))
+            .filter((phone): phone is Smartphone => phone !== null)
+        );
+        if (items.length > 0) {
+          this.updateCache(items);
+        }
         onData(items);
       },
       (error) => {
@@ -697,6 +805,7 @@ export class FirestorePhoneRepository implements PhoneRepository {
       updatedAt: new Date().toISOString().slice(0, 10),
     });
     const created = await createSmartphoneViaAdminApi(payload);
+    this.invalidateCache();
     return sanitizeSmartphone(created) ?? payload;
   }
 
@@ -706,6 +815,7 @@ export class FirestorePhoneRepository implements PhoneRepository {
       updatedAt: new Date().toISOString().slice(0, 10),
     });
     const updated = await updateSmartphoneViaAdminApi(payload);
+    this.invalidateCache();
     return sanitizeSmartphone(updated) ?? payload;
   }
 
@@ -729,6 +839,7 @@ export class FirestorePhoneRepository implements PhoneRepository {
   async deletePhone(id: string): Promise<void> {
     const normalized = normalizeId(id);
     await deleteSmartphoneViaAdminApi(normalized);
+    this.invalidateCache();
   }
 
   /**
@@ -815,7 +926,8 @@ export class FirestorePhoneRepository implements PhoneRepository {
 
   async resetCatalog(): Promise<Smartphone[]> {
     await this.migrateCatalogPhones({ overwriteExisting: true });
-    return this.listPhones();
+    this.invalidateCache();
+    return this.listPhones({ forceRefresh: true });
   }
 }
 

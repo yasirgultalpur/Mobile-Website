@@ -1,5 +1,5 @@
 import { AlertTriangle, Loader2, RefreshCw } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CompareTray } from './components/CompareTray';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -8,8 +8,6 @@ import { getSeoGuideBySlug } from './data/seoGuides';
 import { UPCOMING_PHONES, findUpcomingPhoneBySlug, getUpcomingPhoneSlug } from './data/upcomingPhones';
 import { useFirebaseAuth } from './hooks/useFirebaseAuth';
 import { useRouter } from './hooks/useRouter';
-import { AdminPage } from './pages/AdminPage';
-import { ComparePage } from './pages/ComparePage';
 import { GuidePage } from './pages/GuidePage';
 import {
   FeatureFilter,
@@ -20,8 +18,6 @@ import {
   SortOption,
 } from './pages/HomePage';
 import { PhoneDetailPage } from './pages/PhoneDetailPage';
-import { UpcomingHubPage } from './pages/UpcomingHubPage';
-import { UpcomingPhoneDetailPage } from './pages/UpcomingPhoneDetailPage';
 import { trackPublicPageView } from './services/analytics';
 import {
   isFirebaseConfigured,
@@ -58,6 +54,36 @@ import {
   resolveComparePhonesForSeo,
 } from './utils/seo';
 
+const AdminPage = lazy(() =>
+  import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
+);
+const ComparePage = lazy(() =>
+  import('./pages/ComparePage').then((m) => ({ default: m.ComparePage }))
+);
+const UpcomingHubPage = lazy(() =>
+  import('./pages/UpcomingHubPage').then((m) => ({ default: m.UpcomingHubPage }))
+);
+const UpcomingPhoneDetailPage = lazy(() =>
+  import('./pages/UpcomingPhoneDetailPage').then((m) => ({
+    default: m.UpcomingPhoneDetailPage,
+  }))
+);
+
+function RouteLoadingFallback() {
+  return (
+    <div
+      className="max-w-3xl mx-auto px-4 py-20 text-center"
+      role="status"
+      aria-live="polite"
+    >
+      <Loader2 className="w-7 h-7 text-[var(--ds-accent)] animate-spin mx-auto mb-3" />
+      <p className="font-display text-lg font-semibold text-[var(--ds-text)]">
+        Loading page...
+      </p>
+    </div>
+  );
+}
+
 const FIRESTORE_ACTIVE_FLAG = 'dialspecs_firestore_active_v1';
 
 function readFirestoreActiveFlag(): boolean {
@@ -82,15 +108,18 @@ export default function App() {
   const { route, navigate } = useRouter();
   const firebaseAuth = useFirebaseAuth();
 
-  const [firestorePhones, setFirestorePhones] = useState<Smartphone[]>([]);
+  const [firestorePhones, setFirestorePhones] = useState<Smartphone[]>(
+    () => firestorePhoneRepository?.readCachedPhones() ?? []
+  );
   const [fallbackPhones, setFallbackPhones] = useState<Smartphone[]>(() =>
     localPhoneRepository.readStore()
   );
   const [firestoreCatalogActive, setFirestoreCatalogActive] = useState<boolean>(
     readFirestoreActiveFlag
   );
+  const isAdminRoute = route.page === 'admin';
   const [catalogLoading, setCatalogLoading] = useState<boolean>(
-    Boolean(firestorePhoneRepository)
+    () => isAdminRoute && Boolean(firestorePhoneRepository)
   );
   const [catalogError, setCatalogError] = useState<string | null>(null);
   const [catalogErrorIsPermission, setCatalogErrorIsPermission] = useState(false);
@@ -103,7 +132,7 @@ export default function App() {
 
   const lastPublicFetchKeyRef = useRef<string | null>(null);
   const directSlugCheckedRef = useRef<Set<string>>(new Set());
-  const isAdminRoute = route.page === 'admin';
+  const hasBundledOrLocalCatalog = fallbackPhones.length > 0;
 
   useEffect(() => {
     if (!firestorePhoneRepository) {
@@ -114,8 +143,10 @@ export default function App() {
 
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       setCatalogLoading(false);
-      setCatalogErrorIsPermission(false);
-      setCatalogError('You appear to be offline. Displaying local backup catalog.');
+      if (isAdminRoute || !hasBundledOrLocalCatalog) {
+        setCatalogErrorIsPermission(false);
+        setCatalogError('You appear to be offline. Displaying local backup catalog.');
+      }
       setFallbackPhones(localPhoneRepository.readStore());
       const handleOnline = () => setRetryNonce((prev) => prev + 1);
       window.addEventListener('online', handleOnline);
@@ -124,57 +155,106 @@ export default function App() {
 
     const fetchKey = `${retryNonce}:${firebaseAuth.user?.uid ?? 'anon'}`;
 
-    // Reserve persistent real-time onSnapshot listener for the Admin console only;
-    // public routes use cached one-shot getDocs reads to minimize listener fan-out.
+    // Reserve persistent real-time onSnapshot listener for the Admin console only.
+    // Public routes render immediately from the bundled/cached catalog and only refresh
+    // from Firestore asynchronously in the background when the TTL cache is stale.
     if (!isAdminRoute) {
-      if (lastPublicFetchKeyRef.current === fetchKey) {
+      const isManualRetry = retryNonce > 0;
+      const shouldBlockForCatalog = !hasBundledOrLocalCatalog && firestorePhones.length === 0;
+
+      if (!isManualRetry && lastPublicFetchKeyRef.current === fetchKey) {
         setCatalogLoading(false);
         return;
       }
 
-      let active = true;
-      setCatalogLoading(true);
-      setCatalogError(null);
-      setCatalogErrorIsPermission(false);
-      setCatalogNoticeDismissed(false);
-
-      const fallbackTimer = window.setTimeout(() => {
-        if (!active) return;
-        setCatalogLoading(false);
-        setFallbackPhones(localPhoneRepository.readStore());
-      }, 8000);
-
-      void testFirestoreConnection(retryNonce > 0);
-
-      firestorePhoneRepository
-        .listPhones()
-        .then((loaded) => {
-          if (!active) return;
-          window.clearTimeout(fallbackTimer);
+      if (!isManualRetry) {
+        const freshCached = firestorePhoneRepository.readCachedPhones();
+        if (freshCached) {
           lastPublicFetchKeyRef.current = fetchKey;
-          setFirestorePhones(loaded);
-          setCatalogError(null);
-          setCatalogErrorIsPermission(false);
+          setFirestorePhones(freshCached);
           setCatalogLoading(false);
-          if (loaded.length > 0) {
-            persistFirestoreActiveFlag();
-            setFirestoreCatalogActive(true);
-          }
-        })
-        .catch((error) => {
+          persistFirestoreActiveFlag();
+          setFirestoreCatalogActive(true);
+          return;
+        }
+      }
+
+      let active = true;
+      let cancelScheduledRefresh: (() => void) | null = null;
+      let fallbackTimer: number | null = null;
+
+      if (shouldBlockForCatalog) {
+        setCatalogLoading(true);
+        fallbackTimer = window.setTimeout(() => {
           if (!active) return;
-          window.clearTimeout(fallbackTimer);
-          setCatalogErrorIsPermission(isFirestorePermissionError(error));
-          setCatalogError(
-            'Showing saved smartphone directory while live price updates refresh.'
-          );
           setCatalogLoading(false);
           setFallbackPhones(localPhoneRepository.readStore());
-        });
+        }, 8000);
+      } else {
+        setCatalogLoading(false);
+      }
+
+      if (isManualRetry) {
+        setCatalogError(null);
+        setCatalogErrorIsPermission(false);
+        setCatalogNoticeDismissed(false);
+        void testFirestoreConnection(true);
+      }
+
+      const repo = firestorePhoneRepository;
+      const runBackgroundRefresh = () => {
+        if (!active) return;
+        repo
+          .listPhones({ forceRefresh: isManualRetry })
+          .then((loaded) => {
+            if (!active) return;
+            if (fallbackTimer !== null) window.clearTimeout(fallbackTimer);
+            lastPublicFetchKeyRef.current = fetchKey;
+            setFirestorePhones(loaded);
+            setCatalogError(null);
+            setCatalogErrorIsPermission(false);
+            setCatalogLoading(false);
+            if (loaded.length > 0) {
+              persistFirestoreActiveFlag();
+              setFirestoreCatalogActive(true);
+            }
+          })
+          .catch((error) => {
+            if (!active) return;
+            if (fallbackTimer !== null) window.clearTimeout(fallbackTimer);
+            setCatalogLoading(false);
+            setFallbackPhones(localPhoneRepository.readStore());
+            // Keep public pages clean when bundled catalog data is already rendered;
+            // only display an error banner on manual retry or empty local fallback.
+            if (isManualRetry || shouldBlockForCatalog) {
+              setCatalogErrorIsPermission(isFirestorePermissionError(error));
+              setCatalogError(
+                'Showing saved smartphone directory while live price updates refresh.'
+              );
+            }
+          });
+      };
+
+      if (isManualRetry || shouldBlockForCatalog) {
+        runBackgroundRefresh();
+      } else {
+        const win = window as Window & {
+          requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+          cancelIdleCallback?: (handle: number) => void;
+        };
+        if (typeof win.requestIdleCallback === 'function') {
+          const idleId = win.requestIdleCallback(runBackgroundRefresh, { timeout: 2500 });
+          cancelScheduledRefresh = () => win.cancelIdleCallback?.(idleId);
+        } else {
+          const timerId = window.setTimeout(runBackgroundRefresh, 1500);
+          cancelScheduledRefresh = () => window.clearTimeout(timerId);
+        }
+      }
 
       return () => {
         active = false;
-        window.clearTimeout(fallbackTimer);
+        if (fallbackTimer !== null) window.clearTimeout(fallbackTimer);
+        cancelScheduledRefresh?.();
       };
     }
 
@@ -223,7 +303,7 @@ export default function App() {
       window.clearTimeout(fallbackTimer);
       unsubscribe();
     };
-  }, [isAdminRoute, retryNonce, firebaseAuth.user?.uid]);
+  }, [isAdminRoute, retryNonce, firebaseAuth.user?.uid, hasBundledOrLocalCatalog, firestorePhones.length]);
 
   const catalogSource: 'firestore' | 'local-fallback' | 'local-only' = useMemo(() => {
     if (!firestorePhoneRepository) return 'local-only';
@@ -383,7 +463,7 @@ export default function App() {
       const indexableUpcoming = UPCOMING_PHONES.filter(isUpcomingPhoneIndexable).sort(
         (a, b) => a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model)
       );
-      const title = 'Upcoming Smartphones in Pakistan 2026–2027 – Expected Specs & Price Outlook | DialSpecs';
+      const title = 'Upcoming Phones in Pakistan 2026–2027 | DialSpecs';
       const description =
         `Browse ${indexableUpcoming.length} upcoming smartphones in Pakistan with expected release windows, preliminary specifications, and tentative PKR price ranges on DialSpecs.`;
       applySeo({
@@ -562,7 +642,7 @@ export default function App() {
       return;
     }
 
-    const homeTitle = 'DialSpecs – Explore Technology. | Smartphone Specs & Prices in Pakistan';
+    const homeTitle = 'DialSpecs – Mobile Prices in Pakistan 2026 & Full Specs';
     const hasHomeQueryParams =
       route.page === 'home' &&
       Boolean(
@@ -627,14 +707,17 @@ export default function App() {
   ): Promise<'firestore' | 'local-directory'> => {
     assertAuthorizedWrite();
     if (firestorePhoneRepository) {
-      const saved = await firestorePhoneRepository.savePhone(phone);
+      const repo = firestorePhoneRepository;
+      const saved = await repo.savePhone(phone);
       persistFirestoreActiveFlag();
       setFirestoreCatalogActive(true);
-      setFirestorePhones((prev) =>
-        prev.some((p) => p.id === saved.id)
+      setFirestorePhones((prev) => {
+        const next = prev.some((p) => p.id === saved.id)
           ? prev.map((p) => (p.id === saved.id ? saved : p))
-          : [saved, ...prev]
-      );
+          : [saved, ...prev];
+        repo.updateCache(next);
+        return next;
+      });
       return 'firestore';
     }
     await localPhoneRepository.savePhone(phone);
@@ -647,10 +730,19 @@ export default function App() {
     assertAuthorizedWrite();
     const isInFirestore = firestorePhones.some((p) => p.id === id);
     if (firestorePhoneRepository && isInFirestore) {
+      const repo = firestorePhoneRepository;
       persistFirestoreActiveFlag();
       setFirestoreCatalogActive(true);
-      await firestorePhoneRepository.deletePhone(id);
-      setFirestorePhones((prev) => prev.filter((p) => p.id !== id));
+      await repo.deletePhone(id);
+      setFirestorePhones((prev) => {
+        const next = prev.filter((p) => p.id !== id);
+        if (next.length > 0) {
+          repo.updateCache(next);
+        } else {
+          repo.invalidateCache();
+        }
+        return next;
+      });
     }
     await localPhoneRepository.deletePhone(id);
     const updatedLocal = await localPhoneRepository.listPhones();
@@ -686,7 +778,7 @@ export default function App() {
       setLastMigrationResult(result);
       persistFirestoreActiveFlag();
       setFirestoreCatalogActive(true);
-      const updated = await firestorePhoneRepository.listPhones();
+      const updated = await firestorePhoneRepository.listPhones({ forceRefresh: true });
       setFirestorePhones(updated);
       return result;
     } finally {
@@ -881,19 +973,23 @@ export default function App() {
         )}
 
         {route.page === 'upcoming-hub' && (
-          <UpcomingHubPage onNavigate={navigate} />
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <UpcomingHubPage onNavigate={navigate} />
+          </Suspense>
         )}
 
         {route.page === 'upcoming-phone' && activeUpcomingPhone && (
-          <UpcomingPhoneDetailPage
-            key={activeUpcomingPhone.id}
-            upcomingPhone={activeUpcomingPhone}
-            fromBrand={route.fromBrand}
-            allPhones={phones}
-            compareIds={compareIds}
-            onToggleCompare={handleToggleCompare}
-            onNavigate={navigate}
-          />
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <UpcomingPhoneDetailPage
+              key={activeUpcomingPhone.id}
+              upcomingPhone={activeUpcomingPhone}
+              fromBrand={route.fromBrand}
+              allPhones={phones}
+              compareIds={compareIds}
+              onToggleCompare={handleToggleCompare}
+              onNavigate={navigate}
+            />
+          </Suspense>
         )}
 
         {route.page === 'upcoming-phone' && !activeUpcomingPhone && (
@@ -1024,42 +1120,46 @@ export default function App() {
         )}
 
         {route.page === 'compare' && (
-          <ComparePage
-            allPhones={phones}
-            selectedIds={compareIds}
-            onSetCompareIds={setCompareIds}
-            onNavigate={navigate}
-          />
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <ComparePage
+              allPhones={phones}
+              selectedIds={compareIds}
+              onSetCompareIds={setCompareIds}
+              onNavigate={navigate}
+            />
+          </Suspense>
         )}
 
         {route.page === 'admin' && (
-          <AdminPage
-            phones={phones}
-            firestoreCount={firestorePhones.length}
-            catalogSource={catalogSource}
-            catalogLoading={catalogLoading}
-            catalogError={catalogError}
-            isMigrating={isMigrating}
-            migrationProgress={migrationProgress}
-            lastMigrationResult={lastMigrationResult}
-            auth={{
-              user: firebaseAuth.user,
-              authLoading: firebaseAuth.authLoading,
-              isAuthorizedAdmin: firebaseAuth.isAuthorizedAdmin,
-              isFirebaseConfigured: firebaseAuth.isFirebaseConfigured,
-              isSubmittingAuth: firebaseAuth.isSubmittingAuth,
-              authError: firebaseAuth.authError,
-              onLogin: firebaseAuth.loginWithEmail,
-              onLogout: firebaseAuth.logout,
-              onClearAuthError: firebaseAuth.clearAuthError,
-            }}
-            onSavePhone={handleSavePhone}
-            onDeletePhone={handleDeletePhone}
-            onResetCatalog={handleResetCatalog}
-            onMigrateSeedPhones={handleMigrateSeedPhones}
-            onRetryCatalog={handleRetryCatalog}
-            onNavigate={navigate}
-          />
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <AdminPage
+              phones={phones}
+              firestoreCount={firestorePhones.length}
+              catalogSource={catalogSource}
+              catalogLoading={catalogLoading}
+              catalogError={catalogError}
+              isMigrating={isMigrating}
+              migrationProgress={migrationProgress}
+              lastMigrationResult={lastMigrationResult}
+              auth={{
+                user: firebaseAuth.user,
+                authLoading: firebaseAuth.authLoading,
+                isAuthorizedAdmin: firebaseAuth.isAuthorizedAdmin,
+                isFirebaseConfigured: firebaseAuth.isFirebaseConfigured,
+                isSubmittingAuth: firebaseAuth.isSubmittingAuth,
+                authError: firebaseAuth.authError,
+                onLogin: firebaseAuth.loginWithEmail,
+                onLogout: firebaseAuth.logout,
+                onClearAuthError: firebaseAuth.clearAuthError,
+              }}
+              onSavePhone={handleSavePhone}
+              onDeletePhone={handleDeletePhone}
+              onResetCatalog={handleResetCatalog}
+              onMigrateSeedPhones={handleMigrateSeedPhones}
+              onRetryCatalog={handleRetryCatalog}
+              onNavigate={navigate}
+            />
+          </Suspense>
         )}
       </main>
 

@@ -2,6 +2,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { BRANDS, SAMSUNG_FLAGSHIPS_LANDING_META } from '../src/data/brands';
 import { SEEDED_MARKET_PRICE_RANGES } from '../src/data/marketPrices';
+import {
+  FOOTER_POPULAR_COMPARISONS,
+  POPULAR_COMPARISONS,
+  PopularComparisonEntry,
+  getPopularComparisonPath,
+  getPopularComparisonsForPhone,
+} from '../src/data/popularComparisons';
 import { SEO_GUIDES } from '../src/data/seoGuides';
 import { UPCOMING_PHONES, getUpcomingPhoneSlug } from '../src/data/upcomingPhones';
 import { imageMediaRepository } from '../src/services/imageMediaRepository';
@@ -23,6 +30,12 @@ import {
   matchesBrandLandingFilter,
 } from '../src/utils/ptaPolicy';
 import {
+  buildComparisonInsights,
+  buildPhoneInsights,
+  selectRivalPhone,
+} from '../src/utils/editorialInsights';
+import {
+  buildCanonicalComparePath,
   buildCompareSeo,
   buildGuideSchema,
   buildHomeSchema,
@@ -48,14 +61,14 @@ const PRERENDER_MARKER = 'data-prerendered="true"';
 const FORBIDDEN_UPCOMING_TITLE_RE =
   /\b(coming soon|upcoming|rumoured|rumored|expected|launch)\b/i;
 
-const HOME_TITLE = 'DialSpecs – Explore Technology. | Smartphone Specs & Prices in Pakistan';
+const HOME_TITLE = 'DialSpecs – Mobile Prices in Pakistan 2026 & Full Specs';
 const HOME_DESCRIPTION =
   'DialSpecs – Explore Technology. Compare 2026 smartphone specifications, Pakistani market prices (PKR), cameras, processors, and battery life across leading brands.';
 
 interface PrerenderRoute {
   routePath: string;
   outRelPath: string;
-  routeType: 'home' | 'hub' | 'guide' | 'brand' | 'phone' | 'upcoming-phone';
+  routeType: 'home' | 'hub' | 'guide' | 'brand' | 'phone' | 'upcoming-phone' | 'compare-pair';
   title: string;
   description: string;
   robots: string;
@@ -71,6 +84,12 @@ interface PrerenderRoute {
   };
   verifyUpcoming?: {
     model: string;
+  };
+  verifyCompare?: {
+    nameA: string;
+    nameB: string;
+    slugA: string;
+    slugB: string;
   };
 }
 
@@ -255,7 +274,11 @@ function buildFooterLinksHtml(): string {
   const guideLinks = SEO_GUIDES.slice(0, 6)
     .map((g) => `<a href="/${escapeHtml(g.slug)}">${escapeHtml(g.shortTitle)}</a>`)
     .join(' · ');
-  return `<footer style="padding:1.5rem;border-top:1px solid #dbe4f3;font-size:0.875rem"><p><a href="/">Home</a> · <a href="/phones">All Smartphones</a> · <a href="/compare">Compare Phones</a> · <a href="/upcoming">Upcoming Phones</a></p><p>Brands: ${brandLinks}</p><p>Guides: ${guideLinks}</p></footer>`;
+  const compareLinks = FOOTER_POPULAR_COMPARISONS.map(
+    (pair) =>
+      `<a href="${escapeHtml(getPopularComparisonPath(pair))}">${escapeHtml(pair.label)}</a>`
+  ).join(' · ');
+  return `<footer style="padding:1.5rem;border-top:1px solid #dbe4f3;font-size:0.875rem"><p><a href="/">Home</a> · <a href="/phones">All Smartphones</a> · <a href="/compare">Compare Phones</a> · <a href="/upcoming">Upcoming Phones</a></p><p>Brands: ${brandLinks}</p><p>Guides: ${guideLinks}</p><p>Popular Comparisons: ${compareLinks}</p></footer>`;
 }
 
 function wrapStaticShell(mainHtml: string, breadcrumbHtml = ''): string {
@@ -278,10 +301,18 @@ function buildHomeBody(phones: Smartphone[]): string {
     })
     .join('');
 
+  const popularCompareList = POPULAR_COMPARISONS.slice(0, 12)
+    .map(
+      (pair) =>
+        `<li><a href="${escapeHtml(getPopularComparisonPath(pair))}">${escapeHtml(pair.label)}</a></li>`
+    )
+    .join('');
+
   return wrapStaticShell(
     `<h1>Smartphone Specs &amp; Prices in Pakistan (2026)</h1>
 <p>${escapeHtml(HOME_DESCRIPTION)}</p>
 <section><h2>Popular Smartphones</h2><ul>${featured}</ul></section>
+<section><h2>Popular Comparisons</h2><ul>${popularCompareList}</ul></section>
 <section><h2>Browse by Brand</h2><ul>${brandList}<li><a href="/brand/samsung-flagships">Samsung Flagships</a></li></ul></section>
 <section><h2>Buying Guides</h2><ul>${guideList}</ul></section>
 <section><h2>Explore More</h2><p><a href="/phones">Browse All ${phones.length} Smartphones</a> · <a href="/compare">Compare Phones</a> · <a href="/upcoming">Upcoming Smartphones</a></p></section>`
@@ -310,6 +341,10 @@ function buildPhonesHubBody(phones: Smartphone[]): string {
 }
 
 function buildCompareHubBody(phones: Smartphone[]): string {
+  const popularPairs = POPULAR_COMPARISONS.map(
+    (pair) =>
+      `<li><a href="${escapeHtml(getPopularComparisonPath(pair))}">${escapeHtml(pair.label)}</a></li>`
+  ).join('');
   const popular = phones
     .slice(0, 12)
     .map((p) => `<li><a href="/phones/${escapeHtml(p.slug)}">${escapeHtml(getPhoneDisplayName(p))}</a></li>`)
@@ -317,8 +352,170 @@ function buildCompareHubBody(phones: Smartphone[]): string {
   return wrapStaticShell(
     `<h1>Compare Smartphone Specs &amp; Prices in Pakistan</h1>
 <p>Compare up to 3 smartphones side by side across display, processor, camera sensors, battery life, and PKR pricing on DialSpecs.</p>
+<section><h2>Popular Smartphone Comparisons (${POPULAR_COMPARISONS.length})</h2><ul>${popularPairs}</ul></section>
 <section><h2>Popular Phones to Compare</h2><ul>${popular}</ul></section>`,
     `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>Compare Phones</span></nav>`
+  );
+}
+
+function buildComparePairBody(
+  phoneA: Smartphone,
+  phoneB: Smartphone,
+  relatedPairs: PopularComparisonEntry[]
+): string {
+  const nameA = getPhoneDisplayName(phoneA);
+  const nameB = getPhoneDisplayName(phoneB);
+  const varA = getPrimaryVariant(phoneA);
+  const varB = getPrimaryVariant(phoneB);
+  const priceA = getPositivePrice(varA?.pricePkr ?? phoneA.pricePkr);
+  const priceB = getPositivePrice(varB?.pricePkr ?? phoneB.pricePkr);
+  const ptaA = isPtaEligibleBrand(phoneA.brandSlug);
+  const ptaB = isPtaEligibleBrand(phoneB.brandSlug);
+  const nonPtaA = ptaA ? getPositivePrice(varA?.nonPtaPricePkr ?? phoneA.nonPtaPricePkr) : undefined;
+  const nonPtaB = ptaB ? getPositivePrice(varB?.nonPtaPricePkr ?? phoneB.nonPtaPricePkr) : undefined;
+
+  const formatVariantsSummary = (p: Smartphone, ptaEligible: boolean): string => {
+    if (p.variants.length === 0) return priceSummaryOrDash(getPositivePrice(p.pricePkr));
+    return p.variants
+      .map((v) => {
+        const vp = getPositivePrice(v.pricePkr);
+        const vn = ptaEligible ? getPositivePrice(v.nonPtaPricePkr) : undefined;
+        return `${v.label}${vp ? ` (${formatPkr(vp)})` : ''}${vn ? ` / Non-PTA ${formatPkr(vn)}` : ''}`;
+      })
+      .join('; ');
+  };
+
+  const priceSummaryOrDash = (value?: number): string =>
+    value !== undefined ? formatPkr(value) : '—';
+
+  const comparisonRows: [string, string, string][] = [
+    ['Brand', phoneA.brand, phoneB.brand],
+    ['Price in Pakistan (PKR)', priceSummaryOrDash(priceA), priceSummaryOrDash(priceB)],
+    ...(ptaA || ptaB
+      ? [
+          [
+            'Non-PTA Price (PKR)',
+            nonPtaA !== undefined ? formatPkr(nonPtaA) : 'N/A',
+            nonPtaB !== undefined ? formatPkr(nonPtaB) : 'N/A',
+          ] as [string, string, string],
+          [
+            'PTA Status',
+            ptaA ? phoneA.ptaStatus : 'Standard / Official',
+            ptaB ? phoneB.ptaStatus : 'Standard / Official',
+          ] as [string, string, string],
+        ]
+      : []),
+    ['Available Variants', formatVariantsSummary(phoneA, ptaA), formatVariantsSummary(phoneB, ptaB)],
+    [
+      'Display',
+      `${phoneA.specs.display.sizeInches}" ${phoneA.specs.display.type}, ${phoneA.specs.display.resolution}, ${phoneA.specs.display.refreshRateHz}Hz`,
+      `${phoneB.specs.display.sizeInches}" ${phoneB.specs.display.type}, ${phoneB.specs.display.resolution}, ${phoneB.specs.display.refreshRateHz}Hz`,
+    ],
+    ['Processor', phoneA.specs.performance.chipset, phoneB.specs.performance.chipset],
+    [
+      'CPU / GPU',
+      `${phoneA.specs.performance.cpu} / ${phoneA.specs.performance.gpu}`,
+      `${phoneB.specs.performance.cpu} / ${phoneB.specs.performance.gpu}`,
+    ],
+    ['Operating System', phoneA.specs.performance.os, phoneB.specs.performance.os],
+    [
+      'RAM Options',
+      `${phoneA.specs.memory.ramOptionsGb.join(' / ')} GB`,
+      `${phoneB.specs.memory.ramOptionsGb.join(' / ')} GB`,
+    ],
+    [
+      'Storage Options',
+      `${phoneA.specs.memory.storageOptionsGb.join(' / ')} GB (${phoneA.specs.memory.storageType})`,
+      `${phoneB.specs.memory.storageOptionsGb.join(' / ')} GB (${phoneB.specs.memory.storageType})`,
+    ],
+    ['Rear Camera', phoneA.specs.camera.rearSetup, phoneB.specs.camera.rearSetup],
+    ['Front Camera', phoneA.specs.camera.frontDetails, phoneB.specs.camera.frontDetails],
+    [
+      'Battery',
+      `${phoneA.specs.battery.capacityMah} mAh`,
+      `${phoneB.specs.battery.capacityMah} mAh`,
+    ],
+    [
+      'Charging',
+      phoneA.specs.battery.wiredChargingW > 0 ? `${phoneA.specs.battery.wiredChargingW}W Wired` : 'Standard',
+      phoneB.specs.battery.wiredChargingW > 0 ? `${phoneB.specs.battery.wiredChargingW}W Wired` : 'Standard',
+    ],
+    ['Network', phoneA.specs.connectivity.network, phoneB.specs.connectivity.network],
+    ['SIM', phoneA.specs.connectivity.sim, phoneB.specs.connectivity.sim],
+    ['Warranty', getPublicPhoneWarranty(phoneA), getPublicPhoneWarranty(phoneB)],
+    ['Release Date', phoneA.releaseDate, phoneB.releaseDate],
+  ];
+
+  const tableRowsHtml = comparisonRows
+    .map(
+      ([label, valA, valB]) =>
+        `<tr><th scope="row">${escapeHtml(label)}</th><td>${escapeHtml(valA)}</td><td>${escapeHtml(valB)}</td></tr>`
+    )
+    .join('');
+
+  const relatedHtml =
+    relatedPairs.length > 0
+      ? `<section><h2>More Popular Comparisons</h2><ul>${relatedPairs
+          .map(
+            (p) =>
+              `<li><a href="${escapeHtml(getPopularComparisonPath(p))}">${escapeHtml(p.label)}</a></li>`
+          )
+          .join('')}</ul></section>`
+      : '';
+
+  const priceLineA = priceA !== undefined ? ` (${formatPkr(priceA)})` : '';
+  const priceLineB = priceB !== undefined ? ` (${formatPkr(priceB)})` : '';
+  const comparisonInsights = buildComparisonInsights([phoneA, phoneB]);
+
+  const prosConsHtml = comparisonInsights.perPhone
+    .map(
+      (item) => `<section>
+<h3>${escapeHtml(item.displayName)}</h3>
+<p><strong>Pros:</strong></p>
+<ul>${item.pros.map((pro) => `<li>${escapeHtml(pro)}</li>`).join('')}</ul>
+<p><strong>Cons:</strong></p>
+<ul>${item.cons.map((con) => `<li>${escapeHtml(con)}</li>`).join('')}</ul>
+</section>`
+    )
+    .join('');
+
+  const compareFaqHtml =
+    comparisonInsights.faqs.length > 0
+      ? `<section><h2>Frequently Asked Questions</h2><dl>${comparisonInsights.faqs
+          .map((faq) => `<dt>${escapeHtml(faq.question)}</dt><dd>${escapeHtml(faq.answer)}</dd>`)
+          .join('')}</dl></section>`
+      : '';
+
+  return wrapStaticShell(
+    `<article>
+<h1>${escapeHtml(nameA)} vs ${escapeHtml(nameB)}</h1>
+<p>Side-by-side smartphone comparison between <a href="/phones/${escapeHtml(phoneA.slug)}">${escapeHtml(nameA)}</a>${escapeHtml(priceLineA)} and <a href="/phones/${escapeHtml(phoneB.slug)}">${escapeHtml(nameB)}</a>${escapeHtml(priceLineB)} in Pakistan across display, processor, cameras, battery endurance, charging speed, and PKR pricing.</p>
+<section>
+<h2>Full Specification Comparison</h2>
+<table>
+<thead><tr><th scope="col">Specification</th><th scope="col"><a href="/phones/${escapeHtml(phoneA.slug)}">${escapeHtml(nameA)}</a></th><th scope="col"><a href="/phones/${escapeHtml(phoneB.slug)}">${escapeHtml(nameB)}</a></th></tr></thead>
+<tbody>${tableRowsHtml}</tbody>
+</table>
+</section>
+<section>
+<h2>Comparison Verdict &amp; Pros/Cons</h2>
+<p>${escapeHtml(comparisonInsights.verdict)}</p>
+${prosConsHtml}
+</section>
+${compareFaqHtml}
+<section>
+<h2>Explore Individual Pages</h2>
+<ul>
+<li><a href="/phones/${escapeHtml(phoneA.slug)}">${escapeHtml(nameA)} Full Specs &amp; Price in Pakistan</a></li>
+<li><a href="/phones/${escapeHtml(phoneB.slug)}">${escapeHtml(nameB)} Full Specs &amp; Price in Pakistan</a></li>
+<li><a href="/brand/${escapeHtml(phoneA.brandSlug)}">All ${escapeHtml(phoneA.brand)} Phones</a></li>
+${phoneA.brandSlug !== phoneB.brandSlug ? `<li><a href="/brand/${escapeHtml(phoneB.brandSlug)}">All ${escapeHtml(phoneB.brand)} Phones</a></li>` : ''}
+<li><a href="/compare">Compare More Smartphones</a></li>
+</ul>
+</section>
+${relatedHtml}
+</article>`,
+    `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/compare">Compare Phones</a> / <span>${escapeHtml(nameA)} vs ${escapeHtml(nameB)}</span></nav>`
   );
 }
 
@@ -433,7 +630,8 @@ ${related ? `<section><h2>Related Guides</h2><ul>${related}</ul></section>` : ''
 function buildPhoneBody(
   phone: Smartphone,
   marketRanges: MarketPriceRangeEntry[],
-  relatedPhones: Smartphone[]
+  relatedPhones: Smartphone[],
+  rivalPhone?: Smartphone
 ): { bodyHtml: string; expectedPrice?: string } {
   const displayName = getPhoneDisplayName(phone);
   const ptaEligible = isPtaEligibleBrand(phone.brandSlug);
@@ -503,6 +701,31 @@ function buildPhoneBody(
           .join('')}</dl></section>`
       : '';
 
+  const phoneComparisons = getPopularComparisonsForPhone(phone.slug, 6);
+  const comparisonsHtml =
+    phoneComparisons.length > 0
+      ? `<section><h2>Popular Comparisons for ${escapeHtml(displayName)}</h2><ul>${phoneComparisons
+          .map(
+            (pair) =>
+              `<li><a href="${escapeHtml(getPopularComparisonPath(pair))}">${escapeHtml(pair.label)}</a></li>`
+          )
+          .join('')}</ul></section>`
+      : '';
+
+  const insights = buildPhoneInsights(phone);
+  const verdictHtml = `<section>
+<h2>Quick Verdict &amp; Key Takeaways</h2>
+<p>${escapeHtml(insights.verdict)}</p>
+<h3>Strengths (Pros)</h3>
+<ul>${insights.pros.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+<h3>Trade-offs (Cons)</h3>
+<ul>${insights.cons.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+</section>`;
+
+  const rivalCompareHtml = rivalPhone
+    ? `<p><a href="${escapeHtml(buildCanonicalComparePath([phone.slug, rivalPhone.slug]))}">Compare ${escapeHtml(displayName)} vs ${escapeHtml(getPhoneDisplayName(rivalPhone))}</a></p>`
+    : '';
+
   const bodyHtml = wrapStaticShell(
     `<article>
 <h1>${escapeHtml(displayName)} Price in Pakistan 2026 &amp; Specifications</h1>
@@ -511,11 +734,14 @@ function buildPhoneBody(
 <h2>Price in Pakistan</h2>
 <p><strong>${escapeHtml(priceLabel ?? 'Check local market availability')}</strong>${ptaEligible ? ` (${escapeHtml(phone.ptaStatus)})` : ''}${nonPtaPrice ? ` · Non-PTA: ${escapeHtml(formatPkr(nonPtaPrice))}` : ''}</p>
 ${variantsHtml}
+${rivalCompareHtml}
 </section>
 <section>
 <h2>Full Specifications</h2>
 ${specsTable}
 </section>
+${verdictHtml}
+${comparisonsHtml}
 ${faqHtml}
 ${relatedHtml}
 </article>`,
@@ -657,6 +883,24 @@ function validateGeneratedHtml(html: string, route: PrerenderRoute): string[] {
     }
     if (!html.toLowerCase().includes(route.verifyUpcoming.model.toLowerCase())) {
       errors.push(`${label}: upcoming HTML missing model "${route.verifyUpcoming.model}"`);
+    }
+  }
+
+  if (route.verifyCompare) {
+    if (route.title.length >= 60) {
+      errors.push(
+        `${label}: compare <title> must be < 60 chars, got ${route.title.length} ("${route.title}")`
+      );
+    }
+    const lower = html.toLowerCase();
+    if (!lower.includes(route.verifyCompare.nameA.toLowerCase())) {
+      errors.push(`${label}: compare HTML missing phone A "${route.verifyCompare.nameA}"`);
+    }
+    if (!lower.includes(route.verifyCompare.nameB.toLowerCase())) {
+      errors.push(`${label}: compare HTML missing phone B "${route.verifyCompare.nameB}"`);
+    }
+    if (!html.includes('<table>') || !html.includes('<th scope="row">Display</th>')) {
+      errors.push(`${label}: compare HTML missing full specification comparison table`);
     }
   }
 
@@ -802,7 +1046,7 @@ function main() {
     routePath: '/upcoming',
     outRelPath: routePathToOutRelPath('/upcoming'),
     routeType: 'hub',
-    title: 'Upcoming Smartphones in Pakistan 2026–2027 – Expected Specs & Price Outlook | DialSpecs',
+    title: 'Upcoming Phones in Pakistan 2026–2027 | DialSpecs',
     description: `Browse ${indexableUpcoming.length} upcoming smartphones in Pakistan with expected release windows, preliminary specifications, and tentative PKR price ranges on DialSpecs.`,
     robots: 'index, follow',
     ogType: 'website',
@@ -890,7 +1134,8 @@ function main() {
     const related = (phonesByBrand.get(phone.brandSlug) ?? [])
       .filter((p) => p.id !== phone.id)
       .slice(0, 8);
-    const { bodyHtml, expectedPrice } = buildPhoneBody(phone, marketRanges, related);
+    const rivalPhone = selectRivalPhone(phone, phones);
+    const { bodyHtml, expectedPrice } = buildPhoneBody(phone, marketRanges, related, rivalPhone);
     const image =
       sanitizeImageUrl(imageMediaRepository.getPrimaryProductImageUrl(phone)) ??
       sanitizeImageUrl(phone.imageUrl) ??
@@ -916,7 +1161,62 @@ function main() {
     });
   }
 
-  // 8. All upcoming smartphone detail pages (/upcoming/:slug)
+  // 8. Curated popular comparison pages (/compare/<slugA>-vs-<slugB>)
+  const phoneBySlug = new Map<string, Smartphone>(phones.map((p) => [p.slug, p]));
+  const seenComparePaths = new Set<string>();
+  for (const pair of POPULAR_COMPARISONS) {
+    const [slugA, slugB] = pair.slugs;
+    if (slugA === slugB) {
+      throw new Error(`Invalid self-comparison pair in popularComparisons.ts: ${slugA}`);
+    }
+    if (slugA.localeCompare(slugB) > 0) {
+      throw new Error(`Non-canonical comparison pair order: ${slugA}-vs-${slugB}`);
+    }
+    const phoneA = phoneBySlug.get(slugA);
+    const phoneB = phoneBySlug.get(slugB);
+    if (!phoneA) {
+      throw new Error(`Broken comparison slug in popularComparisons.ts: "${slugA}" not found in catalog.`);
+    }
+    if (!phoneB) {
+      throw new Error(`Broken comparison slug in popularComparisons.ts: "${slugB}" not found in catalog.`);
+    }
+    const comparePath = getPopularComparisonPath(pair);
+    if (seenComparePaths.has(comparePath)) {
+      throw new Error(`Duplicate comparison pair in popularComparisons.ts: ${comparePath}`);
+    }
+    seenComparePaths.add(comparePath);
+
+    const comparePairSeo = buildCompareSeo([phoneA, phoneB], comparePath);
+    const relatedPairs = POPULAR_COMPARISONS.filter(
+      (candidate) =>
+        candidate !== pair &&
+        (candidate.slugs[0] === slugA ||
+          candidate.slugs[1] === slugA ||
+          candidate.slugs[0] === slugB ||
+          candidate.slugs[1] === slugB)
+    ).slice(0, 6);
+
+    routes.push({
+      routePath: comparePath,
+      outRelPath: routePathToOutRelPath(comparePath),
+      routeType: 'compare-pair',
+      title: comparePairSeo.title,
+      description: comparePairSeo.description,
+      robots: 'index, follow',
+      ogType: 'website',
+      image: '/og-dialspecs.jpg',
+      structuredData: comparePairSeo.structuredData,
+      bodyHtml: buildComparePairBody(phoneA, phoneB, relatedPairs),
+      verifyCompare: {
+        nameA: getPhoneDisplayName(phoneA),
+        nameB: getPhoneDisplayName(phoneB),
+        slugA,
+        slugB,
+      },
+    });
+  }
+
+  // 9. All upcoming smartphone detail pages (/upcoming/:slug)
   for (const upcoming of UPCOMING_PHONES) {
     const slug = getUpcomingPhoneSlug(upcoming);
     const upcomingPath = `/upcoming/${slug}`;

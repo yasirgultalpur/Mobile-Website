@@ -1,5 +1,8 @@
 import { BRANDS } from '../data/brands';
-import { buildCanonicalComparePath } from '../utils/seo';
+import {
+  FOOTER_POPULAR_COMPARISONS,
+  getPopularComparisonPath,
+} from '../data/popularComparisons';
 import { DialSpecsLogo } from './DialSpecsLogo';
 
 interface FooterProps {
@@ -126,58 +129,23 @@ export function Footer({ onNavigate, flushTop = false }: FooterProps) {
           <div className="lg:col-span-2">
             <h4 className="font-display text-sm font-semibold text-[var(--ds-footer-text)] mb-3">Popular Comparisons</h4>
             <ul className="space-y-0.5 text-sm text-[var(--ds-footer-muted)]">
-              <li>
-                <a
-                  href={buildCanonicalComparePath([
-                    'samsung-galaxy-s24-ultra',
-                    'apple-iphone-16-pro-max',
-                  ])}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(
-                      buildCanonicalComparePath([
-                        'samsung-galaxy-s24-ultra',
-                        'apple-iphone-16-pro-max',
-                      ])
-                    );
-                  }}
-                  className="inline-flex items-center min-h-[40px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
-                >
-                  Galaxy S24 Ultra vs iPhone 16 Pro Max
-                </a>
-              </li>
-              <li>
-                <a
-                  href={buildCanonicalComparePath(['xiaomi-14t-pro', 'vivo-v40-5g'])}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(buildCanonicalComparePath(['xiaomi-14t-pro', 'vivo-v40-5g']));
-                  }}
-                  className="inline-flex items-center min-h-[40px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
-                >
-                  Xiaomi 14T Pro vs Vivo V40 5G
-                </a>
-              </li>
-              <li>
-                <a
-                  href={buildCanonicalComparePath([
-                    'infinix-note-40-pro',
-                    'xiaomi-redmi-note-13-pro',
-                  ])}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(
-                      buildCanonicalComparePath([
-                        'infinix-note-40-pro',
-                        'xiaomi-redmi-note-13-pro',
-                      ])
-                    );
-                  }}
-                  className="inline-flex items-center min-h-[40px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
-                >
-                  Infinix Note 40 Pro vs Redmi Note 13 Pro
-                </a>
-              </li>
+              {FOOTER_POPULAR_COMPARISONS.map((pair) => {
+                const href = getPopularComparisonPath(pair);
+                return (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(href);
+                      }}
+                      className="inline-flex items-center min-h-[40px] py-1 hover:text-[var(--ds-footer-link-hover)] transition-colors"
+                    >
+                      {pair.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 

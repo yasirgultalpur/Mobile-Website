@@ -33,6 +33,40 @@ export default defineConfig(() => {
         '@': path.resolve(import.meta.dirname, '.'),
       },
     },
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'vendor-react',
+                test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+              },
+              {
+                name: 'vendor-firebase',
+                test: /node_modules[\\/](@firebase|firebase)[\\/]/,
+              },
+              {
+                name: 'vendor-icons',
+                test: /node_modules[\\/]lucide-react[\\/]/,
+              },
+              {
+                name: 'catalog-data',
+                test: /src[\\/]data[\\/](batch\d+Catalog|pakistanCatalog|phones)\.ts$/,
+              },
+              {
+                name: 'upcoming-data',
+                test: /src[\\/]data[\\/]upcomingPhones.*\.ts$/,
+              },
+              {
+                name: 'guides-data',
+                test: /src[\\/]data[\\/](seoGuides\.ts|marketPrices[\\/])/,
+              },
+            ],
+          },
+        },
+      },
+    },
     server: {
       allowedHosts: true as const,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

@@ -711,6 +711,53 @@ export function buildGuideSchema(params: {
   };
 }
 
+function shortenCompareModelName(phone: Smartphone): string {
+  const raw = phone.model.trim();
+  const brand = phone.brand.trim();
+  // Strip duplicated brand prefix (e.g. "Samsung Samsung Galaxy S25 Ultra" or "Apple iPhone 16 Pro Max")
+  const brandRegex = new RegExp(`^${brand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+`, 'i');
+  let short = raw.replace(brandRegex, '').trim();
+  if (brand.toLowerCase() === 'samsung' && /^galaxy\s/i.test(short)) {
+    return short;
+  }
+  if (brand.toLowerCase() === 'apple' && /^iphone\s/i.test(short)) {
+    return short;
+  }
+  if (brand.toLowerCase() === 'google pixel' && /^pixel\s/i.test(short)) {
+    return short;
+  }
+  if (brand.toLowerCase() === 'redmi' && /^redmi\s/i.test(short)) {
+    return short;
+  }
+  if (brand.toLowerCase() === 'poco' && /^poco\s/i.test(short)) {
+    return short;
+  }
+  if (brand.toLowerCase() === 'tecno' && /^camon\s/i.test(short)) {
+    return short;
+  }
+  if (brand.toLowerCase() === 'nothing' && /^nothing\s/i.test(short)) {
+    return short.replace(/^nothing\s+/i, '');
+  }
+  if (short.toLowerCase().startsWith(brand.toLowerCase())) {
+    return short;
+  }
+  return getPhoneDisplayName(phone);
+}
+
+export function buildCompactCompareTitle(comparedPhones: Smartphone[]): string {
+  const shortNames = comparedPhones.map(shortenCompareModelName).join(' vs ');
+  const candidates = [
+    `${shortNames} – Specs & Price | DialSpecs`,
+    `${shortNames} | DialSpecs`,
+    `${shortNames} Comparison`,
+    shortNames,
+  ];
+  for (const candidate of candidates) {
+    if (candidate.length < 60) return candidate;
+  }
+  return shortNames.slice(0, 59).trimEnd();
+}
+
 export function buildCompareSeo(comparedPhones: Smartphone[], canonicalPath = '/compare') {
   const origin = getOrigin();
   const normalizedPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
@@ -724,7 +771,7 @@ export function buildCompareSeo(comparedPhones: Smartphone[], canonicalPath = '/
       .join(' vs ');
     const allPtaEligible = ordered.every((p) => isPtaEligibleBrand(p.brandSlug));
     return {
-      title: `${names} – Specs & PKR Price Comparison | DialSpecs`,
+      title: buildCompactCompareTitle(ordered),
       description: allPtaEligible
         ? `Compare ${priceSummary} side by side across display, chipset, camera sensors, battery, charging speed, and PTA approval status in Pakistan.`
         : `Compare ${priceSummary} side by side across display, chipset, camera sensors, battery, charging speed, and PKR pricing in Pakistan.`,
@@ -751,7 +798,7 @@ export function buildCompareSeo(comparedPhones: Smartphone[], canonicalPath = '/
   }
 
   return {
-    title: 'Compare Smartphone Specs & Prices in Pakistan – DialSpecs',
+    title: 'Compare Mobile Specs & Prices in Pakistan | DialSpecs',
     description:
       'Compare up to 3 smartphones side by side across display, chipset, camera, battery endurance, and PKR pricing in Pakistan on DialSpecs.',
     structuredData: {
@@ -777,12 +824,19 @@ export function buildCompareSeo(comparedPhones: Smartphone[], canonicalPath = '/
 }
 
 const IMPORTED_BRAND_SEO_TITLES: Partial<Record<BrandLandingSlug, string>> = {
-  'google-pixel': 'Google Pixel Price in Pakistan 2026 – PTA & Non-PTA',
-  apple: 'Apple iPhone Price in Pakistan 2026 – PTA & Non-PTA',
-  'samsung-flagships': 'Samsung Flagships Price in Pakistan 2026 – PTA & Non-PTA',
-  oneplus: 'OnePlus Price in Pakistan 2026 – PTA & Non-PTA',
-  motorola: 'Motorola Price in Pakistan 2026 – PTA & Non-PTA',
+  'google-pixel': 'Google Pixel Prices in Pakistan – PTA & Non-PTA',
+  apple: 'Apple iPhone Prices in Pakistan – PTA & Non-PTA',
+  'samsung-flagships': 'Samsung Flagships Price in Pakistan 2026',
+  oneplus: 'OnePlus Prices in Pakistan 2026 – PTA & Non-PTA',
+  motorola: 'Motorola Prices in Pakistan 2026 – PTA & Non-PTA',
 };
+
+function pickConciseTitle(candidates: string[], fallback: string): string {
+  for (const candidate of candidates) {
+    if (candidate.length <= 60) return candidate;
+  }
+  return fallback;
+}
 
 export function buildPhoneSeoTitle(
   phone: Smartphone,
@@ -793,10 +847,27 @@ export function buildPhoneSeoTitle(
   // Local Pakistani brands, other brands, and non-flagship Samsung models
   // never receive PTA Approved, Non-PTA, or CPID labels in SEO titles.
   if (!isImportedSeoModel(phone)) {
-    return `${seoName} Price in Pakistan 2026 & Specs | DialSpecs`;
+    return pickConciseTitle(
+      [
+        `${seoName} Price in Pakistan 2026 & Specs | DialSpecs`,
+        `${seoName} Price in Pakistan 2026 | DialSpecs`,
+        `${seoName} Price in Pakistan 2026`,
+        `${seoName} Price in Pakistan`,
+      ],
+      `${seoName} Price in Pakistan`
+    );
   }
 
-  return `${seoName} Price in Pakistan 2026 – PTA & Non-PTA | DialSpecs`;
+  return pickConciseTitle(
+    [
+      `${seoName} Price in Pakistan 2026 – PTA & Non-PTA`,
+      `${seoName} Price in Pakistan – PTA & Non-PTA`,
+      `${seoName} Price in Pakistan 2026 | DialSpecs`,
+      `${seoName} Price in Pakistan & PTA`,
+      `${seoName} Price in Pakistan`,
+    ],
+    `${seoName} Price in Pakistan`
+  );
 }
 
 export function buildPhoneSeoDescription(
@@ -890,22 +961,47 @@ export function resolveCatalogListingSeo(params: {
     let description: string;
 
     if (effectiveBrand === 'samsung') {
-      title = `Samsung Mobile Prices in Pakistan 2026 & Specs${pageSuffix} – DialSpecs`;
+      title = pickConciseTitle(
+        [
+          `Samsung Mobile Prices in Pakistan 2026${pageSuffix} | DialSpecs`,
+          `Samsung Prices in Pakistan 2026${pageSuffix} | DialSpecs`,
+        ],
+        `Samsung Prices in Pakistan 2026${pageSuffix}`
+      );
       description = isPaginatedValid
         ? `Explore Technology with DialSpecs. Browse page ${requestedPage} of all Samsung smartphone prices in Pakistan 2026 across Galaxy S, Galaxy Z Fold/Flip, Galaxy A, and Galaxy M series.`
         : 'Explore Technology with DialSpecs. Browse all 2026 Samsung mobile prices in Pakistan across Galaxy S, Galaxy Z Fold/Flip, Galaxy A, and Galaxy M series with complete specifications.';
     } else if (effectiveBrand === 'samsung-flagships') {
-      title = `${importedBaseTitle}${pageSuffix} | DialSpecs`;
+      title = pickConciseTitle(
+        [
+          `${importedBaseTitle}${pageSuffix} – PTA | DialSpecs`,
+          `${importedBaseTitle}${pageSuffix} | DialSpecs`,
+        ],
+        `${importedBaseTitle}${pageSuffix}`
+      );
       description = isPaginatedValid
         ? `Explore page ${requestedPage} of Samsung flagship mobile prices in Pakistan 2026 across Galaxy S and Galaxy Z Fold/Flip series, with verified PTA Approved, Non-PTA, and CPID tiers on DialSpecs.`
         : 'Explore Samsung flagship mobile prices in Pakistan 2026 across Galaxy S and Galaxy Z Fold/Flip series, with verified PTA Approved, Non-PTA, and CPID tiers and full specifications on DialSpecs.';
     } else if (importedBaseTitle) {
-      title = `${importedBaseTitle}${pageSuffix} | DialSpecs`;
+      title = pickConciseTitle(
+        [
+          `${importedBaseTitle}${pageSuffix} | DialSpecs`,
+          `${importedBaseTitle}${pageSuffix}`,
+        ],
+        `${importedBaseTitle}${pageSuffix}`
+      );
       description = isPaginatedValid
         ? `Explore Technology with DialSpecs. Browse page ${requestedPage} of ${name} smartphone specifications, 2026 PKR prices, cameras, displays, and processors in Pakistan.`
         : `Explore Technology with DialSpecs. Browse ${name} smartphone specifications, 2026 PKR prices, cameras, displays, and processors in Pakistan.`;
     } else {
-      title = `${name} Mobile Prices in Pakistan 2026 & Specs${pageSuffix} – DialSpecs`;
+      title = pickConciseTitle(
+        [
+          `${name} Mobile Prices in Pakistan 2026${pageSuffix} | DialSpecs`,
+          `${name} Prices in Pakistan 2026${pageSuffix} | DialSpecs`,
+          `${name} Mobile Prices in Pakistan 2026${pageSuffix}`,
+        ],
+        `${name} Prices in Pakistan 2026${pageSuffix}`
+      );
       description = isPaginatedValid
         ? `Explore Technology with DialSpecs. Browse page ${requestedPage} of ${name} smartphone specifications, 2026 PKR prices, cameras, displays, and processors in Pakistan.`
         : `Explore Technology with DialSpecs. Browse ${name} smartphone specifications, 2026 PKR prices, cameras, displays, and processors in Pakistan.`;
@@ -927,7 +1023,13 @@ export function resolveCatalogListingSeo(params: {
     };
   }
 
-  const title = `Mobile Prices in Pakistan 2026 – Specs & Comparisons${pageSuffix} | DialSpecs`;
+  const title = pickConciseTitle(
+    [
+      `Mobile Prices in Pakistan 2026 & Specs${pageSuffix} | DialSpecs`,
+      `Mobile Prices in Pakistan 2026${pageSuffix} | DialSpecs`,
+    ],
+    `Mobile Prices in Pakistan 2026${pageSuffix}`
+  );
   const description = isPaginatedValid
     ? `DialSpecs – Explore Technology. Page ${requestedPage} of smartphone specifications, 2026 PKR market prices, cameras, and battery life across leading mobile brands.`
     : 'DialSpecs – Explore Technology. Filter and compare smartphone specifications, 2026 PKR market prices, cameras, and battery life across leading mobile brands.';
@@ -989,10 +1091,25 @@ export function buildUpcomingPhoneSeoTitle(phone: UpcomingPhone): string {
   const year = resolveUpcomingSeoYear(phone);
 
   if (isImportedUpcomingPhone(phone)) {
-    return `${seoName} Price in Pakistan ${year} – PTA & Non-PTA | DialSpecs`;
+    return pickConciseTitle(
+      [
+        `${seoName} Price in Pakistan ${year} – PTA & Non-PTA`,
+        `${seoName} Price in Pakistan – PTA & Non-PTA`,
+        `${seoName} Price in Pakistan ${year} | DialSpecs`,
+        `${seoName} Price in Pakistan ${year}`,
+      ],
+      `${seoName} Price in Pakistan ${year}`
+    );
   }
 
-  return `${seoName} Price in Pakistan ${year} & Specs | DialSpecs`;
+  return pickConciseTitle(
+    [
+      `${seoName} Price in Pakistan ${year} & Specs | DialSpecs`,
+      `${seoName} Price in Pakistan ${year} | DialSpecs`,
+      `${seoName} Price in Pakistan ${year}`,
+    ],
+    `${seoName} Price in Pakistan ${year}`
+  );
 }
 
 export function buildUpcomingPhoneSeoDescription(phone: UpcomingPhone): string {
@@ -1250,7 +1367,7 @@ export function buildUpcomingHubSchema(
       {
         '@type': 'CollectionPage',
         '@id': `${pageUrl}#collection`,
-        name: 'Upcoming Smartphones in Pakistan 2026–2027 | DialSpecs',
+        name: 'Upcoming Phones in Pakistan 2026–2027 | DialSpecs',
         description:
           'Browse pre-launch smartphones with estimated Pakistan release timelines, preliminary specifications, and tentative PKR price outlook on DialSpecs.',
         url: pageUrl,

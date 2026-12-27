@@ -173,7 +173,7 @@ function buildBudgetGuide(params: {
     category: 'Budget-Based Guides',
     shortTitle: params.shortTitle,
     h1: `Best Mobile Phones Under Rs. ${params.titleLabel} in Pakistan (2026)`,
-    seoTitle: `Best Mobile Phones Under ${params.titleLabel} in Pakistan 2026 – Prices & Specs | DialSpecs`,
+    seoTitle: `Best Phones Under ${params.titleLabel} in Pakistan 2026 | DialSpecs`,
     metaDescription: `Compare the best smartphones under Rs. ${params.titleLabel} in Pakistan in 2026 with verified PKR prices, RAM/storage variants, displays, cameras, and battery specs on DialSpecs.`,
     intro: params.intro,
     eligibilityNote: `Budget eligibility on this page uses each phone's official retail PKR price (or verified Official PTA / PTA Approved / CPID market range for Samsung, Apple, Google Pixel, Motorola, and OnePlus). Non-PTA-only devices are excluded here and covered separately in our Non-PTA guides.`,
@@ -272,7 +272,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     category: 'Best Smartphone Guides',
     shortTitle: 'Best Battery Phones',
     h1: 'Best Battery Mobile Phones in Pakistan (2026) – 5,000mAh to 6,500mAh+',
-    seoTitle: 'Best Battery Mobile Phones in Pakistan 2026 – Long Backup & Fast Charging | DialSpecs',
+    seoTitle: 'Best Battery Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
       'Discover the best long-battery smartphones in Pakistan for 2026 with 5,500mAh–6,500mAh+ cells, fast wired charging, and verified PKR prices on DialSpecs.',
     intro:
@@ -333,7 +333,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     category: 'Best Smartphone Guides',
     shortTitle: 'Best Camera Phones',
     h1: 'Best Camera Phones in Pakistan (2026) – OIS, Telephoto & 4K Video',
-    seoTitle: 'Best Camera Phones in Pakistan 2026 – Flagship & Mid-Range Optics | DialSpecs',
+    seoTitle: 'Best Camera Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
       'Compare the best camera smartphones in Pakistan in 2026 featuring OIS main sensors, periscope telephoto zoom, Leica/ZEISS tuning, and verified PKR prices.',
     intro:
@@ -404,7 +404,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     category: 'Best Smartphone Guides',
     shortTitle: 'Best Gaming Phones',
     h1: 'Best Gaming Phones in Pakistan (2026) – High FPS, Snapdragon & Dimensity',
-    seoTitle: 'Best Gaming Phones in Pakistan 2026 – 120Hz PUBG & Heavy Gaming Specs | DialSpecs',
+    seoTitle: 'Best Gaming Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
       'Find the best gaming smartphones in Pakistan in 2026 with flagship Snapdragon & Dimensity processors, 120Hz–144Hz AMOLED displays, and UFS 4.0 storage.',
     intro:
@@ -467,7 +467,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     category: 'Best Smartphone Guides',
     shortTitle: 'Best AMOLED Phones',
     h1: 'Best AMOLED & OLED Display Phones in Pakistan (2026)',
-    seoTitle: 'Best AMOLED Display Phones in Pakistan 2026 – 120Hz OLED Specs | DialSpecs',
+    seoTitle: 'Best AMOLED Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
       'Browse the best AMOLED and OLED smartphones in Pakistan in 2026 with 120Hz refresh rates, high peak brightness for outdoor sunlight, and verified PKR prices.',
     intro:
@@ -531,7 +531,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     category: 'Best Smartphone Guides',
     shortTitle: 'Best Budget Phones',
     h1: 'Best Budget Smartphones in Pakistan (2026) – Top Value Picks',
-    seoTitle: 'Best Budget Phones in Pakistan 2026 – Best Value Smartphones Under 50k | DialSpecs',
+    seoTitle: 'Best Budget Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
       'Compare the best value budget smartphones in Pakistan for 2026 with official retail PKR prices, 90Hz–120Hz displays, 5,000mAh batteries, and reliable storage.',
     intro:
@@ -590,7 +590,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     category: 'Best Smartphone Guides',
     shortTitle: 'Best 5G Phones',
     h1: 'Best 5G Smartphones in Pakistan (2026) – Future-Ready Devices',
-    seoTitle: 'Best 5G Mobile Phones in Pakistan 2026 – Prices & Full Specs | DialSpecs',
+    seoTitle: 'Best 5G Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
       'Compare the best 5G smartphones available in Pakistan in 2026 across Snapdragon, Dimensity, Tensor, and Apple A-series models with verified PKR prices.',
     intro:
@@ -645,7 +645,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     category: 'Best Smartphone Guides',
     shortTitle: 'Best 12GB RAM Phones',
     h1: 'Best 12GB RAM Mobile Phones in Pakistan (2026) – Heavy Multitasking',
-    seoTitle: 'Best 12GB RAM Phones in Pakistan 2026 – Prices & Specifications | DialSpecs',
+    seoTitle: 'Best 12GB RAM Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
       'Compare smartphones with 12GB and 16GB physical RAM in Pakistan in 2026 for smooth multitasking, heavy gaming, and AI features with verified PKR prices.',
     intro:
@@ -696,7 +696,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     category: 'Best Smartphone Guides',
     shortTitle: 'Best 256GB Storage Phones',
     h1: 'Best 256GB Storage Mobile Phones in Pakistan (2026)',
-    seoTitle: 'Best 256GB Storage Phones in Pakistan 2026 – PKR Prices & Specs | DialSpecs',
+    seoTitle: 'Best 256GB Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
       'Find smartphones with 256GB and 512GB internal storage in Pakistan in 2026 across budget, mid-range, and flagship tiers with verified PKR prices on DialSpecs.',
     intro:
@@ -899,7 +899,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     category: 'PTA & Imported Guides',
     shortTitle: 'Best PTA Approved Phones',
     h1: 'Best PTA Approved Phones in Pakistan (2026) – Samsung, iPhone, Pixel, Motorola & OnePlus',
-    seoTitle: 'Best PTA Approved Phones in Pakistan 2026 – Official PTA & Approved Prices | DialSpecs',
+    seoTitle: 'Best PTA Approved Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
       'Compare verified PTA Approved and Official PTA phones in Pakistan across Samsung, Apple iPhone, Google Pixel, Motorola, and OnePlus with 2026 PKR ranges on DialSpecs.',
     intro:
@@ -974,7 +974,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     category: 'PTA & Imported Guides',
     shortTitle: 'Best Non-PTA Phones',
     h1: 'Best Non-PTA Phones in Pakistan (2026) – Flagship Value on Wi-Fi & Dual Devices',
-    seoTitle: 'Best Non-PTA Phones in Pakistan 2026 – Factory Unlocked & JV Prices | DialSpecs',
+    seoTitle: 'Best Non-PTA Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
       'Compare Non-PTA, Factory Unlocked Non-PTA, and JV smartphone prices in Pakistan in 2026 across Apple iPhone, Samsung, Google Pixel, Motorola, and OnePlus.',
     intro:
@@ -1058,7 +1058,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     category: 'PTA & Imported Guides',
     shortTitle: 'Non-PTA Under Rs. 50,000',
     h1: 'Best Non-PTA Phones Under Rs. 50,000 in Pakistan (2026)',
-    seoTitle: 'Best Non-PTA Phones Under 50,000 in Pakistan 2026 – Pixel, iPhone & OnePlus | DialSpecs',
+    seoTitle: 'Non-PTA Phones Under 50,000 in Pakistan | DialSpecs',
     metaDescription:
       'Discover verified Non-PTA and Factory Unlocked smartphones under Rs. 50,000 in Pakistan in 2026 including Google Pixel, OnePlus, Motorola, and iPhone models.',
     intro:
@@ -1146,7 +1146,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     category: 'PTA & Imported Guides',
     shortTitle: 'PTA vs Non-PTA Guide',
     h1: 'Official PTA vs CPID vs Non-PTA vs JV Phones in Pakistan (2026 Guide)',
-    seoTitle: 'Official PTA vs Non-PTA vs CPID vs JV Price Guide Pakistan 2026 | DialSpecs',
+    seoTitle: 'PTA vs Non-PTA vs CPID Guide Pakistan 2026 | DialSpecs',
     metaDescription:
       'Understand the exact difference between Official PTA, PTA Approved, CPID, Factory Unlocked Non-PTA, and JV phones in Pakistan with real PKR price comparisons.',
     intro:
@@ -1234,7 +1234,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     category: 'PTA & Imported Guides',
     shortTitle: 'Best Used & Like-New Flagships',
     h1: 'Best Used & Like-New Flagship Phones in Pakistan (2026)',
-    seoTitle: 'Best Used & Like-New Flagship Phones in Pakistan 2026 – Verified PKR Ranges | DialSpecs',
+    seoTitle: 'Best Used Flagship Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
       'Compare used, fresh/like-new, and kit flagship smartphones in Pakistan in 2026 across iPhone, Samsung Galaxy S/Ultra, Google Pixel, Motorola, and OnePlus.',
     intro:
