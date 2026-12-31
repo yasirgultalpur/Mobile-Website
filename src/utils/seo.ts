@@ -1205,6 +1205,14 @@ export function isConceptSvgUrl(url?: string): boolean {
   return /\/upcoming-renders\/.*\.svg(\?|$)/i.test(url) || /\.svg(\?|$)/i.test(url);
 }
 
+export function isConceptImageUrl(url?: string): boolean {
+  if (!url) return false;
+  return (
+    isConceptSvgUrl(url) ||
+    /\/src\/assets\/images\/.*concept.*\.(webp|jpg|jpeg|png)(\?|$)/i.test(url)
+  );
+}
+
 export function isUpcomingPhoneIndexable(phone: UpcomingPhone): boolean {
   if (phone.trialDossier) {
     const hasStatus = phone.trialDossier.statusParagraph.trim().length >= 40;

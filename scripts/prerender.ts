@@ -47,6 +47,7 @@ import {
   buildUpcomingPhoneSchema,
   buildUpcomingPhoneSeoDescription,
   buildUpcomingPhoneSeoTitle,
+  isConceptImageUrl,
   isConceptSvgUrl,
   isUpcomingPhoneIndexable,
   resolveAbsoluteUrl,
@@ -809,6 +810,8 @@ function buildUpcomingPhoneBody(phone: UpcomingPhone): string {
   const conceptFigureHtml =
     phone.expectedImageUrl && isConceptSvgUrl(phone.expectedImageUrl)
       ? `<figure><img src="${escapeHtml(phone.expectedImageUrl)}" alt="${escapeHtml(displayName)} concept render" width="800" height="600" /><figcaption>Concept render — illustrative pre-launch artwork; final retail design may differ.</figcaption></figure>`
+      : phone.expectedImageUrl && isConceptImageUrl(phone.expectedImageUrl)
+      ? `<figure><img src="${escapeHtml(phone.expectedImageUrl)}" alt="${escapeHtml(displayName)} AI concept — not official" width="800" height="600" /><figcaption>AI Concept — Not Official. Illustrative pre-launch artwork; not the confirmed retail design.</figcaption></figure>`
       : '';
 
   const dossierHtml = dossier
@@ -1287,7 +1290,7 @@ function main() {
       robots: isIndexable ? 'index, follow' : 'noindex, follow',
       ogType: 'website',
       image:
-        upcoming.expectedImageUrl && !isConceptSvgUrl(upcoming.expectedImageUrl)
+        upcoming.expectedImageUrl && !isConceptImageUrl(upcoming.expectedImageUrl)
           ? upcoming.expectedImageUrl
           : '/og-dialspecs.jpg',
       structuredData: isIndexable ? buildUpcomingPhoneSchema(upcoming, upcomingPath) : undefined,

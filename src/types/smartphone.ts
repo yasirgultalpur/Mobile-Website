@@ -410,7 +410,7 @@ export interface UpcomingPhone {
   pakistanAvailability: string;
   ptaStatusNote: string;
   expectedImageUrl?: string;
-  expectedImageLabel?: 'Concept Render' | 'AI Concept Render' | 'Unofficial Render' | 'Official Render';
+  expectedImageLabel?: 'AI Concept — Not Official' | 'Concept Render' | 'AI Concept Render' | 'Unofficial Render' | 'Official Render';
   summaryNote: string;
   /** Strictly for internal provenance & quality control; never displayed publicly as confirmed source claims */
   internalResearch: UpcomingInternalResearch;

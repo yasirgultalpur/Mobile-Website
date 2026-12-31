@@ -1,0 +1,961 @@
+{
+  "updatedAt": "2026-12-31",
+  "totalUpcomingPhones": 132,
+  "completedCount": 41,
+  "pendingCount": 91,
+  "platformLimitPerRequest": 6,
+  "completed": [
+    {
+      "slug": "redmi-note-18",
+      "brand": "Redmi",
+      "model": "Note 18",
+      "imagePath": "/src/assets/images/redmi_note_18_concept_1798104855373.jpg",
+      "label": "AI Concept — Not Official"
+    },
+    {
+      "slug": "redmi-note-18-pro",
+      "brand": "Redmi",
+      "model": "Note 18 Pro",
+      "imagePath": "/src/assets/images/redmi_note_18_pro_concept_1798104854395.jpg",
+      "label": "AI Concept — Not Official"
+    },
+    {
+      "slug": "redmi-note-18-pro-max",
+      "brand": "Redmi",
+      "model": "Note 18 Pro Max",
+      "imagePath": "/src/assets/images/redmi_note_18_pro_max_concept_1798104929648.jpg",
+      "label": "AI Concept — Not Official"
+    },
+    {
+      "slug": "apple-iphone-18",
+      "brand": "Apple",
+      "model": "iPhone 18",
+      "imagePath": "/src/assets/images/apple_iphone_18_base_concept_1798710403900.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Multi-source leaks (ProPakistani, PhoneArena, Sonny Dickson/TechDroider dummy units): removed camera plateau, two vertically stacked flush individual lenses."
+    },
+    {
+      "slug": "google-pixel-11-pro-fold",
+      "brand": "Google Pixel",
+      "model": "Pixel 11 Pro Fold",
+      "imagePath": "/src/assets/images/google_pixel_11_pro_fold_v2_concept_1798713710872.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Regenerated from official renders & leaks (Evan Blass, 9to5Google, Beebom, HotHardware): folded Pine olive-green frosted glass with light-gold satin hinge, strictly ONE centered USB-C port on rear half, compact upper-left black rounded-rect camera bar with single row of 3 lenses (wide, ultrawide, periscope) plus flash, LDAF/spectral sensor dot, and glowing Pixel Glow ring."
+    },
+    {
+      "slug": "honor-magic8",
+      "brand": "HONOR",
+      "model": "Magic 8",
+      "imagePath": "/src/assets/images/honor_magic8_concept_1798713714611.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Official HONOR Magic 8 standard design (HuaweiCentral, NanoReview, MobilKanal): frosted Azure sky-blue glass, flat brushed aluminum frame, centered rounded-square (squircle) dark glass camera island with thin silver chamfer housing 3 lenses (main, ultrawide, compact periscope) plus flash."
+    },
+    {
+      "slug": "honor-magic-v5",
+      "brand": "HONOR",
+      "model": "Magic V5",
+      "imagePath": "/src/assets/images/honor_magic_v5_concept_1798713712635.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Official mid-2025 foldable launch (Honor.com, GSMArena, PhoneArena): ultra-slim 8.8mm folded Ivory-White fiber-glass back with brushed champagne-gold spine hinge, single centered USB-C port, centered octagonal 8-sided faceted camera island with triple optics (main, ultrawide, periscope) and flash."
+    },
+    {
+      "slug": "apple-iphone-air-2",
+      "brand": "Apple",
+      "model": "iPhone Air 2",
+      "imagePath": "/src/assets/images/apple_iphone_air_2_v2_concept_1798712526588.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Regenerated from 1st-gen iPhone Air & Air 2 leaks (Beebom, PhoneArena, 91mobiles, MacRumors): ultra-thin ~5.6mm titanium profile, NO SIM tray slot, color-matched pale glacial sky-blue horizontal plateau (not a black visor) with 2 circular lenses on the left and flash/mic on the right."
+    },
+    {
+      "slug": "samsung-galaxy-s27-pro",
+      "brand": "Samsung",
+      "model": "Galaxy S27 Pro",
+      "imagePath": "/src/assets/images/galaxy_s27_pro_concept_1798709275232.webp",
+      "label": "AI Concept — Not Official"
+    },
+    {
+      "slug": "google-pixel-11a",
+      "brand": "Google Pixel",
+      "model": "Pixel 11a",
+      "imagePath": "/src/assets/images/pixel_11a_concept_1798709276282.webp",
+      "label": "AI Concept — Not Official"
+    },
+    {
+      "slug": "vivo-x500-ultra",
+      "brand": "Vivo",
+      "model": "X500 Ultra",
+      "imagePath": "/src/assets/images/vivo_x500_ultra_concept_1798709277959.webp",
+      "label": "AI Concept — Not Official"
+    },
+    {
+      "slug": "realme-17-ultra",
+      "brand": "Realme",
+      "model": "17 Ultra",
+      "imagePath": "/src/assets/images/realme_17_ultra_concept_1798709278091.webp",
+      "label": "AI Concept — Not Official"
+    },
+    {
+      "slug": "motorola-razr-flex-27",
+      "brand": "Motorola",
+      "model": "Razr Flex 27",
+      "imagePath": "/src/assets/images/razr_flex_27_concept_1798709278776.webp",
+      "label": "AI Concept — Not Official"
+    },
+    {
+      "slug": "honor-magic9-pro-max",
+      "brand": "HONOR",
+      "model": "Magic9 Pro Max",
+      "imagePath": "/src/assets/images/honor_magic9_pro_max_v2_concept_1798710710531.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Official ARRI cinema camera collaboration: inspired by classic ARRIFLEX 1+2 three-lens turret inside seamless dark metal circular deco on matte Moss Green unibody (regenerated cleanly with zero Leica/text/logo hallucinations)."
+    },
+    {
+      "slug": "honor-magic-v7",
+      "brand": "HONOR",
+      "model": "Magic V7",
+      "imagePath": "/src/assets/images/honor_magic_v7_concept_1798713713836.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Multi-source 2027 foldable leaks (HuaweiCentral, 9to5Google, GSMDome, NotebookCheck): shorter, wider passport-style foldable aspect ratio in matte pearl-white with slim silver-titanium hinge, single USB-C port, horizontal pill black triple-camera island with flash positioned cleanly outside to the left."
+    },
+    {
+      "slug": "nothing-phone-4c",
+      "brand": "Nothing",
+      "model": "Nothing Phone (4c)",
+      "imagePath": "/src/assets/images/nothing_phone_4c_concept_1798710402546.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Multi-source official India launch (91mobiles, The Hindu, Smartprix, HardwareZone): opaque matte textured back, NO transparency/Glyphs, tilted diagonal dual-camera pill."
+    },
+    {
+      "slug": "hmd-solo-2",
+      "brand": "Nokia / HMD",
+      "model": "HMD Solo 2",
+      "imagePath": "/src/assets/images/hmd_solo_2_concept_1798712528997.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Multi-source leaked promotional renders (NotebookCheck, NokiaMob, Gadgets360, NokiaNews): bold matte tangerine-orange body, wide glossy-black horizontal pill island with dual circular lenses and glowing circular ring-style flash (no AI Camera text)."
+    },
+    {
+      "slug": "hmd-ivalo",
+      "brand": "Nokia / HMD",
+      "model": "HMD Ivalo",
+      "imagePath": "/src/assets/images/hmd_ivalo_concept_1798712527052.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "HMD Secure / European defense rugged design (HMD Secure, GSMArena, NokiaNews, TechRadar): matte charcoal glass-fiber reinforced back with grip grooves, rugged dark-slate aluminum frame with reinforced corners, safety-orange PTT/SOS key, recessed vertical dual-camera bezel."
+    },
+    {
+      "slug": "tecno-pova-8-pro-5g",
+      "brand": "Tecno",
+      "model": "Pova 8 Pro 5G",
+      "imagePath": "/src/assets/images/tecno_pova_8_pro_concept_1798709278527.webp",
+      "label": "AI Concept — Not Official"
+    },
+    {
+      "slug": "samsung-galaxy-s27-ultra",
+      "brand": "Samsung",
+      "model": "Galaxy S27 Ultra",
+      "imagePath": "/src/assets/images/concept_galaxy_s27_ultra_1797420975126.webp",
+      "label": "AI Concept — Not Official"
+    },
+    {
+      "slug": "samsung-galaxy-s27",
+      "brand": "Samsung",
+      "model": "Galaxy S27",
+      "imagePath": "/src/assets/images/samsung_galaxy_s27_base_concept_1798710404720.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Multi-source leaks (AndroidHeadlines, Gulf News, Times of India): base S27 retains classic vertical triple floating camera rings."
+    },
+    {
+      "slug": "samsung-galaxy-z-fold8",
+      "brand": "Samsung",
+      "model": "Galaxy Z Fold8",
+      "imagePath": "/src/assets/images/concept_galaxy_z_fold8_1797420976467.webp",
+      "label": "AI Concept — Not Official"
+    },
+    {
+      "slug": "samsung-galaxy-a58-5g",
+      "brand": "Samsung",
+      "model": "Galaxy A58 5G",
+      "imagePath": "/src/assets/images/samsung_galaxy_a58_5g_concept_1798710713651.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Multi-source CAD leaks (Gizmochina, SamMobile, Concept-Phones): Key Island removed in favor of completely flat brushed aluminum side rail with flush buttons, pale sage-mint frosted glass, and vertical pill-shaped triple-camera island plus flush LED dot."
+    },
+    {
+      "slug": "apple-iphone-18e",
+      "brand": "Apple",
+      "model": "iPhone 18e",
+      "imagePath": "/src/assets/images/apple_iphone_18e_concept_1798712369770.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Multi-source CAD leaks & dummy units (91mobiles, Engadget, Gulf News, PhoneArena): flat brushed silver aluminum frame, cool chalk-white frosted glass back, subtle minimalist rounded-square camera plateau with single 48MP lens and flash."
+    },
+    {
+      "slug": "apple-iphone-19",
+      "brand": "Apple",
+      "model": "iPhone 19",
+      "imagePath": "/src/assets/images/apple_iphone_19_concept_1798712370631.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Multi-source 2027 20th-anniversary rumors (MacRumors, AppleInsider, Foxconn glass leaks): quad-curved pearlescent mist-silver glass tapering into ultra-slim brushed titanium rail with low-profile sculpted dual-lens plateau."
+    },
+    {
+      "slug": "apple-iphone-19-pro",
+      "brand": "Apple",
+      "model": "iPhone 19 Pro",
+      "imagePath": "/src/assets/images/apple_iphone_19_pro_concept_1798710404356.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Multi-source 2027 rumors (MacRumors, AppleInsider, ETNews/Bloomberg citations): quad-curved glass tapering to slim titanium frame, sculptural camera plateau."
+    },
+    {
+      "slug": "apple-iphone-19-pro-max",
+      "brand": "Apple",
+      "model": "iPhone 19 Pro Max",
+      "imagePath": "/src/assets/images/concept_iphone_19_pro_max_1797420977295.webp",
+      "label": "AI Concept — Not Official"
+    },
+    {
+      "slug": "google-pixel-10a",
+      "brand": "Google Pixel",
+      "model": "Pixel 10a",
+      "imagePath": "/src/assets/images/google_pixel_10a_concept_1798712371086.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Multi-source official renders (GSMArena, Beebom, Cashify, Google): soft pastel Lavender matte composite back, flat brushed aluminum frame, completely flush glossy-black horizontal dual-camera pill with flash outside the pill."
+    },
+    {
+      "slug": "google-pixel-11-pro-xl",
+      "brand": "Google Pixel",
+      "model": "Pixel 11 Pro XL",
+      "imagePath": "/src/assets/images/concept_pixel_11_pro_xl_1797420975947.webp",
+      "label": "AI Concept — Not Official"
+    },
+    {
+      "slug": "google-pixel-11-pro",
+      "brand": "Google Pixel",
+      "model": "Pixel 11 Pro",
+      "imagePath": "/src/assets/images/google_pixel_11_pro_concept_1798712373225.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Multi-source official teasers & leaks (Engadget, Beebom, PhoneArena, GadgetHacks): deep matte Pine forest-green frosted glass, dark gunmetal flat frame, unified low-profile black visor with triple flagship lenses and circular glowing Pixel Glow indicator."
+    },
+    {
+      "slug": "google-pixel-11",
+      "brand": "Google Pixel",
+      "model": "Pixel 11",
+      "imagePath": "/src/assets/images/google_pixel_11_concept_1798712372804.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Multi-source CAD/official details (CNET, GadgetHacks, Android Headlines, T3): eucalyptus-sage matte frosted glass, flat satin aluminum frame, flatter solid-black horizontal pill camera bar with triple rear lenses (wide, ultrawide, compact periscope)."
+    },
+    {
+      "slug": "xiaomi-18-ultra",
+      "brand": "Xiaomi",
+      "model": "Xiaomi 18 Ultra",
+      "imagePath": "/src/assets/images/concept_xiaomi_18_ultra_1797420977707.webp",
+      "label": "AI Concept — Not Official"
+    },
+    {
+      "slug": "xiaomi-18",
+      "brand": "Xiaomi",
+      "model": "Xiaomi 18",
+      "imagePath": "/src/assets/images/xiaomi_18_base_concept_1798710714183.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Multi-source official China launch (91mobiles, PhoneWorld, Mi.com): boxy micro-curved dark aluminum frame, frosted obsidian glass back, and flush under-glass upper-left rounded-square camera array (no protruding tower, no rear mini display)."
+    },
+    {
+      "slug": "redmi-note-16-pro-plus-5g",
+      "brand": "Redmi",
+      "model": "Redmi Note 16 Pro+ 5G",
+      "imagePath": "/src/assets/images/redmi_note_16_pro_plus_concept_1798710712600.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "No confirmed multi-source final CAD leaks; evolved from Redmi Note 14/15 Pro+ lineage with champagne-sand frosted glass, silver-bronze frame, and elevated symmetrical rounded-square island with fluted metal ring."
+    },
+    {
+      "slug": "redmi-note-16-pro",
+      "brand": "Redmi",
+      "model": "Redmi Note 16 Pro",
+      "imagePath": "/src/assets/images/redmi_note_16_pro_concept_1798710711723.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "No confirmed multi-source final CAD leaks; evolved from Redmi Note 14/15 Pro lineage with deep slate-teal matte frosted glass, flat gunmetal frame, and symmetrical upper-center rounded-squircle triple-camera island."
+    },
+    {
+      "slug": "redmi-note-16",
+      "brand": "Redmi",
+      "model": "Redmi Note 16",
+      "imagePath": "/src/assets/images/redmi_note_16_concept_1798710712107.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "No confirmed multi-source final CAD leaks; believable evolution from Redmi Note 14/15 series with frost-blue matte glass, flat satin-silver frame, and upper-left rounded-square triple-camera island."
+    },
+    {
+      "slug": "honor-magic8-pro",
+      "brand": "HONOR",
+      "model": "HONOR Magic8 Pro",
+      "imagePath": "/src/assets/images/honor_magic8_pro_concept_1798713714358.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Official HONOR Magic 8 Pro design (Honor.com, GSMArena, Cashify): shimmering Sunrise Gold-Sand frosted glass, flat warm-gold frame with lower physical AI button, centered fluted circular camera ring with 3 flagship lenses (periscope top, main bottom-left, ultrawide bottom-right) plus flash."
+    },
+    {
+      "slug": "honor-500-pro",
+      "brand": "HONOR",
+      "model": "HONOR 500 Pro",
+      "imagePath": "/src/assets/images/honor_500_pro_v2_concept_1798713711290.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Regenerated from official China launch (Honor.com, Beebom, Gizmochina, HuaweiCentral): cold-carved frosted Aquamarine glass, flat silver-aqua aluminum frame with dedicated physical AI button, sculpted translucent horizontal pill island housing EXACTLY 3 clearly separated circular lenses (200MP main, 50MP telephoto, 12MP ultrawide) plus flash."
+    },
+    {
+      "slug": "nothing-phone-5",
+      "brand": "Nothing",
+      "model": "Nothing Phone (5)",
+      "imagePath": "/src/assets/images/concept_nothing_phone_5_1797420978880.webp",
+      "label": "AI Concept — Not Official"
+    },
+    {
+      "slug": "hmd-skyline-2",
+      "brand": "Nokia / HMD",
+      "model": "HMD Skyline 2",
+      "imagePath": "/src/assets/images/hmd_skyline_2_concept_1798712527383.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "Multi-source Lumia Fabula heritage leaks (Android Authority, NokiaNews, TimesNow): boxy silhouette with crisp squared top/bottom corners, matte canary-yellow composite body, physical side shutter button, compact black vertical triple-camera island."
+    },
+    {
+      "slug": "samsung-galaxy-s28-ultra",
+      "brand": "Samsung",
+      "model": "Galaxy S28 Ultra",
+      "imagePath": "/src/assets/images/samsung_galaxy_s28_ultra_concept_1798710405856.webp",
+      "label": "AI Concept — Not Official",
+      "designBasis": "No credible 2028 design leaks available; evolved naturally from Galaxy S25/S26 Ultra lineage (squared dark-titanium frame, slate-navy glass, integrated slim quad-lens bar with periscope)."
+    }
+  ],
+  "pending": [
+    {
+      "slug": "honor-magic9-lite-plus",
+      "brand": "HONOR",
+      "model": "Magic9 Lite+",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "honor-play-11m",
+      "brand": "HONOR",
+      "model": "Play 11m",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "honor-x10-note",
+      "brand": "HONOR",
+      "model": "X10 Note",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "honor-x10d-5g",
+      "brand": "HONOR",
+      "model": "HONOR X10d 5G",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "huawei-mate-80",
+      "brand": "Huawei",
+      "model": "Mate 80",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "huawei-nova-14-pro",
+      "brand": "Huawei",
+      "model": "Huawei Nova 14 Pro",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "huawei-pura-80",
+      "brand": "Huawei",
+      "model": "Pura 80",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "huawei-pura-80-ultra",
+      "brand": "Huawei",
+      "model": "Huawei Pura 80 Ultra",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "infinix-gt-60-pro",
+      "brand": "Infinix",
+      "model": "Infinix GT 60 Pro",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "infinix-note-70-edge-5g",
+      "brand": "Infinix",
+      "model": "Infinix Note 70 Edge 5G",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "infinix-note-70-pro",
+      "brand": "Infinix",
+      "model": "Infinix Note 70 Pro",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "iqoo-16",
+      "brand": "Vivo",
+      "model": "iQOO 16",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "iqoo-16s",
+      "brand": "Vivo",
+      "model": "iQOO 16s",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "itel-a300x",
+      "brand": "itel",
+      "model": "A300x",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "itel-s27",
+      "brand": "itel",
+      "model": "itel S27",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "motorola-edge-70",
+      "brand": "Motorola",
+      "model": "Edge 70",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "motorola-edge-70-fusion",
+      "brand": "Motorola",
+      "model": "Motorola Edge 70 Fusion",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "motorola-edge-70-pro",
+      "brand": "Motorola",
+      "model": "Motorola Edge 70 Pro",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "motorola-razr-60-ultra",
+      "brand": "Motorola",
+      "model": "Motorola Razr 60 Ultra",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "motorola-razr-70-ultra",
+      "brand": "Motorola",
+      "model": "Razr 70 Ultra",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "nothing-phone-5a",
+      "brand": "Nothing",
+      "model": "Nothing Phone (5a)",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "nubia-a76-4g",
+      "brand": "ZTE / Nubia",
+      "model": "Nubia A76 4G",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "nubia-redmagic-12-pro",
+      "brand": "ZTE / Nubia",
+      "model": "Nubia RedMagic 12 Pro",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "nubia-z90",
+      "brand": "ZTE / Nubia",
+      "model": "Nubia Z90",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "oneplus-15",
+      "brand": "OnePlus",
+      "model": "OnePlus 15",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "oneplus-15r",
+      "brand": "OnePlus",
+      "model": "OnePlus 15R",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "oneplus-16",
+      "brand": "OnePlus",
+      "model": "16",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "oneplus-nord-5",
+      "brand": "OnePlus",
+      "model": "OnePlus Nord 5",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "oppo-a7-pro-max",
+      "brand": "Oppo",
+      "model": "A7 Pro Max",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "oppo-find-x9",
+      "brand": "Oppo",
+      "model": "Find X9",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "oppo-find-x9-ultra",
+      "brand": "Oppo",
+      "model": "Find X9 Ultra",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "oppo-reno-16-pro",
+      "brand": "Oppo",
+      "model": "Reno 16 Pro",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "oppo-reno-17-5g",
+      "brand": "Oppo",
+      "model": "OPPO Reno 17 5G",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "oppo-reno-17f-5g",
+      "brand": "Oppo",
+      "model": "OPPO Reno 17F 5G",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "poco-f8-pro",
+      "brand": "POCO",
+      "model": "POCO F8 Pro",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "poco-f8-ultra",
+      "brand": "POCO",
+      "model": "POCO F8 Ultra",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "poco-x9-pro-5g",
+      "brand": "POCO",
+      "model": "POCO X9 Pro 5G",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "realme-17-pro-5g",
+      "brand": "Realme",
+      "model": "Realme 17 Pro 5G",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "realme-17-pro-plus-5g",
+      "brand": "Realme",
+      "model": "Realme 17 Pro+ 5G",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "realme-gt-8",
+      "brand": "Realme",
+      "model": "Realme GT 8",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "realme-gt-8-pro",
+      "brand": "Realme",
+      "model": "GT 8 Pro",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "redmi-a8-pro",
+      "brand": "Redmi",
+      "model": "Redmi A8 Pro",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "redmi-k90",
+      "brand": "Redmi",
+      "model": "K90",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "redmi-note-17-aura-edition",
+      "brand": "Redmi",
+      "model": "Redmi Note 17 Aura Edition",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "redmi-turbo-5",
+      "brand": "Redmi",
+      "model": "Turbo 5",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "samsung-galaxy-a18-5g",
+      "brand": "Samsung",
+      "model": "Galaxy A18 5G",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "samsung-galaxy-s27-plus",
+      "brand": "Samsung",
+      "model": "Galaxy S27+",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "samsung-galaxy-z-flip8",
+      "brand": "Samsung",
+      "model": "Galaxy Z Flip8",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "samsung-galaxy-z-fold8-ultra",
+      "brand": "Samsung",
+      "model": "Galaxy Z Fold8 Ultra",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "tecno-camon-60-pro-5g",
+      "brand": "Tecno",
+      "model": "Tecno Camon 60 Pro 5G",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "tecno-pova-8-5g",
+      "brand": "Tecno",
+      "model": "Tecno Pova 8 5G",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "tecno-spark-60-pro",
+      "brand": "Tecno",
+      "model": "Tecno Spark 60 Pro",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "vivo-iqoo-15",
+      "brand": "Vivo",
+      "model": "iQOO 15",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "vivo-v90-5g",
+      "brand": "Vivo",
+      "model": "Vivo V90 5G",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "vivo-v90-lite-5g",
+      "brand": "Vivo",
+      "model": "Vivo V90 Lite 5G",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "vivo-x300",
+      "brand": "Vivo",
+      "model": "X300",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "vivo-x300-ultra",
+      "brand": "Vivo",
+      "model": "X300 Ultra",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "vivo-x400-pro",
+      "brand": "Vivo",
+      "model": "Vivo X400 Pro",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "vivo-x500-fe",
+      "brand": "Vivo",
+      "model": "X500 FE",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "vivo-y700-pro-max",
+      "brand": "Vivo",
+      "model": "Y700 Pro Max",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "xiaomi-17-pro",
+      "brand": "Xiaomi",
+      "model": "17 Pro",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "xiaomi-18-pro",
+      "brand": "Xiaomi",
+      "model": "Xiaomi 18 Pro",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "zte-blade-v80-design",
+      "brand": "ZTE / Nubia",
+      "model": "ZTE Blade V80 Design",
+      "indexable": true,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "apple-foldable-iphone",
+      "brand": "Apple",
+      "model": "Foldable iPhone (iPhone Fold)",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "dcode-bold-5",
+      "brand": "Dcode",
+      "model": "Dcode Bold 5",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "dcode-cygnal-5",
+      "brand": "Dcode",
+      "model": "Dcode Cygnal 5",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "hmd-fusion-2",
+      "brand": "Nokia / HMD",
+      "model": "HMD Fusion 2",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "hmd-xr30",
+      "brand": "Nokia / HMD",
+      "model": "HMD XR30",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "honor-600-elite",
+      "brand": "HONOR",
+      "model": "600 Elite",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "honor-power3",
+      "brand": "HONOR",
+      "model": "Power3",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "honor-x8e",
+      "brand": "HONOR",
+      "model": "X8e",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "honor-x90-pro-max",
+      "brand": "HONOR",
+      "model": "X90 Pro Max",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "huawei-nova-17-view",
+      "brand": "Huawei",
+      "model": "nova 17 View",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "infinix-note-70",
+      "brand": "Infinix",
+      "model": "Note 70",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "itel-atom-1-5g",
+      "brand": "itel",
+      "model": "Atom 1 5G",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "itel-city-400-5g",
+      "brand": "itel",
+      "model": "itel City 400 5G",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "motorola-moto-g88",
+      "brand": "Motorola",
+      "model": "Moto G88",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "motorola-razr-27",
+      "brand": "Motorola",
+      "model": "Razr 27",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "nubia-z80-ultra",
+      "brand": "ZTE / Nubia",
+      "model": "Nubia Z80 Ultra",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "oneplus-16r",
+      "brand": "OnePlus",
+      "model": "16R",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "oneplus-nord-7",
+      "brand": "OnePlus",
+      "model": "Nord 7",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "oppo-find-n7",
+      "brand": "Oppo",
+      "model": "Find N7",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "oppo-find-x9-pro",
+      "brand": "Oppo",
+      "model": "OPPO Find X9 Pro",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "oppo-reno-18-pro-5g",
+      "brand": "Oppo",
+      "model": "Reno 18 Pro 5G",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "samsung-galaxy-xcover8-pro-scan",
+      "brand": "Samsung",
+      "model": "Galaxy XCover8 Pro Scan",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "sparx-neo-17",
+      "brand": "Sparx",
+      "model": "Sparx Neo 17",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "sparx-neo-17-pro",
+      "brand": "Sparx",
+      "model": "Sparx Neo 17 Pro",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "tecno-phantom-v-fold-3",
+      "brand": "Tecno",
+      "model": "Phantom V Fold 3",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "vgotel-new-18",
+      "brand": "VGO TEL",
+      "model": "VGO TEL New 18",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "vgotel-smart-10-pro",
+      "brand": "VGO TEL",
+      "model": "VGO TEL Smart 10 Pro",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    },
+    {
+      "slug": "vivo-x500s",
+      "brand": "Vivo",
+      "model": "X500s",
+      "indexable": false,
+      "hasTrialOrPriceCalc": false
+    }
+  ]
+}
