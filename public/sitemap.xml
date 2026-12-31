@@ -277,6 +277,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://dialspecs.com/brand/iqoo</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://dialspecs.com/phones/samsung-galaxy-s24-ultra</loc>
     <lastmod>2026-11-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -7442,7 +7448,7 @@
   </url>
   <url>
     <loc>https://dialspecs.com/upcoming</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -7454,7 +7460,7 @@
   </url>
   <url>
     <loc>https://dialspecs.com/upcoming/redmi-note-18-pro</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -7579,6 +7585,153 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://dialspecs.com/upcoming/apple-iphone-air-2</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/samsung-galaxy-a18-5g</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/samsung-galaxy-s27-pro</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/google-pixel-11a</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/redmi-note-17-aura-edition</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/redmi-a8-pro</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/oppo-a7-pro-max</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/vivo-x500-fe</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/vivo-x500-ultra</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/realme-17-ultra</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/motorola-razr-flex-27</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/honor-x10-note</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/honor-play-11m</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/honor-magic9-lite-plus</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/honor-x90-pro-max</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/honor-magic-v7</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/honor-600-elite</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/nothing-phone-4c</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/hmd-solo-2</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/hmd-ivalo</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/nubia-z90</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/zte-blade-v80-design</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/nubia-a76-4g</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/tecno-pova-8-pro-5g</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/itel-a300x</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/iqoo-16</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/iqoo-16s</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dialspecs.com/upcoming/vivo-y700-pro-max</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://dialspecs.com/upcoming/samsung-galaxy-s27-ultra</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -7634,7 +7787,7 @@
   </url>
   <url>
     <loc>https://dialspecs.com/upcoming/apple-iphone-19-pro-max</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

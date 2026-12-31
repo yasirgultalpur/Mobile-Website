@@ -333,6 +333,52 @@ export interface UpcomingInternalResearch {
   sources?: UpcomingSource[];
 }
 
+export type UpcomingExpectationLabel = 'Official' | 'Reported' | 'Leaked' | 'Our Estimate';
+
+export interface UpcomingTrialExpectation {
+  category: string;
+  value: string;
+  label: UpcomingExpectationLabel;
+  explanation: string;
+}
+
+export interface UpcomingTrialPredecessorRow {
+  spec: string;
+  predecessor: string;
+  upcoming: string;
+}
+
+export interface UpcomingTrialPriceInput {
+  model: string;
+  variant: string;
+  launchDate: string;
+  pricePkr: string;
+  sourceLabel: string;
+  sourceUrl: string;
+}
+
+export interface UpcomingTrialPriceOutlook {
+  amountPkr?: string;
+  statusLabel: 'Expected (Not Official)' | 'Not enough data yet';
+  marketBasis: string;
+  calculation?: string;
+  confidence: 'high' | 'medium' | 'low';
+  inputs?: UpcomingTrialPriceInput[];
+  sources: { label: string; url: string }[];
+}
+
+export interface UpcomingTrialDossier {
+  statusParagraph: string;
+  expectations: UpcomingTrialExpectation[];
+  predecessorComparison: {
+    predecessorName: string;
+    rows: UpcomingTrialPredecessorRow[];
+  };
+  priceOutlook: UpcomingTrialPriceOutlook;
+  lastUpdated: string;
+  changeLog: { date: string; note: string }[];
+}
+
 export interface UpcomingPhone {
   id: string;
   brand: BrandName;
@@ -368,5 +414,10 @@ export interface UpcomingPhone {
   summaryNote: string;
   /** Strictly for internal provenance & quality control; never displayed publicly as confirmed source claims */
   internalResearch: UpcomingInternalResearch;
+  /** Optional structured Stage 2 editorial dossier for high-usefulness upcoming pages */
+  trialDossier?: UpcomingTrialDossier;
+  /** Optional independent historical Pakistan price calculation for upcoming pages */
+  priceCalculation?: UpcomingTrialPriceOutlook;
 }
+
 

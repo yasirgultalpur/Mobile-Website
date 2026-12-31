@@ -12,6 +12,7 @@ import {
 import {
   BrandLandingSlug,
   Smartphone,
+  UpcomingExpectationLabel,
   UpcomingInfoLevel,
   UpcomingPhone,
 } from '../types/smartphone';
@@ -69,6 +70,13 @@ function getStatusBadgeClass(status: UpcomingPhone['status']): string {
   if (status === 'Rumored' || status === 'Rumoured') {
     return 'bg-amber-50 text-amber-800 border-amber-200';
   }
+  return 'bg-violet-50 text-violet-800 border-violet-200';
+}
+
+function getExpectationBadgeClass(label: UpcomingExpectationLabel): string {
+  if (label === 'Official') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+  if (label === 'Reported') return 'bg-sky-50 text-sky-800 border-sky-200';
+  if (label === 'Leaked') return 'bg-amber-50 text-amber-800 border-amber-200';
   return 'bg-violet-50 text-violet-800 border-violet-200';
 }
 
@@ -252,21 +260,40 @@ export function UpcomingPhoneDetailPage({
         value: upcomingPhone.pakistanLaunchStatus ?? 'Unconfirmed',
         level: upcomingPhone.expectedLaunchLevel,
       },
-      ...(isImportedModel && importedPriceSplit
+      ...(upcomingPhone.trialDossier
         ? [
             {
-              label: 'PTA Price (PKR) — Expected (not official)',
+              label: upcomingPhone.trialDossier.priceOutlook.amountPkr
+                ? 'Pakistan Price — Expected (Not Official)'
+                : 'Pakistan Price',
+              value:
+                upcomingPhone.trialDossier.priceOutlook.amountPkr ?? 'Not enough data yet',
+              level: upcomingPhone.expectedPriceLevel,
+            },
+          ]
+        : upcomingPhone.priceCalculation?.amountPkr
+        ? [
+            {
+              label: 'Pakistan Price — Expected (Not Official)',
+              value: upcomingPhone.priceCalculation.amountPkr,
+              level: 'Estimated' as UpcomingInfoLevel,
+            },
+          ]
+        : isImportedModel && importedPriceSplit
+        ? [
+            {
+              label: 'PTA Price (PKR) — Expected (Not Official)',
               value:
                 upcomingPhone.pakistanPriceStatus === 'Not Announced'
-                  ? 'Not Announced'
+                  ? 'Not enough data yet'
                   : importedPriceSplit.ptaPrice,
               level: upcomingPhone.expectedPriceLevel,
             },
             {
-              label: 'Non-PTA Price (PKR) — Expected (not official)',
+              label: 'Non-PTA Price (PKR) — Expected (Not Official)',
               value:
                 upcomingPhone.pakistanPriceStatus === 'Not Announced'
-                  ? 'Not Announced'
+                  ? 'Not enough data yet'
                   : importedPriceSplit.nonPtaPrice,
               level: upcomingPhone.expectedPriceLevel,
             },
@@ -276,11 +303,11 @@ export function UpcomingPhoneDetailPage({
               label:
                 upcomingPhone.pakistanPriceStatus === 'Not Announced'
                   ? 'Pakistan Price'
-                  : 'Pakistan Price — Expected (not official)',
+                  : 'Pakistan Price — Expected (Not Official)',
               value:
                 upcomingPhone.pakistanPriceStatus === 'Not Announced'
-                  ? 'Not Announced'
-                  : upcomingPhone.expectedPriceRangePkr ?? 'Not Announced',
+                  ? 'Not enough data yet'
+                  : upcomingPhone.expectedPriceRangePkr ?? 'Not enough data yet',
               level: upcomingPhone.expectedPriceLevel,
             },
           ]),
@@ -587,15 +614,21 @@ export function UpcomingPhoneDetailPage({
             </div>
 
             <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--ds-text)] tracking-tight text-balance">
-              {upcomingPhone.pakistanPriceStatus === 'Not Announced' ||
-              !upcomingPhone.expectedPriceRangePkr ||
-              /^not available yet/i.test(upcomingPhone.expectedPriceRangePkr)
+              {upcomingPhone.trialDossier
+                ? upcomingPhone.trialDossier.priceOutlook.amountPkr
+                  ? `${displayName} Price in Pakistan ${seoYear} & Specifications`
+                  : `${displayName} Launch Date & Specifications (${seoYear})`
+                : upcomingPhone.priceCalculation?.amountPkr
+                ? `${displayName} Price in Pakistan ${seoYear} & Specifications`
+                : upcomingPhone.pakistanPriceStatus === 'Not Announced' ||
+                  !upcomingPhone.expectedPriceRangePkr ||
+                  /^not available yet/i.test(upcomingPhone.expectedPriceRangePkr)
                 ? `${displayName} Launch Date & Specifications (${seoYear})`
                 : `${displayName} Price in Pakistan ${seoYear} & Specifications`}
             </h1>
 
             <p className="mt-3 text-sm sm:text-base text-[var(--ds-text-muted)] leading-relaxed">
-              {upcomingPhone.summaryNote}
+              {upcomingPhone.trialDossier?.statusParagraph ?? upcomingPhone.summaryNote}
             </p>
 
             {/* Pricing & Pakistan Market Outlook Box */}
@@ -613,13 +646,45 @@ export function UpcomingPhoneDetailPage({
                     </div>
                   )}
 
-                  {upcomingPhone.pakistanPriceStatus === 'Not Announced' ? (
+                  {upcomingPhone.trialDossier ? (
                     <div className={upcomingPhone.internationalPrice ? 'pt-2.5 border-t border-[var(--ds-border)]' : ''}>
                       <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
-                        Pakistan Price
+                        {upcomingPhone.trialDossier.priceOutlook.amountPkr
+                          ? 'Pakistan Price (PKR) · Expected (Not Official)'
+                          : 'Pakistan Price Outlook'}
+                      </span>
+                      <div className="mt-1 font-mono tabular-nums text-xl sm:text-2xl font-bold text-[var(--ds-text)]">
+                        {upcomingPhone.trialDossier.priceOutlook.amountPkr ?? 'Not enough data yet'}
+                      </div>
+                      <p className="mt-1 text-xs text-[var(--ds-text-muted)] leading-relaxed">
+                        {upcomingPhone.trialDossier.priceOutlook.statusLabel} · Confidence:{' '}
+                        <strong className="font-semibold capitalize text-[var(--ds-text)]">
+                          {upcomingPhone.trialDossier.priceOutlook.confidence}
+                        </strong>
+                      </p>
+                    </div>
+                  ) : upcomingPhone.priceCalculation?.amountPkr ? (
+                    <div className={upcomingPhone.internationalPrice ? 'pt-2.5 border-t border-[var(--ds-border)]' : ''}>
+                      <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
+                        Pakistan Price (PKR) · Expected (Not Official)
+                      </span>
+                      <div className="mt-1 font-mono tabular-nums text-xl sm:text-2xl font-bold text-[var(--ds-text)]">
+                        {upcomingPhone.priceCalculation.amountPkr}
+                      </div>
+                      <p className="mt-1 text-xs text-[var(--ds-text-muted)] leading-relaxed">
+                        {upcomingPhone.priceCalculation.statusLabel} · Confidence:{' '}
+                        <strong className="font-semibold capitalize text-[var(--ds-text)]">
+                          {upcomingPhone.priceCalculation.confidence}
+                        </strong>
+                      </p>
+                    </div>
+                  ) : upcomingPhone.pakistanPriceStatus === 'Not Announced' ? (
+                    <div className={upcomingPhone.internationalPrice ? 'pt-2.5 border-t border-[var(--ds-border)]' : ''}>
+                      <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
+                        Pakistan Price Outlook
                       </span>
                       <div className="mt-0.5 font-mono tabular-nums text-base sm:text-lg font-bold text-[var(--ds-text)]">
-                        Not Announced
+                        Not enough data yet
                       </div>
                       <p className="mt-0.5 text-xs text-[var(--ds-text-subtle)]">
                         Pakistan Launch: {upcomingPhone.pakistanLaunchStatus ?? 'Awaited'}
@@ -629,7 +694,7 @@ export function UpcomingPhoneDetailPage({
                     <div className={upcomingPhone.internationalPrice ? 'pt-2.5 border-t border-[var(--ds-border)] space-y-2.5' : 'space-y-2.5'}>
                       <div>
                         <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
-                          PTA Price (PKR) · Expected (not official)
+                          PTA Price (PKR) · Expected (Not Official)
                         </span>
                         <div className="mt-0.5 font-mono tabular-nums text-lg sm:text-xl font-bold text-[var(--ds-text)] leading-snug">
                           {importedPriceSplit.ptaPrice}
@@ -637,7 +702,7 @@ export function UpcomingPhoneDetailPage({
                       </div>
                       <div className="pt-2 border-t border-[var(--ds-border)]">
                         <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
-                          Non-PTA Price (PKR) · Expected (not official)
+                          Non-PTA Price (PKR) · Expected (Not Official)
                         </span>
                         <div className="mt-0.5 font-mono tabular-nums text-base sm:text-lg font-semibold text-[var(--ds-text)] leading-snug">
                           {importedPriceSplit.nonPtaPrice}
@@ -645,22 +710,22 @@ export function UpcomingPhoneDetailPage({
                       </div>
                       <p className={`text-xs font-medium ${getLevelTextClass(upcomingPhone.expectedPriceLevel)}`}>
                         {upcomingPhone.expectedPriceLevel === 'Not available yet'
-                          ? 'Awaiting official pricing, FBR valuation, or import confirmation'
-                          : `Expected (not official) — official PTA approval & final tax unconfirmed`}
+                          ? 'Not enough data yet for a historical PKR estimate'
+                          : `Expected (Not Official) — official PTA approval & final tax unconfirmed`}
                       </p>
                     </div>
                   ) : (
                     <div className={upcomingPhone.internationalPrice ? 'pt-2.5 border-t border-[var(--ds-border)]' : ''}>
                       <span className="block text-xs font-medium text-[var(--ds-text-muted)]">
-                        Pakistan Price (PKR) · Expected (not official)
+                        Pakistan Price (PKR) · Expected (Not Official)
                       </span>
                       <div className="mt-1 font-mono tabular-nums text-xl sm:text-2xl font-bold text-[var(--ds-text)]">
-                        {upcomingPhone.expectedPriceRangePkr ?? 'Not Announced'}
+                        {upcomingPhone.expectedPriceRangePkr ?? 'Not enough data yet'}
                       </div>
                       <p className={`mt-1 text-xs font-medium ${getLevelTextClass(upcomingPhone.expectedPriceLevel)}`}>
                         {upcomingPhone.expectedPriceLevel === 'Not available yet'
-                          ? 'Awaiting official pricing or reliable leak range'
-                          : `Expected (not official) pre-launch price projection`}
+                          ? 'Not enough data yet for a historical PKR estimate'
+                          : `Expected (Not Official) pre-launch price projection`}
                       </p>
                     </div>
                   )}
@@ -780,6 +845,307 @@ export function UpcomingPhoneDetailPage({
           </div>
         </div>
       </div>
+
+      {/* Stage 2 Structured Pre-Launch Dossier */}
+      {upcomingPhone.trialDossier && (
+        <div className="mt-10 space-y-8">
+          <section
+            aria-labelledby="expectations-heading"
+            className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl overflow-hidden"
+          >
+            <div className="px-5 py-4 sm:px-6 bg-[var(--ds-surface-subtle)] border-b border-[var(--ds-border)] flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="expectations-heading" className="font-display text-xl font-bold text-[var(--ds-text)]">
+                Model-Specific Expectations
+              </h2>
+              <span className="text-xs text-[var(--ds-text-muted)] font-mono tabular-nums">
+                {upcomingPhone.trialDossier.expectations.length} tracked points
+              </span>
+            </div>
+            <div className="divide-y divide-[var(--ds-divider)]">
+              {upcomingPhone.trialDossier.expectations.map((item) => (
+                <div key={item.category} className="p-5 sm:px-6 space-y-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-sm font-semibold text-[var(--ds-text)]">
+                      {item.category}: <span className="font-medium">{item.value}</span>
+                    </h3>
+                    <span
+                      className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[11px] font-semibold shrink-0 ${getExpectationBadgeClass(
+                        item.label
+                      )}`}
+                    >
+                      {item.label}
+                    </span>
+                  </div>
+                  <p className="text-sm text-[var(--ds-text-muted)] leading-relaxed">
+                    {item.explanation}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section
+            aria-labelledby="predecessor-heading"
+            className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl overflow-hidden"
+          >
+            <div className="px-5 py-4 sm:px-6 bg-[var(--ds-surface-subtle)] border-b border-[var(--ds-border)]">
+              <h2 id="predecessor-heading" className="font-display text-xl font-bold text-[var(--ds-text)]">
+                Comparison vs {upcomingPhone.trialDossier.predecessorComparison.predecessorName}
+              </h2>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-[var(--ds-border)] bg-[var(--ds-surface-subtle)]">
+                    <th scope="col" className="px-5 py-3 font-semibold text-[var(--ds-text-muted)]">
+                      Specification
+                    </th>
+                    <th scope="col" className="px-5 py-3 font-semibold text-[var(--ds-text-muted)]">
+                      {upcomingPhone.trialDossier.predecessorComparison.predecessorName}
+                    </th>
+                    <th scope="col" className="px-5 py-3 font-semibold text-[var(--ds-text)]">
+                      {displayName}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--ds-divider)]">
+                  {upcomingPhone.trialDossier.predecessorComparison.rows.map((row) => (
+                    <tr key={row.spec}>
+                      <th scope="row" className="px-5 py-3 font-medium text-[var(--ds-text-muted)] whitespace-nowrap">
+                        {row.spec}
+                      </th>
+                      <td className="px-5 py-3 text-[var(--ds-text-secondary)]">
+                        {row.predecessor || ''}
+                      </td>
+                      <td className="px-5 py-3 font-medium text-[var(--ds-text)]">
+                        {row.upcoming || ''}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section
+            aria-labelledby="price-outlook-heading"
+            className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-5 sm:p-6 space-y-3"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="price-outlook-heading" className="font-display text-xl font-bold text-[var(--ds-text)]">
+                Pakistan Price Outlook &amp; Calculation
+              </h2>
+              <span className="text-xs font-medium text-[var(--ds-text-muted)]">
+                {upcomingPhone.trialDossier.priceOutlook.statusLabel} · Confidence:{' '}
+                <strong className="capitalize text-[var(--ds-text)]">
+                  {upcomingPhone.trialDossier.priceOutlook.confidence}
+                </strong>
+              </span>
+            </div>
+            <p className="font-mono tabular-nums text-2xl font-bold text-[var(--ds-text)]">
+              {upcomingPhone.trialDossier.priceOutlook.amountPkr ?? 'Not enough data yet'}
+            </p>
+            <p className="text-sm text-[var(--ds-text-muted)] leading-relaxed">
+              <strong className="text-[var(--ds-text)] font-medium">Basis:</strong>{' '}
+              {upcomingPhone.trialDossier.priceOutlook.marketBasis}
+            </p>
+            {upcomingPhone.trialDossier.priceOutlook.inputs &&
+              upcomingPhone.trialDossier.priceOutlook.inputs.length > 0 && (
+                <div className="overflow-x-auto border border-[var(--ds-border)] rounded-lg">
+                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                      <tr className="border-b border-[var(--ds-border)] bg-[var(--ds-surface-subtle)]">
+                        <th scope="col" className="px-3.5 py-2.5 font-semibold text-[var(--ds-text-muted)]">
+                          Model
+                        </th>
+                        <th scope="col" className="px-3.5 py-2.5 font-semibold text-[var(--ds-text-muted)]">
+                          Variant
+                        </th>
+                        <th scope="col" className="px-3.5 py-2.5 font-semibold text-[var(--ds-text-muted)]">
+                          Launch Date
+                        </th>
+                        <th scope="col" className="px-3.5 py-2.5 font-semibold text-[var(--ds-text-muted)]">
+                          Launch Price
+                        </th>
+                        <th scope="col" className="px-3.5 py-2.5 font-semibold text-[var(--ds-text-muted)]">
+                          Source
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--ds-divider)]">
+                      {upcomingPhone.trialDossier.priceOutlook.inputs.map((inp) => (
+                        <tr key={`${inp.model}-${inp.variant}`}>
+                          <td className="px-3.5 py-2.5 font-medium text-[var(--ds-text)] whitespace-nowrap">
+                            {inp.model}
+                          </td>
+                          <td className="px-3.5 py-2.5 text-[var(--ds-text-secondary)]">
+                            {inp.variant}
+                          </td>
+                          <td className="px-3.5 py-2.5 text-[var(--ds-text-secondary)] whitespace-nowrap">
+                            {inp.launchDate}
+                          </td>
+                          <td className="px-3.5 py-2.5 font-mono tabular-nums font-semibold text-[var(--ds-text)] whitespace-nowrap">
+                            {inp.pricePkr}
+                          </td>
+                          <td className="px-3.5 py-2.5">
+                            <a
+                              href={inp.sourceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[var(--ds-accent-text)] hover:underline"
+                            >
+                              {inp.sourceLabel}
+                            </a>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            {upcomingPhone.trialDossier.priceOutlook.calculation && (
+              <p className="text-sm text-[var(--ds-text-secondary)] leading-relaxed bg-[var(--ds-surface-subtle)] border border-[var(--ds-border)] rounded-lg p-3.5 font-mono">
+                {upcomingPhone.trialDossier.priceOutlook.calculation}
+              </p>
+            )}
+            {upcomingPhone.trialDossier.priceOutlook.sources.length > 0 && (
+              <div className="pt-1">
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--ds-text-muted)] mb-1.5">
+                  Sources
+                </h3>
+                <ul className="space-y-1 text-sm">
+                  {upcomingPhone.trialDossier.priceOutlook.sources.map((src) => (
+                    <li key={src.url}>
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--ds-accent-text)] hover:underline"
+                      >
+                        {src.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+
+          <section
+            aria-labelledby="changelog-heading"
+            className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-5 sm:p-6 space-y-2"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="changelog-heading" className="font-display text-base font-semibold text-[var(--ds-text)]">
+                Change Log
+              </h2>
+              <span className="text-xs font-mono tabular-nums text-[var(--ds-text-muted)]">
+                Last updated: {upcomingPhone.trialDossier.lastUpdated}
+              </span>
+            </div>
+            <ul className="space-y-1.5 text-sm text-[var(--ds-text-muted)]">
+              {upcomingPhone.trialDossier.changeLog.map((entry) => (
+                <li key={`${entry.date}-${entry.note}`}>
+                  <strong className="font-mono text-[var(--ds-text)] font-medium">{entry.date}:</strong>{' '}
+                  {entry.note}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      )}
+
+      {!upcomingPhone.trialDossier && upcomingPhone.priceCalculation && (
+        <section
+          aria-labelledby="historical-price-calc-heading"
+          className="mt-10 bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-5 sm:p-6 space-y-3"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2
+              id="historical-price-calc-heading"
+              className="font-display text-xl font-bold text-[var(--ds-text)]"
+            >
+              Pakistan Price Outlook &amp; Calculation
+            </h2>
+            <span className="text-xs font-medium text-[var(--ds-text-muted)]">
+              {upcomingPhone.priceCalculation.statusLabel} · Confidence:{' '}
+              <strong className="capitalize text-[var(--ds-text)]">
+                {upcomingPhone.priceCalculation.confidence}
+              </strong>
+            </span>
+          </div>
+          <p className="font-mono tabular-nums text-2xl font-bold text-[var(--ds-text)]">
+            {upcomingPhone.priceCalculation.amountPkr ?? 'Not enough data yet'}
+          </p>
+          <p className="text-sm text-[var(--ds-text-muted)] leading-relaxed">
+            <strong className="text-[var(--ds-text)] font-medium">Basis:</strong>{' '}
+            {upcomingPhone.priceCalculation.marketBasis}
+          </p>
+          {upcomingPhone.priceCalculation.inputs &&
+            upcomingPhone.priceCalculation.inputs.length > 0 && (
+              <div className="overflow-x-auto border border-[var(--ds-border)] rounded-lg">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="border-b border-[var(--ds-border)] bg-[var(--ds-surface-subtle)]">
+                      <th scope="col" className="px-3.5 py-2.5 font-semibold text-[var(--ds-text-muted)]">
+                        Model
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 font-semibold text-[var(--ds-text-muted)]">
+                        Variant
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 font-semibold text-[var(--ds-text-muted)]">
+                        Launch Date
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 font-semibold text-[var(--ds-text-muted)]">
+                        Historical Price
+                      </th>
+                      <th scope="col" className="px-3.5 py-2.5 font-semibold text-[var(--ds-text-muted)]">
+                        Reference
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--ds-divider)]">
+                    {upcomingPhone.priceCalculation.inputs.map((inp) => {
+                      const isExternal = /^https?:\/\//i.test(inp.sourceUrl);
+                      return (
+                        <tr key={`${inp.model}-${inp.variant}`}>
+                          <td className="px-3.5 py-2.5 font-medium text-[var(--ds-text)] whitespace-nowrap">
+                            {inp.model}
+                          </td>
+                          <td className="px-3.5 py-2.5 text-[var(--ds-text-secondary)]">
+                            {inp.variant}
+                          </td>
+                          <td className="px-3.5 py-2.5 text-[var(--ds-text-secondary)] whitespace-nowrap">
+                            {inp.launchDate}
+                          </td>
+                          <td className="px-3.5 py-2.5 font-mono tabular-nums font-semibold text-[var(--ds-text)] whitespace-nowrap">
+                            {inp.pricePkr}
+                          </td>
+                          <td className="px-3.5 py-2.5">
+                            <a
+                              href={inp.sourceUrl}
+                              {...(isExternal
+                                ? { target: '_blank', rel: 'noopener noreferrer' }
+                                : {})}
+                              className="text-[var(--ds-accent-text)] hover:underline"
+                            >
+                              {inp.sourceLabel}
+                            </a>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          {upcomingPhone.priceCalculation.calculation && (
+            <p className="text-sm text-[var(--ds-text-secondary)] leading-relaxed bg-[var(--ds-surface-subtle)] border border-[var(--ds-border)] rounded-lg p-3.5 font-mono">
+              {upcomingPhone.priceCalculation.calculation}
+            </p>
+          )}
+        </section>
+      )}
 
       {/* Full Expected Specifications Table — Exact Parity With PhoneDetailPage */}
       <section className="mt-10" aria-labelledby="full-specs-heading">

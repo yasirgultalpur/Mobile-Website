@@ -4,6 +4,8 @@ import { UPCOMING_PHONES_GLOBAL } from './upcomingPhonesGlobal';
 import { UPCOMING_PHONES_REGIONAL } from './upcomingPhonesRegional';
 import { UPCOMING_PHONES_EXPANSION_2026 } from './upcomingPhonesExpansion2026';
 import { UPCOMING_PHONES_PRIORITY_A } from './upcomingPhonesPriorityA';
+import { EXTRA_DISTANT_TRIAL_PHONES, applyTrialDossier } from './upcomingTrial10';
+import { applyHistoricalPriceEstimates } from './upcomingPriceEstimates';
 
 /**
  * Upcoming / Coming Soon smartphone catalog entries across DialSpecs brands.
@@ -15,7 +17,9 @@ export const UPCOMING_PHONES: UpcomingPhone[] = [
   ...UPCOMING_PHONES_PRIORITY_A,
   ...UPCOMING_PHONES_GLOBAL,
   ...UPCOMING_PHONES_REGIONAL,
-].map((phone) => {
+  ...EXTRA_DISTANT_TRIAL_PHONES,
+].map((rawPhone) => {
+  const phone = applyHistoricalPriceEstimates(applyTrialDossier(rawPhone));
   const imageMeta = getUpcomingPhoneImageMeta(phone);
   return {
     ...phone,
@@ -113,17 +117,21 @@ export function getUpcomingCardSummary(phone: UpcomingPhone): {
     ? 'Launch TBD'
     : phone.expectedLaunch.replace(/\s*\([^)]*\)/g, '').trim();
 
-  let priceShort = 'PK Price: Not Announced';
-  if (phone.pakistanPriceStatus === 'Not Announced') {
+  let priceShort = 'Not enough data yet';
+  const calculatedPrice =
+    phone.trialDossier?.priceOutlook.amountPkr ?? phone.priceCalculation?.amountPkr;
+  if (calculatedPrice) {
+    priceShort = `Expected (Not Official): ${calculatedPrice}`;
+  } else if (phone.pakistanPriceStatus === 'Not Announced') {
     priceShort = phone.internationalPrice
       ? `${phone.internationalPrice.split('(')[0].trim()} (Intl)`
-      : 'PK Price: Not Announced';
+      : 'Not enough data yet';
   } else if (phone.expectedPriceRangePkr && !/not available yet/i.test(phone.expectedPriceRangePkr)) {
     const cleanPrice = phone.expectedPriceRangePkr
       .replace(/\s*\([^)]*\)/g, '')
       .replace(/\s*\/\s*.*$/, '')
       .trim();
-    priceShort = `Expected (not official): ${cleanPrice}`;
+    priceShort = `Expected (Not Official): ${cleanPrice}`;
   } else if (phone.internationalPrice) {
     priceShort = `${phone.internationalPrice.split('(')[0].trim()} (Intl)`;
   }

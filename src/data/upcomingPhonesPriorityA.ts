@@ -322,7 +322,7 @@ export const UPCOMING_PHONES_PRIORITY_A: UpcomingPhone[] = [
         "expectedPriceRangePkr"
       ],
       "confidence": "high",
-      "verificationNote": "Price ordering oddity: WhatMobile expected Rs 369,999 is below its S27 Plus estimate of Rs 384,999 despite Pro sitting above Plus in the lineup; treat both as placeholder estimates.",
+      "verificationNote": "Reported Pro tier sits above Plus in Samsung's lineup; official Pakistan pricing and tier placement remain unconfirmed.",
       "lastVerifiedAt": "",
       "sources": [
         {
@@ -2224,16 +2224,15 @@ export const UPCOMING_PHONES_PRIORITY_A: UpcomingPhone[] = [
     "announcementStatus": "Officially announced internationally",
     "expectedLaunch": "China 20-21 December 2026; Pakistan expected February 2027 (not officially announced)",
     "expectedLaunchLevel": "Officially Announced",
-    "pakistanPriceStatus": "Estimated",
+    "pakistanPriceStatus": "Not Announced",
     "pakistanLaunchStatus": "Unconfirmed",
     "durability": "163.9 x 75.9 x 8.29mm, 205g; Aquamarine, Inkstone Black, Floating Gold",
     "specStatus": "Officially Confirmed",
     "hasDetailedSpecs": true,
-    "expectedPriceRangePkr": "Rs. 59,999",
-    "expectedPriceLevel": "Estimated",
+    "expectedPriceLevel": "Not available yet",
     "pakistanAvailability": "Not officially launched in Pakistan; local availability and pricing remain unconfirmed.",
     "ptaStatusNote": "Official Pakistan retail availability, local warranty terms, and final pricing will be updated upon brand confirmation.",
-    "summaryNote": "Honor Play 11m is officially announced (China 20-21 December 2026; Pakistan expected February 2027 (not officially announced)) and tracked here for Pakistan release updates. Listed specifications point to a 6.61-inch TFT LCD display, Qualcomm Snapdragon 4 Gen 4, a 7,500mAh battery. Expected (not official) Pakistan price outlook: Rs. 59,999.",
+    "summaryNote": "Honor Play 11m is officially announced (China 20-21 December 2026; Pakistan expected February 2027 (not officially announced)) and tracked here for Pakistan release updates. Listed specifications point to a 6.61-inch TFT LCD display, Qualcomm Snapdragon 4 Gen 4, a 7,500mAh battery. Pakistan price outlook: not enough data yet.",
     "highlightSpecs": [
       {
         "value": "6.61-inch TFT LCD",
@@ -2313,11 +2312,6 @@ export const UPCOMING_PHONES_PRIORITY_A: UpcomingPhone[] = [
         {
           "label": "propakistani.pk — Play 11m",
           "url": "https://propakistani.pk/2026/12/21/honors-six-year-battery-claim-comes-with-a-surprising-price-tag/",
-          "type": "publication"
-        },
-        {
-          "label": "x.whatmobile.com.pk — Play 11m",
-          "url": "https://x.whatmobile.com.pk/Honor_Play-11m",
           "type": "publication"
         }
       ]
@@ -2554,16 +2548,15 @@ export const UPCOMING_PHONES_PRIORITY_A: UpcomingPhone[] = [
     "announcementStatus": "Not officially announced",
     "expectedLaunch": "January 2027 in China (reservations open); Pakistan not announced",
     "expectedLaunchLevel": "Expected",
-    "pakistanPriceStatus": "Estimated",
+    "pakistanPriceStatus": "Not Announced",
     "pakistanLaunchStatus": "Unconfirmed",
     "durability": "Rumoured Phantom Black, Moon Shadow White and a Chinese New Year colour",
     "specStatus": "Expected & Estimated Specs",
     "hasDetailedSpecs": true,
-    "expectedPriceRangePkr": "Rs. 139,999",
-    "expectedPriceLevel": "Estimated",
+    "expectedPriceLevel": "Not available yet",
     "pakistanAvailability": "Not officially launched in Pakistan; local availability and pricing remain unconfirmed.",
     "ptaStatusNote": "Official Pakistan retail availability, local warranty terms, and final pricing will be updated upon brand confirmation.",
-    "summaryNote": "Honor X90 Pro Max is tracked ahead of launch with an anticipated window of January 2027 in China (reservations open); Pakistan not announced. Listed specifications point to a Rumoured ~6.96-7.0-inch flat 1.5K display display, Expected Qualcomm Snapdragon 6 Gen 6, a Rumoured ~13,500mAh typical battery. Expected (not official) Pakistan price outlook: Rs. 139,999.",
+    "summaryNote": "Honor X90 Pro Max is tracked ahead of launch with an anticipated window of January 2027 in China (reservations open); Pakistan not announced. Listed specifications point to a Rumoured ~6.96-7.0-inch flat 1.5K display display, Expected Qualcomm Snapdragon 6 Gen 6, a Rumoured ~13,500mAh typical battery. Pakistan price outlook: not enough data yet.",
     "highlightSpecs": [
       {
         "value": "Rumoured ~6.96-7.0-inch flat 1.5K display",
@@ -2645,11 +2638,6 @@ export const UPCOMING_PHONES_PRIORITY_A: UpcomingPhone[] = [
         {
           "label": "protechvillage.com — X90 Pro Max",
           "url": "https://protechvillage.com/news/honor-x90-pro-max-and-power3-tipped-with-13500-14000-mah-batteries",
-          "type": "publication"
-        },
-        {
-          "label": "x2.whatmobile.com.pk — X90 Pro Max",
-          "url": "https://x2.whatmobile.com.pk/Comingsoon_Honor_Mobiles_Prices",
           "type": "publication"
         }
       ]
@@ -2889,16 +2877,15 @@ export const UPCOMING_PHONES_PRIORITY_A: UpcomingPhone[] = [
     "announcementStatus": "Not officially announced",
     "expectedLaunch": "Launched/listed in Latin America September 2026; Pakistan expected December 2026-2027 (not officially announced)",
     "expectedLaunchLevel": "Expected",
-    "pakistanPriceStatus": "Estimated",
+    "pakistanPriceStatus": "Not Announced",
     "pakistanLaunchStatus": "Unconfirmed",
     "durability": "168.3 x 78.5 x 8.3mm, 216g; Desert Gold, Velvet Black, Meteor Silver; IP68/IP69/IP69K",
     "specStatus": "Expected & Estimated Specs",
     "hasDetailedSpecs": true,
-    "expectedPriceRangePkr": "Rs. 98,999",
-    "expectedPriceLevel": "Estimated",
+    "expectedPriceLevel": "Not available yet",
     "pakistanAvailability": "Not officially launched in Pakistan; local availability and pricing remain unconfirmed.",
     "ptaStatusNote": "Official Pakistan retail availability, local warranty terms, and final pricing will be updated upon brand confirmation.",
-    "summaryNote": "Honor 600 Elite is tracked ahead of launch with an anticipated window of Launched/listed in Latin America September 2026; Pakistan expected December 2026-2027 (not officially announced). Listed specifications point to a 6.87-inch TFT LCD display, Qualcomm Snapdragon 4 Gen 4, Adreno 613, a 8,100mAh typical battery. Expected (not official) Pakistan price outlook: Rs. 98,999.",
+    "summaryNote": "Honor 600 Elite is tracked ahead of launch with an anticipated window of Launched/listed in Latin America September 2026; Pakistan expected December 2026-2027 (not officially announced). Listed specifications point to a 6.87-inch TFT LCD display, Qualcomm Snapdragon 4 Gen 4, Adreno 613, a 8,100mAh typical battery. Pakistan price outlook: not enough data yet.",
     "highlightSpecs": [
       {
         "value": "6.87-inch TFT LCD",
@@ -2981,11 +2968,6 @@ export const UPCOMING_PHONES_PRIORITY_A: UpcomingPhone[] = [
           "label": "propakistani.pk — 600 Elite",
           "url": "https://propakistani.pk/2026/09/21/honor-600-elite-packs-5g-and-ai-features-into-a-rugged-build/",
           "type": "publication"
-        },
-        {
-          "label": "x2.whatmobile.com.pk — 600 Elite",
-          "url": "https://x2.whatmobile.com.pk/Comingsoon_Honor_Mobiles_Prices",
-          "type": "publication"
         }
       ]
     }
@@ -2999,16 +2981,15 @@ export const UPCOMING_PHONES_PRIORITY_A: UpcomingPhone[] = [
     "announcementStatus": "Not officially announced",
     "expectedLaunch": "December 2026 listings; Pakistan launch expected December 2026 (aggregator only, unconfirmed)",
     "expectedLaunchLevel": "Expected",
-    "pakistanPriceStatus": "Estimated",
+    "pakistanPriceStatus": "Not Announced",
     "pakistanLaunchStatus": "Unconfirmed",
     "durability": "168.3 x 78.5 x 8.3mm, 218g; Sunrise Orange, Desert Gold, Velvet Black reported",
     "specStatus": "Expected & Estimated Specs",
     "hasDetailedSpecs": true,
-    "expectedPriceRangePkr": "Rs. 111,999",
-    "expectedPriceLevel": "Estimated",
+    "expectedPriceLevel": "Not available yet",
     "pakistanAvailability": "Not officially launched in Pakistan; local availability and pricing remain unconfirmed.",
     "ptaStatusNote": "Official Pakistan retail availability, local warranty terms, and final pricing will be updated upon brand confirmation.",
-    "summaryNote": "Honor X8e is tracked ahead of launch with an anticipated window of December 2026 listings; Pakistan launch expected December 2026 (aggregator only, unconfirmed). Listed specifications point to a 6.87-inch TFT LCD display, Qualcomm Snapdragon 685, a 7,700mAh battery. Expected (not official) Pakistan price outlook: Rs. 111,999.",
+    "summaryNote": "Honor X8e is tracked ahead of launch with an anticipated window of December 2026 listings; Pakistan launch expected December 2026 (aggregator only, unconfirmed). Listed specifications point to a 6.87-inch TFT LCD display, Qualcomm Snapdragon 685, a 7,700mAh battery. Pakistan price outlook: not enough data yet.",
     "highlightSpecs": [
       {
         "value": "6.87-inch TFT LCD",
@@ -3083,11 +3064,6 @@ export const UPCOMING_PHONES_PRIORITY_A: UpcomingPhone[] = [
       "verificationNote": "Aggregator-only evidence; regional X8e variants conflict on price/specs. Verify before publishing as fact.",
       "lastVerifiedAt": "",
       "sources": [
-        {
-          "label": "x.whatmobile.com.pk — X8e",
-          "url": "https://x.whatmobile.com.pk/Honor_X8e",
-          "type": "publication"
-        },
         {
           "label": "propakistani.pk — X8e",
           "url": "https://propakistani.pk/price/honor-x8e/",

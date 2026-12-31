@@ -61,7 +61,7 @@ const INDEX_PATH = path.join(DIST_DIR, 'index.html');
 const APP_FALLBACK_PATH = path.join(DIST_DIR, 'app.html');
 const PRERENDER_MARKER = 'data-prerendered="true"';
 const FORBIDDEN_UPCOMING_TITLE_RE =
-  /\b(coming soon|upcoming|rumoured|rumored|expected|leaked|announced)\b/i;
+  /\b(coming soon|upcoming|rumoured|rumored|expected|leaked|predicted|announced)\b/i;
 
 const HOME_TITLE = 'DialSpecs – Mobile Prices in Pakistan 2026 & Full Specs';
 const HOME_DESCRIPTION =
@@ -552,8 +552,10 @@ function buildUpcomingHubBody(indexableUpcoming: UpcomingPhone[]): string {
     .map((u) => {
       const slug = getUpcomingPhoneSlug(u);
       const priceNote =
-        u.pakistanPriceStatus !== 'Not Announced' && hasPkrExpectedPrice(u.expectedPriceRangePkr)
-          ? ` — Expected (not official): ${escapeHtml(u.expectedPriceRangePkr!)}`
+        (u.trialDossier?.priceOutlook.amountPkr ?? u.priceCalculation?.amountPkr)
+          ? ` — Expected (Not Official): ${escapeHtml((u.trialDossier?.priceOutlook.amountPkr ?? u.priceCalculation?.amountPkr)!)}`
+          : u.pakistanPriceStatus !== 'Not Announced' && hasPkrExpectedPrice(u.expectedPriceRangePkr)
+          ? ` — Expected (Not Official): ${escapeHtml(u.expectedPriceRangePkr!)}`
           : ' — Pakistan Price Not Announced';
       return `<li><a href="/upcoming/${escapeHtml(slug)}">${escapeHtml(u.brand)} ${escapeHtml(u.model)}</a> (${escapeHtml(u.status)})${priceNote}</li>`;
     })
@@ -762,11 +764,15 @@ function buildUpcomingPhoneBody(phone: UpcomingPhone): string {
   });
   const year = resolveUpcomingSeoYear(phone);
   const ds = phone.detailedSpecs;
-  const hasPrice =
-    phone.pakistanPriceStatus !== 'Not Announced' && hasPkrExpectedPrice(phone.expectedPriceRangePkr);
+  const dossier = phone.trialDossier;
+  const priceCalc = dossier?.priceOutlook ?? phone.priceCalculation;
+  const hasPrice = priceCalc
+    ? Boolean(priceCalc.amountPkr?.trim())
+    : phone.pakistanPriceStatus !== 'Not Announced' && hasPkrExpectedPrice(phone.expectedPriceRangePkr);
+  const displayPrice = priceCalc?.amountPkr ?? phone.expectedPriceRangePkr;
   const pakistanPriceLabel = hasPrice
-    ? `Expected (not official): ${phone.expectedPriceRangePkr!}`
-    : 'Pakistan Price Not Announced';
+    ? `Expected (Not Official): ${displayPrice!}`
+    : 'Not enough data yet';
   const headingText = hasPrice
     ? `${displayName} Price in Pakistan ${year} & Specifications`
     : `${displayName} Launch Date & Specifications (${year})`;
@@ -799,10 +805,34 @@ function buildUpcomingPhoneBody(phone: UpcomingPhone): string {
     .map(([k, v]) => `<tr><th scope="row">${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`)
     .join('')}</tbody></table>`;
 
-  const cleanSummary = sanitizeUpcomingSummary(phone.summaryNote);
+  const cleanSummary = sanitizeUpcomingSummary(dossier?.statusParagraph ?? phone.summaryNote);
   const conceptFigureHtml =
     phone.expectedImageUrl && isConceptSvgUrl(phone.expectedImageUrl)
       ? `<figure><img src="${escapeHtml(phone.expectedImageUrl)}" alt="${escapeHtml(displayName)} concept render" width="800" height="600" /><figcaption>Concept render — illustrative pre-launch artwork; final retail design may differ.</figcaption></figure>`
+      : '';
+
+  const dossierHtml = dossier
+    ? `<section><h2>Model-Specific Expectations</h2><ul>${dossier.expectations
+        .map(
+          (item) =>
+            `<li><strong>${escapeHtml(item.category)}:</strong> ${escapeHtml(item.value)} [<span>${escapeHtml(item.label)}</span>] — ${escapeHtml(item.explanation)}</li>`
+        )
+        .join('')}</ul></section>
+<section><h2>Comparison vs ${escapeHtml(dossier.predecessorComparison.predecessorName)}</h2><table><thead><tr><th scope="col">Specification</th><th scope="col">${escapeHtml(dossier.predecessorComparison.predecessorName)}</th><th scope="col">${escapeHtml(displayName)}</th></tr></thead><tbody>${dossier.predecessorComparison.rows
+        .map(
+          (row) =>
+            `<tr><th scope="row">${escapeHtml(row.spec)}</th><td>${escapeHtml(row.predecessor)}</td><td>${escapeHtml(row.upcoming)}</td></tr>`
+        )
+        .join('')}</tbody></table></section>
+<section><h2>Pakistan Price Outlook &amp; Calculation</h2><p><strong>${escapeHtml(dossier.priceOutlook.amountPkr ?? 'Not enough data yet')}</strong> (${escapeHtml(dossier.priceOutlook.statusLabel)} · Confidence: ${escapeHtml(dossier.priceOutlook.confidence)})</p><p><strong>Basis:</strong> ${escapeHtml(dossier.priceOutlook.marketBasis)}</p>${dossier.priceOutlook.inputs && dossier.priceOutlook.inputs.length > 0 ? `<table><thead><tr><th scope="col">Model</th><th scope="col">Variant</th><th scope="col">Launch Date</th><th scope="col">Launch Price</th><th scope="col">Source</th></tr></thead><tbody>${dossier.priceOutlook.inputs.map((inp) => `<tr><td>${escapeHtml(inp.model)}</td><td>${escapeHtml(inp.variant)}</td><td>${escapeHtml(inp.launchDate)}</td><td>${escapeHtml(inp.pricePkr)}</td><td><a href="${escapeHtml(inp.sourceUrl)}">${escapeHtml(inp.sourceLabel)}</a></td></tr>`).join('')}</tbody></table>` : ''}${dossier.priceOutlook.calculation ? `<p><strong>Calculation:</strong> ${escapeHtml(dossier.priceOutlook.calculation)}</p>` : ''}${dossier.priceOutlook.sources.length > 0 ? `<ul>${dossier.priceOutlook.sources.map((s) => `<li><a href="${escapeHtml(s.url)}">${escapeHtml(s.label)}</a></li>`).join('')}</ul>` : ''}</section>
+<section><h2>Change Log</h2><p><strong>Last Updated:</strong> ${escapeHtml(dossier.lastUpdated)}</p><ul>${dossier.changeLog
+        .map((c) => `<li><strong>${escapeHtml(c.date)}:</strong> ${escapeHtml(c.note)}</li>`)
+        .join('')}</ul></section>`
+    : '';
+
+  const standalonePriceHtml =
+    !dossier && phone.priceCalculation
+      ? `<section><h2>Pakistan Price Outlook &amp; Calculation</h2><p><strong>${escapeHtml(phone.priceCalculation.amountPkr ?? 'Not enough data yet')}</strong> (${escapeHtml(phone.priceCalculation.statusLabel)} · Confidence: ${escapeHtml(phone.priceCalculation.confidence)})</p><p><strong>Basis:</strong> ${escapeHtml(phone.priceCalculation.marketBasis)}</p>${phone.priceCalculation.inputs && phone.priceCalculation.inputs.length > 0 ? `<table><thead><tr><th scope="col">Model</th><th scope="col">Variant</th><th scope="col">Launch Date</th><th scope="col">Launch Price</th><th scope="col">Source</th></tr></thead><tbody>${phone.priceCalculation.inputs.map((inp) => `<tr><td>${escapeHtml(inp.model)}</td><td>${escapeHtml(inp.variant)}</td><td>${escapeHtml(inp.launchDate)}</td><td>${escapeHtml(inp.pricePkr)}</td><td><a href="${escapeHtml(inp.sourceUrl)}">${escapeHtml(inp.sourceLabel)}</a></td></tr>`).join('')}</tbody></table>` : ''}${phone.priceCalculation.calculation ? `<p><strong>Calculation:</strong> ${escapeHtml(phone.priceCalculation.calculation)}</p>` : ''}${phone.priceCalculation.sources.length > 0 ? `<ul>${phone.priceCalculation.sources.map((s) => `<li><a href="${escapeHtml(s.url)}">${escapeHtml(s.label)}</a></li>`).join('')}</ul>` : ''}</section>`
       : '';
 
   return wrapStaticShell(
@@ -811,6 +841,8 @@ function buildUpcomingPhoneBody(phone: UpcomingPhone): string {
 ${conceptFigureHtml}
 <p><strong>Status:</strong> ${escapeHtml(phone.status)}</p>
 <p>${escapeHtml(cleanSummary)}</p>
+${dossierHtml}
+${standalonePriceHtml}
 <section><h2>Specifications &amp; Availability</h2>${specsTable}</section>
 <p><a href="/upcoming">Browse All Upcoming Smartphones</a> · <a href="${escapeHtml(brandHref)}">More ${escapeHtml(brandLabel)} Phones</a></p>
 </article>`,
@@ -933,11 +965,18 @@ function validateGeneratedHtml(html: string, route: PrerenderRoute): string[] {
         const parsed = JSON.parse(ldMatch[1]) as { '@graph'?: Record<string, unknown>[] };
         const nodes = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
         for (const node of nodes) {
+          const nodeType = (node as Record<string, unknown>)['@type'];
+          if (route.routeType === 'upcoming-phone' && nodeType === 'Product') {
+            errors.push(`${label}: upcoming page JSON-LD must use WebPage, not Product`);
+          }
           const offers = (node as Record<string, unknown>).offers as
             | { priceCurrency?: string }
             | { priceCurrency?: string }[]
             | undefined;
           const offerList = Array.isArray(offers) ? offers : offers ? [offers] : [];
+          if (route.routeType === 'upcoming-phone' && offerList.length > 0) {
+            errors.push(`${label}: upcoming page JSON-LD must not contain Offer nodes`);
+          }
           for (const offer of offerList) {
             if (offer?.priceCurrency && offer.priceCurrency !== 'PKR') {
               errors.push(`${label}: non-PKR JSON-LD Offer (${offer.priceCurrency})`);

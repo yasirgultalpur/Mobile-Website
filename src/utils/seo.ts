@@ -1034,9 +1034,15 @@ export function resolveUpcomingSeoYear(
 }
 
 const FORBIDDEN_UPCOMING_TITLE_WORDS =
-  /\b(upcoming|expected|rumored|rumoured|leaked|announced|estimated|coming soon|launch)\b/gi;
+  /\b(upcoming|expected|rumored|rumoured|leaked|predicted|announced|estimated|coming soon|launch)\b/gi;
 
 function hasUpcomingPkrPrice(phone: UpcomingPhone): boolean {
+  if (phone.trialDossier) {
+    return Boolean(phone.trialDossier.priceOutlook.amountPkr?.trim());
+  }
+  if (phone.priceCalculation?.amountPkr?.trim()) {
+    return true;
+  }
   if (phone.pakistanPriceStatus === 'Not Announced') return false;
   const raw = phone.expectedPriceRangePkr?.trim() ?? '';
   return Boolean(raw) && !/^not available yet/i.test(raw);
@@ -1049,6 +1055,23 @@ function clampMetaDescription(text: string, maxLen = 160): string {
   const lastBreak = Math.max(sliced.lastIndexOf('. '), sliced.lastIndexOf(', '), sliced.lastIndexOf(' '));
   const cut = lastBreak > maxLen * 0.65 ? sliced.slice(0, lastBreak) : sliced;
   return `${cut.replace(/[,;:\s\-–]+$/, '')}.`;
+}
+
+function hasUpcomingNonPtaFigure(phone: UpcomingPhone): boolean {
+  if (phone.trialDossier || phone.priceCalculation) {
+    return false;
+  }
+  if (
+    phone.expectedNonPtaPriceRangePkr &&
+    /\bRs\.?\s*[\d,]+/i.test(phone.expectedNonPtaPriceRangePkr)
+  ) {
+    return true;
+  }
+  const raw = phone.expectedPriceRangePkr ?? '';
+  return (
+    /\bRs\.?\s*[\d,]+\s*(?:[–-]\s*[\d,]+\+?)?\s*Non-PTA\b/i.test(raw) ||
+    /\bNon-PTA[^/]*\bRs\.?\s*[\d,]+/i.test(raw)
+  );
 }
 
 export function buildUpcomingPhoneSeoTitle(phone: UpcomingPhone): string {
@@ -1076,7 +1099,7 @@ export function buildUpcomingPhoneSeoTitle(phone: UpcomingPhone): string {
     );
   }
 
-  if (isImportedUpcomingPhone(phone)) {
+  if (isImportedUpcomingPhone(phone) && hasUpcomingNonPtaFigure(phone)) {
     return pickConciseTitle(
       [
         `${seoName} Price in Pakistan ${year} – PTA & Non-PTA`,
@@ -1133,13 +1156,32 @@ export function buildUpcomingPhoneSeoDescription(phone: UpcomingPhone): string {
           .join(', ');
 
   const hasPrice = hasUpcomingPkrPrice(phone);
+  const displayPrice =
+    phone.trialDossier?.priceOutlook.amountPkr ??
+    phone.priceCalculation?.amountPkr ??
+    phone.expectedPriceRangePkr;
   const pricePart = hasPrice
-    ? `Expected (not official): ${phone.expectedPriceRangePkr}.`
-    : `Pakistan price not announced.`;
+    ? `Expected (Not Official): ${displayPrice}.`
+    : `Unofficial outlook; not enough data yet for Pakistan price.`;
 
-  const base = hasPrice
-    ? `${seoName} (${year}): ${hardwareSummary}. ${pricePart}`
-    : `${seoName} (${year}) launch date & specs: ${hardwareSummary}. ${pricePart}`;
+  const prefix = hasPrice
+    ? `${seoName} (${year}): `
+    : `${seoName} (${year}) launch date & specs: `;
+  const maxHardwareLen = 160 - prefix.length - pricePart.length - 2;
+
+  let trimmedHardware = hardwareSummary;
+  if (trimmedHardware.length > maxHardwareLen && maxHardwareLen > 12) {
+    const sliced = trimmedHardware.slice(0, maxHardwareLen);
+    const lastBreak = Math.max(sliced.lastIndexOf(', '), sliced.lastIndexOf(' '));
+    trimmedHardware = (lastBreak > maxHardwareLen * 0.6 ? sliced.slice(0, lastBreak) : sliced)
+      .replace(/[,;:\s\-–]+$/, '');
+  } else if (maxHardwareLen <= 12) {
+    trimmedHardware = '';
+  }
+
+  const base = trimmedHardware
+    ? `${prefix}${trimmedHardware}. ${pricePart}`
+    : `${prefix.replace(/:\s*$/, '.')} ${pricePart}`;
 
   return clampMetaDescription(base, 160);
 }
@@ -1164,6 +1206,29 @@ export function isConceptSvgUrl(url?: string): boolean {
 }
 
 export function isUpcomingPhoneIndexable(phone: UpcomingPhone): boolean {
+  if (phone.trialDossier) {
+    const hasStatus = phone.trialDossier.statusParagraph.trim().length >= 40;
+    const hasFiveExpectations = phone.trialDossier.expectations.length >= 5;
+    const hasModelSpecificEvidence = phone.trialDossier.expectations.some(
+      (item) =>
+        item.label === 'Official' || item.label === 'Reported' || item.label === 'Leaked'
+    );
+    const comparableRows = phone.trialDossier.predecessorComparison.rows.filter(
+      (row) => row.predecessor.trim().length > 0 && row.upcoming.trim().length > 0
+    ).length;
+    const hasPredecessor = comparableRows >= 3;
+    const hasMeta =
+      Boolean(phone.trialDossier.lastUpdated.trim()) &&
+      phone.trialDossier.changeLog.length >= 1;
+    return (
+      hasStatus &&
+      hasFiveExpectations &&
+      hasModelSpecificEvidence &&
+      hasPredecessor &&
+      hasMeta
+    );
+  }
+
   if (
     phone.internalResearch.forceNoIndex === true ||
     phone.internalResearch.confidence === 'low'
@@ -1219,6 +1284,7 @@ export function buildUpcomingPhoneSchema(
   const origin = getOrigin();
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
   const pageUrl = `${origin}${normalizedPath}`;
+  const title = buildUpcomingPhoneSeoTitle(phone);
   const description = buildUpcomingPhoneSeoDescription(phone);
   const brandMeta = getBrandMeta(phone.brandSlug);
   const brandLabel = brandMeta?.name ?? phone.brand;
@@ -1227,73 +1293,27 @@ export function buildUpcomingPhoneSchema(
     brandSlug: phone.brandSlug,
     model: phone.model,
   });
-  const verifiedDate = phone.internalResearch.lastVerifiedAt?.trim();
-  const rawImageUrl = phone.expectedImageUrl;
-  const imageUrl =
-    rawImageUrl && !isConceptSvgUrl(rawImageUrl)
-      ? rawImageUrl.startsWith('http')
-        ? rawImageUrl
-        : `${origin}${rawImageUrl.startsWith('/') ? '' : '/'}${rawImageUrl}`
-      : undefined;
+  const verifiedDate =
+    phone.trialDossier?.lastUpdated?.trim() || phone.internalResearch.lastVerifiedAt?.trim();
 
-  const additionalProperty: Record<string, unknown>[] = [];
-  if (phone.detailedSpecs) {
-    const labelMap: Partial<Record<(typeof UPCOMING_SPEC_FIELD_KEYS)[number], string>> = {
-      display: 'Display',
-      chipset: 'Chipset',
-      ram: 'RAM',
-      storage: 'Storage',
-      mainCamera: 'Main Camera',
-      ultrawideCamera: 'Ultrawide Camera',
-      telephotoCamera: 'Telephoto Camera',
-      frontCamera: 'Front Camera',
-      battery: 'Battery',
-      charging: 'Charging',
-      os: 'Operating System',
-    };
-    for (const key of UPCOMING_SPEC_FIELD_KEYS) {
-      const field = phone.detailedSpecs[key];
-      if (field?.value && field.level !== 'Not available yet' && !/^not available yet/i.test(field.value)) {
-        additionalProperty.push({
-          '@type': 'PropertyValue',
-          name: labelMap[key] ?? key,
-          value: field.value,
-        });
-      }
-    }
-  }
-  if (phone.durability) {
-    additionalProperty.push({
-      '@type': 'PropertyValue',
-      name: 'Durability',
-      value: phone.durability,
-    });
-  }
-
-  const productNode: Record<string, unknown> = {
-    '@type': 'Product',
-    '@id': `${pageUrl}#product`,
-    name: displayName,
+  // All upcoming phone pages emit WebPage + BreadcrumbList only (no Product, no Offer, no concept SVG image).
+  const webPageNode: Record<string, unknown> = {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    name: title,
     description,
     url: pageUrl,
-    category: 'Smartphone',
-    brand: {
-      '@type': 'Brand',
-      name: brandLabel,
-    },
-    ...(imageUrl ? { image: imageUrl } : {}),
-    ...(phone.launchDate ? { releaseDate: phone.launchDate } : {}),
-    ...(additionalProperty.length > 0 ? { additionalProperty } : {}),
+    inLanguage: 'en-PK',
+    isPartOf: { '@id': `${origin}/#website` },
+    publisher: { '@id': `${origin}/#organization` },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
     ...(verifiedDate ? { dateModified: verifiedDate } : {}),
   };
-
-  // DialSpecs structured data uses Pakistani PKR pricing only.
-  // Never emit non-PKR Offer objects or invent/convert Pakistani prices for upcoming models.
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      productNode,
+      webPageNode,
       {
         '@type': 'BreadcrumbList',
         '@id': `${pageUrl}#breadcrumb`,
