@@ -294,6 +294,15 @@ export function getPopularComparisonPath(entry: PopularComparisonEntry): string 
   return `/compare/${entry.slugs[0]}-vs-${entry.slugs[1]}`;
 }
 
+const CURATED_COMPARISON_PATHS = new Set<string>(
+  POPULAR_COMPARISONS.map((entry) => getPopularComparisonPath(entry))
+);
+
+export function isCuratedComparisonPath(path: string): boolean {
+  const normalized = path.trim().toLowerCase().replace(/\/+$/, '');
+  return CURATED_COMPARISON_PATHS.has(normalized);
+}
+
 export function getPopularComparisonsForPhone(
   slug: string,
   limit = 6

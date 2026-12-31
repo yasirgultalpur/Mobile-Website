@@ -401,13 +401,13 @@ export const SAMSUNG_FLAGSHIPS_LANDING_META: BrandLandingMeta = {
   distributor: 'Official Samsung Pakistan & Independent Import Channels',
   availabilityTier: 'mixed-import',
   availabilityLabel: 'Official & Imported Flagships',
-  ptaSummary: 'Verified Official PTA, PTA Approved, Non-PTA, and CPID tiers listed per model where catalog data exists',
+  ptaSummary: 'Listed price tiers for Official PTA, PTA Approved, Non-PTA, and CPID per model where catalog data exists',
   editorialOverview:
-    'Browse DialSpecs’s curated lineup of Samsung flagship smartphones in Pakistan, covering Galaxy S Ultra, Plus, standard, and FE releases alongside Galaxy Z Fold and Z Flip foldables. Because flagship Samsung units trade across both official Pakistan retail boxes and independent import channels, verified PTA Approved, Non-PTA, and CPID pricing tiers are displayed only where confirmed market data exists.',
+    'Browse DialSpecs’s curated lineup of Samsung flagship smartphones in Pakistan, covering Galaxy S Ultra, Plus, standard, and FE releases alongside Galaxy Z Fold and Z Flip foldables. Because flagship Samsung units trade across both official Pakistan retail boxes and independent import channels, PTA Approved, Non-PTA, and CPID listed price tiers are displayed only where catalog data exists.',
   seriesHighlights: [
     'Galaxy S Ultra and Plus models feature Dynamic LTPO AMOLED 2X panels, Snapdragon/Exynos flagship silicon, and telephoto zoom optics.',
     'Galaxy Z Fold and Z Flip series deliver dual AMOLED foldable form factors with IP48 durability and flagship performance.',
-    'Each flagship detail page separates verified Official PTA, Non-PTA, and CPID ranges where available without inventing unverified tiers.',
+    'Each flagship detail page separates Official PTA, Non-PTA, and CPID listed price ranges where available without inventing unverified tiers.',
   ],
 };
 

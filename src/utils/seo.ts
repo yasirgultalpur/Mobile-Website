@@ -119,41 +119,6 @@ function getMarketRangeItemConditionSchema(condition: MarketDeviceCondition): st
   return undefined;
 }
 
-function getPhoneAvailabilitySchema(phone: Smartphone): string | undefined {
-  if (phone.verification) {
-    if (
-      phone.verification.priceStatus === 'unverified' ||
-      phone.verification.status === 'ai-draft'
-    ) {
-      return undefined;
-    }
-    if (phone.verification.status === 'limited-availability') {
-      return 'https://schema.org/LimitedAvailability';
-    }
-    if (
-      phone.verification.status === 'verified-official' ||
-      phone.verification.status === 'verified-market' ||
-      phone.verification.status === 'import-unapproved'
-    ) {
-      return 'https://schema.org/InStock';
-    }
-    return undefined;
-  }
-
-  const brandMeta = getBrandMeta(phone.brandSlug);
-  if (!brandMeta || getPositivePrice(phone.pricePkr) === undefined) return undefined;
-  if (brandMeta.availabilityTier === 'limited-legacy') {
-    return 'https://schema.org/LimitedAvailability';
-  }
-  if (
-    brandMeta.availabilityTier === 'official-local-assembly' ||
-    brandMeta.availabilityTier === 'official-distributor'
-  ) {
-    return 'https://schema.org/InStock';
-  }
-  return undefined;
-}
-
 function upsertMeta(
   selector: string,
   attrName: 'name' | 'property',
@@ -280,7 +245,6 @@ export function buildPhoneProductSchema(
     sanitizeImageUrl(phone.imageUrl) ?? imageMediaRepository.getPrimaryProductImageUrl(phone);
   const imageUrl = resolveAbsoluteUrl(safeImage ?? DEFAULT_OG_IMAGE_PATH);
 
-  const availability = getPhoneAvailabilitySchema(phone);
   const phoneItemCondition = getPhoneItemConditionSchema(phone.condition);
 
   const offerEntries: Record<string, unknown>[] = [];
@@ -309,7 +273,6 @@ export function buildPhoneProductSchema(
         priceCurrency: 'PKR',
         url: productUrl,
         ...(entryCondition ? { itemCondition: entryCondition } : {}),
-        ...(availability ? { availability } : {}),
       });
     }
   } else {
@@ -327,7 +290,6 @@ export function buildPhoneProductSchema(
             priceCurrency: 'PKR',
             url: productUrl,
             ...(phoneItemCondition ? { itemCondition: phoneItemCondition } : {}),
-            ...(availability ? { availability } : {}),
           });
         }
 
@@ -342,7 +304,6 @@ export function buildPhoneProductSchema(
               priceCurrency: 'PKR',
               url: productUrl,
               ...(phoneItemCondition ? { itemCondition: phoneItemCondition } : {}),
-              ...(availability ? { availability } : {}),
             });
           }
         }
@@ -358,7 +319,6 @@ export function buildPhoneProductSchema(
           priceCurrency: 'PKR',
           url: productUrl,
           ...(phoneItemCondition ? { itemCondition: phoneItemCondition } : {}),
-          ...(availability ? { availability } : {}),
         });
       }
 
@@ -373,7 +333,6 @@ export function buildPhoneProductSchema(
             priceCurrency: 'PKR',
             url: productUrl,
             ...(phoneItemCondition ? { itemCondition: phoneItemCondition } : {}),
-            ...(availability ? { availability } : {}),
           });
         }
       }
@@ -389,7 +348,6 @@ export function buildPhoneProductSchema(
         priceCurrency: 'PKR',
         url: productUrl,
         itemCondition: 'https://schema.org/UsedCondition',
-        ...(availability ? { availability } : {}),
       });
     }
 
@@ -403,7 +361,6 @@ export function buildPhoneProductSchema(
         priceCurrency: 'PKR',
         url: productUrl,
         itemCondition: 'https://schema.org/UsedCondition',
-        ...(availability ? { availability } : {}),
       });
     }
   }
@@ -891,7 +848,7 @@ export function buildPhoneSeoDescription(
     const catNames = groups.map((g) => g.category).join(', ');
     const minPkr = Math.min(...groups.map((g) => g.minPricePkr));
     const maxPkr = Math.max(...groups.map((g) => g.maxPricePkr));
-    return `Check ${displayName} price in Pakistan (${formatPriceRangePkr(minPkr, maxPkr)}), specifications, RAM and storage variants, ${phone.specs.camera.mainMp}MP camera, ${phone.specs.battery.capacityMah}mAh battery, and verified ${catNames} options on DialSpecs.`;
+    return `Check ${displayName} price in Pakistan (${formatPriceRangePkr(minPkr, maxPkr)}), specifications, RAM and storage variants, ${phone.specs.camera.mainMp}MP camera, ${phone.specs.battery.capacityMah}mAh battery, and ${catNames} listed price options on DialSpecs.`;
   }
 
   const nonPta = getPositivePrice(primaryVariant?.nonPtaPricePkr ?? phone.nonPtaPricePkr);
@@ -980,8 +937,8 @@ export function resolveCatalogListingSeo(params: {
         `${importedBaseTitle}${pageSuffix}`
       );
       description = isPaginatedValid
-        ? `Explore page ${requestedPage} of Samsung flagship mobile prices in Pakistan 2026 across Galaxy S and Galaxy Z Fold/Flip series, with verified PTA Approved, Non-PTA, and CPID tiers on DialSpecs.`
-        : 'Explore Samsung flagship mobile prices in Pakistan 2026 across Galaxy S and Galaxy Z Fold/Flip series, with verified PTA Approved, Non-PTA, and CPID tiers and full specifications on DialSpecs.';
+        ? `Explore page ${requestedPage} of Samsung flagship mobile prices in Pakistan 2026 across Galaxy S and Galaxy Z Fold/Flip series, with PTA Approved, Non-PTA, and CPID listed price tiers on DialSpecs.`
+        : 'Explore Samsung flagship mobile prices in Pakistan 2026 across Galaxy S and Galaxy Z Fold/Flip series, with PTA Approved, Non-PTA, and CPID listed price tiers and full specifications on DialSpecs.';
     } else if (importedBaseTitle) {
       title = pickConciseTitle(
         [

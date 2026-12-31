@@ -197,7 +197,7 @@ export function GuidePage({
                 : 'Recommended Smartphones'}
             </h2>
             <p className="text-sm text-[var(--ds-text-muted)] mt-0.5">
-              Verified specifications, RAM/storage options, and 2026 Pakistani PKR market pricing.
+              Specifications, RAM/storage options, and 2026 listed price (PKR).
             </p>
           </div>
           <a

@@ -286,7 +286,7 @@ export function buildPhoneFaqs(
       const catNames = groups.map((g) => g.category).join(', ');
       faqs.push({
         question: `Which PTA and Non-PTA options are available for ${displayName}?`,
-        answer: `Verified listings for ${displayName} cover: ${catNames}. Each approval tier and RAM/storage variant is listed separately so buyers can distinguish tax-paid Official PTA units from CPID, Non-PTA, Factory Unlocked, or SIM-locked JV devices.`,
+        answer: `Listed price entries for ${displayName} cover: ${catNames}. Each approval tier and RAM/storage variant is listed separately so buyers can distinguish tax-paid Official PTA units from CPID, Non-PTA, Factory Unlocked, or SIM-locked JV devices.`,
       });
     } else {
       faqs.push({

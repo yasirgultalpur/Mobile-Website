@@ -174,9 +174,9 @@ function buildBudgetGuide(params: {
     shortTitle: params.shortTitle,
     h1: `Best Mobile Phones Under Rs. ${params.titleLabel} in Pakistan (2026)`,
     seoTitle: `Best Phones Under ${params.titleLabel} in Pakistan 2026 | DialSpecs`,
-    metaDescription: `Compare the best smartphones under Rs. ${params.titleLabel} in Pakistan in 2026 with verified PKR prices, RAM/storage variants, displays, cameras, and battery specs on DialSpecs.`,
+    metaDescription: `Compare the best smartphones under Rs. ${params.titleLabel} in Pakistan in 2026 with listed price (PKR), RAM/storage variants, displays, cameras, and battery specs on DialSpecs.`,
     intro: params.intro,
-    eligibilityNote: `Budget eligibility on this page uses each phone's official retail PKR price (or verified Official PTA / PTA Approved / CPID market range for Samsung, Apple, Google Pixel, Motorola, and OnePlus). Non-PTA-only devices are excluded here and covered separately in our Non-PTA guides.`,
+    eligibilityNote: `Budget eligibility on this page uses each phone's official retail PKR price (or listed price Official PTA / PTA Approved / CPID market range for Samsung, Apple, Google Pixel, Motorola, and OnePlus). Non-PTA-only devices are excluded here and covered separately in our Non-PTA guides.`,
     isPtaGuide: false,
     buyingAdvice: params.buyingAdvice,
     pros: params.pros,
@@ -184,7 +184,7 @@ function buildBudgetGuide(params: {
     faqs: [
       {
         question: `Which price tier is used to rank phones under Rs. ${params.titleLabel} on DialSpecs?`,
-        answer: `Phones qualify based on their official Pakistani retail PKR price or verified Official PTA / PTA Approved / CPID market price up to Rs. ${params.titleLabel}. Non-PTA devices under Rs. 50,000 are listed separately on our dedicated Non-PTA guide so tax-paid and Non-PTA figures are never mixed.`,
+        answer: `Phones qualify based on their official Pakistani retail PKR price or listed price Official PTA / PTA Approved / CPID market price up to Rs. ${params.titleLabel}. Non-PTA devices under Rs. 50,000 are listed separately on our dedicated Non-PTA guide so tax-paid and Non-PTA figures are never mixed.`,
       },
       {
         question: `What RAM and storage should I expect under Rs. ${params.titleLabel} in 2026?`,
@@ -274,7 +274,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     h1: 'Best Battery Mobile Phones in Pakistan (2026) – 5,000mAh to 6,500mAh+',
     seoTitle: 'Best Battery Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
-      'Discover the best long-battery smartphones in Pakistan for 2026 with 5,500mAh–6,500mAh+ cells, fast wired charging, and verified PKR prices on DialSpecs.',
+      'Discover the best long-battery smartphones in Pakistan for 2026 with 5,500mAh–6,500mAh+ cells, fast wired charging, and listed price (PKR) on DialSpecs.',
     intro:
       'Power cuts, long commutes, and heavy 4G/5G usage make battery endurance a top priority in Pakistan. This guide ranks verified phones with high-capacity 5,500mAh+ and 6,000mAh+ batteries paired with efficient chipsets and rapid charging.',
     eligibilityNote:
@@ -335,7 +335,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     h1: 'Best Camera Phones in Pakistan (2026) – OIS, Telephoto & 4K Video',
     seoTitle: 'Best Camera Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
-      'Compare the best camera smartphones in Pakistan in 2026 featuring OIS main sensors, periscope telephoto zoom, Leica/ZEISS tuning, and verified PKR prices.',
+      'Compare the best camera smartphones in Pakistan in 2026 featuring OIS main sensors, periscope telephoto zoom, Leica/ZEISS tuning, and listed price (PKR).',
     intro:
       'A high megapixel count alone does not guarantee sharp night photos or stable video. This guide highlights smartphones with Optical Image Stabilization (OIS), periscope telephoto lenses, large sensors, and strong ISP processing available in Pakistan.',
     eligibilityNote:
@@ -469,7 +469,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     h1: 'Best AMOLED & OLED Display Phones in Pakistan (2026)',
     seoTitle: 'Best AMOLED Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
-      'Browse the best AMOLED and OLED smartphones in Pakistan in 2026 with 120Hz refresh rates, high peak brightness for outdoor sunlight, and verified PKR prices.',
+      'Browse the best AMOLED and OLED smartphones in Pakistan in 2026 with 120Hz refresh rates, high peak brightness for outdoor sunlight, and listed price (PKR).',
     intro:
       'AMOLED and LTPO OLED displays offer deep blacks, vibrant HDR contrast, higher peak brightness under Pakistani sunlight, and thinner bezels than traditional LCD panels. Compare top AMOLED phones from budget models to flagship screens.',
     eligibilityNote:
@@ -592,7 +592,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     h1: 'Best 5G Smartphones in Pakistan (2026) – Future-Ready Devices',
     seoTitle: 'Best 5G Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
-      'Compare the best 5G smartphones available in Pakistan in 2026 across Snapdragon, Dimensity, Tensor, and Apple A-series models with verified PKR prices.',
+      'Compare the best 5G smartphones available in Pakistan in 2026 across Snapdragon, Dimensity, Tensor, and Apple A-series models with listed price (PKR).',
     intro:
       '5G smartphones bring modern 4nm/3nm processors, faster Wi-Fi 6/7 radios, longer software support windows, and future carrier readiness across Pakistani networks. Browse verified 5G-capable devices from upper mid-range models to Ultra flagships.',
     eligibilityNote:
@@ -647,7 +647,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     h1: 'Best 12GB RAM Mobile Phones in Pakistan (2026) – Heavy Multitasking',
     seoTitle: 'Best 12GB RAM Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
-      'Compare smartphones with 12GB and 16GB physical RAM in Pakistan in 2026 for smooth multitasking, heavy gaming, and AI features with verified PKR prices.',
+      'Compare smartphones with 12GB and 16GB physical RAM in Pakistan in 2026 for smooth multitasking, heavy gaming, and AI features with listed price (PKR).',
     intro:
       'Physical 12GB and 16GB RAM keep demanding games, 4K video editors, dozens of browser tabs, and on-device AI models loaded in memory without aggressive background app kills. Explore verified 12GB+ RAM smartphones in Pakistan.',
     eligibilityNote:
@@ -698,7 +698,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     h1: 'Best 256GB Storage Mobile Phones in Pakistan (2026)',
     seoTitle: 'Best 256GB Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
-      'Find smartphones with 256GB and 512GB internal storage in Pakistan in 2026 across budget, mid-range, and flagship tiers with verified PKR prices on DialSpecs.',
+      'Find smartphones with 256GB and 512GB internal storage in Pakistan in 2026 across budget, mid-range, and flagship tiers with listed price (PKR) on DialSpecs.',
     intro:
       'With 4K videos, high-megapixel RAW photos, WhatsApp media backups, and 15GB+ games, 128GB fills up quickly—especially on phones without microSD slots. Compare verified 256GB+ storage smartphones across every PKR budget.',
     eligibilityNote:
@@ -901,11 +901,11 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     h1: 'Best PTA Approved Phones in Pakistan (2026) – Samsung, iPhone, Pixel, Motorola & OnePlus',
     seoTitle: 'Best PTA Approved Phones in Pakistan 2026 | DialSpecs',
     metaDescription:
-      'Compare verified PTA Approved and Official PTA phones in Pakistan across Samsung, Apple iPhone, Google Pixel, Motorola, and OnePlus with 2026 PKR ranges on DialSpecs.',
+      'Compare listed price PTA Approved and Official PTA phones in Pakistan across Samsung, Apple iPhone, Google Pixel, Motorola, and OnePlus with 2026 PKR ranges on DialSpecs.',
     intro:
-      'For hassle-free dual/eSIM calling, banking OTPs, and Jazz/Zong/Telenor/Ufone 4G/5G connectivity in Pakistan, a PTA-approved IMEI is essential. This guide exclusively tracks Samsung, Apple, Google Pixel, Motorola, and OnePlus models with verified Official PTA, PTA Approved, or CPID market options.',
+      'For hassle-free dual/eSIM calling, banking OTPs, and Jazz/Zong/Telenor/Ufone 4G/5G connectivity in Pakistan, a PTA-approved IMEI is essential. This guide exclusively tracks Samsung, Apple, Google Pixel, Motorola, and OnePlus models with listed price Official PTA, PTA Approved, or CPID market options.',
     eligibilityNote:
-      'Strictly limited to the 5 imported-phone brands covered on DialSpecs (Samsung, Apple, Google Pixel, Motorola, OnePlus) with verified Official PTA / Tax Paid, PTA Approved, or Server Approved / CPID pricing. Local Pakistani brands are excluded.',
+      'Strictly limited to the 5 imported-phone brands covered on DialSpecs (Samsung, Apple, Google Pixel, Motorola, OnePlus) with listed price Official PTA / Tax Paid, PTA Approved, or Server Approved / CPID pricing. Local Pakistani brands are excluded.',
     isPtaGuide: true,
     buyingAdvice: [
       'Verify the 15-digit IMEI via the official PTA DIRBS portal (8484 SMS or dirbs.pta.gov.pk) for both Physical SIM and eSIM slots.',
@@ -978,9 +978,9 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     metaDescription:
       'Compare Non-PTA, Factory Unlocked Non-PTA, and JV smartphone prices in Pakistan in 2026 across Apple iPhone, Samsung, Google Pixel, Motorola, and OnePlus.',
     intro:
-      'Many Pakistani buyers pair a compact backup PTA phone with a Non-PTA flagship for photography, gaming, and social media over Wi-Fi—saving Rs. 60,000 to Rs. 170,000+ in PTA tax. This guide tracks verified Non-PTA, Factory Unlocked Non-PTA, and JV listings strictly separately.',
+      'Many Pakistani buyers pair a compact backup PTA phone with a Non-PTA flagship for photography, gaming, and social media over Wi-Fi—saving Rs. 60,000 to Rs. 170,000+ in PTA tax. This guide tracks listed price Non-PTA, Factory Unlocked Non-PTA, and JV listings strictly separately.',
     eligibilityNote:
-      'Strictly covers Samsung, Apple, Google Pixel, Motorola, and OnePlus models with verified Non-PTA, Factory Unlocked Non-PTA, or JV / Factory Locked market prices. Never mixes Factory Unlocked Non-PTA with Official PTA.',
+      'Strictly covers Samsung, Apple, Google Pixel, Motorola, and OnePlus models with listed price Non-PTA, Factory Unlocked Non-PTA, or JV / Factory Locked market prices. Never mixes Factory Unlocked Non-PTA with Official PTA.',
     isPtaGuide: true,
     buyingAdvice: [
       'Factory Unlocked Non-PTA phones accept physical/eSIM abroad and can be PTA-tax-paid later; JV / SIM-locked phones remain carrier-locked unless officially unlocked.',
@@ -1060,11 +1060,11 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
     h1: 'Best Non-PTA Phones Under Rs. 50,000 in Pakistan (2026)',
     seoTitle: 'Non-PTA Phones Under 50,000 in Pakistan | DialSpecs',
     metaDescription:
-      'Discover verified Non-PTA and Factory Unlocked smartphones under Rs. 50,000 in Pakistan in 2026 including Google Pixel, OnePlus, Motorola, and iPhone models.',
+      'Discover Non-PTA and Factory Unlocked smartphones with listed price under Rs. 50,000 in Pakistan in 2026 including Google Pixel, OnePlus, Motorola, and iPhone models.',
     intro:
       'Under Rs. 50,000, Non-PTA imported smartphones deliver flagship OLED screens, OIS cameras, Tensor/Snapdragon processors, and aluminum/glass builds that outperform brand-new entry phones for Wi-Fi photography, gaming, and media consumption.',
     eligibilityNote:
-      'Includes ONLY verified Samsung, Apple, Google Pixel, Motorola, and OnePlus devices whose Non-PTA, Factory Unlocked Non-PTA, or JV market range starts at or below Rs. 50,000 PKR.',
+      'Includes ONLY Samsung, Apple, Google Pixel, Motorola, and OnePlus devices whose listed price Non-PTA, Factory Unlocked Non-PTA, or JV market range starts at or below Rs. 50,000 PKR.',
     isPtaGuide: true,
     buyingAdvice: [
       'Google Pixel 6/6a/7/7a and OnePlus 8 Pro/9/9 Pro kits lead camera and display quality under Rs. 50,000 Non-PTA.',
@@ -1083,7 +1083,7 @@ export const SEO_GUIDES: SeoGuideConfig[] = [
       {
         question: 'Which Non-PTA phones are best under Rs. 50,000 in Pakistan?',
         answer:
-          'Verified Non-PTA / Factory Unlocked options under Rs. 50,000 include Google Pixel 6, Pixel 6a, Pixel 7, Pixel 7a, Motorola Edge 40 / Moto G 5G series, OnePlus 9 / 9 Pro / 10T, and iPhone 12/13 Non-PTA variants depending on condition and storage.',
+          'Listed price Non-PTA / Factory Unlocked options under Rs. 50,000 include Google Pixel 6, Pixel 6a, Pixel 7, Pixel 7a, Motorola Edge 40 / Moto G 5G series, OnePlus 9 / 9 Pro / 10T, and iPhone 12/13 Non-PTA variants depending on condition and storage.',
       },
       {
         question: 'Can a Non-PTA phone under Rs. 50,000 use Jazz or Zong on Wi-Fi?',

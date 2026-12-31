@@ -95,7 +95,7 @@ export function BrandMarketTabs({
 
       <p className="text-xs text-[var(--ds-text-muted)]">
         {activeTab === 'current-market'
-          ? `Showing ${brandName} models currently available in Pakistan with verified specs & PKR rates.`
+          ? `Showing ${brandName} models currently available in Pakistan with specs & listed price in PKR.`
           : `Tracking upcoming, expected & rumored ${brandName} models not yet released in Pakistan.`}
       </p>
     </div>

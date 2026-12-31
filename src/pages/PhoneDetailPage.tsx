@@ -440,7 +440,7 @@ export function PhoneDetailPage({
                         Pakistan Market Price Ranges by Approval Category
                       </span>
                       <span className="block text-[11px] text-[var(--ds-text-muted)]">
-                        Verified PKR asking-price ranges separated by approval tier, RAM/storage variant, and condition.
+                        Listed price ranges in PKR separated by approval tier, RAM/storage variant, and condition.
                       </span>
                     </div>
                     {otherMarketRanges.length > 0 && activeMarketRanges.length > 0 && (

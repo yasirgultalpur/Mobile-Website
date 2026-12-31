@@ -507,7 +507,7 @@ export function HomePage({
                   DialSpecs · Explore Technology.
                 </p>
                 <h1 className="font-display text-[clamp(1.95rem,3.8vw,3.35rem)] font-bold tracking-tight text-[var(--ds-hero-text)] leading-[1.1] text-balance">
-                  Verified mobile specs and PKR rates, side by side.
+                  Mobile specs and listed price in PKR, side by side.
                 </h1>
                 <p className="mt-4 text-base text-[var(--ds-hero-muted)] leading-relaxed max-w-xl">
                   Compare PTA-approved prices, AMOLED displays, camera sensors, chipsets, and battery charging across leading smartphone brands in Pakistan including Samsung, Apple, Xiaomi, Redmi, POCO, Vivo, Oppo, Infinix, Tecno, Realme, HONOR, OnePlus, Motorola, Nothing, and local manufacturers.

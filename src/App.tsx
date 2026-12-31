@@ -4,6 +4,7 @@ import { CompareTray } from './components/CompareTray';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { getBrandLandingMeta } from './data/brands';
+import { isCuratedComparisonPath } from './data/popularComparisons';
 import { getSeoGuideBySlug } from './data/seoGuides';
 import { UPCOMING_PHONES, findUpcomingPhoneBySlug, getUpcomingPhoneSlug } from './data/upcomingPhones';
 import { useFirebaseAuth } from './hooks/useFirebaseAuth';
@@ -585,8 +586,17 @@ export default function App() {
         compareSeoResolution.phones,
         compareSeoResolution.canonicalPath
       );
+      const isCompareHub =
+        compareSeoResolution.isValidRoute &&
+        !route.isQueryBased &&
+        compareSeoResolution.phones.length === 0;
+      const isCuratedComparePair =
+        compareSeoResolution.isValidRoute &&
+        !route.isQueryBased &&
+        compareSeoResolution.phones.length === 2 &&
+        isCuratedComparisonPath(compareSeoResolution.canonicalPath);
       const compareRobots =
-        compareSeoResolution.isValidRoute && !route.isQueryBased
+        isCompareHub || isCuratedComparePair
           ? 'index, follow'
           : 'noindex, follow';
       applySeo({
