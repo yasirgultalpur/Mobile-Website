@@ -24,6 +24,7 @@ import {
   getPublicPhoneSummary,
   getPublicPhoneWarranty,
   groupMarketRangesByCategory,
+  isIqooModel,
   isPtaEligibleBrand,
 } from '../utils/ptaPolicy';
 import { buildPhoneInsights, selectRivalPhone } from '../utils/editorialInsights';
@@ -288,6 +289,21 @@ export function PhoneDetailPage({
           >
             {phone.brand}
           </a>
+          {isIqooModel(phone) && (
+            <>
+              <span aria-hidden="true">/</span>
+              <a
+                href="/brand/iqoo"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/brand/iqoo');
+                }}
+                className="hover:text-[var(--ds-text)] inline-flex items-center min-h-[44px] px-1 transition-colors"
+              >
+                iQOO
+              </a>
+            </>
+          )}
           <span aria-hidden="true">/</span>
           <span className="text-[var(--ds-text)] font-medium truncate max-w-[180px] sm:max-w-none">
             {phone.model}
@@ -861,6 +877,18 @@ export function PhoneDetailPage({
           >
             All {phone.brand} Smartphones
           </a>
+          {isIqooModel(phone) && (
+            <a
+              href="/brand/iqoo"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/brand/iqoo');
+              }}
+              className="min-h-[40px] px-3.5 inline-flex items-center rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface-subtle)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent-text)] font-medium text-[var(--ds-text)] transition-colors"
+            >
+              All iQOO Smartphones
+            </a>
+          )}
           <a
             href={activePrice <= 50000 ? '/phones-under-50000' : activePrice <= 100000 ? '/phones-under-100000' : '/phones-under-200000'}
             onClick={(e) => {

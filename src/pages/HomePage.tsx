@@ -55,6 +55,7 @@ const TAB_KEYS: (BrandLandingSlug | 'all')[] = [
   ...BRANDS.flatMap((b): BrandLandingSlug[] =>
     b.slug === 'samsung' ? ['samsung', 'samsung-flagships'] : [b.slug]
   ),
+  'iqoo',
 ];
 
 export function buildCatalogUrl(
@@ -795,14 +796,17 @@ export function HomePage({
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {BRANDS.flatMap((brand) =>
-                brand.slug === 'samsung'
-                  ? [
-                      { slug: 'samsung', label: 'All Samsung Phones' },
-                      { slug: 'samsung-flagships', label: 'Samsung Flagship Models' },
-                    ]
-                  : [{ slug: brand.slug, label: brand.name }]
-              ).map((item) => (
+              {[
+                ...BRANDS.flatMap((brand) =>
+                  brand.slug === 'samsung'
+                    ? [
+                        { slug: 'samsung', label: 'All Samsung Phones' },
+                        { slug: 'samsung-flagships', label: 'Samsung Flagship Models' },
+                      ]
+                    : [{ slug: brand.slug, label: brand.name }]
+                ),
+                { slug: 'iqoo', label: 'iQOO' },
+              ].map((item) => (
                 <a
                   key={item.slug}
                   href={`/brand/${item.slug}`}
@@ -1039,6 +1043,8 @@ export function HomePage({
                     ? 'All Samsung Phones'
                     : slug === 'samsung-flagships'
                     ? 'Samsung Flagship Models'
+                    : slug === 'iqoo'
+                    ? 'iQOO'
                     : BRANDS.find((b) => b.slug === slug)?.name ?? slug;
                 const brandHref = slug === 'all' ? '/phones' : `/brand/${slug}`;
                 return (

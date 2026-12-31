@@ -18,14 +18,17 @@ export function Footer({ onNavigate, flushTop = false }: FooterProps) {
     .filter((brand): brand is (typeof BRANDS)[number] => Boolean(brand))
     .filter((brand) => !baseFooterBrands.some((existing) => existing.slug === brand.slug));
 
-  const featuredFooterBrands = [...baseFooterBrands, ...extraFooterBrands].flatMap((brand) =>
-    brand.slug === 'samsung'
-      ? [
-          { slug: 'samsung', label: 'All Samsung Phones', fullRow: true },
-          { slug: 'samsung-flagships', label: 'Samsung Flagship Models', fullRow: true },
-        ]
-      : [{ slug: brand.slug, label: brand.name, fullRow: false }]
-  );
+  const featuredFooterBrands = [
+    ...([...baseFooterBrands, ...extraFooterBrands].flatMap((brand) =>
+      brand.slug === 'samsung'
+        ? [
+            { slug: 'samsung', label: 'All Samsung Phones', fullRow: true },
+            { slug: 'samsung-flagships', label: 'Samsung Flagship Models', fullRow: true },
+          ]
+        : [{ slug: brand.slug, label: brand.name, fullRow: false }]
+    )),
+    { slug: 'iqoo', label: 'iQOO', fullRow: false },
+  ];
   const featuredGuides = [
     { label: 'Best Battery Phones', href: '/best-battery-phones' },
     { label: 'Best Camera Phones', href: '/best-camera-phones' },

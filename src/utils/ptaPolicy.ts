@@ -23,7 +23,7 @@ export const LOCAL_PAKISTANI_BRAND_SLUGS = new Set<BrandSlug>([
 
 export function isPtaEligibleBrand(brandSlugOrName: string): boolean {
   const normalized = brandSlugOrName.trim().toLowerCase();
-  if (normalized === 'samsung-flagships') {
+  if (normalized === 'samsung-flagships' || normalized === 'iqoo') {
     return true;
   }
   if (PTA_ELIGIBLE_BRAND_SLUGS.has(normalized as BrandSlug)) {
@@ -57,13 +57,26 @@ export function isSamsungFlagshipModel(
   );
 }
 
+export function isIqooModel(
+  phone: Pick<Smartphone, 'model'> & { id?: string; slug?: string }
+): boolean {
+  return (
+    /\biqoo\b/i.test(phone.model.trim()) ||
+    /\biqoo\b/i.test(phone.slug ?? '') ||
+    /\biqoo\b/i.test(phone.id ?? '')
+  );
+}
+
 export function matchesBrandLandingFilter(
-  phone: Pick<Smartphone, 'brandSlug' | 'model'>,
+  phone: Pick<Smartphone, 'brandSlug' | 'model'> & { id?: string; slug?: string },
   brandFilter: BrandLandingSlug | 'all'
 ): boolean {
   if (brandFilter === 'all') return true;
   if (brandFilter === 'samsung-flagships') {
     return isSamsungFlagshipModel(phone);
+  }
+  if (brandFilter === 'iqoo') {
+    return isIqooModel(phone);
   }
   return phone.brandSlug === brandFilter;
 }

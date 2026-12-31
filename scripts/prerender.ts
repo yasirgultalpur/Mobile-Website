@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { BRANDS, SAMSUNG_FLAGSHIPS_LANDING_META } from '../src/data/brands';
+import { BRANDS, IQOO_LANDING_META, SAMSUNG_FLAGSHIPS_LANDING_META } from '../src/data/brands';
 import { SEEDED_MARKET_PRICE_RANGES } from '../src/data/marketPrices';
 import {
   FOOTER_POPULAR_COMPARISONS,
@@ -26,6 +26,7 @@ import {
   getPhoneSeoDisplayName,
   getPublicPhoneSummary,
   getPublicPhoneWarranty,
+  isIqooModel,
   isPtaEligibleBrand,
   matchesBrandLandingFilter,
 } from '../src/utils/ptaPolicy';
@@ -46,6 +47,7 @@ import {
   buildUpcomingPhoneSchema,
   buildUpcomingPhoneSeoDescription,
   buildUpcomingPhoneSeoTitle,
+  isConceptSvgUrl,
   isUpcomingPhoneIndexable,
   resolveAbsoluteUrl,
   resolveCatalogListingSeo,
@@ -59,7 +61,7 @@ const INDEX_PATH = path.join(DIST_DIR, 'index.html');
 const APP_FALLBACK_PATH = path.join(DIST_DIR, 'app.html');
 const PRERENDER_MARKER = 'data-prerendered="true"';
 const FORBIDDEN_UPCOMING_TITLE_RE =
-  /\b(coming soon|upcoming|rumoured|rumored|expected|launch)\b/i;
+  /\b(coming soon|upcoming|rumoured|rumored|expected|leaked|announced)\b/i;
 
 const HOME_TITLE = 'DialSpecs – Mobile Prices in Pakistan 2026 & Full Specs';
 const HOME_DESCRIPTION =
@@ -268,9 +270,10 @@ function renderHtmlFromTemplate(template: string, route: PrerenderRoute): string
 }
 
 function buildFooterLinksHtml(): string {
-  const brandLinks = BRANDS.slice(0, 12)
-    .map((b) => `<a href="/brand/${escapeHtml(b.slug)}">${escapeHtml(b.name)}</a>`)
-    .join(' · ');
+  const brandLinks = [
+    ...BRANDS.slice(0, 12).map((b) => `<a href="/brand/${escapeHtml(b.slug)}">${escapeHtml(b.name)}</a>`),
+    '<a href="/brand/iqoo">iQOO</a>',
+  ].join(' · ');
   const guideLinks = SEO_GUIDES.slice(0, 6)
     .map((g) => `<a href="/${escapeHtml(g.slug)}">${escapeHtml(g.shortTitle)}</a>`)
     .join(' · ');
@@ -313,7 +316,7 @@ function buildHomeBody(phones: Smartphone[]): string {
 <p>${escapeHtml(HOME_DESCRIPTION)}</p>
 <section><h2>Popular Smartphones</h2><ul>${featured}</ul></section>
 <section><h2>Popular Comparisons</h2><ul>${popularCompareList}</ul></section>
-<section><h2>Browse by Brand</h2><ul>${brandList}<li><a href="/brand/samsung-flagships">Samsung Flagships</a></li></ul></section>
+<section><h2>Browse by Brand</h2><ul>${brandList}<li><a href="/brand/samsung-flagships">Samsung Flagships</a></li><li><a href="/brand/iqoo">iQOO Mobile Prices in Pakistan</a></li></ul></section>
 <section><h2>Buying Guides</h2><ul>${guideList}</ul></section>
 <section><h2>Explore More</h2><p><a href="/phones">Browse All ${phones.length} Smartphones</a> · <a href="/compare">Compare Phones</a> · <a href="/upcoming">Upcoming Smartphones</a></p></section>`
   );
@@ -334,7 +337,7 @@ function buildPhonesHubBody(phones: Smartphone[]): string {
   return wrapStaticShell(
     `<h1>All Mobile Prices in Pakistan 2026</h1>
 <p>Browse ${phones.length} smartphone specifications, PKR market prices, cameras, processors, and battery endurance on DialSpecs.</p>
-<section><h2>Brands</h2><ul>${brandLinks}<li><a href="/brand/samsung-flagships">Samsung Flagships</a></li></ul></section>
+<section><h2>Brands</h2><ul>${brandLinks}<li><a href="/brand/samsung-flagships">Samsung Flagships</a></li><li><a href="/brand/iqoo">iQOO</a></li></ul></section>
 <section><h2>Popular Models</h2><ul>${phoneItems}</ul></section>`,
     `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>All Smartphones</span></nav>`
   );
@@ -550,7 +553,7 @@ function buildUpcomingHubBody(indexableUpcoming: UpcomingPhone[]): string {
       const slug = getUpcomingPhoneSlug(u);
       const priceNote =
         u.pakistanPriceStatus !== 'Not Announced' && hasPkrExpectedPrice(u.expectedPriceRangePkr)
-          ? ` — ${escapeHtml(u.expectedPriceRangePkr!)}`
+          ? ` — Expected (not official): ${escapeHtml(u.expectedPriceRangePkr!)}`
           : ' — Pakistan Price Not Announced';
       return `<li><a href="/upcoming/${escapeHtml(slug)}">${escapeHtml(u.brand)} ${escapeHtml(u.model)}</a> (${escapeHtml(u.status)})${priceNote}</li>`;
     })
@@ -745,7 +748,7 @@ ${comparisonsHtml}
 ${faqHtml}
 ${relatedHtml}
 </article>`,
-    `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/brand/${escapeHtml(phone.brandSlug)}">${escapeHtml(phone.brand)}</a> / <span>${escapeHtml(displayName)}</span></nav>`
+    `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/brand/${escapeHtml(phone.brandSlug)}">${escapeHtml(phone.brand)}</a>${isIqooModel(phone) ? ' / <a href="/brand/iqoo">iQOO</a>' : ''} / <span>${escapeHtml(displayName)}</span></nav>`
   );
 
   return { bodyHtml, expectedPrice: priceLabel };
@@ -759,10 +762,17 @@ function buildUpcomingPhoneBody(phone: UpcomingPhone): string {
   });
   const year = resolveUpcomingSeoYear(phone);
   const ds = phone.detailedSpecs;
-  const pakistanPriceLabel =
-    phone.pakistanPriceStatus === 'Not Announced' || !hasPkrExpectedPrice(phone.expectedPriceRangePkr)
-      ? 'Pakistan Price Not Announced'
-      : phone.expectedPriceRangePkr!;
+  const hasPrice =
+    phone.pakistanPriceStatus !== 'Not Announced' && hasPkrExpectedPrice(phone.expectedPriceRangePkr);
+  const pakistanPriceLabel = hasPrice
+    ? `Expected (not official): ${phone.expectedPriceRangePkr!}`
+    : 'Pakistan Price Not Announced';
+  const headingText = hasPrice
+    ? `${displayName} Price in Pakistan ${year} & Specifications`
+    : `${displayName} Launch Date & Specifications (${year})`;
+  const iqooPhone = isIqooModel(phone);
+  const brandHref = iqooPhone ? '/brand/iqoo' : `/brand/${phone.brandSlug}`;
+  const brandLabel = iqooPhone ? 'iQOO' : phone.brand;
 
   const specRows: [string, string][] = [
     ['Status', `${phone.status} (${phone.announcementStatus})`],
@@ -790,16 +800,21 @@ function buildUpcomingPhoneBody(phone: UpcomingPhone): string {
     .join('')}</tbody></table>`;
 
   const cleanSummary = sanitizeUpcomingSummary(phone.summaryNote);
+  const conceptFigureHtml =
+    phone.expectedImageUrl && isConceptSvgUrl(phone.expectedImageUrl)
+      ? `<figure><img src="${escapeHtml(phone.expectedImageUrl)}" alt="${escapeHtml(displayName)} concept render" width="800" height="600" /><figcaption>Concept render — illustrative pre-launch artwork; final retail design may differ.</figcaption></figure>`
+      : '';
 
   return wrapStaticShell(
     `<article>
-<h1>${escapeHtml(displayName)} Price in Pakistan ${escapeHtml(year)} &amp; Specifications</h1>
+<h1>${escapeHtml(headingText)}</h1>
+${conceptFigureHtml}
 <p><strong>Status:</strong> ${escapeHtml(phone.status)}</p>
 <p>${escapeHtml(cleanSummary)}</p>
 <section><h2>Specifications &amp; Availability</h2>${specsTable}</section>
-<p><a href="/upcoming">Browse All Upcoming Smartphones</a> · <a href="/brand/${escapeHtml(phone.brandSlug)}">More ${escapeHtml(phone.brand)} Phones</a></p>
+<p><a href="/upcoming">Browse All Upcoming Smartphones</a> · <a href="${escapeHtml(brandHref)}">More ${escapeHtml(brandLabel)} Phones</a></p>
 </article>`,
-    `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/upcoming">Upcoming Phones</a> / <a href="/brand/${escapeHtml(phone.brandSlug)}">${escapeHtml(phone.brand)}</a> / <span>${escapeHtml(phone.model)}</span></nav>`
+    `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/upcoming">Upcoming Phones</a> / <a href="${escapeHtml(brandHref)}">${escapeHtml(brandLabel)}</a> / <span>${escapeHtml(phone.model)}</span></nav>`
   );
 }
 
@@ -1085,7 +1100,7 @@ function main() {
     });
   }
 
-  // 6. All 23 brand landing pages (22 brands + samsung-flagships)
+  // 6. All 24 brand landing pages (22 brands + samsung-flagships + iqoo)
   const brandLandings: BrandLandingMeta[] = [];
   for (const brand of BRANDS) {
     brandLandings.push(brand);
@@ -1093,12 +1108,15 @@ function main() {
       brandLandings.push(SAMSUNG_FLAGSHIPS_LANDING_META);
     }
   }
+  brandLandings.push(IQOO_LANDING_META);
   for (const brandMeta of brandLandings) {
     const brandPath = `/brand/${brandMeta.slug}`;
     const matchedPhones = phones.filter((p) => matchesBrandLandingFilter(p, brandMeta.slug));
     const upcomingForBrand =
       brandMeta.slug === 'samsung-flagships'
         ? UPCOMING_PHONES.filter((u) => u.brandSlug === 'samsung' && u.isSamsungFlagship === true)
+        : brandMeta.slug === 'iqoo'
+        ? UPCOMING_PHONES.filter((u) => isIqooModel(u))
         : UPCOMING_PHONES.filter((u) => u.brandSlug === brandMeta.slug);
     const brandSeo = resolveCatalogListingSeo({
       brandSlug: brandMeta.slug,
@@ -1229,7 +1247,10 @@ function main() {
       description: buildUpcomingPhoneSeoDescription(upcoming),
       robots: isIndexable ? 'index, follow' : 'noindex, follow',
       ogType: 'website',
-      image: upcoming.expectedImageUrl ?? '/og-dialspecs.jpg',
+      image:
+        upcoming.expectedImageUrl && !isConceptSvgUrl(upcoming.expectedImageUrl)
+          ? upcoming.expectedImageUrl
+          : '/og-dialspecs.jpg',
       structuredData: isIndexable ? buildUpcomingPhoneSchema(upcoming, upcomingPath) : undefined,
       bodyHtml: buildUpcomingPhoneBody(upcoming),
       verifyUpcoming: {

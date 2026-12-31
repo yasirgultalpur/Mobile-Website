@@ -3,14 +3,16 @@ import { getUpcomingPhoneImageMeta } from './upcomingPhoneImages';
 import { UPCOMING_PHONES_GLOBAL } from './upcomingPhonesGlobal';
 import { UPCOMING_PHONES_REGIONAL } from './upcomingPhonesRegional';
 import { UPCOMING_PHONES_EXPANSION_2026 } from './upcomingPhonesExpansion2026';
+import { UPCOMING_PHONES_PRIORITY_A } from './upcomingPhonesPriorityA';
 
 /**
- * Upcoming / Coming Soon smartphone catalog entries across all 22 DialSpecs brands.
+ * Upcoming / Coming Soon smartphone catalog entries across DialSpecs brands.
  * Strictly separated from the Current Market (`Smartphone[]`) catalog.
  * Every upcoming entry carries a dedicated model-specific concept image.
  */
 export const UPCOMING_PHONES: UpcomingPhone[] = [
   ...UPCOMING_PHONES_EXPANSION_2026,
+  ...UPCOMING_PHONES_PRIORITY_A,
   ...UPCOMING_PHONES_GLOBAL,
   ...UPCOMING_PHONES_REGIONAL,
 ].map((phone) => {
@@ -36,8 +38,8 @@ export function buildUpcomingPhonePath(
   fromBrandLanding?: BrandLandingSlug
 ): string {
   const base = `/upcoming/${getUpcomingPhoneSlug(phone)}`;
-  if (fromBrandLanding === 'samsung-flagships') {
-    return `${base}?from=samsung-flagships`;
+  if (fromBrandLanding === 'samsung-flagships' || fromBrandLanding === 'iqoo') {
+    return `${base}?from=${fromBrandLanding}`;
   }
   return base;
 }
@@ -46,6 +48,11 @@ export function getUpcomingPhonesForBrand(brandLandingSlug: BrandLandingSlug): U
   if (brandLandingSlug === 'samsung-flagships') {
     return UPCOMING_PHONES.filter(
       (item) => item.brandSlug === 'samsung' && item.isSamsungFlagship === true
+    );
+  }
+  if (brandLandingSlug === 'iqoo') {
+    return UPCOMING_PHONES.filter(
+      (item) => /\biqoo\b/i.test(item.model) || /\biqoo\b/i.test(item.id)
     );
   }
   return UPCOMING_PHONES.filter((item) => item.brandSlug === brandLandingSlug);
@@ -116,7 +123,7 @@ export function getUpcomingCardSummary(phone: UpcomingPhone): {
       .replace(/\s*\([^)]*\)/g, '')
       .replace(/\s*\/\s*.*$/, '')
       .trim();
-    priceShort = `Est. ${cleanPrice}`;
+    priceShort = `Expected (not official): ${cleanPrice}`;
   } else if (phone.internationalPrice) {
     priceShort = `${phone.internationalPrice.split('(')[0].trim()} (Intl)`;
   }

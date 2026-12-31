@@ -411,10 +411,30 @@ export const SAMSUNG_FLAGSHIPS_LANDING_META: BrandLandingMeta = {
   ],
 };
 
+export const IQOO_LANDING_META: BrandLandingMeta = {
+  name: 'iQOO',
+  slug: 'iqoo',
+  tagline: 'Performance-focused iQOO smartphones tracked from existing catalog and upcoming entries',
+  distributor: 'Independent Import Market (No Official Local Channel Confirmed)',
+  availabilityTier: 'unofficial-import',
+  availabilityLabel: 'Import / Non-PTA Channel',
+  ptaSummary: 'No official Pakistan iQOO distributor confirmed; check PTA approval status and tax separately for imported units',
+  editorialOverview:
+    'Browse iQOO smartphones tracked on DialSpecs from existing catalog records and announced upcoming releases. No official local distributor or guaranteed local retail availability is claimed; listed prices reflect existing PKR catalog records only, and buyers considering imported devices should confirm PTA approval status and current tax requirements separately.',
+  seriesHighlights: [
+    'Catalog entries span real iQOO flagship, Neo, Z, and U-series models already recorded in the DialSpecs index.',
+    'Upcoming releases track announced specifications separately without inventing Pakistan launch dates or local pricing.',
+    'No filler models or unconfirmed local warranty claims are included on this imported brand page.',
+  ],
+};
+
 export function getBrandLandingMeta(slug: string): BrandLandingMeta | undefined {
   const normalized = slug.trim().toLowerCase();
   if (normalized === 'samsung-flagships') {
     return SAMSUNG_FLAGSHIPS_LANDING_META;
+  }
+  if (normalized === 'iqoo') {
+    return IQOO_LANDING_META;
   }
   return getBrandMeta(normalized);
 }

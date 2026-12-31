@@ -1,0 +1,2441 @@
+[
+  {
+    "brand": "Apple",
+    "model": "iPhone 18",
+    "slug": "apple-iphone-18",
+    "status": "coming_soon",
+    "expected_launch": "February-March 2027 (expected)",
+    "expected_price_pkr": {
+      "estimate": 435000,
+      "range": [
+        415000,
+        455000
+      ],
+      "basis": "predicted_from_predecessor",
+      "source": "Predicted from iPhone 17 Pakistan price Rs 398,999 (WhatMobile) plus a modest increase; US price rumoured around $899. Not an official price."
+    },
+    "predecessor": "iPhone 17",
+    "specs_basis": "mixed",
+    "specs": {
+      "display": "6.3-inch LTPO Super Retina XDR OLED, 2622x1206, 1-120Hz ProMotion, 3,000 nits peak (expected; same panel class as iPhone 17)",
+      "processor": "Apple A20 (2nm, rumoured) + Apple C2 5G modem",
+      "ram_storage": [
+        "12GB RAM / 256GB (expected)",
+        "12GB RAM / 512GB (expected)"
+      ],
+      "rear_camera": "Dual 48MP main (f/1.6, sensor-shift OIS) + 48MP ultra-wide (f/2.2, autofocus) (rumoured)",
+      "front_camera": "18MP Center Stage, f/1.9 (expected)",
+      "battery": "~4,100mAh (estimated; a leaked-diagram claim of 4,430mAh is a +20% jump over iPhone 17 and looks optimistic)",
+      "charging": "40W wired (rumoured), 25W MagSafe/Qi2 wireless (expected)",
+      "os": "iOS 27 (expected)",
+      "network": "5G (sub-6GHz + mmWave), Wi-Fi 7, UWB Gen 2",
+      "body": "Aluminium frame, Ceramic Shield 2 front, glass back, IP68 (6m/30min) (expected)",
+      "other": "Dynamic Island, Face ID, Camera Control, Action button, Apple Intelligence (expected)"
+    },
+    "seo_title": "iPhone 18 Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "The iPhone 18 is expected to launch in February-March 2027 with a rumoured A20 chip and dual 48MP cameras. Its Pakistan price is predicted, not confirmed, and all specifications remain rumoured until Apple announces it.",
+    "description": "The standard iPhone 18 is expected in February-March 2027, after the iPhone 18 Pro and 18 Pro Max launched in September 2026 under Apple's split schedule. Leaks point to a familiar 6.3-inch 120Hz OLED design with a 2nm A20 chip, dual 48MP rear cameras and a larger battery than the iPhone 17. Apple has not announced this model, so the expected specifications and Pakistan price on this page are rumoured/predicted and may change.",
+    "sources": [
+      "https://www.geeky-gadgets.com/apple-iphone-18-leaks-spring-2027-a20-battery/",
+      "https://www.geeky-gadgets.com/iphone-18-iphone-air-2-spring-2027-leaks-specs-launch/",
+      "https://www.whatmobile.com.pk/Apple_iPhone-18-Pro-vs-Apple_iPhone-17"
+    ],
+    "confidence": "high",
+    "notes": "Coming-soon window is well reported (Gurman) but Apple has not announced the phone. RAM (9GB vs 12GB), front camera (18MP vs 24MP) and battery figures conflict across leaks; specs marked expected are predicted from the iPhone 17.",
+    "display_name": "iPhone 18",
+    "model_short": "iPhone 18",
+    "price_range_pkr": [
+      415000,
+      455000
+    ],
+    "price_estimate_pkr": 435000,
+    "has_price": true,
+    "history_trend": "iPhone 16 3,561mAh/60Hz -> 17 3,692mAh/120Hz/3,000nits -> 18 A20 2nm + ~4,100mAh (battery finally grows, display carried over)",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Apple",
+    "model": "iPhone Air 2",
+    "slug": "apple-iphone-air-2",
+    "status": "coming_soon",
+    "expected_launch": "March-April 2027 (expected)",
+    "expected_price_pkr": {
+      "estimate": 520000,
+      "range": [
+        495000,
+        545000
+      ],
+      "basis": "predicted_from_predecessor",
+      "source": "Predicted from iPhone Air Pakistan price Rs 479,999 plus a modest increase; US price rumoured around $1,099. Not an official price."
+    },
+    "predecessor": "iPhone Air",
+    "specs_basis": "mixed",
+    "specs": {
+      "display": "6.5-inch LTPO Super Retina XDR OLED, 2736x1260, 1-120Hz ProMotion, 3,000 nits peak (expected, carried over)",
+      "processor": "Apple A20 Pro (2nm, rumoured, possibly reduced-GPU variant) + Apple C2 modem",
+      "ram_storage": [
+        "12GB RAM / 256GB (expected)",
+        "12GB RAM / 512GB (expected)",
+        "12GB RAM / 1TB (expected)"
+      ],
+      "rear_camera": "Dual 48MP main (f/1.6, sensor-shift OIS) + 48MP ultra-wide (rumoured; fixes Air 1's single-camera weakness)",
+      "front_camera": "18MP Center Stage (expected)",
+      "battery": "~3,500mAh silicon-anode (rumoured, up from 3,149mAh)",
+      "charging": "30W wired, 20W MagSafe/Qi2 wireless (expected; thin body caps charging heat)",
+      "os": "iOS 27 (expected)",
+      "network": "5G, eSIM-only, Wi-Fi 7",
+      "body": "Titanium frame, ~5.4mm thin, IP68 (expected)",
+      "other": "Vapour-chamber cooling rumoured; Face ID, Dynamic Island, Camera Control (expected)"
+    },
+    "seo_title": "iPhone Air 2 Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "The iPhone Air 2 is expected in March-April 2027 with a rumoured second 48MP ultra-wide camera and A20 Pro chip. Its Pakistan price is predicted from the iPhone Air, and all specifications are rumoured until Apple announces it.",
+    "description": "The iPhone Air 2 is expected in spring 2027 as the second ultra-thin iPhone, following the first iPhone Air. Leaks and dummy units suggest Apple is fixing the original's two big compromises with a second 48MP ultra-wide camera and a larger around-3,500mAh battery, plus a 2nm A20 Pro chip. Apple has not announced this model, so these expected specifications and the predicted Pakistan price may change.",
+    "sources": [
+      "https://9to5mac.com/2026/12/22/iphone-air-2-is-coming-heres-everything-we-know-so-far/",
+      "https://www.gizmochina.com/2026/11/25/iphone-air-2-everything-we-know/",
+      "https://www.geeky-gadgets.com/iphone-air-2-leaks-dual-cameras-a20-pro-spring-2027/"
+    ],
+    "confidence": "high",
+    "notes": "Device and spring-2027 window are well reported; exact month (March vs April), thickness and charging wattage are unconfirmed. No Air 3 is evidenced in 2027-2028 roadmaps.",
+    "display_name": "iPhone Air 2",
+    "model_short": "iPhone Air 2",
+    "price_range_pkr": [
+      495000,
+      545000
+    ],
+    "price_estimate_pkr": 520000,
+    "has_price": true,
+    "history_trend": "Air 1 3,149mAh/single 48MP/5.6mm -> Air 2 ~3,500mAh + 48MP ultra-wide added (history: Apple fixes gen-1 complaints first)",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Samsung",
+    "model": "Samsung Galaxy A18 5G",
+    "slug": "samsung-galaxy-a18-5g",
+    "status": "coming_soon",
+    "expected_launch": "Early January 2027 (expected)",
+    "expected_price_pkr": {
+      "estimate": 109999,
+      "range": [
+        104999,
+        119999
+      ],
+      "basis": "predicted_from_predecessor",
+      "source": "Predicted from Galaxy A17 5G Pakistan price Rs 104,999 and Galaxy A18 4G from Rs 99,999 (Samsung Pakistan, Dec 2026) plus a modest increase"
+    },
+    "predecessor": "Samsung Galaxy A18 4G / Galaxy A17 5G",
+    "specs_basis": "mixed",
+    "specs": {
+      "display": "6.7-inch FHD+ (1080x2340) Super AMOLED, 90Hz, 1,200 nits peak, U-notch (rumoured)",
+      "processor": "Snapdragon 4 Gen 6 class (SM4875, rumoured)",
+      "ram_storage": [
+        "4GB/128GB (leaked base)",
+        "6GB/128GB (expected)",
+        "8GB/256GB (expected)"
+      ],
+      "rear_camera": "50MP main (OIS) + 5MP ultra-wide + 2MP macro (rumoured)",
+      "front_camera": "13MP (rumoured)",
+      "battery": "5,000mAh (rumoured)",
+      "charging": "25W wired (certified), no wireless",
+      "os": "Android 17, One UI 9 (expected)",
+      "network": "5G, microSD slot (expected)",
+      "body": "Plastic body, IP54/IP64 (unconfirmed), side fingerprint",
+      "other": "Bluetooth SIG + TUV filings; black/silver/blue tipped"
+    },
+    "seo_title": "Samsung Galaxy A18 5G Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Samsung Galaxy A18 5G is expected in January 2027 with a rumoured 6.7-inch 90Hz AMOLED display, 50MP camera and 25W charging. See its expected price in Pakistan, rumoured specs and launch date on DialSpecs.",
+    "description": "The Samsung Galaxy A18 5G is expected in early January 2027 as the 5G version of the Galaxy A18 4G, following Bluetooth SIG and TÜV Rheinland certifications. Leaks point to a 6.7-inch 90Hz Super AMOLED display, a Snapdragon chip, a 50MP main camera and a 5,000mAh battery with certified 25W charging. These specifications are rumoured, not confirmed by Samsung. Its Pakistan price is predicted from the Galaxy A17 5G and A18 4G, not an official figure.",
+    "sources": [
+      "https://www.sammobile.com/news/galaxy-a18-5g-battery-charging-speed-certification",
+      "https://www.phonearena.com/news/samsungs-next-budget-phone-could-signal-a-much-bigger-change_id185446",
+      "https://www.justmobile.com.pk/samsung-galaxy-a18-5g-colours-25w-snapdragon-launch-pakistan/"
+    ],
+    "confidence": "high",
+    "notes": "Chipset identity unconfirmed (Snapdragon SM4875 leak vs Exynos reports); some placeholder listings claim 6,000mAh/16MP selfie, conflicting with SamMobile-sourced 5,000mAh/13MP.",
+    "display_name": "Samsung Galaxy A18 5G",
+    "model_short": "Galaxy A18 5G",
+    "price_range_pkr": [
+      104999,
+      119999
+    ],
+    "price_estimate_pkr": 109999,
+    "has_price": true,
+    "history_trend": "A16 5G 6.7in/90Hz/5,000mAh -> A17 5G same class -> A18 5G same display/battery, new 4-series chip (A1x = chip-only years)",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Samsung",
+    "model": "Samsung Galaxy S27 Pro",
+    "slug": "samsung-galaxy-s27-pro",
+    "status": "coming_soon",
+    "expected_launch": "January-February 2027 (expected)",
+    "expected_price_pkr": {
+      "estimate": 369999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "WhatMobile Pakistan expected price Rs 369,999 (per DialSpecs research report, 24 Dec 2026)"
+    },
+    "predecessor": "New tier; Galaxy S26 Plus / S26 Ultra class",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "6.47-inch QHD+ (3120x1440) Dynamic AMOLED 2X M16 OLED, 1-120Hz, ~3,000 nits peak, Privacy Display (rumoured)",
+      "processor": "Snapdragon 8 Elite Gen 6 (2nm) / Exynos 2700 by region (rumoured)",
+      "ram_storage": [
+        "12GB/256GB (rumoured)",
+        "12GB/512GB (rumoured)",
+        "16GB/1TB (rumoured)"
+      ],
+      "rear_camera": "200MP ISOCELL HP6 main (OIS) + 50MP ultra-wide + 10MP 3x telephoto (rumoured)",
+      "front_camera": "16MP autofocus (rumoured)",
+      "battery": "~5,200mAh silicon-carbon (5,087mAh rated in filings, rumoured)",
+      "charging": "60W wired, 25W Qi2 magnetic wireless (rumoured)",
+      "os": "Android 17, One UI 9.5 (expected)",
+      "network": "5G, Wi-Fi 7, UWB",
+      "body": "Aluminium/titanium frame, ~190g, IP68, no S Pen (rumoured)",
+      "other": "New 4th S27 tier between Plus and Ultra; built-in magnets rumoured"
+    },
+    "seo_title": "Samsung Galaxy S27 Pro Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Samsung Galaxy S27 Pro is expected in early 2027 with a rumoured 6.47-inch QHD+ display, 200MP camera and 60W charging. Check its expected price in Pakistan, leaked specs and launch date on DialSpecs.",
+    "description": "The Samsung Galaxy S27 Pro is expected in January-February 2027 as a new, more compact flagship tier between the Galaxy S27 Plus and S27 Ultra. Leaks suggest a 6.47-inch QHD+ AMOLED display with Privacy Display, a 200MP main camera, Snapdragon 8 Elite Gen 6 or Exynos 2700 power and a roughly 5,200mAh battery with 60W charging. None of these specifications is confirmed by Samsung yet. WhatMobile's expected Pakistan price is Rs 369,999, which oddly sits below its Galaxy S27 Plus estimate.",
+    "sources": [
+      "https://timesofindia.indiatimes.com/technology/mobiles-tabs/samsung-galaxy-s27-series-expected-features-specifications-camera-upgrades-launch-date-and-price/articleshowprint/136127444.cms",
+      "https://www.geeky-gadgets.com/samsung-galaxy-s27-pro-rumors-3/",
+      "https://techtapreview.com/galaxy-s27-pro-5-rumored-upgrades-which-are-really-new"
+    ],
+    "confidence": "high",
+    "notes": "Price ordering oddity: WhatMobile expected Rs 369,999 is below its S27 Plus estimate of Rs 384,999 despite Pro sitting above Plus in the lineup; treat both as placeholder estimates.",
+    "display_name": "Samsung Galaxy S27 Pro",
+    "model_short": "Galaxy S27 Pro",
+    "price_range_pkr": [
+      369999,
+      369999
+    ],
+    "price_estimate_pkr": 369999,
+    "has_price": true,
+    "history_trend": "S26 Ultra 5,000mAh ceiling for years -> S27 Pro 5,200mAh Si-C in smaller 6.47in body (leak: Si-C finally breaks 5,000)",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Samsung",
+    "model": "Samsung Galaxy XCover8 Pro Scan",
+    "slug": "samsung-galaxy-xcover8-pro-scan",
+    "status": "rumoured",
+    "expected_launch": "H1 2027 (expected)",
+    "expected_price_pkr": {
+      "estimate": null,
+      "range": null,
+      "basis": "unknown",
+      "source": "No Pakistan price estimate found; predecessor has no official Pakistan price to base a range on"
+    },
+    "predecessor": "Samsung Galaxy XCover7 Pro (enterprise line)",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "~6.0-inch FHD+ LCD, 800 nits, glove touch (rumoured)",
+      "processor": "Qualcomm Dragonwing Q-6690 enterprise SoC with on-chip UHF RFID (rumoured)",
+      "ram_storage": [
+        "8GB/128GB (rumoured)"
+      ],
+      "rear_camera": "50MP main + 12MP secondary + dedicated laser barcode scanner (rumoured)",
+      "front_camera": "12MP (rumoured, unconfirmed)",
+      "battery": "5,000mAh hot-swappable removable (rumoured)",
+      "charging": "Charging cradle/dock + USB-C (wattage unconfirmed, ~25W class estimated)",
+      "os": "Android 16, One UI 8.5 test firmware; 8 OS / 10yr security tipped (rumoured)",
+      "network": "5G, UHF RFID, NFC, Wi-Fi 6E (rumoured)",
+      "body": "Reinforced corners, IP65/IP68, 2.4m drop, -20 to 50C (rumoured)",
+      "other": "Samsung DeX, Knox Suite, Galaxy AI for Business; warehouse/logistics model"
+    },
+    "seo_title": "Samsung Galaxy XCover8 Pro Scan Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Samsung Galaxy XCover8 Pro Scan is rumoured for H1 2027 with RFID, a barcode scanner and a hot-swappable battery. See its expected launch and leaked enterprise specs on DialSpecs.",
+    "description": "The Samsung Galaxy XCover8 Pro Scan is a rumoured enterprise rugged phone expected in the first half of 2027, certified by the FCC in December 2026. Leaks describe a Qualcomm Dragonwing Q-6690 chip with built-in UHF RFID, a laser barcode scanner, a 5,000mAh hot-swappable battery and IP65/IP68 protection. It is aimed at warehouse and logistics use rather than consumers. Pakistan availability and pricing are unknown.",
+    "sources": [
+      "https://www.sammobile.com/news/galaxy-xcover-8-pro-scan-design-features-revealed",
+      "https://andro-news.com/en/samsung-galaxy-xcover-8-pro-scan-clears-fcc/",
+      "https://www.notebookcheck.net/Samsung-Galaxy-smartphone-leaks-with-10-years-of-updates-and-unusual-features.1481891.0.html"
+    ],
+    "confidence": "medium",
+    "notes": "No plain XCover8 Pro evidenced; this Scan model is the enterprise variant. Camera roles and charging wattage unconfirmed.",
+    "display_name": "Samsung Galaxy XCover8 Pro Scan",
+    "model_short": "Galaxy XCover8 Pro Scan",
+    "price_range_pkr": null,
+    "price_estimate_pkr": null,
+    "has_price": false,
+    "history_trend": "XCover7 Pro enterprise base -> Pro Scan adds UHF RFID + laser scanner + hot-swap 5,000mAh (scan hardware is the upgrade, not camera)",
+    "priority": "A",
+    "priority_reason": "rumoured + leaked specs + sources"
+  },
+  {
+    "brand": "Google",
+    "model": "Google Pixel 11a",
+    "slug": "google-pixel-11a",
+    "status": "coming_soon",
+    "expected_launch": "Early 2027 (expected February-March 2027)",
+    "expected_price_pkr": {
+      "estimate": 184999,
+      "range": [
+        179999,
+        189999
+      ],
+      "basis": "source_estimate",
+      "source": "MyGSM expected Rs 189,999; PricePK expected Rs 179,999 (per DialSpecs research report)"
+    },
+    "predecessor": "Google Pixel 10a",
+    "specs_basis": "mixed",
+    "specs": {
+      "display": "6.3-inch p-OLED, 1080x2424, 60-120Hz, 3,350 nits peak (leaked)",
+      "processor": "Google Tensor G6 + MediaTek M90 modem (leaked)",
+      "ram_storage": [
+        "8GB/128GB (leaked)",
+        "8GB/256GB (leaked)"
+      ],
+      "rear_camera": "48MP main (f/1.7, OIS) + 13MP ultra-wide (leaked carry-over)",
+      "front_camera": "13MP (leaked; some reports 10.5MP)",
+      "battery": "5,100mAh (leaked)",
+      "charging": "30W wired, 10W wireless (leaked; no magnets)",
+      "os": "Android 17, 7 years updates (expected)",
+      "network": "5G, Wi-Fi 6E",
+      "body": "IP68, Gorilla Glass Victus front, plastic/composite back (expected)",
+      "other": "Titan M3 rumoured; codename formosan"
+    },
+    "seo_title": "Google Pixel 11a Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Google Pixel 11a expected price in Pakistan is Rs 179,999 to Rs 189,999 (grey-import estimate) with an expected launch in early 2027. Leaked specs suggest a Tensor G6 chip, 6.3-inch 120Hz OLED and 5,100mAh battery; nothing is officially confirmed.",
+    "description": "The Google Pixel 11a is expected in early 2027 as Google's more affordable Pixel, with leaked specifications pointing to a Tensor G6 chip as the main upgrade over the Pixel 10a. Rumoured specs include a 6.3-inch 120Hz OLED display, 48MP main camera and a 5,100mAh battery. The expected Pakistan price is around Rs 179,999 to Rs 189,999 as a grey-import estimate. Google has not announced the phone, so all specifications and pricing remain unconfirmed.",
+    "sources": [
+      "https://www.gadgets360.com/mobiles/news/google-pixel-11a-upgrade-tensor-g6-hardware-specifications-12427665",
+      "https://mygsm.com.pk/posts/262/google-pixel-11a-price-pakistan",
+      "https://www.androidauthority.com/pixel-11a-spec-leak-3688924/"
+    ],
+    "confidence": "high",
+    "notes": "Pakistan price is a grey-import estimate only; Google has no official Pakistan channel, and PTA tax status will affect the final price. Launch month uncertain (Jan vs Feb-Mar 2027). Storage type (UFS 3.1 vs 4.0) and front camera resolution conflict across leaks.",
+    "display_name": "Google Pixel 11a",
+    "model_short": "Pixel 11a",
+    "price_range_pkr": [
+      179999,
+      189999
+    ],
+    "price_estimate_pkr": 184999,
+    "has_price": true,
+    "history_trend": "Pixel 9a 5,100mAh/48MP -> 10a same class -> 11a Tensor G6, same 5,100mAh/48+13MP (a-series = chip + brightness years)",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Redmi",
+    "model": "Redmi Note 17 Aura Edition",
+    "slug": "redmi-note-17-aura-edition",
+    "status": "announced",
+    "expected_launch": "5 January 2027 (India)",
+    "expected_price_pkr": {
+      "estimate": 105000,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "ComparePrice.pk expected Pakistan price estimate via research report"
+    },
+    "predecessor": "Redmi Note 15 SE / Note 17",
+    "specs_basis": "mixed",
+    "specs": {
+      "display": "6.77-inch curved FHD+ AMOLED, 120Hz, 3,200 nits (leaked)",
+      "processor": "Snapdragon 6 Gen 3 (leaked)",
+      "ram_storage": [
+        "6GB/128GB",
+        "8GB/128GB"
+      ],
+      "rear_camera": "108MP OIS main + 8MP ultrawide (leaked; 108MP confirmed in renders)",
+      "front_camera": "20MP (leaked)",
+      "battery": "5,800mAh silicon-carbon (leaked)",
+      "charging": "45W wired, 18W reverse (leaked)",
+      "os": "Android 16, HyperOS 3 (leaked)",
+      "network": "5G",
+      "body": "Vegan leather back, red/green, IP65/IP66 (leaked)",
+      "other": "India launch date/design officially confirmed; full specs leaked, may be Note 15 SE-based."
+    },
+    "seo_title": "Redmi Note 17 Aura Edition Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Redmi Note 17 Aura Edition expected price in Pakistan, rumoured specs and launch date. Pakistan launch is not confirmed yet; specs are mixed and may change.",
+    "description": "The Redmi Note 17 Aura Edition is announced for 5 January 2027 (India). Its Pakistan launch has not been confirmed, and the specifications on this page are mixed based on reports and the predecessor Redmi Note 15 SE / Note 17, so they may change before launch.",
+    "sources": [
+      "https://www.gadgets360.com/mobiles/news/redmi-note-17-aura-edition-india-launch-date-design-amazon-12498340",
+      "https://propakistani.pk/2026/12/23/xiaomis-next-redmi-phone-could-outshine-the-pro-but-at-a-cost/"
+    ],
+    "confidence": "high",
+    "notes": "Pakistan availability not confirmed.",
+    "display_name": "Redmi Note 17 Aura Edition",
+    "model_short": "Note 17 Aura Edition",
+    "price_range_pkr": [
+      105000,
+      105000
+    ],
+    "price_estimate_pkr": 105000,
+    "has_price": true,
+    "history_trend": "Redmi Note 15 SE base (Snapdragon 6 Gen 3, 5,800mAh, 45W, 108MP OIS) -> Note 17 Aura Edition (same leaked hardware, 3,200 nits, IP65/IP66) - special edition, not a generational jump",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  },
+  {
+    "brand": "Redmi",
+    "model": "Redmi Note 18",
+    "slug": "redmi-note-18",
+    "status": "announced",
+    "expected_launch": "Launched China 22 Dec 2026; global 2027",
+    "expected_price_pkr": {
+      "estimate": 89999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "WhatMobile Pakistan expected price estimate"
+    },
+    "predecessor": "Redmi Note 17",
+    "specs_basis": "announced",
+    "specs": {
+      "display": "7-inch FHD+ AMOLED, 120Hz, 1,800 nits, Gorilla Glass 7i",
+      "processor": "Snapdragon 4 Gen 4 (4nm)",
+      "ram_storage": [
+        "6GB/128GB",
+        "6GB/256GB",
+        "8GB/256GB"
+      ],
+      "rear_camera": "50MP main",
+      "front_camera": "8MP",
+      "battery": "8,888mAh",
+      "charging": "45W wired, 22.5W reverse",
+      "os": "Android 17, HyperOS 4",
+      "network": "5G",
+      "body": "IP65, 230g, 8.45mm",
+      "other": "Global version may be rebranded (Poco M9 Pro / M9 Power reports conflict); global specs may differ."
+    },
+    "seo_title": "Redmi Note 18 Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Redmi Note 18 expected price in Pakistan, rumoured specs and launch date. Pakistan launch is not confirmed yet; specs are announced and may change.",
+    "description": "The Redmi Note 18 is announced for Launched China 22 Dec 2026; global 2027. Its Pakistan launch has not been confirmed, and the specifications on this page are announced based on reports and the predecessor Redmi Note 17, so they may change before launch.",
+    "sources": [
+      "https://www.fonearena.com/blog/499219/redmi-note-18-price-specifications.html/amp",
+      "https://propakistani.pk/2026/12/23/redmi-note-18-price-hikes-make-the-pro-surprisingly-tempting/"
+    ],
+    "confidence": "high",
+    "notes": "China specs official; Pakistan launch/name not confirmed.",
+    "display_name": "Redmi Note 18",
+    "model_short": "Note 18",
+    "price_range_pkr": [
+      89999,
+      89999
+    ],
+    "price_estimate_pkr": 89999,
+    "has_price": true,
+    "history_trend": "Redmi Note 17 (6,600mAh class, 45W) -> Note 18 (Snapdragon 4 Gen 4, 8,888mAh, 45W, 7.0-inch) -> Note 19 (Snapdragon 4 Gen 5, 9,000mAh, 67W)",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  },
+  {
+    "brand": "Redmi",
+    "model": "Redmi Note 18 Pro",
+    "slug": "redmi-note-18-pro",
+    "status": "announced",
+    "expected_launch": "Launched China 22 Dec 2026; global 2027",
+    "expected_price_pkr": {
+      "estimate": 74999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "WhatMobile Pakistan expected price estimate (note: below base estimate, verify)"
+    },
+    "predecessor": "Redmi Note 17 Pro",
+    "specs_basis": "announced",
+    "specs": {
+      "display": "6.83-inch 1.5K AMOLED, 120Hz, 3,500 nits",
+      "processor": "MediaTek Dimensity 7300e-Ultra",
+      "ram_storage": [
+        "8GB/128GB",
+        "8GB/256GB",
+        "12GB/256GB"
+      ],
+      "rear_camera": "50MP OIS main (f/1.8) + 2MP macro",
+      "front_camera": "8MP",
+      "battery": "9,350mAh",
+      "charging": "45W wired, 22.5W reverse",
+      "os": "Android 17, HyperOS 4",
+      "network": "5G",
+      "body": "IP69K, ~225g",
+      "other": "Global may launch as Redmi Note 17S Pro 5G."
+    },
+    "seo_title": "Redmi Note 18 Pro Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Redmi Note 18 Pro expected price in Pakistan, rumoured specs and launch date. Pakistan launch is not confirmed yet; specs are announced and may change.",
+    "description": "The Redmi Note 18 Pro is announced for Launched China 22 Dec 2026; global 2027. Its Pakistan launch has not been confirmed, and the specifications on this page are announced based on reports and the predecessor Redmi Note 17 Pro, so they may change before launch.",
+    "sources": [
+      "https://www.fonearena.com/blog/499213/redmi-note-18-pro-price-specifications.html",
+      "https://www.gadgets360.com/mobiles/news/redmi-note-18-pro-max-price-launch-sale-date-specifications-features-12502037"
+    ],
+    "confidence": "high",
+    "notes": "China specs official; Pakistan launch/name not confirmed. WhatMobile estimate looks inconsistent vs base model.",
+    "display_name": "Redmi Note 18 Pro",
+    "model_short": "Note 18 Pro",
+    "price_range_pkr": [
+      74999,
+      74999
+    ],
+    "price_estimate_pkr": 74999,
+    "has_price": true,
+    "history_trend": "Redmi Note 17 Pro (6,580mAh class, 45W) -> Note 18 Pro (Dimensity 7300e-Ultra, 9,350mAh, 45W, IP69K) -> Note 19 Pro (Dimensity 7400-Ultra, 9,500mAh, 67W)",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  },
+  {
+    "brand": "Redmi",
+    "model": "Redmi Note 18 Pro Max",
+    "slug": "redmi-note-18-pro-max",
+    "status": "announced",
+    "expected_launch": "Launched China 22 Dec 2026; global unconfirmed (reportedly China-only)",
+    "expected_price_pkr": {
+      "estimate": 89999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "WhatMobile Pakistan expected price estimate"
+    },
+    "predecessor": "Redmi Note 17 Pro Max",
+    "specs_basis": "announced",
+    "specs": {
+      "display": "6.83-inch 1.5K AMOLED, 120Hz, 3,500 nits, Gorilla Glass Victus 2",
+      "processor": "MediaTek Dimensity 7550-Ultra (4nm)",
+      "ram_storage": [
+        "8GB/128GB",
+        "8GB/256GB",
+        "8GB/512GB"
+      ],
+      "rear_camera": "50MP OIS main (f/1.59) + 2MP macro, no ultrawide/telephoto",
+      "front_camera": "32MP, 4K video",
+      "battery": "10,080mAh silicon-carbon",
+      "charging": "67W wired, 22.5W reverse",
+      "os": "Android 17, HyperOS 4",
+      "network": "5G",
+      "body": "IP69K, 229g, 8.52mm",
+      "other": "Largest Redmi battery (10,080mAh); global battery may shrink if it launches outside China."
+    },
+    "seo_title": "Redmi Note 18 Pro Max Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Redmi Note 18 Pro Max expected price in Pakistan, rumoured specs and launch date. Pakistan launch is not confirmed yet; specs are announced and may change.",
+    "description": "The Redmi Note 18 Pro Max is announced for Launched China 22 Dec 2026; global unconfirmed (reportedly China-only). Its Pakistan launch has not been confirmed, and the specifications on this page are announced based on reports and the predecessor Redmi Note 17 Pro Max, so they may change before launch.",
+    "sources": [
+      "https://thethreshold.media/blog/redmi-note-18-pro-max-price-specs-10080mah-battery-2026",
+      "https://www.gadgets360.com/mobiles/news/redmi-note-18-pro-max-price-launch-sale-date-specifications-features-12502037"
+    ],
+    "confidence": "high",
+    "notes": "Pakistan launch not confirmed; import expected.",
+    "display_name": "Redmi Note 18 Pro Max",
+    "model_short": "Note 18 Pro Max",
+    "price_range_pkr": [
+      89999,
+      89999
+    ],
+    "price_estimate_pkr": 89999,
+    "has_price": true,
+    "history_trend": "Redmi Note 17 Pro Max -> Note 18 Pro Max (Dimensity 7550-Ultra, 10,080mAh, 67W, IP69K) -> Note 19 Pro Max (Dimensity 7600-Ultra, 10,500mAh, 90W)",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  },
+  {
+    "brand": "Redmi",
+    "model": "Redmi A8 Pro",
+    "slug": "redmi-a8-pro",
+    "status": "announced",
+    "expected_launch": "11 January 2027 (India, confirmed); Pakistan launch not announced",
+    "expected_price_pkr": {
+      "estimate": null,
+      "range": "Rs 45,000 - 55,000",
+      "basis": "predicted_from_predecessor",
+      "source": "Predicted from predecessor Pakistan price plus modest increase"
+    },
+    "predecessor": "Redmi A7 Pro",
+    "specs_basis": "mixed",
+    "specs": {
+      "display": "Not announced yet (official reveal scheduled 6 January 2027); predecessor Redmi A7 Pro 5G: 6.9-inch HD+ LCD 120Hz. Unofficial listings claim 6.9-inch HD+ (unconfirmed)",
+      "processor": "Qualcomm Snapdragon (confirmed by Xiaomi; exact model to be named 30 December 2026). Unofficial listings claim Snapdragon 4 Gen 5 (unconfirmed). NOTE: replaces Unisoc T8300 of predecessor - earlier estimated Unisoc spec was wrong",
+      "ram_storage": [
+        "Not announced yet (predecessor: 4GB/64GB, 4GB/128GB, 6GB/128GB)"
+      ],
+      "rear_camera": "Single 50MP AI rear camera (confirmed in official teasers)",
+      "front_camera": "Not announced yet",
+      "battery": "Not announced yet (official reveal 1 January 2027); predecessor 6,300mAh. Unofficial listings claim 7,900mAh (unconfirmed)",
+      "charging": "Not announced yet; unofficial listings claim 45W (unconfirmed)",
+      "os": "Android with HyperOS (expected; version not announced)",
+      "network": "5G (confirmed)",
+      "body": "Black, green (leaf pattern) and purple/pink (marble pattern) colour options (confirmed in teasers; exact third colour name varies by report)",
+      "other": "Sold in India via Xiaomi store, Amazon India and offline retailers (confirmed). Staged reveals: chip 30 Dec, battery 1 Jan, display 6 Jan, camera 8 Jan, launch 11 Jan 2027"
+    },
+    "seo_title": "Redmi A8 Pro Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "The Redmi A8 Pro 5G launches in India on 11 January 2027 with a Snapdragon chipset and single 50MP AI camera confirmed by Xiaomi; battery, display and price are not announced yet. Pakistan launch and price are not confirmed, and the Pakistan figure on this page is an estimate.",
+    "description": "The Redmi A8 Pro 5G launches in India on 11 January 2027 with a Snapdragon chipset and single 50MP AI camera confirmed by Xiaomi; battery, display and price are not announced yet. Pakistan launch and price are not confirmed, and the Pakistan figure on this page is an estimate.",
+    "sources": [
+      "https://www.gadgets360.com/mobiles/news/redmi-a8-pro-india-launch-date-announced-design-specifications-features-12520664",
+      "https://www.notebookcheck.net/New-budget-5G-smartphone-with-Snapdragon-processor-and-50-MP-camera-gets-launch-date.1490081.0.html"
+    ],
+    "confidence": "medium",
+    "notes": "Corrected 2026-12-29: was 'expected Feb-Jun 2027' with estimated Unisoc/FHD+ specs; Xiaomi India announced 28 Dec 2026 launch 11 Jan 2027, Snapdragon chip, 50MP single camera. India price not announced (predecessor A7 Pro 5G launched INR 11,499-12,499, now listed INR 15,999). Pakistan price range Rs 45,000-55,000 kept as labelled estimate only. Update after each staged reveal.",
+    "display_name": "Redmi A8 Pro",
+    "model_short": "A8 Pro",
+    "price_range_pkr": [
+      45000,
+      55000
+    ],
+    "price_estimate_pkr": null,
+    "has_price": true,
+    "history_trend": "Redmi A7 Pro 5G (Unisoc T8300, 6.9-inch HD+ 120Hz, 32MP, 6,300mAh) -> A8 Pro 5G announced 11 Jan 2027 India (Snapdragon, 50MP single camera; battery/display pending official reveals).",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  },
+  {
+    "brand": "OnePlus",
+    "model": "OnePlus 16R",
+    "slug": "oneplus-16r",
+    "status": "rumoured",
+    "expected_launch": "December 2026 - Q1 2027 (India first)",
+    "expected_price_pkr": {
+      "estimate": null,
+      "range": "Rs 175,000 - Rs 210,000",
+      "basis": "predicted_from_predecessor",
+      "source": "Grey-import estimate based on OnePlus 15R / Turbo 7 Pro (CNY 4,299) pricing; no official Pakistan price"
+    },
+    "predecessor": "OnePlus 15R",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "6.83-inch flat LTPO OLED, 1.5K 1272 x 2772, 185Hz, 4,500 nits peak (leaked)",
+      "processor": "Qualcomm Snapdragon 8 Gen 5 (leaked)",
+      "ram_storage": [
+        "12GB RAM + 256GB storage (Estimated)",
+        "16GB RAM + 512GB storage (Estimated)"
+      ],
+      "rear_camera": "200MP Samsung ISOCELL HP5 main, OIS + 8MP ultrawide (leaked); earlier triple-50MP leak conflicts",
+      "front_camera": "16MP (Estimated)",
+      "battery": "8,700mAh silicon-carbon (leaked); 9,000mAh in China Turbo 7 Pro",
+      "charging": "100W SUPERVOOC wired, 10W reverse wired (leaked)",
+      "os": "Android 17, OxygenOS 17 global / ColorOS 17 China (leaked)",
+      "network": "5G",
+      "body": "Metal frame, IP69K, ultrasonic in-display fingerprint, IR blaster (leaked)",
+      "other": "Built-in cooling fan in firmware leak; stereo speakers; 4 Android upgrades + 6 years security updates (Estimated)"
+    },
+    "seo_title": "OnePlus 16R Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "OnePlus 16R expected price in Pakistan, rumoured/expected specs and launch window (December 2026 - Q1 2027 (India first)). Not officially confirmed — check DialSpecs for updates.",
+    "description": "The OnePlus 16R is rumoured for December 2026 - Q1 2027 (India first) and has not been officially confirmed for Pakistan. Specifications shown are leaked/rumoured; DialSpecs will update this page when official details arrive. OnePlus has no official Pakistan channel; any Pakistan price is a grey-import/kit estimate only, with no official warranty.",
+    "sources": [
+      "https://technosports.co.in/oneplus-16r-bis-cph2945/",
+      "https://mobile.androidauthority.com/oneplus-16r-specs-firmware-leak-3748480/",
+      "https://www.gadgets360.com/mobiles/news/oneplus-16r-turbo-7-pro-realme-17-ultra-could-share-hardware-leak-12483867/amp"
+    ],
+    "confidence": "high",
+    "notes": "OnePlus has no official Pakistan channel; any Pakistan price is a grey-import/kit estimate only, with no official warranty. Rebadge identity unconfirmed; camera leak conflicts with earlier triple-50MP report.",
+    "display_name": "OnePlus 16R",
+    "model_short": "16R",
+    "price_range_pkr": [
+      175000,
+      210000
+    ],
+    "price_estimate_pkr": null,
+    "has_price": true,
+    "history_trend": "R line: 13R SD 8 Gen 3/5,500mAh/80W -> 15R SD 8 Gen 5-class/7,400mAh/80W -> 16R SD 8 Gen 5/8,700mAh/100W/200MP (leaked) -> 17R/18R projected SD 8 Gen 6/7, 9,000/9,500mAh.",
+    "priority": "A",
+    "priority_reason": "rumoured + leaked specs + sources"
+  },
+  {
+    "brand": "OnePlus",
+    "model": "OnePlus Nord 7",
+    "slug": "oneplus-nord-7",
+    "status": "rumoured",
+    "expected_launch": "Spring 2027",
+    "expected_price_pkr": {
+      "estimate": 181999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "WhichMobile.pk rumoured Pakistan price, updated 13 Dec 2026; grey-import estimate only"
+    },
+    "predecessor": "OnePlus Nord 6",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "6.78-inch flat Super AMOLED, 1.5K 1272 x 2800, 144Hz, 3,600 nits peak; 144Hz (leaked), size/resolution/nits (Estimated)",
+      "processor": "MediaTek Dimensity 8500 (leaked)",
+      "ram_storage": [
+        "8GB RAM + 256GB storage (Estimated)",
+        "12GB RAM + 256GB storage (Estimated)",
+        "12GB RAM + 512GB storage (Estimated)"
+      ],
+      "rear_camera": "50MP main, OIS + 8MP ultrawide (Estimated); dual-camera design (leaked)",
+      "front_camera": "50MP (Estimated)",
+      "battery": "9,000mAh silicon-carbon (leaked)",
+      "charging": "80W SUPERVOOC wired (leaked)",
+      "os": "Android 17, OxygenOS 17 global / ColorOS 17 China (Estimated)",
+      "network": "5G",
+      "body": "Glass back, IP65, optical in-display fingerprint, vertical RGB light strip in camera module (leaked)",
+      "other": "Stereo speakers, IR blaster; 3 Android upgrades + 6 years security updates (Estimated)"
+    },
+    "seo_title": "OnePlus Nord 7 Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "OnePlus Nord 7 expected price in Pakistan, rumoured/expected specs and launch window (Spring 2027). Not officially confirmed — check DialSpecs for updates.",
+    "description": "The OnePlus Nord 7 is rumoured for Spring 2027 and has not been officially confirmed for Pakistan. Specifications shown are leaked/rumoured; DialSpecs will update this page when official details arrive. OnePlus has no official Pakistan channel; any Pakistan price is a grey-import/kit estimate only, with no official warranty.",
+    "sources": [
+      "https://mobile.androidauthority.com/oneplus-nord-7-leak-3739177/",
+      "https://www.notebookcheck.net/OnePlus-Nord-7-leaks-with-9-000-mAh-battery-RGB-lighting-and-two-downgrades.1459140.0.html",
+      "https://www.whichmobile.pk/oneplus/oneplus-nord-7"
+    ],
+    "confidence": "high",
+    "notes": "OnePlus has no official Pakistan channel; any Pakistan price is a grey-import/kit estimate only, with no official warranty. Live-image leak 24 Nov 2026; only chip/display-rate/battery/charging leaked, rest expected.",
+    "display_name": "OnePlus Nord 7",
+    "model_short": "Nord 7",
+    "price_range_pkr": [
+      181999,
+      181999
+    ],
+    "price_estimate_pkr": 181999,
+    "has_price": true,
+    "history_trend": "Nord line: Nord 4 SD 7+ Gen 3/5,500mAh/100W -> Nord 5 SD 8s Gen 3/6,800mAh/80W -> Nord 7 Dimensity 8500/9,000mAh/80W (leaked) -> Nord 8 projected Dimensity 8600/9,500mAh.",
+    "priority": "A",
+    "priority_reason": "rumoured + leaked specs + sources"
+  },
+  {
+    "brand": "Oppo",
+    "model": "Oppo A7 Pro Max",
+    "slug": "oppo-a7-pro-max",
+    "status": "announced",
+    "expected_launch": "Announced globally August 2026; Pakistan launch unconfirmed",
+    "expected_price_pkr": {
+      "estimate": 94999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "MyMobile.com.pk / WhatMobile expected Pakistan price for 8GB/128GB import units; not an official Oppo Pakistan price"
+    },
+    "predecessor": "Oppo A7 Pro",
+    "specs_basis": "announced",
+    "specs": {
+      "display": "6.78-inch AMOLED, 1272 x 2772, 120Hz",
+      "processor": "Snapdragon 4 Gen 5",
+      "ram_storage": [
+        "8GB + 128GB",
+        "12GB + 256GB",
+        "12GB + 512GB"
+      ],
+      "rear_camera": "50MP main (OIS) + 2MP secondary",
+      "front_camera": "50MP ultrawide selfie",
+      "battery": "10,000mAh silicon-carbon",
+      "charging": "80W wired, 27W reverse wired",
+      "os": "Android 16 / ColorOS 16 expected",
+      "network": "5G",
+      "body": "IP66/IP68/IP69/IP69K, drop-resistant",
+      "other": "Announced in China 4 Aug 2026; expected PK date (30 Nov 2026) passed with no official launch — import kit units only, no official warranty"
+    },
+    "seo_title": "Oppo A7 Pro Max Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Oppo A7 Pro Max expected price in Pakistan, rumoured/expected specs and launch window (Announced globally August 2026; Pakistan launch unconfirmed). Not officially confirmed — check DialSpecs for updates.",
+    "description": "The Oppo A7 Pro Max was announced globally in August 2026 with a 10,000mAh battery, but an official Pakistan launch remains unconfirmed and the expected November 2026 date passed without one. Units in Pakistan are import kit units, so the Rs 94,999 figure is an expected price, not an official Oppo Pakistan price.",
+    "sources": [
+      "https://mymobile.com.pk/oppo/oppo-a7-pro-max-5g",
+      "https://propakistani.pk/2026/08/05/oppo-a7-pro-max-launched-with-the-brands-biggest-battery-ever/"
+    ],
+    "confidence": "medium",
+    "notes": "Oppo sells A/Reno officially in Pakistan, but this model has no confirmed PK launch; PTA status unconfirmed.",
+    "display_name": "Oppo A7 Pro Max",
+    "model_short": "A7 Pro Max",
+    "price_range_pkr": [
+      94999,
+      94999
+    ],
+    "price_estimate_pkr": 94999,
+    "has_price": true,
+    "history_trend": "A7 Pro Dimensity 6360 Max (file) -> A7 Pro Max Snapdragon 4 Gen 5/10,000mAh silicon-carbon/80W (announced official specs kept unchanged).",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  },
+  {
+    "brand": "Oppo",
+    "model": "Oppo Find N7",
+    "slug": "oppo-find-n7",
+    "status": "rumoured",
+    "expected_launch": "February - March 2027 (after Chinese New Year)",
+    "expected_price_pkr": {
+      "estimate": null,
+      "range": "Rs 430,000 - Rs 510,000",
+      "basis": "predicted_from_predecessor",
+      "source": "Estimate based on Find N6 China price (CNY 9,999) plus import/PTA costs; Oppo Find availability in Pakistan is occasional"
+    },
+    "predecessor": "Oppo Find N6",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "7.6-inch wide foldable LTPO AMOLED inner display, 2480 x 2200, 1-120Hz, 4,000 nits peak + 5.5-inch LTPO AMOLED cover display, 1600 x 1400, 1-120Hz, 3,600 nits peak (leaked sizes; resolution/nits estimated)",
+      "processor": "Snapdragon 8 Elite Gen 6, 2nm (leaked)",
+      "ram_storage": [
+        "12GB + 256GB (estimated)",
+        "16GB + 512GB (estimated)",
+        "16GB + 1TB (estimated)"
+      ],
+      "rear_camera": "200MP Hasselblad main, f/1.6, OIS + 50MP ultrawide, f/2.0, autofocus + 50MP periscope telephoto, 3x optical zoom, f/2.6, OIS + 3MP multispectral sensor (leaked)",
+      "front_camera": "20MP inner selfie camera + 20MP cover selfie camera (estimated gap-fill)",
+      "battery": "6,500mAh silicon-carbon (leaked)",
+      "charging": "80W SUPERVOOC wired + 50W wireless + 10W reverse wireless (leaked)",
+      "os": "Android 17 / ColorOS 17 (estimated)",
+      "network": "5G dual SIM (nano-SIM + eSIM), Wi-Fi 7, Bluetooth 6.0, NFC, USB-C 3.2 (estimated)",
+      "body": "Wide book-style foldable, horizontal camera bar, near-invisible-crease hinge, 4.2mm unfolded / 8.7mm folded, 232g, IPX8/IPX9 (leaked design; dimensions estimated)",
+      "other": "Side-mounted fingerprint sensor, stereo speakers, Hasselblad colour tuning (estimated); 4 years OS + 6 years security updates expected."
+    },
+    "seo_title": "Oppo Find N7 Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Oppo Find N7 expected price in Pakistan, rumoured/expected specs and launch window (February - March 2027 (after Chinese New Year)). Not officially confirmed — check DialSpecs for updates.",
+    "description": "The Oppo Find N7 is rumoured for February - March 2027 (after Chinese New Year) and has not been officially confirmed for Pakistan. Specifications shown are leaked/rumoured; DialSpecs will update this page when official details arrive.",
+    "sources": [
+      "https://www.phonearena.com/news/oppo-find-n7-release-window_id185769",
+      "https://www.gadgets360.com/mobiles/news/oppo-find-n7-launch-timeline-wide-flagship-smartphone-pocket-gimbal-camera-leak-weibo-12497883"
+    ],
+    "confidence": "high",
+    "notes": "Oppo A/Reno sell officially in Pakistan; Find models only occasionally, so PK launch is not guaranteed.",
+    "display_name": "Oppo Find N7",
+    "model_short": "Find N7",
+    "price_range_pkr": [
+      430000,
+      510000
+    ],
+    "price_estimate_pkr": null,
+    "has_price": true,
+    "history_trend": "Find N5 Snapdragon 8 Elite/5,600mAh -> Find N6 Snapdragon 8 Elite Gen 5 -> Find N7 Snapdragon 8 Elite Gen 6/6,500mAh silicon-carbon, 7.6-inch inner + 5.5-inch cover wide fold (leaked).",
+    "priority": "A",
+    "priority_reason": "rumoured + leaked specs + sources"
+  },
+  {
+    "brand": "Oppo",
+    "model": "Oppo Reno 18 Pro 5G",
+    "slug": "oppo-reno-18-pro-5g",
+    "status": "rumoured",
+    "expected_launch": "H1 2027 (China; May-June tipped)",
+    "expected_price_pkr": {
+      "estimate": null,
+      "range": "Rs 185,000 - Rs 215,000",
+      "basis": "predicted_from_predecessor",
+      "source": "Estimate based on Reno 17 Pro Pakistan listing (Rs 172,999)"
+    },
+    "predecessor": "Oppo Reno 17 Pro 5G",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "6.35-inch compact wide 16:9 LTPO AMOLED, 2560 x 1440, 1-120Hz, 3,600 nits peak (leaked size/format; resolution/nits estimated)",
+      "processor": "MediaTek Dimensity 8600, 3nm (leaked)",
+      "ram_storage": [
+        "12GB + 256GB (estimated)",
+        "12GB + 512GB (estimated)",
+        "16GB + 512GB (estimated)"
+      ],
+      "rear_camera": "200MP main, f/1.6, gimbal-style OIS + 50MP periscope telephoto, 3x optical zoom, f/2.6, OIS + 50MP ultrawide, f/2.0, autofocus (leaked)",
+      "front_camera": "68MP square 1:1 selfie camera, f/2.2, autofocus (leaked)",
+      "battery": "7,250mAh silicon-carbon (estimated gap-fill, compact-body tier below Reno 18)",
+      "charging": "80W SUPERVOOC wired (estimated)",
+      "os": "Android 17 / ColorOS 17 (estimated)",
+      "network": "5G dual SIM (nano-SIM + eSIM), Wi-Fi 7, Bluetooth 6.0, NFC, USB-C 3.2 (estimated)",
+      "body": "Metal frame, 7.5mm, 194g, IP68/IP69 (leaked; dimensions estimated)",
+      "other": "Ultrasonic in-display fingerprint sensor, stereo speakers (estimated); 3 years OS + 5 years security updates expected."
+    },
+    "seo_title": "Oppo Reno 18 Pro 5G Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Oppo Reno 18 Pro 5G expected price in Pakistan, rumoured/expected specs and launch window (H1 2027 (China; May-June tipped)). Not officially confirmed — check DialSpecs for updates.",
+    "description": "The Oppo Reno 18 Pro 5G is rumoured for H1 2027 (China; May-June tipped) and has not been officially confirmed for Pakistan. Specifications shown are leaked/rumoured; DialSpecs will update this page when official details arrive.",
+    "sources": [
+      "https://www.digit.in/news/mobile-phones/oppo-reno-18-pro-specs-leaked-ahead-of-oppo-reno-17-series-launch-here-is-what-to-expect-from-the-phone.html/amp/",
+      "https://www.mymobileindia.com/oppo-reno-18-widescreen-tipped-with-200mp-camera-and-6-35-inch-169-display/"
+    ],
+    "confidence": "medium",
+    "notes": "Oppo Reno sells officially in Pakistan, but Pro models may stay China-only.",
+    "display_name": "Oppo Reno 18 Pro 5G",
+    "model_short": "Reno 18 Pro 5G",
+    "price_range_pkr": [
+      185000,
+      215000
+    ],
+    "price_estimate_pkr": null,
+    "has_price": true,
+    "history_trend": "Reno 16 Pro Dimensity 8350/6,200mAh -> Reno 17 Pro 6,500mAh class -> Reno 18 Pro Dimensity 8600/7,250mAh silicon-carbon, leaked 200MP main + 50MP periscope + 68MP selfie.",
+    "priority": "A",
+    "priority_reason": "rumoured + leaked specs + sources"
+  },
+  {
+    "brand": "Vivo",
+    "model": "Vivo X500 FE",
+    "slug": "vivo-x500-fe",
+    "status": "coming_soon",
+    "expected_launch": "January to early 2027 (certified Nov-Dec 2026; Pakistan unconfirmed)",
+    "expected_price_pkr": {
+      "estimate": 199999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "Phonebolee expected Rs 199,999 (22 Dec 2026), unofficial"
+    },
+    "predecessor": "Vivo X300 FE",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "Leaked/rumoured (unconfirmed): 6.31-inch LTPO AMOLED, 1216x2640, 120Hz, 4,500 nits peak",
+      "processor": "Leaked/rumoured (unconfirmed): Snapdragon 8 Gen 5",
+      "ram_storage": [
+        "8GB/256GB (certification sample reported)",
+        "12GB/256GB (tipped)",
+        "12GB/512GB (tipped)"
+      ],
+      "rear_camera": "Leaked/rumoured (unconfirmed): 50MP Sony IMX921 main OIS + 50MP Sony IMX882 periscope telephoto 3x OIS + 8MP ultrawide, ZEISS optics",
+      "front_camera": "Leaked/rumoured (unconfirmed): 50MP autofocus",
+      "battery": "Leaked/rumoured (unconfirmed): 6,500mAh silicon-carbon",
+      "charging": "Leaked/rumoured (unconfirmed): 90W FlashCharge wired, 40W wireless",
+      "os": "Leaked/rumoured (unconfirmed): Android 17 with OriginOS 7 (global: Funtouch OS 17)",
+      "network": "Leaked/rumoured (unconfirmed): 5G SA/NSA, Wi-Fi 7, Bluetooth 5.4, NFC, USB-C 2.0",
+      "body": "Leaked/rumoured (unconfirmed): 7.99mm, 191g, metal frame, IP68/IP69",
+      "other": "Leaked/rumoured (unconfirmed): Ultrasonic in-display fingerprint, stereo speakers, IR blaster; model V2653 certified in Indonesia, Singapore, Europe, Turkiye, Malaysia and UAE with no specs disclosed."
+    },
+    "seo_title": "Vivo X500 FE Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Vivo X500 FE expected price in Pakistan, coming soon specs and launch window (January to early 2027 (certified Nov-Dec 2026; Pakistan unconfirmed)). Specs are leaked/rumoured and unconfirmed; Pakistan launch is not officially announced unless stated.",
+    "description": "The Vivo X500 FE is a compact flagship succeeding the X300 FE, certified in several markets in late 2026. Status: coming soon; expected launch: January to early 2027 (certified Nov-Dec 2026; Pakistan unconfirmed). Specs listed are leaked/rumoured and unconfirmed, and the Pakistan price is a named-source unofficial estimate. Pakistan launch, PTA status and official pricing are unconfirmed unless stated above.",
+    "sources": [
+      "https://m.gsmarena.com/vivo_x500_fe_and_v80_fe_pick_up_more_certifications_ahead_of_launch-news-75334.php",
+      "https://www.gadgets360.com/mobiles/news/vivo-x500-fe-oppo-a7-redmi-pad-3-4g-sirim-listing-expected-launch-12378753",
+      "https://phonebolee.com/Vivo-X500-FE-Price-in-Pakistan/"
+    ],
+    "confidence": "high",
+    "notes": "Existence/window high from certifications; specs/PK price lower. Tracker placeholder specs conflict - do not present as confirmed.",
+    "display_name": "Vivo X500 FE",
+    "model_short": "X500 FE",
+    "price_range_pkr": [
+      199999,
+      199999
+    ],
+    "price_estimate_pkr": 199999,
+    "has_price": true,
+    "history_trend": "X200 FE Dimensity 9300+/6,500mAh -> X300 FE compact ZEISS periscope -> X500 FE Snapdragon 8 Gen 5, 50MP periscope, 6,500mAh silicon-carbon, 90W/40W.",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Vivo",
+    "model": "Vivo X500 Ultra",
+    "slug": "vivo-x500-ultra",
+    "status": "coming_soon",
+    "expected_launch": "March-April 2027, China first (Vivo VP window); Pakistan unconfirmed",
+    "expected_price_pkr": {
+      "estimate": 364999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "JustMobile unofficial estimate Rs 364,999; no official price"
+    },
+    "predecessor": "Vivo X300 Ultra",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "Leaked/rumoured (unconfirmed): 6.85-inch flat BOE LTPO AMOLED, 1440x3168, 144Hz, 5,000 nits peak",
+      "processor": "Leaked/rumoured (unconfirmed): Snapdragon 8 Elite Extreme Gen 6",
+      "ram_storage": [
+        "12GB/256GB (expected)",
+        "16GB/512GB (expected)",
+        "16GB/1TB (expected)"
+      ],
+      "rear_camera": "Leaked/rumoured (unconfirmed): 50MP Sony LYT-L910 main OIS 35mm LOFIC + 50MP ultrawide + 200MP periscope telephoto 3.7x OIS, ZEISS APO optics",
+      "front_camera": "Leaked/rumoured (unconfirmed): 50MP autofocus",
+      "battery": "Leaked/rumoured (unconfirmed): 7,500mAh silicon-carbon",
+      "charging": "Leaked/rumoured (unconfirmed): 120W FlashCharge wired, 50W wireless",
+      "os": "Leaked/rumoured (unconfirmed): Android 17 with OriginOS 7",
+      "network": "Leaked/rumoured (unconfirmed): 5G SA/NSA, Wi-Fi 7, Bluetooth 5.4, NFC, USB-C 3.2; global model V2660 in IMEI/EEC listings",
+      "body": "Leaked/rumoured (unconfirmed): 8.4mm, 225g, metal frame, IP68/IP69",
+      "other": "Leaked/rumoured (unconfirmed): Ultrasonic in-display fingerprint, stereo speakers, IR blaster, ZEISS teleconverter support; camera sensors still in testing per leaks; 4 years OS + 6 years security updates expected."
+    },
+    "seo_title": "Vivo X500 Ultra Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Vivo X500 Ultra expected price in Pakistan, coming soon specs and launch window (March-April 2027, China first (Vivo VP window); Pakistan unconfirmed). Specs are leaked/rumoured and unconfirmed; Pakistan launch is not officially announced unless stated.",
+    "description": "The Vivo X500 Ultra is Vivo's next camera flagship, with a March-April 2027 China window given by a Vivo vice president. Status: coming soon; expected launch: March-April 2027, China first (Vivo VP window); Pakistan unconfirmed. Specs listed are leaked/rumoured and unconfirmed, and the Pakistan price is a named-source unofficial estimate. Pakistan launch, PTA status and official pricing are unconfirmed unless stated above.",
+    "sources": [
+      "https://www.gizmochina.com/2026/11/26/vivo-x500-ultra-everything-we-know-about-vivos-next-camera-flagship/",
+      "https://www.91mobiles.com/hub/vivo-x500-ultra-global-launch-eec-certification/",
+      "https://www.justmobile.com.pk/phone/vivo-x500-ultra/"
+    ],
+    "confidence": "high",
+    "notes": "Window high (Vivo-stated); specs leaked only, battery/camera conflict. PK likely import-led.",
+    "display_name": "Vivo X500 Ultra",
+    "model_short": "X500 Ultra",
+    "price_range_pkr": [
+      364999,
+      364999
+    ],
+    "price_estimate_pkr": 364999,
+    "has_price": true,
+    "history_trend": "X200 Ultra Snapdragon 8 Elite/200MP periscope/6,000mAh -> X300 Ultra Snapdragon 8 Elite Gen 5/200MP periscope -> X500 Ultra Snapdragon 8 Elite Extreme Gen 6, 200MP ZEISS periscope, 7,500mAh, 120W/50W.",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Vivo",
+    "model": "Vivo X500s",
+    "slug": "vivo-x500s",
+    "status": "rumoured",
+    "expected_launch": "March-April 2027, China (leaked, alongside X500 Ultra); Pakistan unconfirmed",
+    "expected_price_pkr": {
+      "estimate": 224999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "PricePK expected Rs 224,999 for 12GB/256GB, unofficial"
+    },
+    "predecessor": "Vivo X300s",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "Leaked/rumoured (unconfirmed): 6.85-inch flat BOE LTPO OLED, 1260x2800, 144Hz, 5,000 nits peak",
+      "processor": "Leaked/rumoured (unconfirmed): MediaTek Dimensity 9600 Pro",
+      "ram_storage": [
+        "12GB/256GB (tipped)",
+        "16GB/512GB (tipped)"
+      ],
+      "rear_camera": "Leaked/rumoured (unconfirmed): 50MP Sony LYT-828 main OIS + 50MP ultrawide + 64MP Sony LYT-610 periscope telephoto 3x OIS with telemacro, ZEISS optics",
+      "front_camera": "Leaked/rumoured (unconfirmed): 50MP autofocus",
+      "battery": "Leaked/rumoured (unconfirmed): 8,000mAh silicon-carbon",
+      "charging": "Leaked/rumoured (unconfirmed): 90W FlashCharge wired, 40W wireless",
+      "os": "Leaked/rumoured (unconfirmed): Android 17 with OriginOS 7",
+      "network": "Leaked/rumoured (unconfirmed): 5G SA/NSA, Wi-Fi 7, Bluetooth 5.4, NFC, USB-C 3.2",
+      "body": "Leaked/rumoured (unconfirmed): 8.1mm, 218g, metal mid-frame, IP68/IP69, circle-plus-matrix camera layout",
+      "other": "Leaked/rumoured (unconfirmed): Ultrasonic in-display fingerprint, stereo speakers, IR blaster, external ZEISS teleconverter support; Digital Chat Station engineering-sample leak; 4 years OS + 6 years security updates expected."
+    },
+    "seo_title": "Vivo X500s Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Vivo X500s expected price in Pakistan, rumoured specs and launch window (March-April 2027, China (leaked, alongside X500 Ultra); Pakistan unconfirmed). Specs are leaked/rumoured and unconfirmed; Pakistan launch is not officially announced unless stated.",
+    "description": "The Vivo X500s is a large-screen X500-series model tipped to launch alongside the X500 Ultra in spring 2027. Status: rumoured; expected launch: March-April 2027, China (leaked, alongside X500 Ultra); Pakistan unconfirmed. Specs listed are leaked/rumoured and unconfirmed, and the Pakistan price is a named-source unofficial estimate. Pakistan launch, PTA status and official pricing are unconfirmed unless stated above.",
+    "sources": [
+      "https://www.gadgets360.com/mobiles/news/vivo-x500s-design-expected-new-rear-camera-layout-features-weibo-leak-12478861/amp",
+      "https://www.gizmochina.com/2026/12/17/vivo-x500s-design-leak-reveals-flat-2k-display-and-new-rear-camera-layout/",
+      "https://pricepk.asia/vivo-x500s-price-in-pakistan/"
+    ],
+    "confidence": "medium",
+    "notes": "Single tipster chain (DCS engineering sample). Zeiss branding unconfirmed.",
+    "display_name": "Vivo X500s",
+    "model_short": "X500s",
+    "price_range_pkr": [
+      224999,
+      224999
+    ],
+    "price_estimate_pkr": 224999,
+    "has_price": true,
+    "history_trend": "X200s Dimensity 9400+/6,200mAh -> X300s Dimensity 9500/7,000mAh -> X500s Dimensity 9600 Pro, 64MP ZEISS periscope, 8,000mAh silicon-carbon, 90W.",
+    "priority": "A",
+    "priority_reason": "rumoured + leaked specs + sources"
+  },
+  {
+    "brand": "Realme",
+    "model": "Realme 17 Ultra",
+    "slug": "realme-17-ultra",
+    "status": "announced",
+    "expected_launch": "January 2027, India confirmed; Pakistan unconfirmed",
+    "expected_price_pkr": {
+      "estimate": null,
+      "range": "Rs 279,999 - Rs 319,999",
+      "basis": "predicted_from_predecessor",
+      "source": "Predicted from India price leak about Rs 89,999-90,000 INR; no named PK estimate"
+    },
+    "predecessor": "Realme 16 Pro Plus (numbered top model; GT reportedly paused)",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "Leaked/rumoured (unconfirmed): 6.78-inch flat OLED, 1.5K, 165Hz (185Hz gaming reported)",
+      "processor": "Leaked/rumoured (unconfirmed): Snapdragon 8 Gen 5 (Geekbench-linked RMX5341/RMX5343)",
+      "ram_storage": [
+        "12GB/256GB (leaked)",
+        "12GB/512GB (leaked)"
+      ],
+      "rear_camera": "Leaked/rumoured (unconfirmed): 200MP Samsung ISOCELL HP5 main OIS + 50MP periscope telephoto 3.5x + ultrawide (ultrawide presence disputed)",
+      "front_camera": "Leaked/rumoured (unconfirmed): 50MP, 4K 60fps reported",
+      "battery": "Leaked/rumoured (unconfirmed): 8,700mAh or 9,000mAh silicon-carbon (reports conflict)",
+      "charging": "Leaked/rumoured (unconfirmed): 100W wired; wireless reportedly absent due to metal back",
+      "os": "Leaked/rumoured (unconfirmed): Android 17 with ColorOS 17",
+      "network": "5G (expected)",
+      "body": "Leaked/rumoured (unconfirmed): all-metal body, built-in cooling fan and gaming chip reported",
+      "other": "Confirmed/teased 8 Dec 2026, design shown 14 Dec; full specs not official."
+    },
+    "seo_title": "Realme 17 Ultra Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Realme 17 Ultra expected price in Pakistan, announced specs and launch window (January 2027, India confirmed; Pakistan unconfirmed). Specs are leaked/rumoured and unconfirmed; Pakistan launch is not officially announced unless stated.",
+    "description": "The Realme 17 Ultra is Realme's first numbered-series Ultra, confirmed for India in January 2027 after GT was reportedly paused. Status: announced; expected launch: January 2027, India confirmed; Pakistan unconfirmed. Specs listed are leaked/rumoured and unconfirmed, and the Pakistan price is a predecessor-based prediction. Pakistan launch, PTA status and official pricing are unconfirmed unless stated above.",
+    "sources": [
+      "https://www.gsmarena.com/realme_17_ultra_will_have_a_very_special_case-news-76041.php",
+      "https://www.notebookcheck.net/Realme-17-Ultra-said-to-feature-all-metal-body-200-MP-camera-and-9-000-mAh-battery.1463248.0.html",
+      "https://gadgets.beebom.com/mobile/realme-17-ultra"
+    ],
+    "confidence": "high",
+    "notes": "Existence/India window high; specs leaked, battery/ultrawide conflict. May be renamed 17 Pro Plus identity.",
+    "display_name": "Realme 17 Ultra",
+    "model_short": "17 Ultra",
+    "price_range_pkr": [
+      279999,
+      319999
+    ],
+    "price_estimate_pkr": null,
+    "has_price": true,
+    "history_trend": "Realme Ultra line: 16 Pro+ 200MP+50MP periscope-class/7,000mAh-class -> 17 Ultra SD 8 Gen 5/8,700-9,000mAh/100W/200MP+50MP 3.5x periscope, metal body, cooling fan (announced/teased, specs leaked) -> 18 Ultra projected SD 8 Gen 6/9,200mAh/120W.",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  },
+  {
+    "brand": "Motorola",
+    "model": "Motorola Razr Flex 27",
+    "slug": "motorola-razr-flex-27",
+    "status": "coming_soon",
+    "expected_launch": "6 January 2027 (CES 2027)",
+    "expected_price_pkr": {
+      "estimate": 529999,
+      "range": "PKR 499,999 - 549,999",
+      "basis": "source_estimate",
+      "source": "Leaked EUR 1,799 / US $1,799.99 for 12GB/256GB (Fnac/Dealabs via Notebookcheck/Gadgets360); PKR figure is a converted estimate, not a Pakistan price"
+    },
+    "predecessor": "Motorola Razr Fold (2026)",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "6.92-inch LTPO AMOLED inner, 2364 x 1728, 165Hz; 4.97-inch cover OLED, 1736 x 1140, up to 7,000 nits (leaked)",
+      "processor": "Qualcomm Snapdragon 8 Gen 5 Advanced (SM8845 Pro, unannounced variant; leaked/certification)",
+      "ram_storage": [
+        "12GB/256GB",
+        "12GB/512GB"
+      ],
+      "rear_camera": "50MP main (Sony LYT-910 LOFIC, f/1.68, OIS, leaked) + 50MP ultrawide/macro (f/2.0, leaked)",
+      "front_camera": "32MP cover + 32MP inner (leaked)",
+      "battery": "5,000mAh (leaked)",
+      "charging": "60W wired, 30W wireless (leaked)",
+      "os": "Android 17 (expected)",
+      "network": "5G",
+      "body": "Book-style foldable; Pantone Coriander / Dark Botanical (leaked)",
+      "other": "Alias: Razr Flex 2027. Motorola confirmed 6 Jan 2027 unveiling; full specs remain leaked."
+    },
+    "seo_title": "Motorola Razr Flex 27 Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Motorola Razr Flex 27 expected price in Pakistan, rumoured/expected specs and launch window (6 January 2027 (CES 2027)). Specs are not confirmed by Motorola unless stated; check DialSpecs for updates.",
+    "description": "Motorola Razr Flex 27 is a coming-soon compact book-style foldable confirmed for unveiling on 6 January 2027 at CES. Leaked specs point to a 6.92-inch 165Hz inner display, 4.97-inch cover screen and Snapdragon 8 Gen 5 Advanced chip, dual 50MP rear cameras and 32MP cover/inner selfie cameras; these details are rumoured until Motorola confirms them. Pakistan launch and PTA status are not announced.",
+    "sources": [
+      "https://www.notebookcheck.net/Motorola-Razr-Flex-27-makes-a-surprising-chipset-choice-with-an-unannounced-Snapdragon-chip.1482241.0.html",
+      "https://www.notebookcheck.net/Motorola-Razr-Flex-27-mini-foldable-appears-in-major-leak-with-huge-LOFIC-camera-sensor.1480049.0.html",
+      "https://www.gadgets360.com/mobiles/news/motorola-razr-flex-27-price-leak-features-expected-launch-report-12492655"
+    ],
+    "confidence": "high",
+    "notes": "Alias Razr Flex 2027. Model XT2761 in certification reports. Price converted from leaked EU/US pricing; no Pakistan price announced.",
+    "display_name": "Motorola Razr Flex 27",
+    "model_short": "Razr Flex 27",
+    "price_range_pkr": [
+      499999,
+      549999
+    ],
+    "price_estimate_pkr": 529999,
+    "has_price": true,
+    "history_trend": "Razr Fold (2026) 8.1in/6,000mAh/80W, SD8 Gen5 -> Flex 27 compact 6.92in/5,000mAh/60W/30W wireless, SD8 Gen5 Advanced (leaked); smaller passport body trades battery for size",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Motorola",
+    "model": "Motorola Razr 27",
+    "slug": "motorola-razr-27",
+    "status": "rumoured",
+    "expected_launch": "January-spring 2027 (expected)",
+    "expected_price_pkr": {
+      "estimate": 259999,
+      "range": "PKR 239,999 - 279,999",
+      "basis": "predicted_from_predecessor",
+      "source": "Predecessor Razr 70 from EUR 869; modest increase assumed"
+    },
+    "predecessor": "Motorola Razr 70",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "6.9-inch OLED inner, 2640 x 1080, 144Hz, HDR10+; 4.0-inch OLED cover, 1272 x 1080, 120Hz (leaked)",
+      "processor": "MediaTek Dimensity 7550X (leaked, unannounced)",
+      "ram_storage": [
+        "8GB/256GB"
+      ],
+      "rear_camera": "Dual 50MP main + 50MP ultrawide (leaked; one report said 13MP ultrawide)",
+      "front_camera": "32MP (leaked)",
+      "battery": "5,000mAh (leaked)",
+      "charging": "45W wired, 15W wireless (leaked)",
+      "os": "Android 17 (leaked)",
+      "network": "5G, Wi-Fi 6E, NFC (FCC filing)",
+      "body": "Flip foldable, ~195g, 14.6mm closed (leaked); IPX8/IPX9 + IP4X (leaked)",
+      "other": "TDRA model XT2765-1 confirms Razr 27 name; aliases Razr 2027 / Razr 80."
+    },
+    "seo_title": "Motorola Razr 27 Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Motorola Razr 27 expected price in Pakistan, rumoured/expected specs and launch window (January-spring 2027 (expected)). Specs are not confirmed by Motorola unless stated; check DialSpecs for updates.",
+    "description": "The Motorola Razr 27 is rumoured for January-spring 2027, succeeding the Razr 70. Its name is confirmed by a TDRA listing (XT2765-1), while the 4-inch 120Hz cover display, Dimensity 7550X chip and 5,000mAh battery are leaked specs, not Motorola-confirmed. Pakistan availability is unknown.",
+    "sources": [
+      "https://www.mymobileindia.com/motorola-razr-27-name-confirmed-via-tdra-listing-key-specs-leaked/",
+      "https://www.notebookcheck.net/Motorola-Razr-2027-full-spec-sheet-leaks-arriving-much-earlier-than-expected-with-key-upgrade.1459124.0.html",
+      "https://smartphones.gadgethacks.com/news/motorola-razr-2027-release-date-leak-specs-vs-fcc-facts/"
+    ],
+    "confidence": "medium",
+    "notes": "Aliases Razr 2027 / Razr 80. Timing conflicts: Jan 2027 leak vs spring/Q2 expectation.",
+    "display_name": "Motorola Razr 27",
+    "model_short": "Razr 27",
+    "price_range_pkr": [
+      239999,
+      279999
+    ],
+    "price_estimate_pkr": 259999,
+    "has_price": true,
+    "history_trend": "Razr 60 D7400X 4,500mAh/30W -> Razr 70 D7450X 4,800mAh/30W, 3.63in cover -> Razr 27 leaked D7550X 5,000mAh/45W/15W wireless, 4.0in 120Hz cover; +200-300mAh/gen, charging step 30W->45W",
+    "priority": "A",
+    "priority_reason": "rumoured + leaked specs + sources"
+  },
+  {
+    "brand": "Motorola",
+    "model": "Motorola Moto G88",
+    "slug": "motorola-moto-g88",
+    "status": "rumoured",
+    "expected_launch": "April-May 2027 (expected)",
+    "expected_price_pkr": {
+      "estimate": 129999,
+      "range": "PKR 119,999 - 144,999",
+      "basis": "predicted_from_predecessor",
+      "source": "Moto G87 debuted EUR 399 in April 2026; similar pricing assumed"
+    },
+    "predecessor": "Motorola Moto G86 / Moto G87 class",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "6.83-inch Extreme AMOLED, 1260 x 2800, 144Hz, up to 7,000 nits, Gorilla Glass 7i (leaked)",
+      "processor": "Qualcomm Snapdragon 6 Gen 5 (leaked)",
+      "ram_storage": [
+        "4GB/128GB",
+        "6GB/128GB",
+        "6GB/256GB"
+      ],
+      "rear_camera": "50MP Sony LYT-710 main, OIS + 8MP ultrawide (leaked)",
+      "front_camera": "50MP (leaked)",
+      "battery": "6,500mAh (leaked)",
+      "charging": "45W TurboPower wired (leaked)",
+      "os": "Android 17 with Hello UI (leaked)",
+      "network": "5G, Wi-Fi 5, Bluetooth 6.0, NFC (leaked)",
+      "body": "164.74 x 76.64 x 8.64mm, 202g; IP66/IP68/IP69, MIL-STD-810H (leaked)",
+      "other": "Pantone Arctic Ice / Dark Olive (leaked). Full sheet leaked by Evan Blass 24 Dec 2026."
+    },
+    "seo_title": "Motorola Moto G88 Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Motorola Moto G88 expected price in Pakistan, rumoured/expected specs and launch window (April-May 2027 (expected)). Specs are not confirmed by Motorola unless stated; check DialSpecs for updates.",
+    "description": "The Motorola Moto G88 is rumoured for April-May 2027. A full spec sheet leaked by Evan Blass on 24 December 2026 lists a 6.83-inch 144Hz AMOLED, Snapdragon 6 Gen 5, 50MP Sony LYT-710 camera and 6,500mAh battery; Motorola has not confirmed these specs, price or Pakistan launch.",
+    "sources": [
+      "https://www.gsmarena.com/moto_g88s_complete_specs_and_colors_revealed_in_new_leak-news-76045.php",
+      "https://www.91mobiles.com/hub/moto-g88-specifications-design-leaked/",
+      "https://themobileindian.com/news/moto-g88-5g-specifications-design-leaked-in-full"
+    ],
+    "confidence": "high",
+    "notes": "Reports say it succeeds Moto G87 (parent listed G86/G77 class).",
+    "display_name": "Motorola Moto G88",
+    "model_short": "Moto G88",
+    "price_range_pkr": [
+      119999,
+      144999
+    ],
+    "price_estimate_pkr": 129999,
+    "has_price": true,
+    "history_trend": "Moto G86 D7300 5,200mAh/30W 50MP LYT-600 -> Moto G87 D6400 (downgrade) 5,200mAh/30W 200MP -> G88 leaked SD6 Gen5 6,500mAh/45W, 6.83in 144Hz, 50MP LYT-710 OIS + 50MP selfie; performance/battery reversal, MP count drops for larger sensor",
+    "priority": "A",
+    "priority_reason": "rumoured + leaked specs + sources"
+  },
+  {
+    "brand": "Honor",
+    "model": "Honor X10 Note",
+    "slug": "honor-x10-note",
+    "status": "announced",
+    "expected_launch": "China pre-orders 25 December 2026; first sales 30 December 2026; Pakistan/global launch not announced",
+    "expected_price_pkr": {
+      "estimate": 101999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "Mobileinto preliminary expected Pakistan price (aggregator, unverified)"
+    },
+    "predecessor": "Honor X9 series (new phablet/tablet line)",
+    "specs_basis": "mixed",
+    "specs": {
+      "display": "7.5-inch LTPS LCD, 1920 x 1080, 120Hz, 16:9, up to 750 nits, 295 PPI (confirmed, China listing)",
+      "processor": "Qualcomm Snapdragon 4 Gen 4 (4nm) (confirmed)",
+      "ram_storage": [
+        "6GB + 128GB",
+        "6GB + 256GB",
+        "8GB + 256GB",
+        "8GB + 512GB"
+      ],
+      "rear_camera": "50MP single rear camera (confirmed)",
+      "front_camera": "5MP front camera (confirmed)",
+      "battery": "9,000mAh (confirmed)",
+      "charging": "45W wired (confirmed)",
+      "os": "MagicOS 11 (reported; Android base to verify on official sheet)",
+      "network": "5G, dual SIM, voice calls (confirmed)",
+      "body": "177 x 101 x 7.9mm, 278g; Obsidian Black, Moonlight White, Lucky Red (confirmed)",
+      "other": "Honor Tablet X10 Note phone-tablet hybrid; stereo speakers with 400% volume mode, NFC, side fingerprint, IP66/IP68/IP69/IP69K, expandable storage (confirmed in China listing reports)"
+    },
+    "seo_title": "Honor X10 Note Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "The Honor X10 Note is a 7.5-inch 5G phone-tablet hybrid launched in China with pre-orders from 25 December 2026 and first sales on 30 December 2026, priced from CNY 1,899 in China. Pakistan availability and price are not announced; the Pakistan figure on this page is an unverified aggregator estimate.",
+    "description": "The Honor X10 Note is a 7.5-inch 5G phone-tablet hybrid launched in China with pre-orders from 25 December 2026 and first sales on 30 December 2026, priced from CNY 1,899 in China. Pakistan availability and price are not announced; the Pakistan figure on this page is an unverified aggregator estimate.",
+    "sources": [
+      "https://www.gsmarena.com/the_honor_tablet_x10_note_is_going_on_sale_before_the_year_ends-news-76063.php",
+      "https://www.notebookcheck.net/Affordable-7-5-inch-Snapdragon-tablet-with-9-000-mAh-battery-and-up-to-512-GB-storage-up-for-pre-order.1488265.0.html",
+      "https://propakistani.pk/2026/12/26/honors-new-pocket-hybrid-packs-a-battery-bigger-than-most-tablets/"
+    ],
+    "confidence": "high",
+    "notes": "Updated 2026-12-29: China pre-orders opened 25 Dec 2026, first sales 30 Dec 2026. China prices CNY 1,899 / 2,099 / 2,399 / 2,799 by variant (subsidy price CNY 1,614.15 China-only). Specs previously marked leaked are now confirmed in listing reports. Pakistan price Rs 101,999 remains an unverified aggregator estimate, NOT announced. Global availability not announced.",
+    "display_name": "Honor X10 Note",
+    "model_short": "X10 Note",
+    "price_range_pkr": [
+      101999,
+      101999
+    ],
+    "price_estimate_pkr": 101999,
+    "has_price": true,
+    "history_trend": "New phablet line (no direct predecessor): Honor X9-series phones 8,300-11,000mAh Si/C -> X10 Note 7.5-inch, 9,000mAh, Snapdragon 4 Gen 4, China sales 30 Dec 2026.",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  },
+  {
+    "brand": "Honor",
+    "model": "Honor Play 11m",
+    "slug": "honor-play-11m",
+    "status": "announced",
+    "expected_launch": "China 20-21 December 2026; Pakistan expected February 2027 (not officially announced)",
+    "expected_price_pkr": {
+      "estimate": 59999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "WhatMobile expected Pakistan price Rs59,999"
+    },
+    "predecessor": "Honor Play 11",
+    "specs_basis": "announced",
+    "specs": {
+      "display": "6.61-inch TFT LCD, 1604 x 720, 120Hz, 1,010 nits peak",
+      "processor": "Qualcomm Snapdragon 4 Gen 4 (4nm), Adreno 613",
+      "ram_storage": [
+        "6GB + 128GB",
+        "8GB + 128GB/256GB",
+        "12GB + 256GB"
+      ],
+      "rear_camera": "13MP rear camera, f/1.8",
+      "front_camera": "5MP front camera",
+      "battery": "7,500mAh",
+      "charging": "45W wired SuperCharge, reverse wired charging",
+      "os": "MagicOS 10 based on Android 16",
+      "network": "5G, dual nano-SIM, Wi-Fi 5, Bluetooth 5.0",
+      "body": "163.9 x 75.9 x 8.29mm, 205g; Aquamarine, Inkstone Black, Floating Gold",
+      "other": "IP64, SGS five-star durability, side fingerprint; China price CNY 2,199 for 6GB/128GB"
+    },
+    "seo_title": "Honor Play 11m Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "The Honor Play 11m was announced in China on 20-21 December 2026 with a 7,500mAh battery, Snapdragon 4 Gen 4 and 6.61-inch 120Hz LCD. A Pakistan launch is expected around February 2027 at an expected price of Rs59,999, but Honor Pakistan has not confirmed it.",
+    "description": "The Honor Play 11m was announced in China on 20-21 December 2026 with a 7,500mAh battery, Snapdragon 4 Gen 4 and 6.61-inch 120Hz LCD. A Pakistan launch is expected around February 2027 at an expected price of Rs59,999, but Honor Pakistan has not confirmed it.",
+    "sources": [
+      "https://www.gsmarena.com/honor_play11m_goes_official_with_a_snapdragon_4_gen_4_chipset_and_7500mah_battery-news-75998.php",
+      "https://propakistani.pk/2026/12/21/honors-six-year-battery-claim-comes-with-a-surprising-price-tag/",
+      "https://x.whatmobile.com.pk/Honor_Play-11m"
+    ],
+    "confidence": "high",
+    "notes": "Announced specs from China listing; Pakistan date/price are expected only.",
+    "display_name": "Honor Play 11m",
+    "model_short": "Play 11m",
+    "price_range_pkr": [
+      59999,
+      59999
+    ],
+    "price_estimate_pkr": 59999,
+    "has_price": true,
+    "history_trend": "Play 11 (budget LCD) -> Play 11m announced: Snapdragon 4 Gen 4, 7,500mAh, 45W, 13MP; official China specs kept unchanged.",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  },
+  {
+    "brand": "Honor",
+    "model": "Honor Magic9 Pro Max",
+    "slug": "honor-magic9-pro-max",
+    "status": "coming_soon",
+    "expected_launch": "UK/Europe January 2027; released in China 28 September 2026; Pakistan not announced",
+    "expected_price_pkr": {
+      "estimate": 312999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "ProPakistani indicative Pakistan price Rs312,999 (no official Pakistan launch)"
+    },
+    "predecessor": "Honor Magic8 Pro",
+    "specs_basis": "announced",
+    "specs": {
+      "display": "6.8-inch LTPO OLED, 1320 x 2868, 1-120Hz, up to 10,000 nits peak, 4320Hz PWM",
+      "processor": "Qualcomm Snapdragon 8 Elite Extreme Gen 6 (2nm) + Honor Imaging Chip H1",
+      "ram_storage": [
+        "12GB + 256GB",
+        "12GB + 512GB",
+        "16GB + 512GB",
+        "16GB + 1TB"
+      ],
+      "rear_camera": "200MP main (f/1.57, OIS, gimbal-level stabilisation) + 200MP periscope telephoto (f/2.6, OIS, 3.5x optical) + 50MP ultrawide, ARRI-tuned",
+      "front_camera": "55MP square-format front camera",
+      "battery": "8,800mAh silicon-carbon (China model)",
+      "charging": "100W wired, 80W wireless SuperCharge",
+      "os": "MagicOS 11 based on Android 17",
+      "network": "5G, dual SIM (region-dependent)",
+      "body": "161.64 x 76.98 x 8.59mm, 233g; IP68/IP69/IP69K; Shadow Black, Glacier Silver, Moss Green",
+      "other": "ARRI LogC3 cinema workflow, 3D ultrasonic in-display fingerprint, IR blaster; China launch price from CNY 6,499"
+    },
+    "seo_title": "Honor Magic9 Pro Max Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "The Honor Magic9 Pro Max is coming soon to the UK and Europe in January 2027 after its 28 September 2026 China release. Its announced specs include dual 200MP ARRI cameras, Snapdragon 8 Elite Extreme Gen 6 and an 8,800mAh battery; the Pakistan price shown is an indicative expected figure, not an off",
+    "description": "The Honor Magic9 Pro Max is coming soon to the UK and Europe in January 2027 after its 28 September 2026 China release. Its announced specs include dual 200MP ARRI cameras, Snapdragon 8 Elite Extreme Gen 6 and an 8,800mAh battery; the Pakistan price shown is an indicative expected figure, not an official launch price.",
+    "sources": [
+      "https://www.honor.com/global/news/honor-magic9-launch/",
+      "https://9to5google.com/2026/09/28/honor-magic-9-pro-max-battery-arri-cameras-official-specs/",
+      "https://www.gizmochina.com/product/honor-magic-9-pro-max/"
+    ],
+    "confidence": "high",
+    "notes": "Specs are the announced China model; global/Pakistan variant battery and bands may differ.",
+    "display_name": "Honor Magic9 Pro Max",
+    "model_short": "Magic9 Pro Max",
+    "price_range_pkr": [
+      312999,
+      312999
+    ],
+    "price_estimate_pkr": 312999,
+    "has_price": true,
+    "history_trend": "Magic7 Pro: SD 8 Elite, 5,850mAh global, 100W/80W -> Magic8 Pro: SD 8 Elite Gen 5, 7,100mAh global, 100W/80W -> Magic9 Pro Max announced: SD 8 Elite Extreme Gen 6 (2nm), 8,800mAh, 100W/80W, dual 200MP ARRI; official specs kept.",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Honor",
+    "model": "Honor Magic9 Lite+",
+    "slug": "honor-magic9-lite-plus",
+    "status": "announced",
+    "expected_launch": "UK January 2027 (listed/sold in Italy from November 2026); Pakistan not announced",
+    "expected_price_pkr": {
+      "estimate": 169999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "Qhaart expected Pakistan price Rs169,999 for 8GB/256GB"
+    },
+    "predecessor": "Honor Magic8 Lite",
+    "specs_basis": "announced",
+    "specs": {
+      "display": "6.8-inch AMOLED, 1280 x 2788, 120Hz, up to 10,000 nits peak reported",
+      "processor": "Qualcomm Snapdragon 6 Gen 5 (4nm)",
+      "ram_storage": [
+        "6GB + 128GB",
+        "8GB + 256GB"
+      ],
+      "rear_camera": "108MP main camera with OIS + 5MP ultrawide (ultrawide reported in listings)",
+      "front_camera": "16MP front camera",
+      "battery": "9,530mAh silicon-carbon (Europe); 11,000mAh on X9e Pro version",
+      "charging": "80W wired, 27W reverse wired",
+      "os": "MagicOS 10 based on Android 16 (MagicOS 11 update window reported)",
+      "network": "5G, dual SIM/eSIM reported, NFC",
+      "body": "162.2 x 77 x 8.1mm, 203g; IP68/IP69/IP69K",
+      "other": "Likely the European rebadge of the Pakistan Honor X9e Pro (11,000mAh version sold in Pakistan/SEA/MEA); Italy retail about EUR 699.90"
+    },
+    "seo_title": "Honor Magic9 Lite+ Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "The Honor Magic9 Lite+ is announced for the UK in January 2027 with a 9,530mAh battery, Snapdragon 6 Gen 5 and 108MP OIS camera, and is already listed in Italy. It is likely a rebadge of the Honor X9e Pro sold in Pakistan with an 11,000mAh battery, so a separate Pakistan launch under this name is no",
+    "description": "The Honor Magic9 Lite+ is announced for the UK in January 2027 with a 9,530mAh battery, Snapdragon 6 Gen 5 and 108MP OIS camera, and is already listed in Italy. It is likely a rebadge of the Honor X9e Pro sold in Pakistan with an 11,000mAh battery, so a separate Pakistan launch under this name is not expected; the price shown is an expected estimate.",
+    "sources": [
+      "https://propakistani.pk/2026/11/26/honor-launches-magic9-lite-with-over-four-days-battery-life/",
+      "https://phoneranked.com/phones/honor/magic9-lite-plus/",
+      "https://qhaart.com/honor-magic9-lite-plus-price-in-pakistan/"
+    ],
+    "confidence": "medium",
+    "notes": "Rebadge note is important for Pakistan readers; OS version reports conflict (MagicOS 10 vs 11).",
+    "display_name": "Honor Magic9 Lite+",
+    "model_short": "Magic9 Lite+",
+    "price_range_pkr": [
+      169999,
+      169999
+    ],
+    "price_estimate_pkr": 169999,
+    "has_price": true,
+    "history_trend": "Magic8 Lite: SD 6 Gen 4, 7,500mAh, 66W -> Magic9 Lite+ announced: SD 6 Gen 5, 9,530mAh EU (11,000mAh X9e Pro twin), 80W, 108MP OIS; official/listing specs kept.",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  },
+  {
+    "brand": "Honor",
+    "model": "Honor X90 Pro Max",
+    "slug": "honor-x90-pro-max",
+    "status": "coming_soon",
+    "expected_launch": "January 2027 in China (reservations open); Pakistan not announced",
+    "expected_price_pkr": {
+      "estimate": 139999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "WhatMobile coming-soon expected Pakistan price Rs139,999"
+    },
+    "predecessor": "Honor X80 Pro Max",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "Rumoured ~6.96-7.0-inch flat 1.5K display, 120Hz reported",
+      "processor": "Expected Qualcomm Snapdragon 6 Gen 6 (projected successor to X80 Pro Max Snapdragon 6 Gen 5; exact chip unconfirmed, n79 support rumoured)",
+      "ram_storage": [
+        "8GB + 256GB (expected)",
+        "12GB + 256GB/512GB (expected)"
+      ],
+      "rear_camera": "Expected 50MP-class main camera (predicted from X80 Pro Max)",
+      "front_camera": "Expected 16MP front camera (projected)",
+      "battery": "Rumoured ~13,500mAh typical (13,300mAh rated in certification)",
+      "charging": "Rumoured 90W wired + reverse wired charging",
+      "os": "Expected MagicOS 11 based on Android 17",
+      "network": "5G (n79 support rumoured)",
+      "body": "Rumoured Phantom Black, Moon Shadow White and a Chinese New Year colour",
+      "other": "Name made official by Honor CEO Li Jian on 16 Dec 2026 with China reservations; no official specs or price published"
+    },
+    "seo_title": "Honor X90 Pro Max Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "The Honor X90 Pro Max is coming soon in China in January 2027; Honor's CEO has officially confirmed the name and opened reservations, but the headline 13,500mAh",
+    "description": "The Honor X90 Pro Max is coming soon in China in January 2027; Honor's CEO has officially confirmed the name and opened reservations, but the headline 13,500mAh battery, 7-inch 1.5K screen and 90W charging are leaked/rumoured only. The Pakistan price is an expected estimate and no Pakistan launch is announced. Revised projection (26 Dec 2026, history-based): Expected Qualcomm Snapdragon 6 Gen 6 (projected successor to X80 Pro Max Snapdragon 6 Gen 5; exact chip unconfirmed, n79 support rumoured); Rumoured ~13,500mAh typical (13,300mAh rated in certification); Rumoured 90W wired + reverse wired charging.",
+    "sources": [
+      "https://thehorizonwire.co.ke/article/honor-x90-pro-max-is-official-its-13500mah-battery-isnt-tech-ish",
+      "https://protechvillage.com/news/honor-x90-pro-max-and-power3-tipped-with-13500-14000-mah-batteries",
+      "https://x2.whatmobile.com.pk/Comingsoon_Honor_Mobiles_Prices"
+    ],
+    "confidence": "medium",
+    "notes": "Official name/reservations only; every spec is a leak. X-series Pro Max line is China-first; Pakistan usually gets X9-series equivalents.",
+    "display_name": "Honor X90 Pro Max",
+    "model_short": "X90 Pro Max",
+    "price_range_pkr": [
+      139999,
+      139999
+    ],
+    "price_estimate_pkr": 139999,
+    "has_price": true,
+    "history_trend": "X80 Pro Max (Jun 2026): SD 6 Gen 5, 11,000mAh, 90W, 50MP -> X90 Pro Max leaked 13,500mAh typical (13,300 rated), 90W -> projected SD 6 Gen 6 successor chip, 50MP main retained.",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Honor",
+    "model": "Honor Power3",
+    "slug": "honor-power3",
+    "status": "coming_soon",
+    "expected_launch": "China reservations from 14 January 2027; launch expected January-February 2027; Pakistan not announced",
+    "expected_price_pkr": {
+      "estimate": null,
+      "range": [
+        119999,
+        139999
+      ],
+      "basis": "predicted_from_predecessor",
+      "source": "Predicted from Honor Power2 class (ProPakistani listing from Rs108,360) plus modest increase; no source Pakistan price"
+    },
+    "predecessor": "Honor Power2",
+    "specs_basis": "mixed",
+    "specs": {
+      "display": "Expected 6.79-inch AMOLED, 1.5K, 120Hz (projected from Power2 6.79-inch 1.5K panel)",
+      "processor": "Expected MediaTek Dimensity 8600 Elite (projected successor to Power2 Dimensity 8500 Elite)",
+      "ram_storage": [
+        "12GB + 256GB (expected)",
+        "12GB + 512GB (expected)"
+      ],
+      "rear_camera": "Expected 50MP main + 5MP ultrawide (predicted from Power2)",
+      "front_camera": "Expected 16MP front camera (predicted)",
+      "battery": "Expected 12,080mAh silicon-carbon (projected from Power2 10,080mAh; 13,500mAh trial-cell leak not assigned here)",
+      "charging": "Expected 80W wired + 27W reverse wired (predicted from Power2)",
+      "os": "Expected MagicOS 11 based on Android 17",
+      "network": "5G, dual SIM expected",
+      "body": "Expected durable outdoor-focused body; Honor calls it a flagship outdoor phone",
+      "other": "Reservations date confirmed by Honor CEO; battery figure is a tipster leak, other specs predicted"
+    },
+    "seo_title": "Honor Power3 Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "The Honor Power3 is coming soon in China with reservations opening 14 January 2027, as the successor to the battery-focused Power2. A roughly 14,000mAh battery",
+    "description": "The Honor Power3 is coming soon in China with reservations opening 14 January 2027, as the successor to the battery-focused Power2. A roughly 14,000mAh battery is rumoured, while the remaining specs and Pakistan price range are expected/predicted and not confirmed. Revised projection (26 Dec 2026, history-based): Expected MediaTek Dimensity 8600 Elite (projected successor to Power2 Dimensity 8500 Elite); Expected 12,080mAh silicon-carbon (projected from Power2 10,080mAh; 13,500mAh trial-cell leak not assigned here); Expected 80W wired + 27W reverse wired (predicted from Power2).",
+    "sources": [
+      "https://en.smartphones24.org/news/816967-honor-x90-pro-max-honor-power3",
+      "https://protechvillage.com/news/honor-x90-pro-max-and-power3-tipped-with-13500-14000-mah-batteries",
+      "https://www.smartprix.com/mobiles/honor-brand?asc=0&sort=battery"
+    ],
+    "confidence": "low",
+    "notes": "Only reservations date/name are official; battery leaked, rest predicted from Power2.",
+    "display_name": "Honor Power3",
+    "model_short": "Power3",
+    "price_range_pkr": [
+      119999,
+      139999
+    ],
+    "price_estimate_pkr": null,
+    "has_price": true,
+    "history_trend": "Power (2025) -> Power2 (Jan 2026): Dimensity 8500 Elite, 10,080mAh, 80W, 6.79-inch 1.5K -> Power3 projected: Dimensity 8600 Elite successor, 12,080mAh, 80W + 27W reverse (13,500mAh trial cell assigned to X90 line, not double-counted here).",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Honor",
+    "model": "Honor Magic V7",
+    "slug": "honor-magic-v7",
+    "status": "coming_soon",
+    "expected_launch": "March 2027 in China (CEO-confirmed window); Pakistan not announced",
+    "expected_price_pkr": {
+      "estimate": null,
+      "range": [
+        399999,
+        449999
+      ],
+      "basis": "predicted_from_predecessor",
+      "source": "Predicted Pakistan range from leaked China starting price CNY 9,999 plus import/tax margin; no source Pakistan price"
+    },
+    "predecessor": "Honor Magic V6",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "Rumoured 7.6-inch inner foldable OLED (14:10) + 5.5-inch cover display; CEO claims virtually zero crease",
+      "processor": "Rumoured Snapdragon 8 Elite Gen 6 (2nm)",
+      "ram_storage": [
+        "12GB + 256GB (expected)",
+        "16GB + 512GB (expected)"
+      ],
+      "rear_camera": "Rumoured 200MP ARRI main camera + 50MP periscope telephoto",
+      "front_camera": "Expected 20MP cover + 20MP inner punch-hole front cameras (projected)",
+      "battery": "Rumoured ~7,000mAh",
+      "charging": "Rumoured 80W wired + 66W wireless",
+      "os": "Expected MagicOS 11 based on Android 17",
+      "network": "5G expected",
+      "body": "Wide passport-style foldable, shorter and broader than Magic V6",
+      "other": "Name 'Magic V7' is rumoured/unconfirmed; March 2027 window and zero-crease claim confirmed by CEO Li Jian"
+    },
+    "seo_title": "Honor Magic V7 Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "The Honor Magic V7 is the rumoured name for Honor's first wide foldable, coming soon in March 2027 in China with a CEO-confirmed zero-crease display claim. Leak",
+    "description": "The Honor Magic V7 is the rumoured name for Honor's first wide foldable, coming soon in March 2027 in China with a CEO-confirmed zero-crease display claim. Leaked specs include a 7.6-inch inner screen, 200MP camera and 7,000mAh battery; the name, specs and Pakistan price range are expected/rumoured, not confirmed. Revised projection (26 Dec 2026, history-based): Rumoured Snapdragon 8 Elite Gen 6 (2nm); Rumoured ~7,000mAh; Rumoured 80W wired + 66W wireless.",
+    "sources": [
+      "https://m.gsmarena.com/honors_first_wide_foldable_set_to_arrive_in_march_2027_with_zerocrease_display-news-75603.php",
+      "https://techmansion.tech/honor-wide-foldable-march-2027-no-crease/",
+      "https://mobile.androidauthority.com/honor-wide-foldable-march-2027-launch-creaseless-display-3738885/"
+    ],
+    "confidence": "medium",
+    "notes": "Launch window/crease claim official; name and all specs leaked.",
+    "display_name": "Honor Magic V7",
+    "model_short": "Magic V7",
+    "price_range_pkr": [
+      399999,
+      449999
+    ],
+    "price_estimate_pkr": null,
+    "has_price": true,
+    "history_trend": "Magic V6: ~6,660mAh global -> Magic V7 leaked: 7.6-inch wide inner + 5.5-inch cover, SD 8 Elite Gen 6 (2nm), ~7,000mAh, 80W/66W, 200MP ARRI + periscope; Mar 2027 window CEO-confirmed, specs leaked.",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Honor",
+    "model": "Honor 600 Elite",
+    "slug": "honor-600-elite",
+    "status": "coming_soon",
+    "expected_launch": "Launched/listed in Latin America September 2026; Pakistan expected December 2026-2027 (not officially announced)",
+    "expected_price_pkr": {
+      "estimate": 98999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "WhatMobile expected Pakistan price Rs98,999"
+    },
+    "predecessor": "Honor 600",
+    "specs_basis": "announced",
+    "specs": {
+      "display": "6.87-inch TFT LCD, 1592 x 720, 120Hz, 1,020 nits HBM",
+      "processor": "Qualcomm Snapdragon 4 Gen 4, Adreno 613",
+      "ram_storage": [
+        "8GB + 256GB"
+      ],
+      "rear_camera": "108MP main camera, f/1.75 + auxiliary lens",
+      "front_camera": "5MP front camera",
+      "battery": "8,100mAh typical (7,900mAh rated) silicon-carbon",
+      "charging": "45W Honor SuperCharge, 7.5W reverse wired",
+      "os": "MagicOS 10.0 based on Android 16",
+      "network": "5G, dual nano-SIM, Wi-Fi, Bluetooth 5.1, 3.5mm jack",
+      "body": "168.3 x 78.5 x 8.3mm, 216g; Desert Gold, Velvet Black, Meteor Silver; IP68/IP69/IP69K",
+      "other": "SGS drop resistance, dual speakers with 400% volume, side fingerprint"
+    },
+    "seo_title": "Honor 600 Elite Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "The Honor 600 Elite launched in Latin America in September 2026 with an 8,100mAh battery, Snapdragon 4 Gen 4, 108MP camera and IP69K durability. A Pakistan launch is expected around December 2026 to 2027 at an expected price of Rs98,999, but Honor Pakistan has not confirmed it.",
+    "description": "The Honor 600 Elite launched in Latin America in September 2026 with an 8,100mAh battery, Snapdragon 4 Gen 4, 108MP camera and IP69K durability. A Pakistan launch is expected around December 2026 to 2027 at an expected price of Rs98,999, but Honor Pakistan has not confirmed it.",
+    "sources": [
+      "https://www.gizmochina.com/2026/09/20/honor-600-elite-5g-launched-price-specifications/",
+      "https://propakistani.pk/2026/09/21/honor-600-elite-packs-5g-and-ai-features-into-a-rugged-build/",
+      "https://x2.whatmobile.com.pk/Comingsoon_Honor_Mobiles_Prices"
+    ],
+    "confidence": "high",
+    "notes": "Announced LATAM specs; Pakistan date/price expected only.",
+    "display_name": "Honor 600 Elite",
+    "model_short": "600 Elite",
+    "price_range_pkr": [
+      98999,
+      98999
+    ],
+    "price_estimate_pkr": 98999,
+    "has_price": true,
+    "history_trend": "Honor 600 (SD 7 Gen 4, 7,000mAh) vs 600 Elite LATAM announced: SD 4 Gen 4, 8,100mAh, 45W, 108MP, 6.87-inch LCD; announced specs kept, Elite here is a budget variant, not above the 600.",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Honor",
+    "model": "Honor X8e",
+    "slug": "honor-x8e",
+    "status": "coming_soon",
+    "expected_launch": "December 2026 listings; Pakistan launch expected December 2026 (aggregator only, unconfirmed)",
+    "expected_price_pkr": {
+      "estimate": 111999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "WhatMobile expected Pakistan price Rs111,999 (aggregator estimate)"
+    },
+    "predecessor": "Honor X8d class",
+    "specs_basis": "mixed",
+    "specs": {
+      "display": "6.87-inch TFT LCD, 720 x 1592, 120Hz, 1,020 nits HBM (aggregator listing)",
+      "processor": "Qualcomm Snapdragon 685 (6nm) (aggregator listing)",
+      "ram_storage": [
+        "6GB + 256GB"
+      ],
+      "rear_camera": "108MP main camera, f/1.8 + auxiliary lens (aggregator listing)",
+      "front_camera": "5MP front camera (aggregator listing)",
+      "battery": "7,700mAh (aggregator listing)",
+      "charging": "45W wired, 5W reverse wired (aggregator listing)",
+      "os": "MagicOS 10 based on Android 16 (aggregator listing)",
+      "network": "4G LTE (no 5G in listings), dual SIM",
+      "body": "168.3 x 78.5 x 8.3mm, 218g; Sunrise Orange, Desert Gold, Velvet Black reported",
+      "other": "Listings say same hardware as X7e Plus 4G / Azerbaijan-market X8e; regional variants differ"
+    },
+    "seo_title": "Honor X8e Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "The Honor X8e is listed as coming soon in December 2026 with an expected Pakistan price of Rs111,999, based only on aggregator listings showing a 6.87-inch 120Hz LCD, Snapdragon 685 and 7,700mAh battery. These specs are low-confidence and no official Pakistan launch is confirmed.",
+    "description": "The Honor X8e is listed as coming soon in December 2026 with an expected Pakistan price of Rs111,999, based only on aggregator listings showing a 6.87-inch 120Hz LCD, Snapdragon 685 and 7,700mAh battery. These specs are low-confidence and no official Pakistan launch is confirmed.",
+    "sources": [
+      "https://x.whatmobile.com.pk/Honor_X8e",
+      "https://propakistani.pk/price/honor-x8e/"
+    ],
+    "confidence": "low",
+    "notes": "Aggregator-only evidence; regional X8e variants conflict on price/specs. Verify before publishing as fact.",
+    "display_name": "Honor X8e",
+    "model_short": "X8e",
+    "price_range_pkr": [
+      111999,
+      111999
+    ],
+    "price_estimate_pkr": 111999,
+    "has_price": true,
+    "history_trend": "X8d class -> X8e aggregator listing: SD 685, 7,700mAh, 45W, 108MP; aggregator-only, SD 685 is an old 6nm chip so treat as unverified, specs kept as listed.",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Huawei",
+    "model": "Huawei nova 17 View",
+    "slug": "huawei-nova-17-view",
+    "status": "rumoured",
+    "expected_launch": "5 January 2027 (China, rumoured)",
+    "expected_price_pkr": {
+      "estimate": 185000,
+      "range": "PKR 170,000–210,000",
+      "basis": "predicted_from_predecessor",
+      "source": "Predicted from nova 16 Pro-class positioning plus import margin; no leaked price found; PTA separate"
+    },
+    "predecessor": "Huawei nova 16 Pro class (wide model)",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "Leaked: 6.39-inch wide LTPS/OLED, 16:9.5 aspect, flat, narrow bezels, punch-hole",
+      "processor": "Leaked/conflicting: Kirin 9015S (latest) vs Kirin 8030 (earlier)",
+      "ram_storage": [
+        "12GB/256GB (reported)",
+        "12GB/512GB (reported)"
+      ],
+      "rear_camera": "Leaked: triple rear camera, rumoured 200MP main + 50MP ultrawide + 50MP periscope telephoto, multispectral sensors",
+      "front_camera": "Expected: 50MP-class selfie (unconfirmed)",
+      "battery": "Leaked 7,000-7,800mAh; projected 7,500mAh",
+      "charging": "Rumoured: 66W wired, 50W wireless",
+      "os": "Expected HarmonyOS 7 (China); no Google services on China/import units",
+      "network": "Expected: 5G, dual SIM",
+      "body": "Leaked: metal frame, side fingerprint, red/black/white reported; flat wide-screen (non-folding) design officially teased",
+      "other": "Expected: NFC, stereo speakers, satellite messaging (China)"
+    },
+    "seo_title": "Huawei nova 17 View Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Rumoured wide-screen nova, officially teased in design ahead of a tipped 5 January 2027 China launch, with reservations reported in China. It takes the nova 16",
+    "description": "Rumoured wide-screen nova, officially teased in design ahead of a tipped 5 January 2027 China launch, with reservations reported in China. It takes the nova 16 Pro-class slot in a wider 16:9.5 format; chip and battery leaks conflict. Pakistan: import/expected only as of 24 Dec 2026 — no official Pakistan launch is claimed or expected to be assumed; any Pakistan price is an unofficial import estimate and PTA approval/tax is separate and must be verified on the exact IMEI. Huawei phones do not come with Google services / Google Play preinstalled; HarmonyOS (China) or EMUI (global, where offered) with AppGallery is expected instead. Revised projection (26 Dec 2026, history-based): Leaked/conflicting: Kirin 9015S (latest) vs Kirin 8030 (earlier); Leaked 7,000-7,800mAh; projected 7,500mAh; Rumoured: 66W wired, 50W wireless.",
+    "sources": [
+      "https://www.notebookcheck.net/Huawei-reveals-new-wide-screen-smartphone-with-triple-cameras-and-up-to-512-GB-storage.1487743.0.html",
+      "https://www.igeekphone.com/product/huawei-nova-17-view/",
+      "https://teknorest.com.tr/en/d-2026-12-24-huawei-nova-17-models-tipped-for-jan-2027-with-10000-mah-se-battery/"
+    ],
+    "confidence": "medium",
+    "notes": "Design/reservations reported; full specs and price unconfirmed. Pakistan: import/expected only as of 24 Dec 2026 — no official Pakistan launch is claimed or expected to be assumed; any Pakistan price is an unofficial import estimate and PTA approval/tax is separate and must be verified on the exact IMEI. Huawei phones do not come with Google services / Google Play preinstalled; HarmonyOS (China) or EMUI (global, where offered) with AppGallery is expected instead.",
+    "display_name": "Huawei nova 17 View",
+    "model_short": "nova 17 View",
+    "price_range_pkr": [
+      170000,
+      210000
+    ],
+    "price_estimate_pkr": 185000,
+    "has_price": true,
+    "history_trend": "nova 16 Pro: Kirin 9010S, 200MP + 50MP UW + 50MP periscope, 7,000mAh, 100W -> nova 17 View leaked wide 6.39-inch 16:9.5, Kirin 9015S vs 8030 conflict, 7,000-7,800mAh, 200MP triple; projected 7,500mAh, HarmonyOS 7. Import/no-Google caveat kept.",
+    "priority": "A",
+    "priority_reason": "rumoured + leaked specs + sources"
+  },
+  {
+    "brand": "Nothing",
+    "model": "Nothing Phone (4c)",
+    "slug": "nothing-phone-4c",
+    "status": "launched_india",
+    "expected_launch": "Launched 28 December 2026 (India); on sale 8 January 2027. Pakistan launch/price not announced",
+    "expected_price_pkr": {
+      "estimate": 79999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "Predicted Pakistan import estimate from India under-Rs25,000 hint (Gadgets360); no PK price announced"
+    },
+    "predecessor": "Nothing Phone (4b)",
+    "specs_basis": "official_launched_india",
+    "specs": {
+      "display": "6.67-inch HD+ (720 x 1600) LCD, 120Hz, 240Hz touch sampling, up to 550 nits peak",
+      "processor": "MediaTek Dimensity 6300",
+      "ram_storage": [
+        "4GB/128GB"
+      ],
+      "rear_camera": "50MP main (f/1.8, autofocus) + 5MP ultrawide (115-degree field of view)",
+      "front_camera": "8MP",
+      "battery": "5,200mAh",
+      "charging": "18W wired, 7.5W reverse wired (one launch report says 33W - verify against Nothing official sheet before publishing charging)",
+      "os": "Nothing OS 4.1 / Android 16 (some reports say 4.1c); 2 years OS upgrades + 4 years security updates",
+      "network": "5G, dual-SIM",
+      "body": "166 x 76.6 x 8.2mm, about 186g; Black, White, Blue; no Glyph lights",
+      "other": "IP rating reports conflict (IP52 vs IP54) - verify before publishing; microSD expansion up to 2TB"
+    },
+    "seo_title": "Nothing Phone (4c) Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Nothing Phone (4c) launched in India on 28 December 2026 at Rs 23,999 (4GB/128GB), on sale 8 January 2027. Confirmed specs: 6.67-inch HD+ 120Hz LCD, Dimensity 6300, 50MP + 5MP rear cameras, 8MP front, 5,200mAh battery. Pakistan availability and price are not announced; the Pakistan figure on this page is an estimate.",
+    "description": "The Nothing Phone (4c) launched in India on 28 December 2026 as Nothing's entry-level c-series model, priced at Rs 23,999 for 4GB/128GB and on sale from 8 January 2027. Pakistan availability and price remain unannounced.",
+    "sources": [
+      "https://www.gadgets360.com/mobiles/news/nothing-phone-4c-price-in-india-launch-sale-date-specifications-features-12520367",
+      "https://www.thehindu.com/sci-tech/technology/gadgets/nothing-phone-4c-launched-for-under-25k-buyers-in-india/article71864270.ece",
+      "https://www.91mobiles.com/hub/nothing-phone-4c-launched-india-price-specifications-sale/"
+    ],
+    "confidence": "high",
+    "notes": "Launch 28 Dec 2026 resolved leaked conflicts: LCD (not AMOLED), 5MP ultrawide (not 8MP), 8MP front (not 12MP), 5,200mAh. Remaining conflicts to verify on Nothing official sheet: charging 18W (most reports) vs 33W (one report), IP52 vs IP54, Nothing OS 4.1 vs 4.1c. Pakistan Rs79,999 remains a labelled estimate only.",
+    "display_name": "Nothing Phone (4c)",
+    "model_short": "Phone (4c)",
+    "price_range_pkr": [
+      79999,
+      79999
+    ],
+    "price_estimate_pkr": 79999,
+    "has_price": true,
+    "history_trend": "Phone (4a) Mar 2026: SD 7s Gen 4, 6.78\" AMOLED 120Hz, 5,080mAh (5,400 India), 50W, Glyph Bar -> Phone (4b) Jul 2026: SD 6 Gen 4, 6.77\" AMOLED 120Hz, 5,200mAh (6,000 India), 33W, cut-down Glyph Bar -> Phone (4c) Dec 2026: leaked Dimensity 6300, HD+ LCD, 5,000-5,200mAh, no Glyph at all (cost ladder: transparent -> visor -> opaque)",
+    "india_price_inr": 23999,
+    "india_launch_offer_inr": 21999,
+    "priority": "A",
+    "priority_reason": "status=launched_india"
+  },
+  {
+    "brand": "HMD",
+    "model": "HMD Solo 2",
+    "slug": "hmd-solo-2",
+    "status": "coming_soon",
+    "expected_launch": "February 2027 (leaked)",
+    "expected_price_pkr": {
+      "estimate": null,
+      "range": "Rs 44,999-54,999",
+      "basis": "predicted_from_predecessor",
+      "source": "Predicted from predecessor Pakistan/import pricing plus modest increase; not official"
+    },
+    "predecessor": "HMD Pulse / new Solo line",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "Leaked: flat punch-hole display, size unconfirmed",
+      "processor": "Leaked: Unisoc T7250",
+      "ram_storage": [
+        "8GB/128GB"
+      ],
+      "rear_camera": "Leaked: 48MP + 2MP",
+      "front_camera": "Leaked: 13MP",
+      "battery": "Leaked: 7,000mAh",
+      "charging": "Expected: 18W wired (unreported; HMD budget range is 10-33W, 7,000mAh cell argues against 10W)",
+      "os": "Leaked: Android 16",
+      "network": "4G LTE (T7250)",
+      "body": "Leaked: orange/black, notification LED ring, repairable design expected",
+      "other": "Alias HMD G55 TA-1771 in settings"
+    },
+    "seo_title": "HMD Solo 2 Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "HMD Solo 2 expected price in Pakistan, rumoured/expected specs and launch date. The HMD Solo 2 (also shown as HMD G55) is leaked for February 2027 with a 7,000mAh battery. Specs are leaked, not announced by HMD; Pakistan price is predicted.",
+    "description": "The HMD Solo 2 (also shown as HMD G55) is leaked for February 2027 with a 7,000mAh battery. Specs are leaked, not announced by HMD; Pakistan price is predicted.",
+    "sources": [
+      "https://www.notebookcheck.net/HMD-Solo-2-specs-and-launch-timeline-leak-with-new-orange-color-variant.1481919.0.html",
+      "https://thehorizonwire.co.ke/article/hmd-solo-2-leak-7000mah-battery-settings-say-hmd-g55"
+    ],
+    "confidence": "high",
+    "notes": "Carry both Solo 2 and G55 names; original Solo never shipped.",
+    "display_name": "HMD Solo 2",
+    "model_short": "Solo 2",
+    "price_range_pkr": [
+      44999,
+      54999
+    ],
+    "price_estimate_pkr": null,
+    "has_price": true,
+    "history_trend": "HMD Pulse line 2024: Unisoc T606, 6.56\" HD+ 90Hz, 5,000mAh replaceable, 10-20W -> Solo 2 leaked Feb 2027: Unisoc T7250, 48MP+2MP, 13MP front, 7,000mAh (big-battery jump is the headline, as on Vibe 2 Pro 6,000mAh)",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "HMD",
+    "model": "HMD XR30",
+    "slug": "hmd-xr30",
+    "status": "rumoured",
+    "expected_launch": "Early 2027 (expected)",
+    "expected_price_pkr": {
+      "estimate": null,
+      "range": "Rs 119,999-139,999",
+      "basis": "predicted_from_predecessor",
+      "source": "Predicted from predecessor Pakistan/import pricing plus modest increase; not official"
+    },
+    "predecessor": "HMD XR21",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "Leaked: 6.58-inch IPS LCD FHD+, 120Hz, Gorilla Glass Armor 2",
+      "processor": "Leaked: Snapdragon 6s Gen 4",
+      "ram_storage": [
+        "8GB/256GB"
+      ],
+      "rear_camera": "Leaked: 50MP + 13MP ultrawide",
+      "front_camera": "Leaked: 16MP",
+      "battery": "Leaked: 6,200mAh",
+      "charging": "Leaked: 33W wired, 15W wireless, 10W reverse wired",
+      "os": "Leaked: Android 17",
+      "network": "5G",
+      "body": "Leaked: stainless frame, poly-composite/recycled sea plastic, IP68/IP69K, MIL-STD-810H",
+      "other": "Leaked: NFC, Bluetooth 5.3, side fingerprint, lanyard hole"
+    },
+    "seo_title": "HMD XR30 Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "HMD XR30 expected price in Pakistan, rumoured/expected specs and launch date. The HMD XR30 is a rumoured rugged phone with detailed leaked specs. Nothing is confirmed by HMD; Pakistan price is predicted.",
+    "description": "The HMD XR30 is a rumoured rugged phone with detailed leaked specs. Nothing is confirmed by HMD; Pakistan price is predicted.",
+    "sources": [
+      "https://www.notebookcheck.net/HMD-XR30-leak-reveals-specs-of-new-rugged-smartphone-with-wireless-charging.1470087.0.html",
+      "https://www.gadgets360.com/mobiles/news/hmd-xr30-rugged-design-hardware-specifications-images-leaked-12437914"
+    ],
+    "confidence": "medium",
+    "notes": "XR22 may be same project renamed; do not create XR22 page until separated.",
+    "display_name": "HMD XR30",
+    "model_short": "XR30",
+    "price_range_pkr": [
+      119999,
+      139999
+    ],
+    "price_estimate_pkr": null,
+    "has_price": true,
+    "history_trend": "Nokia XR20/XR21 line: XR21 May 2024: SD 695, 6.49\" FHD+ IPS 120Hz, 64MP+8MP, 4,800mAh, 33W, IP68/IP69K, MIL-STD-810H -> XR30 leaked early 2027: SD 6s Gen 4, 6,200mAh, wireless added",
+    "priority": "A",
+    "priority_reason": "rumoured + leaked specs + sources"
+  },
+  {
+    "brand": "HMD",
+    "model": "HMD Ivalo",
+    "slug": "hmd-ivalo",
+    "status": "coming_soon",
+    "expected_launch": "2027 (expected)",
+    "expected_price_pkr": {
+      "estimate": null,
+      "range": "Rs 149,999-179,999",
+      "basis": "predicted_from_predecessor",
+      "source": "Predicted from predecessor Pakistan/import pricing plus modest increase; not official"
+    },
+    "predecessor": "HMD Ivalo XE",
+    "specs_basis": "predicted_from_predecessor",
+    "specs": {
+      "display": "Expected: 6.32-inch IPS, 120Hz, Gorilla Glass Victus 2 class",
+      "processor": "Expected: Qualcomm Dragonwing Q-series successor to Ivalo XE's Q-6690 (enterprise chip, not consumer Snapdragon 7)",
+      "ram_storage": [
+        "12GB/256GB"
+      ],
+      "rear_camera": "Expected: 50MP + 50MP ultrawide",
+      "front_camera": "Expected: 32MP",
+      "battery": "Expected: 4,500-5,000mAh (Ivalo XE is 4,500mAh; 5,500mAh has no rugged-line precedent)",
+      "charging": "Expected: 33W wired (XR21 level; Ivalo XE charging unreported)",
+      "os": "Expected: Android 16, enterprise management",
+      "network": "5G",
+      "body": "Expected: IP68/IP69K secure body",
+      "other": "Enterprise-focused expected model"
+    },
+    "seo_title": "HMD Ivalo Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "HMD Ivalo expected price in Pakistan, rumoured/expected specs and launch date. The HMD Ivalo is expected for 2027. Specs are predicted from the HMD Ivalo XE with a reasonable upgrade and are not confirmed by HMD; Pakistan price is predicted.",
+    "description": "The HMD Ivalo is expected for 2027. Specs are predicted from the HMD Ivalo XE with a reasonable upgrade and are not confirmed by HMD; Pakistan price is predicted.",
+    "sources": [
+      "https://www.hmdsecure.com/news/hmd-secure-continues-expansion"
+    ],
+    "confidence": "medium",
+    "notes": "Secure/enterprise roadmap name; low PK consumer relevance.",
+    "display_name": "HMD Ivalo",
+    "model_short": "Ivalo",
+    "price_range_pkr": [
+      149999,
+      179999
+    ],
+    "price_estimate_pkr": null,
+    "has_price": true,
+    "history_trend": "HMD XR21: SD 695, 4,800mAh, IP68/IP69K -> HMD Ivalo XE Sep 2025/Q1 2026: Qualcomm Dragonwing Q-6690, 6.32\" IPS 120Hz, 12GB/256GB, 50MP+50MP ultrawide, 4,500mAh, IP68/IP69K, MIL-STD-810H, enterprise -> Ivalo 2027E: Dragonwing successor, small battery retained",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Nubia",
+    "model": "Nubia Z90",
+    "slug": "nubia-z90",
+    "status": "coming_soon",
+    "expected_launch": "14 January 2027 global (tipped)",
+    "expected_price_pkr": {
+      "estimate": 219999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "MobileMall expected Pakistan price Rs219,999"
+    },
+    "predecessor": "Nubia Z80 Ultra",
+    "specs_basis": "leaked",
+    "specs": {
+      "display": "Leaked: 6.78-inch 1.5K LTPO OLED, 144Hz, 4,500 nits peak",
+      "processor": "Leaked: Snapdragon 8 Elite Gen 5 (same gen as Z80 Ultra/RedMagic 11 Pro, one gen below 12 Pro Extreme Gen 6)",
+      "ram_storage": [
+        "12GB/512GB",
+        "16GB/512GB"
+      ],
+      "rear_camera": "Leaked: 200MP OIS + 50MP ultrawide + 64MP periscope 3x (jump from Z80 Ultra 50MP 35mm main; periscope carried over)",
+      "front_camera": "Leaked: 32MP punch-hole (breaks Z60/Z70/Z80 Ultra 12-16MP under-display pattern - verify)",
+      "battery": "Leaked: 7,100mAh Si/C (slightly below Z80 Ultra 7,200mAh, consistent with thinner 7.62mm body)",
+      "charging": "Leaked: 80W wired + 50W wireless (China NaviX Ultra reportedly 90W; Z80 Ultra was 90W+80W)",
+      "os": "Expected: Android 17, Nebula AIOS/MyOS",
+      "network": "5G",
+      "body": "Leaked: 7.62mm, 208g, IP68/IP69",
+      "other": "Global version of China NaviX Ultra; PK launch unconfirmed"
+    },
+    "seo_title": "Nubia Z90 Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Nubia Z90 expected price in Pakistan, rumoured/expected specs and launch date. The Nubia Z90 is tipped to launch globally on 14 January 2027 with leaked flagship specs. Pakistan launch and price are expected/unconfirmed.",
+    "description": "The Nubia Z90 is tipped to launch globally on 14 January 2027 with leaked flagship specs. Pakistan launch and price are expected/unconfirmed.",
+    "sources": [
+      "https://www.notebookcheck.net/Nubia-Z90-to-launch-soon-with-200-MP-camera-7-100-mAh-battery-and-Snapdragon-8-Elite-Gen-5.1480797.0.html",
+      "https://mobilemall.pk/nubia-z90-5g-price-in-pakistan"
+    ],
+    "confidence": "high",
+    "notes": "Wired charging 80W vs China 90W conflict.",
+    "display_name": "Nubia Z90",
+    "model_short": "Z90",
+    "price_range_pkr": [
+      219999,
+      219999
+    ],
+    "price_estimate_pkr": 219999,
+    "has_price": true,
+    "history_trend": "Z60 Ultra SD 8 Gen 3, 6,000mAh/80W, 12MP under-display -> Z70 Ultra SD 8 Elite, 6,150mAh Si/C/80W, 50MP variable-aperture 35mm+50MP UW+64MP periscope 2.7x, 16MP under-display -> Z80 Ultra SD 8 Elite Gen 5, 7,200mAh Si/C, 90W+80W wireless, same 50+50+64MP triple, 16MP under-display -> Z90 leaked",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "ZTE",
+    "model": "ZTE Blade V80 Design",
+    "slug": "zte-blade-v80-design",
+    "status": "coming_soon",
+    "expected_launch": "Pakistan pending (global Nov 2025)",
+    "expected_price_pkr": {
+      "estimate": 39999,
+      "range": null,
+      "basis": "source_estimate",
+      "source": "WhatMobile expected Pakistan price Rs39,999 (stale, Feb 2026)"
+    },
+    "predecessor": "ZTE Blade V70 Design",
+    "specs_basis": "announced",
+    "specs": {
+      "display": "Announced: 6.75-inch IPS LCD, 900x1940, 120Hz, 1,000 nits",
+      "processor": "Announced: Unisoc T7280",
+      "ram_storage": [
+        "8GB/256GB"
+      ],
+      "rear_camera": "Announced: 50MP + auxiliary lenses",
+      "front_camera": "Announced: 16MP",
+      "battery": "Announced: 5,000mAh",
+      "charging": "Announced: 22.5W wired, 10W reverse wired",
+      "os": "Announced: Android 16",
+      "network": "4G LTE",
+      "body": "Announced: 166x79x7.7mm, 191g, IP64",
+      "other": "PK launch stale; may be overtaken by nubia V80 Pro/Max"
+    },
+    "seo_title": "ZTE Blade V80 Design Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "ZTE Blade V80 Design expected price in Pakistan, rumoured/expected specs and launch date. The ZTE Blade V80 Design is announced globally but its Pakistan launch is still pending/stale. Specs are announced; Pakistan price is an expected estimate, not official.",
+    "description": "The ZTE Blade V80 Design is announced globally but its Pakistan launch is still pending/stale. Specs are announced; Pakistan price is an expected estimate, not official.",
+    "sources": [
+      "https://www.justmobile.com.pk/phone/zte-blade-v80-design/",
+      "https://www.notebookcheck.net/Nubia-V80-Design-New-entry-level-smartphone-now-official-with-120-Hz-display-and-5-000-mAh-battery.1162184.0.html"
+    ],
+    "confidence": "high",
+    "notes": "Flag staleness before publish; check PK availability.",
+    "display_name": "ZTE Blade V80 Design",
+    "model_short": "Blade V80 Design",
+    "price_range_pkr": [
+      39999,
+      39999
+    ],
+    "price_estimate_pkr": 39999,
+    "has_price": true,
+    "history_trend": "ZTE Blade V70 Design -> Blade V80 Design Nov 2025 (announced): Unisoc T7280, 6.75\" IPS 120Hz 900x1940, 8GB/256GB, 50MP+aux, 16MP front, 5,000mAh, 22.5W, IP64",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Nubia",
+    "model": "Nubia A76 4G",
+    "slug": "nubia-a76-4g",
+    "status": "announced",
+    "expected_launch": "Announced Oct-Nov 2026 global; Pakistan unknown",
+    "expected_price_pkr": {
+      "estimate": null,
+      "range": "Rs 29,999-37,999",
+      "basis": "predicted_from_predecessor",
+      "source": "Predicted from predecessor Pakistan/import pricing plus modest increase; not official"
+    },
+    "predecessor": "Nubia A76 4G (earlier 2026 version)",
+    "specs_basis": "mixed",
+    "specs": {
+      "display": "Reported: larger 90Hz display (exact size verify)",
+      "processor": "Expected: Unisoc T7250 class",
+      "ram_storage": [
+        "6GB/128GB",
+        "8GB/128GB"
+      ],
+      "rear_camera": "Expected: 50MP main",
+      "front_camera": "Expected: 8MP",
+      "battery": "Expected: 5,000mAh",
+      "charging": "Reported: 22.5W wired",
+      "os": "Expected: Android 16",
+      "network": "4G LTE",
+      "body": "Expected: budget body",
+      "other": "Second different phone reusing A76 name; disambiguate"
+    },
+    "seo_title": "Nubia A76 4G Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "Nubia A76 4G expected price in Pakistan, rumoured/expected specs and launch date. The Nubia A76 4G (October 2026 version) is a second, different phone reusing the A76 name with a 90Hz display and 22.5W charging reported. Pakistan launch/price is unconfirmed and predicted.",
+    "description": "The Nubia A76 4G (October 2026 version) is a second, different phone reusing the A76 name with a 90Hz display and 22.5W charging reported. Pakistan launch/price is unconfirmed and predicted.",
+    "sources": [
+      "https://propakistani.pk/2026/10/22/nubia-quietly-relaunches-a-second-a76-4g-with-better-specs/"
+    ],
+    "confidence": "medium",
+    "notes": "Verify exact specs before publish due to name reuse.",
+    "display_name": "Nubia A76 4G",
+    "model_short": "A76 4G",
+    "price_range_pkr": [
+      29999,
+      37999
+    ],
+    "price_estimate_pkr": null,
+    "has_price": true,
+    "history_trend": "A-series budget 4G: earlier 2026 nubia A76 4G (Unisoc T7250-class, 5,000mAh/22.5W class) -> second different phone reusing A76 name announced Oct-Nov 2026; announced specs kept as-is pending exact-spec verification, disambiguate before publish",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  },
+  {
+    "brand": "Tecno",
+    "confidence": "high",
+    "description": "The Tecno Pova 8 Pro 5G was announced globally in August 2026 with confirmed specifications including a 144Hz AMOLED display, gaming graphics chip and 6,500mAh battery. Its Pakistan launch and official local price are still unconfirmed, so the Rs 83,999 figure is an estimate only.",
+    "expected_launch": "Announced globally August 2026; Pakistan launch unconfirmed",
+    "expected_price_pkr": {
+      "basis": "source_estimate",
+      "estimate": 83999,
+      "range": null,
+      "source": "http://zeromobiles.pk/phone/tecno-pova-8-pro-5g/8gb-256gb/"
+    },
+    "model": "Tecno Pova 8 Pro 5G",
+    "notes": "Specs are announced/confirmed globally (high confidence); Pakistan availability, PTA status and local price remain unconfirmed. Global unveiling dates differ slightly by source (July 22 vs mid-August 2026).",
+    "predecessor": "Tecno Pova 7 Pro / Pova 8",
+    "seo_description": "Tecno Pova 8 Pro 5G is announced globally with a 144Hz 1.5K AMOLED, Dimensity 7400 Ultimate and 6,500mAh battery. Expected Pakistan price Rs 83,999; PK launch unconfirmed.",
+    "seo_title": "Tecno Pova 8 Pro 5G Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "slug": "tecno-pova-8-pro-5g",
+    "sources": [
+      "https://propakistani.pk/2026/08/15/tecno-pova-8-pro-brings-active-matrix-display-and-dedicated-gaming-chip/",
+      "https://m.gsmarena.com/tecno_pova_8_pro_features_price_sale_date-news-74160.php",
+      "http://zeromobiles.pk/phone/tecno-pova-8-pro-5g/8gb-256gb/"
+    ],
+    "specs": {
+      "battery": "6,500mAh",
+      "body": "162.48 x 77.27 x 7.39mm, 189g, IP66/IP68/IP69/IP69K, Interstellar Spaceship design",
+      "charging": "45W wired, bypass charging, 10W reverse wired",
+      "display": "6.78-inch HyperLux AMOLED, 2644 x 1208 (1.5K), 144Hz, 4,500 nits peak, Gorilla Glass 7i",
+      "front_camera": "13MP",
+      "network": "5G, Wi-Fi 6, Bluetooth 5.4, NFC",
+      "os": "Android 16 with HiOS 16 (2 OS upgrades, 3 years security updates promised)",
+      "other": "In-display fingerprint, 5,000mm2 vapour chamber, IR blaster, stereo speakers with Dolby Atmos",
+      "processor": "MediaTek Dimensity 7400 Ultimate 5G (4nm) with Tecno P1 gaming graphics chip",
+      "ram_storage": [
+        "8GB RAM + 256GB storage",
+        "12GB RAM + 256GB storage",
+        "12GB RAM + 512GB storage"
+      ],
+      "rear_camera": "50MP Sony LYTIA 700C main with OIS + 8MP ultrawide; Alive Matrix mini-LED rear display"
+    },
+    "specs_basis": "announced",
+    "status": "announced",
+    "display_name": "Tecno Pova 8 Pro 5G",
+    "model_short": "Pova 8 Pro 5G",
+    "price_range_pkr": [
+      83999,
+      83999
+    ],
+    "price_estimate_pkr": 83999,
+    "has_price": true,
+    "history_trend": "Pova 6 Pro approx Dimensity 7050 and 6,000mAh and 70W -> Pova 7 Pro approx Dimensity 7300 Ultimate and 6,000mAh and 45W (approx) -> Pova 8 Pro 5G announced Dimensity 7400 Ultimate and 6,500mAh and 45W; Dimensity 7300 to 7400 step, battery rises to 6,500mAh, announced specs left untouched in this pass.",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  },
+  {
+    "brand": "Itel",
+    "confidence": "high",
+    "description": "The Itel A300x is an entry-level 4G phone announced globally on 9 December 2026, following the A300 Plus. Its headline feature is UltraLink, which allows calls and messages between compatible devices without cellular coverage or Wi-Fi. Pakistan availability and official local pricing had not been confirmed as of 24 December 2026, so the Rs 36,000 figure is only a conversion estimate.",
+    "expected_launch": "Announced globally 9 December 2026; Pakistan launch unconfirmed",
+    "expected_price_pkr": {
+      "basis": "source_estimate",
+      "estimate": 36000,
+      "range": "Rs 35,999 - Rs 37,000",
+      "source": "Conversion estimate from global pricing (about EUR 120 / USD 130) reported by GSMArena and ProPakistani; no official Pakistan price announced"
+    },
+    "model": "Itel A300x",
+    "notes": "Global specs are announced/reported consistently; Pakistan launch and price remain unconfirmed. Some Pakistani listings present Rs 35,999-36,082 as if available, but stronger reporting says no official Pakistan price or launch date yet - do not present the estimate as an official PTA price. RELEVANCE PASS 26Dec2026: announced/official specs left exactly unchanged; history_trend added only.",
+    "predecessor": "Itel A300 Plus",
+    "seo_description": "Itel A300x was announced globally on 9 December 2026 with a 6.6-inch 90Hz display, Unisoc S561 and 5,000mAh battery. Pakistan launch is unconfirmed; expected price is around Rs 36,000 by conversion estimate.",
+    "seo_title": "Itel A300x Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "slug": "itel-a300x",
+    "sources": [
+      "https://www.gsmarena.com/itel_a300x-15121.php",
+      "https://propakistani.pk/2026/12/11/itel-launches-a-budget-phone-that-can-make-calls-without-signals/",
+      "https://pricetoday.com.pk/itel-a300x-price-in-pakistan/",
+      "https://mobilesprice.org.pk/itel-mobiles/itel-a300x/"
+    ],
+    "specs": {
+      "battery": "5,000mAh",
+      "body": "168.2 x 79.6 x 8.8mm; MIL-STD-810H compliant and drop-resistant up to 1.2m, as reported",
+      "charging": "15W wired charging via USB-C",
+      "display": "6.6-inch IPS LCD, 720 x 1612 pixels, 90Hz, 480 nits typical brightness",
+      "front_camera": "5MP",
+      "network": "4G LTE (GSM / HSPA / LTE)",
+      "os": "Android 17 (Go edition), as reported",
+      "other": "UltraLink off-grid calling/messaging between compatible devices, microSDXC slot, 3.5mm headphone jack, infrared port, fingerprint and face unlock, as reported",
+      "processor": "Unisoc S561 octa-core",
+      "ram_storage": [
+        "4GB RAM + 128GB storage",
+        "6GB RAM + 128GB storage"
+      ],
+      "rear_camera": "8MP single camera with LED flash, 1080p video at 30fps"
+    },
+    "specs_basis": "announced",
+    "status": "announced",
+    "display_name": "Itel A300x",
+    "model_short": "A300x",
+    "price_range_pkr": [
+      35999,
+      37000
+    ],
+    "price_estimate_pkr": 36000,
+    "has_price": true,
+    "history_trend": "A-series budget ladder (approx): Unisoc T603/S561-class chip, 5,000mAh, 10-15W, HD+ 90Hz, 8-13MP rear at Rs 30-40k -> A300X announced: Unisoc S561, 5,000mAh, 15W, 6.6-inch HD+ 90Hz, 8MP rear, Android 17 Go (durability and UltraLink are the step-ups, core specs held at ultra-budget tier)",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  },
+  {
+    "brand": "Itel",
+    "confidence": "low",
+    "description": "The Itel Atom 1 5G is the first model in a new Atom line teased in India in December 2026, built around cushioned airbag-style corners integrated into the frame. Teaser reporting also points to a small rear screen, 7,000mAh battery and IP65 rating, while aggregator listings add unconfirmed details such as 4GB/64GB memory and 13MP/8MP cameras. Itel has not announced full specs, price or a launch date, and there is no confirmation it will come to Pakistan.",
+    "expected_launch": "Teased in India 18-19 December 2026 as coming soon; expected early 2027 in India, Pakistan launch unknown",
+    "expected_price_pkr": {
+      "basis": "source_estimate",
+      "estimate": 40000,
+      "range": "Rs 38,000 - Rs 45,000",
+      "source": "Weak aggregator estimate of INR 12,999 in India (Smartprix/Gizinfo), converted approximately; Itel has not announced any price and Pakistan availability is unknown"
+    },
+    "model": "Itel Atom 1 5G",
+    "notes": "Existence, name, airbag corners and India coming-soon status are teased/reported; almost all specs come from aggregator listings that Itel has not confirmed, and one aggregator even lists 4G/3G despite the 5G name. Gizinfo's 29 January 2027 date is an aggregator expectation, not official. Pakistan launch unknown - the PKR figure is a rough conversion of an unconfirmed India estimate only. RELEVANCE PASS 26Dec2026: unnamed octa-core chip sharpened to Dimensity 6300, the entry 5G rung that fits a 7,000mAh rugged phone at Rs 38-45k; 6GB/128GB variant added above the aggregator's 4GB/64GB base; teased 7,000mAh/IP65/airbag corners kept as reported.",
+    "predecessor": "None - new Atom line",
+    "seo_description": "Itel Atom 1 5G is teased in India as coming soon with airbag-corner protection, a reported 6.78-inch display and 7,000mAh battery. Specs and price are unconfirmed and a Pakistan launch is unknown.",
+    "seo_title": "Itel Atom 1 5G Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "slug": "itel-atom-1-5g",
+    "sources": [
+      "https://technosports.co.in/itel-atom-1-5g/",
+      "https://techorcoffee.com/blog/itel-atom-1-5g-teased-with-airbag-corner-protection",
+      "https://techraman.com/itel-atom-series-india-teaser/",
+      "https://www.smartprix.com/mobiles/itel-brand/upcoming-stock",
+      "https://in.gizinfo.com/f/mobiles/top-itel"
+    ],
+    "specs": {
+      "display": "6.78-inch IPS LCD, HD+ 720 x 1576 pixels, 120Hz punch-hole (aggregator listing, unconfirmed); 2.01-inch rear screen reported from Itel India teaser banner",
+      "processor": "Projected MediaTek Dimensity 6300, 5G (DialSpecs projection, unconfirmed; aggregator lists only an octa-core 5G chip)",
+      "ram_storage": [
+        "4GB RAM + 64GB storage (aggregator listing, unconfirmed)",
+        "6GB RAM + 128GB storage (predicted)"
+      ],
+      "rear_camera": "13MP main camera (aggregator listing, unconfirmed)",
+      "front_camera": "8MP (aggregator listing, unconfirmed)",
+      "battery": "7,000mAh (reported from Itel India teaser banner and aggregator listings)",
+      "charging": "22.5W wired fast charging (aggregator listing, unconfirmed)",
+      "os": "Android 16 (aggregator listing, unconfirmed)",
+      "network": "5G, dual SIM (per model name and aggregator listing)",
+      "body": "Airbag Corner Protection: cushioned translucent corners built into the frame; IP65 and SGS drop certification reported from teaser material",
+      "other": "IR blaster and microSD support per aggregator listing; reported Flipkart-exclusive in India"
+    },
+    "specs_basis": "mixed",
+    "status": "coming_soon",
+    "display_name": "Itel Atom 1 5G",
+    "model_short": "Atom 1 5G",
+    "price_range_pkr": [
+      38000,
+      45000
+    ],
+    "price_estimate_pkr": 40000,
+    "has_price": true,
+    "history_trend": "New Atom line, no predecessor: budget 5G + big-battery ladder (approx) runs Dimensity 6100+/6300, 5,000-6,000mAh, 18-22.5W at this price -> Atom 1 5G projected: Dimensity 6300, 7,000mAh, 22.5W, HD+ 120Hz (battery is the headline step-up, chip/display stay entry-tier to hold Rs 38-45k)",
+    "priority": "A",
+    "priority_reason": "status=coming_soon"
+  },
+  {
+    "brand": "Xiaomi",
+    "model": "Xiaomi 18 Pro",
+    "slug": "xiaomi-18-pro",
+    "status": "announced",
+    "expected_launch": "7 January 2027 (India, confirmed by Xiaomi India); Pakistan launch not announced",
+    "expected_price_pkr": {
+      "estimate": null,
+      "range": null,
+      "basis": "unknown",
+      "source": "No Pakistan price announced or named estimate found; India price also not announced as of 28 Dec 2026 (unofficial tip INR 1.6-1.7 lakh, not used as a Pakistan price)"
+    },
+    "predecessor": "Xiaomi 17 Pro",
+    "specs_basis": "mixed",
+    "specs": {
+      "display": "6.4-inch 1.5K LTPO AMOLED Privacy Display, 2436 x 1120, 1-120Hz, up to 4,000 nits (confirmed for India); 2.7-inch rear LTPO AMOLED, 912 x 596, 1-120Hz, 4,000 nits, Gorilla Glass Victus 2 (confirmed)",
+      "processor": "Qualcomm Snapdragon 8 Elite Gen 6 (confirmed for India)",
+      "ram_storage": [
+        "12GB/256GB (global spec sheet; India variants not listed yet)",
+        "12GB/512GB (global spec sheet; India variants not listed yet)"
+      ],
+      "rear_camera": "Leica 200MP main (1/1.28-inch, OIS) + 200MP 3.2x periscope telephoto + 50MP ultrawide (confirmed for India)",
+      "front_camera": "50MP (reported from global spec sheet; verify at launch)",
+      "battery": "6,000mAh silicon-carbon (confirmed for India/global; China model 7,000mAh - do not mix)",
+      "charging": "90W wired (reported for India/global; China model 100W - verify at launch)",
+      "os": "Android 17 with HyperOS (expected)",
+      "network": "5G (expected)",
+      "body": "White, Velvet Red and Cosmic Blue finishes reported for India; rear display flush in camera island",
+      "other": "Sold via Amazon India and mi.com (confirmed). India price and sale date not announced as of 28 Dec 2026; tipster estimate INR 1.6-1.7 lakh is unofficial"
+    },
+    "seo_title": "Xiaomi 18 Pro Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "The Xiaomi 18 Pro launches in India on 7 January 2027 with a 6.4-inch privacy display, 2.7-inch rear screen, dual 200MP Leica cameras, Snapdragon 8 Elite Gen 6 and a 6,000mAh battery confirmed by Xiaomi India. Pakistan launch and price are not announced.",
+    "description": "The Xiaomi 18 Pro launches in India on 7 January 2027 with a 6.4-inch privacy display, 2.7-inch rear screen, dual 200MP Leica cameras, Snapdragon 8 Elite Gen 6 and a 6,000mAh battery confirmed by Xiaomi India. Pakistan launch and price are not announced.",
+    "sources": [
+      "https://techdhurandhar.com/xiaomi-18-pro-india-launch/",
+      "https://mobilekidukaan.in/news/smartphone/xiaomi-18-pro-india-launch-dual-200mp-camera"
+    ],
+    "confidence": "medium",
+    "notes": "NEW entry 2026-12-29 - was missing from the 444 pack (only 18 Max/18T variants were present). India-confirmed specs separated from global/China figures; battery differs by region (India 6,000 vs China 7,000mAh). No Pakistan price invented; add only when a named PK estimate or launch price exists. Update with India price on 7 Jan.",
+    "display_name": "Xiaomi 18 Pro",
+    "model_short": "18 Pro",
+    "price_range_pkr": null,
+    "price_estimate_pkr": null,
+    "has_price": false,
+    "history_trend": "Xiaomi 17 Pro (Snapdragon 8 Elite Gen 5 class, rear display) -> 18 Pro India 7 Jan 2027 (Gen 6, dual 200MP Leica, 6.4-inch + 2.7-inch rear display, 6,000mAh India variant).",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  },
+  {
+    "brand": "iQOO",
+    "model": "iQOO 16",
+    "slug": "iqoo-16",
+    "status": "announced",
+    "expected_launch": "7 January 2027 (India, confirmed by iQOO India); Pakistan launch not announced",
+    "expected_price_pkr": {
+      "estimate": null,
+      "range": null,
+      "basis": "unknown",
+      "source": "No Pakistan price announced or named estimate found; India price to be announced 7 Jan 2027 (reports above INR 1,00,000 are unofficial, not used as a Pakistan price)"
+    },
+    "predecessor": "iQOO 15",
+    "specs_basis": "mixed",
+    "specs": {
+      "display": "2K Samsung M16 display, 165Hz, up to 10,000 nits local peak brightness (confirmed for India); about 6.85-inch (China/Malaysia model, verify India size at launch)",
+      "processor": "Qualcomm Snapdragon 8 Elite Extreme Gen 6 (2nm) + iQOO Q4 gaming chip (confirmed)",
+      "ram_storage": [
+        "12GB/256GB (Malaysia model; India variants not announced yet)",
+        "12GB/512GB (Malaysia model)",
+        "16GB/512GB (Malaysia model)"
+      ],
+      "rear_camera": "Triple 50MP: 50MP main (1/1.3-inch) + 50MP ultrawide + 50MP Sony 3x periscope telephoto (confirmed for India)",
+      "front_camera": "Not announced for India yet",
+      "battery": "8,100mAh silicon-anode (confirmed for India; China 8,400mAh / Malaysia 8,300mAh - do not mix)",
+      "charging": "100W FlashCharge wired + 40W wireless (confirmed/reported for India)",
+      "os": "OriginOS 7 (confirmed); 5 years Android upgrades + 7 years security updates (confirmed)",
+      "network": "5G (expected)",
+      "body": "Alpha and Matrix finishes reported",
+      "other": "Sold via Amazon India and iQOO store; India price/sale date to be announced 7 Jan 2027. On sale in China since 29 Sep 2026"
+    },
+    "seo_title": "iQOO 16 Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "The iQOO 16 launches in India on 7 January 2027 with a 2K 165Hz Samsung M16 display, Snapdragon 8 Elite Extreme Gen 6, triple 50MP cameras including a 3x periscope, and an 8,100mAh battery confirmed by iQOO India. Pakistan launch and price are not announced.",
+    "description": "The iQOO 16 launches in India on 7 January 2027 with a 2K 165Hz Samsung M16 display, Snapdragon 8 Elite Extreme Gen 6, triple 50MP cameras including a 3x periscope, and an 8,100mAh battery confirmed by iQOO India. Pakistan launch and price are not announced.",
+    "sources": [
+      "https://www.gadgets360.com/mobiles/news/iqoo-16-iqoo-16s-display-battery-charging-features-ahead-of-india-launch-12521926?from=app",
+      "https://us.smartprix.com/bytes/iqoo-16-and-16s-launch-in-india-on-january-7/"
+    ],
+    "confidence": "medium",
+    "notes": "NEW entry 2026-12-29 - iQOO brand was entirely missing from the 444 pack. India battery 8,100mAh differs from China/Malaysia - page must use India figure with note. No Pakistan price invented. Update with India price on 7 Jan.",
+    "display_name": "iQOO 16",
+    "model_short": "16",
+    "price_range_pkr": null,
+    "price_estimate_pkr": null,
+    "has_price": false,
+    "history_trend": "iQOO 15 flagship line -> iQOO 16 India 7 Jan 2027 (Snapdragon 8 Elite Extreme Gen 6, 2K 165Hz, 8,100mAh India variant, triple 50MP with 3x periscope).",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  },
+  {
+    "brand": "iQOO",
+    "model": "iQOO 16s",
+    "slug": "iqoo-16s",
+    "status": "announced",
+    "expected_launch": "7 January 2027 (India, confirmed by iQOO India); Pakistan launch not announced",
+    "expected_price_pkr": {
+      "estimate": null,
+      "range": null,
+      "basis": "unknown",
+      "source": "No Pakistan price announced or named estimate found; India price indicated under INR 75,000 by iQOO India CEO, official figure 7 Jan 2027 (not used as a Pakistan price)"
+    },
+    "predecessor": "New compact variant in iQOO 16 series",
+    "specs_basis": "mixed",
+    "specs": {
+      "display": "6.59-inch 1.5K Eye-Care display, 144Hz (confirmed for India)",
+      "processor": "Qualcomm Snapdragon 8s Gen 4 (confirmed)",
+      "ram_storage": [
+        "Not announced yet"
+      ],
+      "rear_camera": "50MP main + 50MP Sony 3x periscope telephoto + 8MP ultrawide (confirmed for India)",
+      "front_camera": "Not announced yet",
+      "battery": "7,650mAh silicon-anode (confirmed for India)",
+      "charging": "90W FlashCharge wired (confirmed); wireless not reported",
+      "os": "OriginOS 7 (confirmed); 5 years Android upgrades + 7 years security updates (confirmed)",
+      "network": "5G (expected)",
+      "body": "7.99mm thick, aluminium frame; Sigma and Vector finishes reported",
+      "other": "Compact 'Pocket Powerhouse' positioning; iQOO India CEO indicated India price under INR 75,000 (reported INR 60,000-70,000 range) - official price 7 Jan 2027"
+    },
+    "seo_title": "iQOO 16s Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "The iQOO 16s launches in India on 7 January 2027 as the compact model in the iQOO 16 series, with a 6.59-inch 1.5K 144Hz display, Snapdragon 8s Gen 4, 50MP 3x periscope camera and 7,650mAh battery confirmed by iQOO India. Pakistan launch and price are not announced.",
+    "description": "The iQOO 16s launches in India on 7 January 2027 as the compact model in the iQOO 16 series, with a 6.59-inch 1.5K 144Hz display, Snapdragon 8s Gen 4, 50MP 3x periscope camera and 7,650mAh battery confirmed by iQOO India. Pakistan launch and price are not announced.",
+    "sources": [
+      "https://www.gadgets360.com/mobiles/news/iqoo-16-iqoo-16s-display-battery-charging-features-ahead-of-india-launch-12521926?from=app",
+      "https://kharidosahi.in/iqoo-16-vs-iqoo-16s/"
+    ],
+    "confidence": "medium",
+    "notes": "NEW entry 2026-12-29 - iQOO brand was entirely missing from the 444 pack. No Pakistan price invented. Update with India price on 7 Jan.",
+    "display_name": "iQOO 16s",
+    "model_short": "16s",
+    "price_range_pkr": null,
+    "price_estimate_pkr": null,
+    "has_price": false,
+    "history_trend": "New compact s-variant -> iQOO 16s India 7 Jan 2027 (Snapdragon 8s Gen 4, 6.59-inch 1.5K 144Hz, 7,650mAh, 50MP 3x periscope in 7.99mm body).",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  },
+  {
+    "brand": "Vivo",
+    "model": "Vivo Y700 Pro Max",
+    "slug": "vivo-y700-pro-max",
+    "status": "announced",
+    "expected_launch": "5 January 2027 (China, confirmed by Vivo on 28 December 2026); Pakistan/global launch not announced",
+    "expected_price_pkr": {
+      "estimate": null,
+      "range": null,
+      "basis": "unknown",
+      "source": "No Pakistan price announced or named estimate found; China price also not announced as of 28 Dec 2026"
+    },
+    "predecessor": "Vivo Y600 Pro",
+    "specs_basis": "mixed",
+    "specs": {
+      "display": "6.83-inch 1.5K LTPS OLED, 120Hz (leaked/reported, not officially confirmed)",
+      "processor": "MediaTek Dimensity 7400 (leaked live-image/settings report; not officially confirmed)",
+      "ram_storage": [
+        "12GB/256GB (leaked settings image; full variants not announced)"
+      ],
+      "rear_camera": "Dual rear camera, 50MP main reported (leaked; official details pending)",
+      "front_camera": "32MP (leaked/reported)",
+      "battery": "12,300mAh cold-resistant BlueOcean battery (confirmed by Vivo - largest in a Vivo phone)",
+      "charging": "90W wired + 27W reverse wired (reported/leaked; Vivo has not officially disclosed charging speed)",
+      "os": "OriginOS 7 based on Android 17 (reported from leaked settings image)",
+      "network": "5G (expected)",
+      "body": "Aviation-grade aluminium frame, thickened microcrystalline glass (confirmed); black, burgundy and beige/khaki colours reported; rectangular camera island with ring flash, separate flashlight and orange FLARE button",
+      "other": "Durability-focused: drop/water/battery claims confirmed in positioning, but no official IP rating announced yet (IP68/IP69 claims are unofficial). China pre-orders/reservations open; price not announced. A Y700 Pro Lite is also reported alongside - separate page needed if confirmed"
+    },
+    "seo_title": "Vivo Y700 Pro Max Price in Pakistan, Specs & Launch Date | DialSpecs",
+    "seo_description": "The Vivo Y700 Pro Max launches in China on 5 January 2027 with a confirmed 12,300mAh battery, aluminium frame and reinforced glass; most other specifications are still leaked and unconfirmed. Pakistan launch and price are not announced.",
+    "description": "The Vivo Y700 Pro Max launches in China on 5 January 2027 with a confirmed 12,300mAh battery, aluminium frame and reinforced glass; most other specifications are still leaked and unconfirmed. Pakistan launch and price are not announced.",
+    "sources": [
+      "https://www.gadgets360.com/mobiles/news/vivo-y700-pro-max-launch-date-announced-battery-design-specifications-features-12520888",
+      "https://www.notebookcheck.net/Vivo-set-to-launch-new-durable-phone-with-12-300-mAh-battery-aluminum-frame-and-dedicated-flashlight.1489686.0.html"
+    ],
+    "confidence": "medium",
+    "notes": "NEW entry 2026-12-29 - was missing from the 444 pack (pack has Y700/Y700 Pro/Y700 Turbo as rumoured 2027; the confirmed 5 Jan China model is Y700 Pro Max, announced 28 Dec). Only battery/build/launch are confirmed; chip/display/camera/charging kept labelled leaked. No Pakistan price invented. Also flag: existing vivo-y700-pro entry (Q2 tracker) may be confused with Pro Max/Pro Lite - verify before publish, do not delete yet.",
+    "display_name": "Vivo Y700 Pro Max",
+    "model_short": "Y700 Pro Max",
+    "price_range_pkr": null,
+    "price_estimate_pkr": null,
+    "has_price": false,
+    "history_trend": "Vivo Y600 Pro durability line -> Y700 Pro Max China 5 Jan 2027 (12,300mAh confirmed, aluminium frame, reinforced glass; rest leaked pending launch).",
+    "priority": "A",
+    "priority_reason": "status=announced"
+  }
+]

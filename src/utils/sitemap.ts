@@ -169,6 +169,22 @@ export function getSitemapEntries(): SitemapUrlEntry[] {
     }
   }
 
+  const iqooLastMod =
+    getMaxLastMod([
+      ...catalogPhones
+        .filter((phone) => matchesBrandLandingFilter(phone, 'iqoo'))
+        .map((phone) => phone.updatedAt),
+      ...indexableUpcoming
+        .filter((u) => /\biqoo\b/i.test(u.model) || /\biqoo\b/i.test(u.id))
+        .map((u) => u.internalResearch.lastVerifiedAt),
+    ]) ?? catalogLastMod;
+  entries.push({
+    path: '/brand/iqoo',
+    changefreq: 'weekly',
+    priority: '0.85',
+    lastmod: iqooLastMod,
+  });
+
   for (const phone of catalogPhones) {
     entries.push({
       path: `/phones/${phone.slug}`,

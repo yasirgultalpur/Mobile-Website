@@ -6,6 +6,7 @@ import { BrandLandingSlug, BrandMarketTab } from '../types/smartphone';
 const VALID_BRAND_LANDING_SLUGS = new Set<string>([
   ...BRANDS.map((b) => b.slug),
   'samsung-flagships',
+  'iqoo',
 ]);
 
 export interface CatalogFilterParams {

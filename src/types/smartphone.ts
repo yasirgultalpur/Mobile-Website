@@ -46,7 +46,7 @@ export type BrandSlug =
   | 'vgotel'
   | 'zte-nubia';
 
-export type BrandLandingSlug = BrandSlug | 'samsung-flagships';
+export type BrandLandingSlug = BrandSlug | 'samsung-flagships' | 'iqoo';
 
 export type PTAStatus = 'PTA Approved' | 'Non-PTA (Factory Unlocked)' | 'Official PTA';
 
@@ -326,6 +326,8 @@ export interface UpcomingInternalResearch {
   rumoredFields: string[];
   expectedFields: string[];
   estimatedFields: string[];
+  confidence?: 'high' | 'medium' | 'low';
+  forceNoIndex?: boolean;
   verificationNote: string;
   lastVerifiedAt: string;
   sources?: UpcomingSource[];
