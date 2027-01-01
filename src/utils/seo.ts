@@ -235,7 +235,8 @@ export function buildHomeSchema(): Record<string, unknown> {
 
 export function buildPhoneProductSchema(
   phone: Smartphone,
-  marketRanges: MarketPriceRangeEntry[] = []
+  marketRanges: MarketPriceRangeEntry[] = [],
+  overrideFaqs?: PhoneFaqItem[]
 ): Record<string, unknown> {
   const origin = getOrigin();
   const productUrl = `${origin}/phones/${phone.slug}`;
@@ -485,7 +486,7 @@ export function buildPhoneProductSchema(
     ],
   };
 
-  const faqs = buildPhoneFaqs(phone, marketRanges);
+  const faqs = overrideFaqs ?? buildPhoneFaqs(phone, marketRanges);
   const faqNode: Record<string, unknown> | null =
     faqs.length > 0
       ? {

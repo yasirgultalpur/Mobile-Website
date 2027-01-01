@@ -1,9 +1,11 @@
 import { ArrowLeft, ArrowLeftRight, Check, ExternalLink, Info, Share2, ShieldCheck } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { PhoneCard } from '../components/PhoneCard';
+import { PhoneEditorialDossierSection } from '../components/PhoneEditorialDossierSection';
 import { PhoneGallery } from '../components/PhoneGallery';
 import { PtaTaxCard } from '../components/PtaTaxCard';
 import { getBrandMeta } from '../data/brands';
+import { getPhoneEditorialDossier } from '../data/oneplusPilotDossiers';
 import { getPtaTaxEstimate } from '../data/ptaTaxEstimates';
 import {
   MARKET_PRICES_UPDATED_EVENT,
@@ -96,6 +98,8 @@ export function PhoneDetailPage({
     () => buildPhoneFaqs(phone, allMarketRanges),
     [phone, allMarketRanges]
   );
+  const dossier = useMemo(() => getPhoneEditorialDossier(phone.slug), [phone.slug]);
+  const displayedFaqs = dossier?.faqs ?? phoneFaqs;
   const { variantMatches: activeMarketRanges, otherVariantEntries: otherMarketRanges } = useMemo(
     () => filterMarketRangesForVariant(allMarketRanges, activeVariant),
     [allMarketRanges, activeVariant]
@@ -808,48 +812,52 @@ export function PhoneDetailPage({
         </div>
       </section>
 
-      {/* Quick Verdict & Pros/Cons */}
-      <section className="mt-10" aria-labelledby="phone-verdict-heading">
-        <h2 id="phone-verdict-heading" className="font-display text-2xl font-bold text-[var(--ds-text)] mb-4">
-          Quick Verdict &amp; Key Takeaways
-        </h2>
-        <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-5 sm:p-6 space-y-5">
-          <p className="text-sm sm:text-base text-[var(--ds-text-secondary)] leading-relaxed">
-            {insights.verdict}
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[var(--ds-divider)]">
-            <div className="rounded-lg bg-emerald-50/60 border border-emerald-200/80 p-4">
-              <h3 className="font-display text-sm font-semibold text-emerald-900 mb-2">
-                Strengths (Pros)
-              </h3>
-              <ul className="space-y-1.5 text-sm text-emerald-950/90 list-disc pl-5">
-                {insights.pros.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-lg bg-amber-50/70 border border-amber-200/80 p-4">
-              <h3 className="font-display text-sm font-semibold text-amber-900 mb-2">
-                Trade-offs (Cons)
-              </h3>
-              <ul className="space-y-1.5 text-sm text-amber-950/90 list-disc pl-5">
-                {insights.cons.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+      {/* Model-Specific Editorial Dossier (Pilot TEST) or Quick Verdict & Pros/Cons */}
+      {dossier ? (
+        <PhoneEditorialDossierSection dossier={dossier} displayName={displayName} />
+      ) : (
+        <section className="mt-10" aria-labelledby="phone-verdict-heading">
+          <h2 id="phone-verdict-heading" className="font-display text-2xl font-bold text-[var(--ds-text)] mb-4">
+            Quick Verdict &amp; Key Takeaways
+          </h2>
+          <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-5 sm:p-6 space-y-5">
+            <p className="text-sm sm:text-base text-[var(--ds-text-secondary)] leading-relaxed">
+              {insights.verdict}
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[var(--ds-divider)]">
+              <div className="rounded-lg bg-emerald-50/60 border border-emerald-200/80 p-4">
+                <h3 className="font-display text-sm font-semibold text-emerald-900 mb-2">
+                  Strengths (Pros)
+                </h3>
+                <ul className="space-y-1.5 text-sm text-emerald-950/90 list-disc pl-5">
+                  {insights.pros.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-lg bg-amber-50/70 border border-amber-200/80 p-4">
+                <h3 className="font-display text-sm font-semibold text-amber-900 mb-2">
+                  Trade-offs (Cons)
+                </h3>
+                <ul className="space-y-1.5 text-sm text-amber-950/90 list-disc pl-5">
+                  {insights.cons.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Visible Crawlable FAQ Section */}
-      {phoneFaqs.length > 0 && (
+      {displayedFaqs.length > 0 && (
         <section className="mt-10" aria-labelledby="phone-faq-heading">
           <h2 id="phone-faq-heading" className="font-display text-2xl font-bold text-[var(--ds-text)] mb-4">
             Frequently Asked Questions
           </h2>
           <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl divide-y divide-[var(--ds-border)]">
-            {phoneFaqs.map((faq) => (
+            {displayedFaqs.map((faq) => (
               <div key={faq.question} className="p-5">
                 <h3 className="font-display text-sm sm:text-base font-semibold text-[var(--ds-text)]">
                   {faq.question}

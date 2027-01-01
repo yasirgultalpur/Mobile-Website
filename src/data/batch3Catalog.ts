@@ -2177,7 +2177,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     },
     summary:
       'Snapdragon 8 Gen 3 flagship with Hasselblad 3x periscope optics, 4500-nit QHD+ LTPO panel, 100W wired, and 50W wireless charging.',
-    updatedAt: '2026-12-05',
+    updatedAt: '2027-01-01',
     verification: {
       status: 'verified-market',
       priceStatus: 'market-estimate',
@@ -2446,7 +2446,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     },
     summary:
       'High-value gaming kit option in Pakistan offering Snapdragon 8+ Gen 1, 1.5K 120Hz AMOLED, and 100W charging under Rs. 85K Non-PTA.',
-    updatedAt: '2026-12-05',
+    updatedAt: '2027-01-01',
     verification: {
       status: 'import-unapproved',
       priceStatus: 'market-estimate',
@@ -2624,7 +2624,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     },
     summary:
       'Long-time Pakistani used market favorite featuring QHD+ 120Hz LTPO display, IP68 waterproofing, and 50W wireless charging.',
-    updatedAt: '2026-12-05',
+    updatedAt: '2027-01-01',
     verification: {
       status: 'import-unapproved',
       priceStatus: 'market-estimate',
@@ -2801,7 +2801,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     },
     summary:
       'Classic Snapdragon 865 used flagship in Pakistan offering a QHD+ 120Hz AMOLED panel, 30W wireless charging, and IP68 resistance.',
-    updatedAt: '2026-12-05',
+    updatedAt: '2027-01-01',
     verification: {
       status: 'import-unapproved',
       priceStatus: 'market-estimate',
@@ -2888,7 +2888,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     },
     summary:
       'Standout metal-unibody 5G phone powered by Snapdragon 7+ Gen 3, 5500mAh battery, UFS 4.0 storage, and 100W SUPERVOOC charging.',
-    updatedAt: '2026-12-05',
+    updatedAt: '2027-01-01',
     verification: {
       status: 'verified-market',
       priceStatus: 'market-estimate',
@@ -3065,7 +3065,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     },
     summary:
       'Accessible OnePlus daily driver pairing a bright 2100-nit 120Hz AMOLED, Sony LYT-600 OIS camera, and 80W SUPERVOOC.',
-    updatedAt: '2026-12-05',
+    updatedAt: '2027-01-01',
     verification: {
       status: 'verified-market',
       priceStatus: 'market-estimate',

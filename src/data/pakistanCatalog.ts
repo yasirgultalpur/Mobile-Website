@@ -2574,7 +2574,7 @@ export const EXPANDED_PAKISTAN_PHONES: Smartphone[] = [
     },
     summary:
       'OnePlus 2025 flagship with Snapdragon 8 Elite, 6000mAh silicon-carbon battery, IP69 sealing, and Hasselblad cameras (Non-PTA import market).',
-    updatedAt: '2026-03-01',
+    updatedAt: '2027-01-01',
     verification: {
       status: 'import-unapproved',
       priceStatus: 'non-pta-import',

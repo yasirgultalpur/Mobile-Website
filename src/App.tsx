@@ -4,6 +4,7 @@ import { CompareTray } from './components/CompareTray';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { getBrandLandingMeta } from './data/brands';
+import { getPhoneEditorialDossier } from './data/oneplusPilotDossiers';
 import { isCuratedComparisonPath } from './data/popularComparisons';
 import { getSeoGuideBySlug } from './data/seoGuides';
 import { UPCOMING_PHONES, findUpcomingPhoneBySlug, getUpcomingPhoneSlug } from './data/upcomingPhones';
@@ -423,6 +424,7 @@ export default function App() {
 
     if (route.page === 'phone' && activePhone) {
       const marketRanges = getMarketPriceRangesForPhone(activePhone.id);
+      const dossier = getPhoneEditorialDossier(activePhone.slug);
       const title = buildPhoneSeoTitle(activePhone, marketRanges);
       const path = `/phones/${activePhone.slug}`;
       applySeo({
@@ -433,7 +435,7 @@ export default function App() {
         ogType: 'product',
         image:
           imageMediaRepository.getPrimaryProductImageUrl(activePhone) ?? activePhone.imageUrl,
-        structuredData: buildPhoneProductSchema(activePhone, marketRanges),
+        structuredData: buildPhoneProductSchema(activePhone, marketRanges, dossier?.faqs),
       });
       trackPublicPageView({ route, title, path });
       return;

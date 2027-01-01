@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { BRANDS, IQOO_LANDING_META, SAMSUNG_FLAGSHIPS_LANDING_META } from '../src/data/brands';
 import { SEEDED_MARKET_PRICE_RANGES } from '../src/data/marketPrices';
+import { getPhoneEditorialDossier } from '../src/data/oneplusPilotDossiers';
 import {
   FOOTER_POPULAR_COMPARISONS,
   POPULAR_COMPARISONS,
@@ -649,7 +650,8 @@ function buildPhoneBody(
   const priceLabel = primaryPrice !== undefined ? formatPkr(primaryPrice) : undefined;
   const summary = getPublicPhoneSummary(phone);
   const warranty = getPublicPhoneWarranty(phone);
-  const faqs = buildPhoneFaqs(phone, marketRanges);
+  const dossier = getPhoneEditorialDossier(phone.slug);
+  const faqs = dossier?.faqs ?? buildPhoneFaqs(phone, marketRanges);
 
   const variantsHtml =
     phone.variants.length > 0
@@ -701,8 +703,7 @@ function buildPhoneBody(
 
   const faqHtml =
     faqs.length > 0
-      ? `<section><h2>Frequently Asked Questions</h2><dl>${faqs
-          .slice(0, 5)
+      ? `<section><h2>Frequently Asked Questions</h2><dl>${(dossier ? faqs : faqs.slice(0, 5))
           .map((f) => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`)
           .join('')}</dl></section>`
       : '';
@@ -719,7 +720,45 @@ function buildPhoneBody(
       : '';
 
   const insights = buildPhoneInsights(phone);
-  const verdictHtml = `<section>
+  const verdictHtml = dossier
+    ? `<section>
+<h2>${escapeHtml(displayName)} Overview</h2>
+<p>Updated ${escapeHtml(dossier.lastUpdated)}</p>
+<p>${escapeHtml(dossier.overview)}</p>
+<h3>Pakistan Price &amp; Channel Basis</h3>
+<p>${escapeHtml(dossier.priceBasis)}</p>
+${dossier.specsHighlights
+  .map((item) => `<h3>${escapeHtml(item.label)}</h3><p>${escapeHtml(item.detail)}</p>`)
+  .join('\n')}
+</section>
+<section>
+<h2>${escapeHtml(dossier.predecessorComparison.heading)}</h2>
+<p>${escapeHtml(dossier.predecessorComparison.relationNote)}</p>
+<table><thead><tr><th scope="col">Specification</th><th scope="col">${escapeHtml(dossier.predecessorComparison.comparisonName)}</th><th scope="col">${escapeHtml(displayName)}</th></tr></thead><tbody>${dossier.predecessorComparison.rows
+        .map(
+          (row) =>
+            `<tr><th scope="row">${escapeHtml(row.spec)}</th><td>${escapeHtml(row.baseline)}</td><td>${escapeHtml(row.current)}</td></tr>`
+        )
+        .join('')}</tbody></table>
+</section>
+<section>
+<h2>Strengths &amp; Limitations</h2>
+<h3>Strengths</h3>
+<ul>${dossier.strengths.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+<h3>Limitations</h3>
+<ul>${dossier.limitations.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+<p>Strengths and limitations are derived directly from published hardware specifications, not independent lab or hands-on testing.</p>
+</section>
+<section>
+<h2>Specification Sources</h2>
+<ul>${dossier.sources
+        .map(
+          (src) =>
+            `<li><a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(src.label)}</a></li>`
+        )
+        .join('')}</ul>
+</section>`
+    : `<section>
 <h2>Quick Verdict &amp; Key Takeaways</h2>
 <p>${escapeHtml(insights.verdict)}</p>
 <h3>Strengths (Pros)</h3>
@@ -1210,7 +1249,11 @@ function main() {
       robots: 'index, follow',
       ogType: 'product',
       image,
-      structuredData: buildPhoneProductSchema(phone, marketRanges),
+      structuredData: buildPhoneProductSchema(
+        phone,
+        marketRanges,
+        getPhoneEditorialDossier(phone.slug)?.faqs
+      ),
       bodyHtml,
       verifyPhone: {
         displayName,

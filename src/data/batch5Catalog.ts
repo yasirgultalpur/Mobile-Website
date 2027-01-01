@@ -1780,7 +1780,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     },
     summary:
       'Compact 6.32-inch enthusiast flagship packing a massive 5850mAh battery and full Snapdragon 8 Elite silicon inside a narrow 71.7mm frame.',
-    updatedAt: '2026-12-06',
+    updatedAt: '2027-01-01',
     verification: {
       status: 'import-unapproved',
       priceStatus: 'non-pta-import',
@@ -1957,7 +1957,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     },
     summary:
       'High-value pre-owned Snapdragon 8+ Gen 1 gaming kit favorite in Pakistan thanks to 150W 19-minute charging and up to 16GB physical RAM.',
-    updatedAt: '2026-12-06',
+    updatedAt: '2027-01-01',
     verification: {
       status: 'verified-market',
       priceStatus: 'market-estimate',
