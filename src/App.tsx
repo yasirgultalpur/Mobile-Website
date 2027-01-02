@@ -4,6 +4,7 @@ import { CompareTray } from './components/CompareTray';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { getBrandLandingMeta } from './data/brands';
+import { getFreshOnePlusPage } from './data/oneplusFreshPages';
 import { getPhoneEditorialDossier } from './data/oneplusPilotDossiers';
 import { isCuratedComparisonPath } from './data/popularComparisons';
 import { getSeoGuideBySlug } from './data/seoGuides';
@@ -51,6 +52,7 @@ import {
   buildUpcomingPhoneSchema,
   buildUpcomingPhoneSeoDescription,
   buildUpcomingPhoneSeoTitle,
+  isImageRemovalTestSlug,
   isUpcomingPhoneIndexable,
   resolveCatalogListingSeo,
   resolveComparePhonesForSeo,
@@ -424,18 +426,28 @@ export default function App() {
 
     if (route.page === 'phone' && activePhone) {
       const marketRanges = getMarketPriceRangesForPhone(activePhone.id);
-      const dossier = getPhoneEditorialDossier(activePhone.slug);
-      const title = buildPhoneSeoTitle(activePhone, marketRanges);
+      const freshPage = getFreshOnePlusPage(activePhone.slug);
+      const dossier = freshPage ? undefined : getPhoneEditorialDossier(activePhone.slug);
+      const title = freshPage?.seoTitle ?? buildPhoneSeoTitle(activePhone, marketRanges);
+      const description =
+        freshPage?.seoDescription ?? buildPhoneSeoDescription(activePhone, marketRanges);
       const path = `/phones/${activePhone.slug}`;
+      const omitImage = isImageRemovalTestSlug(activePhone.slug);
       applySeo({
         title,
-        description: buildPhoneSeoDescription(activePhone, marketRanges),
+        description,
         path,
         robots: 'index, follow',
         ogType: 'product',
-        image:
-          imageMediaRepository.getPrimaryProductImageUrl(activePhone) ?? activePhone.imageUrl,
-        structuredData: buildPhoneProductSchema(activePhone, marketRanges, dossier?.faqs),
+        omitImage,
+        image: omitImage
+          ? undefined
+          : imageMediaRepository.getPrimaryProductImageUrl(activePhone) ?? activePhone.imageUrl,
+        structuredData: buildPhoneProductSchema(
+          activePhone,
+          marketRanges,
+          freshPage?.faqs ?? dossier?.faqs
+        ),
       });
       trackPublicPageView({ route, title, path });
       return;

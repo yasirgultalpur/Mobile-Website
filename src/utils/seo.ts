@@ -35,11 +35,18 @@ interface SeoPayload {
   robots?: string;
   ogType?: 'website' | 'product';
   image?: string;
+  omitImage?: boolean;
   structuredData?: Record<string, unknown>;
 }
 
 const DEFAULT_OG_IMAGE_PATH = '/og-dialspecs.jpg';
 const FALLBACK_ORIGIN = 'https://dialspecs.com';
+
+export const IMAGE_REMOVAL_TEST_SLUGS = new Set<string>(['oneplus-13', 'oneplus-12r']);
+
+export function isImageRemovalTestSlug(slug: string): boolean {
+  return IMAGE_REMOVAL_TEST_SLUGS.has(slug.trim().toLowerCase());
+}
 
 function getOrigin(): string {
   return FALLBACK_ORIGIN;
@@ -134,6 +141,10 @@ function upsertMeta(
   el.setAttribute('content', content);
 }
 
+function removeMeta(selector: string) {
+  document.querySelectorAll(selector).forEach((el) => el.remove());
+}
+
 function upsertCanonical(url: string) {
   let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (!link) {
@@ -159,12 +170,12 @@ export function applySeo({
   robots = 'index, follow',
   ogType = 'website',
   image,
+  omitImage = false,
   structuredData,
 }: SeoPayload) {
   const origin = getOrigin();
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
   const canonical = `${origin}${normalizedPath}`;
-  const resolvedImage = resolveAbsoluteUrl(image ?? DEFAULT_OG_IMAGE_PATH);
 
   document.title = title;
   upsertMeta('meta[name="description"]', 'name', 'description', description);
@@ -175,12 +186,25 @@ export function applySeo({
   upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
   upsertMeta('meta[property="og:description"]', 'property', 'og:description', description);
   upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonical);
-  upsertMeta('meta[property="og:image"]', 'property', 'og:image', resolvedImage);
 
   upsertMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
   upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
   upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
-  upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', resolvedImage);
+
+  if (omitImage) {
+    removeMeta('meta[property="og:image"]');
+    removeMeta('meta[property="og:image:width"]');
+    removeMeta('meta[property="og:image:height"]');
+    removeMeta('meta[property="og:image:alt"]');
+    removeMeta('meta[name="twitter:image"]');
+  } else {
+    const resolvedImage = resolveAbsoluteUrl(image ?? DEFAULT_OG_IMAGE_PATH);
+    upsertMeta('meta[property="og:image"]', 'property', 'og:image', resolvedImage);
+    upsertMeta('meta[property="og:image:width"]', 'property', 'og:image:width', '1200');
+    upsertMeta('meta[property="og:image:height"]', 'property', 'og:image:height', '630');
+    upsertMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', 'DialSpecs – Explore Technology.');
+    upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', resolvedImage);
+  }
 
   upsertCanonical(canonical);
 
@@ -242,9 +266,11 @@ export function buildPhoneProductSchema(
   const productUrl = `${origin}/phones/${phone.slug}`;
   const displayName = getPhoneDisplayName(phone);
   const ptaEligible = isPtaEligibleBrand(phone.brandSlug);
-  const safeImage =
-    sanitizeImageUrl(phone.imageUrl) ?? imageMediaRepository.getPrimaryProductImageUrl(phone);
-  const imageUrl = resolveAbsoluteUrl(safeImage ?? DEFAULT_OG_IMAGE_PATH);
+  const omitImage = isImageRemovalTestSlug(phone.slug);
+  const safeImage = omitImage
+    ? undefined
+    : sanitizeImageUrl(phone.imageUrl) ?? imageMediaRepository.getPrimaryProductImageUrl(phone);
+  const imageUrl = omitImage ? undefined : resolveAbsoluteUrl(safeImage ?? DEFAULT_OG_IMAGE_PATH);
 
   const phoneItemCondition = getPhoneItemConditionSchema(phone.condition);
 
@@ -450,7 +476,7 @@ export function buildPhoneProductSchema(
     sku: phone.id,
     category: 'Smartphones',
     url: productUrl,
-    image: imageUrl,
+    ...(imageUrl ? { image: imageUrl } : {}),
     brand: {
       '@type': 'Brand',
       name: phone.brand,

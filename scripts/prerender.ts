@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { BRANDS, IQOO_LANDING_META, SAMSUNG_FLAGSHIPS_LANDING_META } from '../src/data/brands';
 import { SEEDED_MARKET_PRICE_RANGES } from '../src/data/marketPrices';
+import { getFreshOnePlusPage } from '../src/data/oneplusFreshPages';
 import { getPhoneEditorialDossier } from '../src/data/oneplusPilotDossiers';
 import {
   FOOTER_POPULAR_COMPARISONS,
@@ -50,6 +51,7 @@ import {
   buildUpcomingPhoneSeoTitle,
   isConceptImageUrl,
   isConceptSvgUrl,
+  isImageRemovalTestSlug,
   isUpcomingPhoneIndexable,
   resolveAbsoluteUrl,
   resolveCatalogListingSeo,
@@ -77,7 +79,8 @@ interface PrerenderRoute {
   description: string;
   robots: string;
   ogType: 'website' | 'product';
-  image: string;
+  image?: string;
+  omitImage?: boolean;
   structuredData?: Record<string, unknown>;
   bodyHtml: string;
   verifyPhone?: {
@@ -166,7 +169,7 @@ function upsertHeadTag(
 function renderHtmlFromTemplate(template: string, route: PrerenderRoute): string {
   const normalizedPath = route.routePath === '/' ? '/' : route.routePath.replace(/\/+$/, '');
   const canonicalUrl = `${SITE_ORIGIN}${normalizedPath}`;
-  const ogImage = resolveAbsoluteUrl(route.image);
+  const ogImage = route.omitImage ? undefined : resolveAbsoluteUrl(route.image);
 
   let html = template;
 
@@ -225,11 +228,15 @@ function renderHtmlFromTemplate(template: string, route: PrerenderRoute): string
     /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/gi,
     `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`
   );
-  html = upsertHeadTag(
-    html,
-    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/gi,
-    `<meta property="og:image" content="${escapeHtml(ogImage)}" />`
-  );
+  if (route.omitImage) {
+    html = html.replace(/\s*<meta\s+property="og:image(?::(?:width|height|alt))?"\s+content="[^"]*"\s*\/?>/gi, '');
+  } else {
+    html = upsertHeadTag(
+      html,
+      /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/gi,
+      `<meta property="og:image" content="${escapeHtml(ogImage!)}" />`
+    );
+  }
 
   // Twitter
   html = upsertHeadTag(
@@ -242,11 +249,15 @@ function renderHtmlFromTemplate(template: string, route: PrerenderRoute): string
     /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/gi,
     `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`
   );
-  html = upsertHeadTag(
-    html,
-    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/gi,
-    `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />`
-  );
+  if (route.omitImage) {
+    html = html.replace(/\s*<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/gi, '');
+  } else {
+    html = upsertHeadTag(
+      html,
+      /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/gi,
+      `<meta name="twitter:image" content="${escapeHtml(ogImage!)}" />`
+    );
+  }
 
   // JSON-LD #structured-data
   const ldPattern =
@@ -650,8 +661,9 @@ function buildPhoneBody(
   const priceLabel = primaryPrice !== undefined ? formatPkr(primaryPrice) : undefined;
   const summary = getPublicPhoneSummary(phone);
   const warranty = getPublicPhoneWarranty(phone);
-  const dossier = getPhoneEditorialDossier(phone.slug);
-  const faqs = dossier?.faqs ?? buildPhoneFaqs(phone, marketRanges);
+  const freshPage = getFreshOnePlusPage(phone.slug);
+  const dossier = freshPage ? undefined : getPhoneEditorialDossier(phone.slug);
+  const faqs = freshPage?.faqs ?? dossier?.faqs ?? buildPhoneFaqs(phone, marketRanges);
 
   const variantsHtml =
     phone.variants.length > 0
@@ -702,7 +714,7 @@ function buildPhoneBody(
       : '';
 
   const faqHtml =
-    faqs.length > 0
+    !freshPage && faqs.length > 0
       ? `<section><h2>Frequently Asked Questions</h2><dl>${(dossier ? faqs : faqs.slice(0, 5))
           .map((f) => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`)
           .join('')}</dl></section>`
@@ -771,9 +783,95 @@ ${dossier.specsHighlights
     ? `<p><a href="${escapeHtml(buildCanonicalComparePath([phone.slug, rivalPhone.slug]))}">Compare ${escapeHtml(displayName)} vs ${escapeHtml(getPhoneDisplayName(rivalPhone))}</a></p>`
     : '';
 
+  const freshEditorialHtml = freshPage
+    ? `<section aria-labelledby="fresh-overview-heading">
+<h2 id="fresh-overview-heading">${escapeHtml(displayName)} Overview</h2>
+<p>Updated ${escapeHtml(freshPage.lastUpdated)}</p>
+<p>${escapeHtml(freshPage.releaseBadge)}</p>
+<p>${escapeHtml(freshPage.introParagraph)}</p>
+<dl>${freshPage.keyMetrics
+        .map(
+          (m) =>
+            `<div><dt>${escapeHtml(m.label)}</dt><dd>${escapeHtml(m.value)}</dd><dd>${escapeHtml(m.note)}</dd></div>`
+        )
+        .join('')}</dl>
+</section>
+<section aria-labelledby="fresh-spec-facts-heading">
+<h2 id="fresh-spec-facts-heading">Model-Specific Specifications</h2>
+<p>${freshPage.specFacts.length} tracked points</p>
+${freshPage.specFacts
+  .map(
+    (item) =>
+      `<div><h3>${escapeHtml(item.category)}: ${escapeHtml(item.value)}</h3><span>${escapeHtml(item.evidence)}</span><p>${escapeHtml(item.explanation)}</p></div>`
+  )
+  .join('\n')}
+</section>
+<section aria-labelledby="fresh-breakdown-heading">
+<h2 id="fresh-breakdown-heading">In-Depth Hardware &amp; Market Breakdown</h2>
+${freshPage.sections
+  .map(
+    (sec) =>
+      `<div id="fresh-${escapeHtml(sec.id)}"><h3>${escapeHtml(sec.heading)}</h3>${sec.paragraphs
+        .map((para) => `<p>${escapeHtml(para)}</p>`)
+        .join('')}</div>`
+  )
+  .join('\n')}
+</section>
+<section aria-labelledby="fresh-comparison-heading">
+<h2 id="fresh-comparison-heading">${escapeHtml(freshPage.comparison.heading)}</h2>
+<p>${escapeHtml(freshPage.comparison.relationNote)}</p>
+<table><thead><tr><th scope="col">Specification</th><th scope="col">${escapeHtml(freshPage.comparison.baselineName)}</th><th scope="col">${escapeHtml(displayName)}</th></tr></thead><tbody>${freshPage.comparison.rows
+        .map(
+          (row) =>
+            `<tr><th scope="row">${escapeHtml(row.spec)}</th><td>${escapeHtml(row.baseline)}</td><td>${escapeHtml(row.current)}</td></tr>`
+        )
+        .join('')}</tbody></table>
+</section>
+<section aria-labelledby="fresh-pros-cons-heading">
+<h2 id="fresh-pros-cons-heading">Advantages &amp; Limitations</h2>
+<h3>Advantages</h3>
+<ul>${freshPage.advantages.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+<h3>Limitations</h3>
+<ul>${freshPage.limitations.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+<p>Advantages and limitations derive solely from published hardware specifications and official product documentation, not hands-on or lab testing.</p>
+</section>
+<section aria-labelledby="fresh-faq-heading">
+<h2 id="fresh-faq-heading">Frequently Asked Questions</h2>
+${freshPage.faqs
+  .map(
+    (faq) =>
+      `<div><h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p></div>`
+  )
+  .join('\n')}
+</section>
+<section aria-labelledby="fresh-changelog-heading">
+<h2 id="fresh-changelog-heading">Change Log</h2>
+<p>Last updated: ${escapeHtml(freshPage.lastUpdated)}</p>
+<ul>${freshPage.changeLog
+        .map(
+          (entry) =>
+            `<li><strong>${escapeHtml(entry.date)}:</strong> ${escapeHtml(entry.note)}</li>`
+        )
+        .join('')}</ul>
+</section>
+<section aria-labelledby="fresh-sources-heading">
+<h2 id="fresh-sources-heading">Official Manufacturer Sources</h2>
+<ul>${freshPage.sources
+        .map(
+          (src) =>
+            `<li><a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(src.label)}</a></li>`
+        )
+        .join('')}</ul>
+</section>`
+    : undefined;
+
+  const h1Text = freshPage
+    ? freshPage.h1
+    : `${displayName} Price in Pakistan 2026 & Specifications`;
+
   const bodyHtml = wrapStaticShell(
     `<article>
-<h1>${escapeHtml(displayName)} Price in Pakistan 2026 &amp; Specifications</h1>
+<h1>${escapeHtml(h1Text)}</h1>
 <p>${escapeHtml(summary)}</p>
 <section>
 <h2>Price in Pakistan</h2>
@@ -785,7 +883,7 @@ ${rivalCompareHtml}
 <h2>Full Specifications</h2>
 ${specsTable}
 </section>
-${verdictHtml}
+${freshEditorialHtml ?? verdictHtml}
 ${comparisonsHtml}
 ${faqHtml}
 ${relatedHtml}
@@ -1235,24 +1333,29 @@ function main() {
       .slice(0, 8);
     const rivalPhone = selectRivalPhone(phone, phones);
     const { bodyHtml, expectedPrice } = buildPhoneBody(phone, marketRanges, related, rivalPhone);
-    const image =
-      sanitizeImageUrl(imageMediaRepository.getPrimaryProductImageUrl(phone)) ??
-      sanitizeImageUrl(phone.imageUrl) ??
-      '/og-dialspecs.jpg';
+    const omitImage = isImageRemovalTestSlug(phone.slug);
+    const image = omitImage
+      ? undefined
+      : sanitizeImageUrl(imageMediaRepository.getPrimaryProductImageUrl(phone)) ??
+        sanitizeImageUrl(phone.imageUrl) ??
+        '/og-dialspecs.jpg';
 
+    const freshPage = getFreshOnePlusPage(phone.slug);
+    const dossier = freshPage ? undefined : getPhoneEditorialDossier(phone.slug);
     routes.push({
       routePath: phonePath,
       outRelPath: routePathToOutRelPath(phonePath),
       routeType: 'phone',
-      title: buildPhoneSeoTitle(phone, marketRanges),
-      description: buildPhoneSeoDescription(phone, marketRanges),
+      title: freshPage?.seoTitle ?? buildPhoneSeoTitle(phone, marketRanges),
+      description: freshPage?.seoDescription ?? buildPhoneSeoDescription(phone, marketRanges),
       robots: 'index, follow',
       ogType: 'product',
       image,
+      omitImage,
       structuredData: buildPhoneProductSchema(
         phone,
         marketRanges,
-        getPhoneEditorialDossier(phone.slug)?.faqs
+        freshPage?.faqs ?? dossier?.faqs
       ),
       bodyHtml,
       verifyPhone: {

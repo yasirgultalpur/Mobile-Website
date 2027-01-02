@@ -1,10 +1,12 @@
 import { ArrowLeft, ArrowLeftRight, Check, ExternalLink, Info, Share2, ShieldCheck } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { FreshPhoneEditorialPage } from '../components/FreshPhoneEditorialPage';
 import { PhoneCard } from '../components/PhoneCard';
 import { PhoneEditorialDossierSection } from '../components/PhoneEditorialDossierSection';
 import { PhoneGallery } from '../components/PhoneGallery';
 import { PtaTaxCard } from '../components/PtaTaxCard';
 import { getBrandMeta } from '../data/brands';
+import { getFreshOnePlusPage } from '../data/oneplusFreshPages';
 import { getPhoneEditorialDossier } from '../data/oneplusPilotDossiers';
 import { getPtaTaxEstimate } from '../data/ptaTaxEstimates';
 import {
@@ -30,7 +32,7 @@ import {
   isPtaEligibleBrand,
 } from '../utils/ptaPolicy';
 import { buildPhoneInsights, selectRivalPhone } from '../utils/editorialInsights';
-import { buildCanonicalComparePath } from '../utils/seo';
+import { buildCanonicalComparePath, isImageRemovalTestSlug } from '../utils/seo';
 
 interface PhoneDetailPageProps {
   phone: Smartphone;
@@ -98,8 +100,13 @@ export function PhoneDetailPage({
     () => buildPhoneFaqs(phone, allMarketRanges),
     [phone, allMarketRanges]
   );
-  const dossier = useMemo(() => getPhoneEditorialDossier(phone.slug), [phone.slug]);
-  const displayedFaqs = dossier?.faqs ?? phoneFaqs;
+  const freshPage = useMemo(() => getFreshOnePlusPage(phone.slug), [phone.slug]);
+  const hideImages = useMemo(() => isImageRemovalTestSlug(phone.slug), [phone.slug]);
+  const dossier = useMemo(
+    () => (freshPage ? undefined : getPhoneEditorialDossier(phone.slug)),
+    [freshPage, phone.slug]
+  );
+  const displayedFaqs = freshPage?.faqs ?? dossier?.faqs ?? phoneFaqs;
   const { variantMatches: activeMarketRanges, otherVariantEntries: otherMarketRanges } = useMemo(
     () => filterMarketRangesForVariant(allMarketRanges, activeVariant),
     [allMarketRanges, activeVariant]
@@ -333,12 +340,14 @@ export function PhoneDetailPage({
       <div className="bg-[var(--ds-surface)] border border-[var(--ds-border)] rounded-xl p-5 sm:p-6 lg:p-8 shadow-sm">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Sticky Hardware Gallery */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24">
-            <PhoneGallery
-              phone={phone}
-              selectedColorIdx={selectedColorIdx}
-              onSelectColor={setSelectedColorIdx}
-            />
+          <div className={hideImages ? 'lg:col-span-5' : 'lg:col-span-5 lg:sticky lg:top-24'}>
+            {!hideImages && (
+              <PhoneGallery
+                phone={phone}
+                selectedColorIdx={selectedColorIdx}
+                onSelectColor={setSelectedColorIdx}
+              />
+            )}
           </div>
 
           {/* Right Contiguous Summary, Pakistani Pricing & Variant Selection */}
@@ -364,7 +373,7 @@ export function PhoneDetailPage({
             </div>
 
             <h1 className="font-display text-3xl sm:text-4xl font-bold text-[var(--ds-text)] tracking-tight text-balance">
-              {displayName}
+              {freshPage ? freshPage.h1 : displayName}
             </h1>
 
             <p className="mt-3 text-sm sm:text-base text-[var(--ds-text-muted)] leading-relaxed">
@@ -812,8 +821,10 @@ export function PhoneDetailPage({
         </div>
       </section>
 
-      {/* Model-Specific Editorial Dossier (Pilot TEST) or Quick Verdict & Pros/Cons */}
-      {dossier ? (
+      {/* Reconstructed Fresh Editorial Page, Model-Specific Dossier (Pilot TEST), or Quick Verdict & Pros/Cons */}
+      {freshPage ? (
+        <FreshPhoneEditorialPage page={freshPage} displayName={displayName} />
+      ) : dossier ? (
         <PhoneEditorialDossierSection dossier={dossier} displayName={displayName} />
       ) : (
         <section className="mt-10" aria-labelledby="phone-verdict-heading">
@@ -851,7 +862,7 @@ export function PhoneDetailPage({
       )}
 
       {/* Visible Crawlable FAQ Section */}
-      {displayedFaqs.length > 0 && (
+      {!freshPage && displayedFaqs.length > 0 && (
         <section className="mt-10" aria-labelledby="phone-faq-heading">
           <h2 id="phone-faq-heading" className="font-display text-2xl font-bold text-[var(--ds-text)] mb-4">
             Frequently Asked Questions
@@ -980,6 +991,7 @@ export function PhoneDetailPage({
                 key={item.id}
                 phone={item}
                 isCompared={compareIds.includes(item.id)}
+                hideImage={hideImages}
                 onSelectPhone={(slug) => onNavigate(`/phones/${slug}`)}
                 onToggleCompare={onToggleCompare}
               />

@@ -1780,7 +1780,7 @@ export const BATCH_5_PHONES: Smartphone[] = [
     },
     summary:
       'Compact 6.32-inch enthusiast flagship packing a massive 5850mAh battery and full Snapdragon 8 Elite silicon inside a narrow 71.7mm frame.',
-    updatedAt: '2027-01-01',
+    updatedAt: '2027-01-02',
     verification: {
       status: 'import-unapproved',
       priceStatus: 'non-pta-import',

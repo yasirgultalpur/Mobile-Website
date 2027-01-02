@@ -7,6 +7,7 @@ import { PhoneHardwareVisual } from './PhoneHardwareVisual';
 interface PhoneCardProps {
   phone: Smartphone;
   isCompared: boolean;
+  hideImage?: boolean;
   onSelectPhone: (slug: string) => void;
   onToggleCompare: (id: string) => void;
 }
@@ -14,6 +15,7 @@ interface PhoneCardProps {
 export function PhoneCard({
   phone,
   isCompared,
+  hideImage = false,
   onSelectPhone,
   onToggleCompare,
 }: PhoneCardProps) {
@@ -47,7 +49,7 @@ export function PhoneCard({
         }}
         className="block aspect-[4/3] w-full [background:var(--ds-card-stage)] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ds-accent)]"
       >
-        <PhoneHardwareVisual phone={phone} />
+        {!hideImage && <PhoneHardwareVisual phone={phone} />}
       </a>
 
       {/* Card Body */}

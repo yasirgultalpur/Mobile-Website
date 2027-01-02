@@ -2177,7 +2177,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     },
     summary:
       'Snapdragon 8 Gen 3 flagship with Hasselblad 3x periscope optics, 4500-nit QHD+ LTPO panel, 100W wired, and 50W wireless charging.',
-    updatedAt: '2027-01-01',
+    updatedAt: '2027-01-02',
     verification: {
       status: 'verified-market',
       priceStatus: 'market-estimate',
@@ -2268,7 +2268,7 @@ export const BATCH_3_PHONES: Smartphone[] = [
     },
     summary:
       'Performance-driven R-series contender combining Snapdragon 8 Gen 2, 5500mAh battery, 100W SUPERVOOC, and a 4500-nit LTPO4 OLED.',
-    updatedAt: '2026-12-05',
+    updatedAt: '2027-01-02',
     verification: {
       status: 'verified-market',
       priceStatus: 'market-estimate',
